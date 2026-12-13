@@ -135,6 +135,13 @@ figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px so
 .src li{font-size:13.5px;color:var(--muted);margin:0 0 6px;line-height:1.65}
 .src a{color:var(--muted)}
 a,code{overflow-wrap:anywhere}
+@media (max-width:600px){
+  .tbl{min-width:0;font-size:12.5px}
+  .tbl th,.tbl td{padding:7px 6px}
+  .tbl thead th{white-space:normal;font-size:11.5px;line-height:1.35}
+  .tbl .opt{display:none}
+  .cap{font-size:12px}
+}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:grid;gap:8px}
 footer p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
 footer b{color:var(--ink);font-weight:600}
@@ -205,13 +212,13 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
   <table class="tbl">
     <caption>표. 형태별 하루 당류와 권고량 비중 (계산 예시)</caption>
     <thead>
-      <tr><th scope="col">형태</th><th scope="col">1회 당류</th><th scope="col">하루 섭취</th><th scope="col">하루 당류</th><th scope="col">각설탕(3g)</th><th scope="col">25g 기준</th><th scope="col">50g 기준</th></tr>
+      <tr><th scope="col">형태</th><th scope="col">1회 당류</th><th scope="col">하루 섭취</th><th scope="col">하루 당류</th><th scope="col">각설탕(3g)</th><th scope="col">25g 기준</th><th scope="col" class="opt">50g 기준</th></tr>
     </thead>
     <tbody>
-      <tr><td>액상 1병</td><td class="n">8g</td><td class="n">1병</td><td class="n">8g</td><td class="n">2.7개</td><td class="n hot">32%</td><td class="n">16%</td></tr>
-      <tr><td>액상 1병</td><td class="n">8g</td><td class="n">2병</td><td class="n hot">16g</td><td class="n">5.3개</td><td class="n hot">64%</td><td class="n">32%</td></tr>
-      <tr><td>스틱 1포</td><td class="n">3g</td><td class="n">1포</td><td class="n">3g</td><td class="n">1.0개</td><td class="n hot">12%</td><td class="n">6%</td></tr>
-      <tr><td>무당 액상</td><td class="n">0g</td><td class="n">1병</td><td class="n">0g</td><td class="n">0개</td><td class="n hot">0%</td><td class="n">0%</td></tr>
+      <tr><td>액상 1병</td><td class="n">8g</td><td class="n">1병</td><td class="n">8g</td><td class="n">2.7개</td><td class="n hot">32%</td><td class="n opt">16%</td></tr>
+      <tr><td>액상 1병</td><td class="n">8g</td><td class="n">2병</td><td class="n hot">16g</td><td class="n">5.3개</td><td class="n hot">64%</td><td class="n opt">32%</td></tr>
+      <tr><td>스틱 1포</td><td class="n">3g</td><td class="n">1포</td><td class="n">3g</td><td class="n">1.0개</td><td class="n hot">12%</td><td class="n opt">6%</td></tr>
+      <tr><td>무당 액상</td><td class="n">0g</td><td class="n">1병</td><td class="n">0g</td><td class="n">0개</td><td class="n hot">0%</td><td class="n opt">0%</td></tr>
     </tbody>
   </table>
 </div>
