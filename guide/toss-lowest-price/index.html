@@ -111,6 +111,7 @@ b,strong{font-weight:700}
 .tbl .hot{color:var(--brand);font-weight:800}
 .tbl .cold{color:var(--muted)}
 .cap{font-size:12.5px;color:var(--muted);line-height:1.6;margin:6px 0 20px}
+.tblhint{display:none}
 figure{margin:0 0 6px}
 figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
 .checklist{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
@@ -142,6 +143,7 @@ a,code{overflow-wrap:anywhere}
   .tbl thead th{white-space:normal;font-size:11.5px;line-height:1.35}
   .tbl .opt{display:none}
   .tbl.wide{min-width:600px}
+  .tblhint{display:block}
   .cap{font-size:12px}
 }
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:grid;gap:8px}
@@ -279,7 +281,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
 
 <h2 class="sec" id="total">5. 검증 2. 배송비 포함 총액</h2>
 <p>두 번째는 배송비입니다. 10,900원짜리가 3,000원 배송비를 달고 오면 13,900원이 됩니다. 13,900원 무료배송 상품과 같은 값입니다. 그런데 화면에서는 10,900원이 더 싸 보입니다.</p>
-<p class="cap" style="margin:0 0 8px">표가 화면보다 넓으면 표 안을 옆으로 밀어 보세요.</p>
+<p class="cap tblhint" style="margin:0 0 8px">표가 화면보다 넓으면 표 안을 옆으로 밀어 보세요.</p>
 <div class="tablewrap">
   <table class="tbl wide">
     <caption>표 2. 같은 상품 200g 기준, 경로별 실구매가 비교 (예시)</caption>
