@@ -289,14 +289,14 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
   <table class="tbl">
     <caption>표 3. 결제 내역의 이름 → 분류 규칙 (위에서부터 적용)</caption>
     <thead>
-      <tr><th scope="col">내역에 보이는 이름</th><th scope="col">실제로 무엇인가</th><th scope="col">분류</th><th scope="col">사람이 할 일</th></tr>
+      <tr><th scope="col">내역에 보이는 이름</th><th scope="col" class="opt">실제로 무엇인가</th><th scope="col">분류</th><th scope="col">사람이 할 일</th></tr>
     </thead>
     <tbody>
-      <tr><td>배달의민족 · 배민 · 요기요 · 쿠팡이츠 · 땡겨요 · 배달특급 · 위메프오 · 푸드플라이</td><td>배달앱 서비스명</td><td class="hot">배달</td><td>없음</td></tr>
-      <tr><td>우아한형제들</td><td>배달의민족 운영사</td><td class="hot">배달</td><td>없음</td></tr>
-      <tr><td>쿠팡 · 네이버페이(쇼핑) · 무신사 · 올리브영 · G마켓 · 11번가 등</td><td>온라인 쇼핑</td><td>쇼핑</td><td>없음</td></tr>
-      <tr><td><b>토스페이먼츠 · KG이니시스 · 나이스정보통신</b> 등 결제대행사 이름</td><td>여러 가맹점의 결제를 대신 처리하는 PG</td><td class="cold">판정 보류</td><td>같은 날짜·같은 금액의 주문 내역과 대조</td></tr>
-      <tr><td>이마트 · GS25 · CU · 스타벅스 등 오프라인 매장</td><td>오프라인 결제</td><td>해당 없음</td><td>배달·야식 계산에서 제외</td></tr>
+      <tr><td>배달의민족 · 배민 · 요기요 · 쿠팡이츠 · 땡겨요 · 배달특급 · 위메프오 · 푸드플라이</td><td class="opt">배달앱 서비스명</td><td class="hot">배달</td><td>없음</td></tr>
+      <tr><td>우아한형제들</td><td class="opt">배달의민족 운영사</td><td class="hot">배달</td><td>없음</td></tr>
+      <tr><td>쿠팡 · 네이버페이(쇼핑) · 무신사 · 올리브영 · G마켓 · 11번가 등</td><td class="opt">온라인 쇼핑</td><td>쇼핑</td><td>없음</td></tr>
+      <tr><td><b>토스페이먼츠 · KG이니시스 · 나이스정보통신</b> 등 결제대행사 이름</td><td class="opt">여러 가맹점의 결제를 대신 처리하는 PG</td><td class="cold">판정 보류</td><td>같은 날짜·같은 금액의 주문 내역과 대조</td></tr>
+      <tr><td>이마트 · GS25 · CU · 스타벅스 등 오프라인 매장</td><td class="opt">오프라인 결제</td><td>해당 없음</td><td>배달·야식 계산에서 제외</td></tr>
     </tbody>
   </table>
 </div>
@@ -318,14 +318,14 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
   <table class="tbl">
     <caption>표 4. 시간 창에 따라 무엇이 달라지나</caption>
     <thead>
-      <tr><th scope="col">결제 시각</th><th scope="col">21:00~03:00 창</th><th scope="col">22:00~04:00 창</th><th scope="col">성격</th></tr>
+      <tr><th scope="col">결제 시각</th><th scope="col">21:00~03:00 창</th><th scope="col">22:00~04:00 창</th><th scope="col" class="opt">성격</th></tr>
     </thead>
     <tbody>
-      <tr><td>21:00~22:00</td><td class="hot">포함</td><td class="cold">제외</td><td>늦은 저녁 — 창에 따라 들어오고 빠짐</td></tr>
-      <tr><td>22:00~00:00</td><td class="hot">포함</td><td class="hot">포함</td><td>두 창 모두 포함</td></tr>
-      <tr><td>00:00~03:00</td><td class="hot">포함</td><td class="hot">포함</td><td>두 창 모두 포함 (심야)</td></tr>
-      <tr><td>03:00~04:00</td><td class="cold">제외</td><td class="hot">포함</td><td>새벽 — 창에 따라 들어오고 빠짐</td></tr>
-      <tr><td>04:00 이후</td><td class="cold">제외</td><td class="cold">제외</td><td>아침 — 야식으로 보지 않음</td></tr>
+      <tr><td>21:00~22:00</td><td class="hot">포함</td><td class="cold">제외</td><td class="opt">늦은 저녁 — 창에 따라 들어오고 빠짐</td></tr>
+      <tr><td>22:00~00:00</td><td class="hot">포함</td><td class="hot">포함</td><td class="opt">두 창 모두 포함</td></tr>
+      <tr><td>00:00~03:00</td><td class="hot">포함</td><td class="hot">포함</td><td class="opt">두 창 모두 포함 (심야)</td></tr>
+      <tr><td>03:00~04:00</td><td class="cold">제외</td><td class="hot">포함</td><td class="opt">새벽 — 창에 따라 들어오고 빠짐</td></tr>
+      <tr><td>04:00 이후</td><td class="cold">제외</td><td class="cold">제외</td><td class="opt">아침 — 야식으로 보지 않음</td></tr>
     </tbody>
   </table>
 </div>
