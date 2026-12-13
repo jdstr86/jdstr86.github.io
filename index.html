@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>그냥의 링크 허브 — 도구·채널 한 화면</title>
+<meta name="description" content="토스 특가, 건강식품 호구방지 판독기, 부엌 계산기, AI 실전노트, 스레드·인스타·당근 카페까지 한 화면에서 바로 이동하는 그냥(jdstr86)의 링크 허브.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jdstr86.github.io/">
+<meta name="theme-color" content="#f7f8f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101512" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="그냥의 링크 허브">
+<meta property="og:title" content="그냥의 링크 허브 — 도구·채널 한 화면">
+<meta property="og:description" content="토스 특가 · 건강식품 판독기 · 부엌 계산기 · AI 실전노트 · SNS까지, 매일 쓰는 링크를 한 화면에.">
+<meta property="og:url" content="https://jdstr86.github.io/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f6f4a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%94%97%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "그냥의 링크 허브",
+  "alternateName": ["jdstr86 링크 허브", "그냥 링크 모음"],
+  "url": "https://jdstr86.github.io/",
+  "inLanguage": "ko",
+  "description": "토스 특가, 건강식품 판독기, 부엌 계산기, AI 실전노트, SNS 채널을 모은 링크 허브"
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f6f8f5;--paper:#ffffff;--ink:#131a16;--muted:#5c6961;--line:#e0e6e0;
+  --brand:#1f6f4a;--brand-soft:#e5f2ea;--chip:#eef2ee;
+  --accent:#1f6f4a;--soft:#e5f2ea;
+  --shadow:0 1px 2px rgba(14,26,20,.05),0 10px 26px -16px rgba(14,26,20,.28);
+  --radius:18px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1411;--paper:#171e1a;--ink:#e8f0ea;--muted:#9aab9f;--line:#2a352e;
+    --brand:#79d3a4;--brand-soft:#1d2f25;--chip:#1e2a23;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 26px -16px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:920px;margin:0 auto;padding:26px 18px 56px;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+
+/* 히어로 */
+.hero{display:grid;gap:12px;margin-bottom:22px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eyebrow{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+h1{margin:0;font-size:clamp(32px,7.4vw,46px);line-height:1.14;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+h1 span{background:linear-gradient(transparent 64%,var(--brand-soft) 64%);padding:0 2px}
+.lead{margin:0;color:var(--muted);font-size:15.5px;max-width:46ch}
+.share{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 13.5px/1 var(--font);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.share:hover,.share:focus-visible{border-color:var(--brand);outline:none}
+.share[data-done="1"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+
+/* 공통 카드 */
+.card{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .16s ease,border-color .16s ease;min-width:0;-webkit-tap-highlight-color:transparent}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ico{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;line-height:1;background:var(--soft)}
+.tx{display:grid;gap:2px;min-width:0}
+.t{font-weight:700;font-size:16.5px;line-height:1.35;letter-spacing:-.01em;word-break:keep-all}
+.d{font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.m{font-size:12px;color:var(--brand);font-weight:600;margin-top:3px}
+.go{margin-left:auto;align-self:center;flex:none;color:var(--muted);font-size:15px;opacity:.6}
+.card:hover .go{opacity:1;color:var(--accent)}
+
+/* 1차 카드 3개 */
+.primary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.primary{grid-template-columns:1fr;gap:10px}}
+.primary .card{padding:17px 17px 16px;gap:13px;align-items:center}
+.primary .ico{width:52px;height:52px;border-radius:15px;font-size:26px}
+.primary .t{font-size:18px}
+.primary .d{font-size:13.5px}
+
+/* 섹션 */
+section{margin-top:30px}
+.shead{display:flex;align-items:baseline;gap:8px;margin:0 0 12px}
+.shead h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.shead span{font-size:12.5px;color:var(--muted);font-weight:600}
+.list{display:grid;gap:9px}
+@media (min-width:700px){.list.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--chip);color:var(--muted);font-size:11px;font-weight:700;vertical-align:1.5px;letter-spacing:.02em}
+
+footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:grid;gap:8px}
+footer p{margin:0}
+footer b{color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){.card,.share{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-top">
+    <p class="eyebrow">jdstr86 · 그냥</p>
+    <button class="share" id="shareBtn" type="button">🔗 링크 공유</button>
+  </div>
+  <h1>그냥의 <span>링크 허브</span></h1>
+  <p class="lead">매일 쓰는 도구 7개와 채널 7개를 한 화면에 모았어요. 누르면 바로 열려요.</p>
+</header>
+
+<section aria-label="지금 바로">
+  <div class="primary">
+    <a class="card" href="https://jdstr86.github.io/nemodong-kitchen/toss-pick/" target="_blank" rel="noopener" style="--accent:#3182f6;--soft:#e7f1fe">
+      <span class="ico" aria-hidden="true">🪙</span>
+      <span class="tx">
+        <span class="t">오늘의 토스 픽</span>
+        <span class="d">토스쇼핑 30일 최저가와 매일 돈 모으기 루틴</span>
+        <span class="m">매일 오전 8:30 자동 갱신</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="card" href="https://jdstr86.github.io/nemodong-kitchen/health-check/" target="_blank" rel="noopener" style="--accent:#6b4fd8;--soft:#ede9fb">
+      <span class="ico" aria-hidden="true">💊</span>
+      <span class="tx">
+        <span class="t">건강식품 호구방지 판독기</span>
+        <span class="d">'30포'가 사실 보름치? 1일 실제 원가와 당류를 5초에</span>
+        <span class="m">1일분 원가 · 당류 · A vs B 비교</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="card" href="https://jdstr86.github.io/nemodong-kitchen/" target="_blank" rel="noopener" style="--accent:#2f7a4f;--soft:#e5f2ea">
+      <span class="ico" aria-hidden="true">🍳</span>
+      <span class="tx">
+        <span class="t">네모동글 부엌 계산기</span>
+        <span class="d">숟가락 · 컵 · 인분 · 밥물 · 국 간을 바로 계산</span>
+        <span class="m">요리 초보용 계산기 12가지</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><h2>실전 도구 · 혜택</h2><span>4개</span></div>
+  <div class="list two">
+    <a class="card" href="https://jdstr86.github.io/nemodong-kitchen/nemodong-pick/" target="_blank" rel="noopener" style="--accent:#c8432b;--soft:#fdeae5">
+      <span class="ico" aria-hidden="true">🎯</span>
+      <span class="tx">
+        <span class="t">네모동글 오늘의 픽</span>
+        <span class="d">기분별 생활템 · 전국 할인·경품 · 광주 맛집을 하루 세 갈래로</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="card" href="https://jdstr86.github.io/nemodong-kitchen/nemo-dongle-game/" target="_blank" rel="noopener" style="--accent:#2f7a4f;--soft:#e5f2ea">
+      <span class="ico" aria-hidden="true">🐟</span>
+      <span class="tx">
+        <span class="t">붕어빵 받기 미니게임</span>
+        <span class="d">떨어지는 붕어빵을 받는 게임, 폰에서 바로</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="card" href="https://jdstr86.github.io/nemodong-kitchen/photo-footprint/" target="_blank" rel="noopener" style="--accent:#1f6f8a;--soft:#e3f1f6">
+      <span class="ico" aria-hidden="true">📍</span>
+      <span class="tx">
+        <span class="t">사진 발자취 지도</span>
+        <span class="d">폰 사진의 위치·시각만 브라우저에서 읽어 1년 동선을 지도로</span>
+        <span class="m">사진은 서버로 전송되지 않아요</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="card" href="https://jdstr86.github.io/nemodong-kitchen/receipt-report/" target="_blank" rel="noopener" style="--accent:#a3661b;--soft:#f8eeda">
+      <span class="ico" aria-hidden="true">🧾</span>
+      <span class="tx">
+        <span class="t">흑역사 영수증</span>
+        <span class="d">카드·은행 이용내역으로 올해 배달·쇼핑 지출과 야식 비중 확인</span>
+        <span class="m">파일은 서버로 전송되지 않아요</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><h2>AI · 수익화 채널</h2><span>2개</span></div>
+  <div class="list">
+    <a class="card" href="https://geunyang-ai.beehiiv.com" target="_blank" rel="noopener" style="--accent:#1f6f4a;--soft:#e5f2ea">
+      <span class="ico" aria-hidden="true">📰</span>
+      <span class="tx">
+        <span class="t">그냥의 AI 실전노트</span>
+        <span class="d">코딩 없이 일과 생활에 바로 쓰는 AI 자동화 실전 노트 (뉴스레터)</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="card" href="https://tolt.link/jdstr" target="_blank" rel="noopener sponsored" style="--accent:#4a5ad8;--soft:#e8eafb">
+      <span class="ico" aria-hidden="true">🔍</span>
+      <span class="tx">
+        <span class="t">AI 검색 노출 무료 진단<span class="badge">제휴</span></span>
+        <span class="d">ChatGPT · Gemini · AI 개요가 내 브랜드를 인용하는지 4분 진단</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="shead"><h2>SNS · 커뮤니티</h2><span>5개</span></div>
+  <div class="list two">
+    <a class="card" href="https://x.com/jjust_doit" target="_blank" rel="noopener" style="--accent:#2b2f33;--soft:#eceff1">
+      <span class="ico" aria-hidden="true">𝕏</span>
+      <span class="tx">
+        <span class="t">X @jjust_doit</span>
+        <span class="d">X(트위터)에서 바로 보기</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="card" href="https://www.threads.com/@jjallangi.money" target="_blank" rel="noopener" style="--accent:#2b2f33;--soft:#eceff1">
+      <span class="ico" aria-hidden="true">🧵</span>
+      <span class="tx">
+        <span class="t">스레드 @jjallangi.money</span>
+        <span class="d">토스 특가와 돈 모으기 루틴을 짧은 글로</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="card" href="https://www.instagram.com/jjallangi.money/" target="_blank" rel="noopener" style="--accent:#c8432b;--soft:#fdeae5">
+      <span class="ico" aria-hidden="true">📸</span>
+      <span class="tx">
+        <span class="t">인스타그램 @jjallangi.money</span>
+        <span class="d">릴스와 카드뉴스로 보는 돈 모으기</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="card" href="https://cafe.daangn.com/ai-jadonghwa-ke" target="_blank" rel="noopener" style="--accent:#c4651c;--soft:#fbeee0">
+      <span class="ico" aria-hidden="true">🥕</span>
+      <span class="tx">
+        <span class="t">당근 카페 · AI 자동화 클로드 피클 뮤즈</span>
+        <span class="d">AI 도구를 일과 생활에 써먹은 팁·후기·질문을 나누는 공간</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="card" href="https://cafe.daangn.com/120sekkaji-geon" target="_blank" rel="noopener" style="--accent:#2f7a4f;--soft:#e5f2ea">
+      <span class="ico" aria-hidden="true">🥕</span>
+      <span class="tx">
+        <span class="t">당근 카페 · 120세까지 건강하게</span>
+        <span class="d">영양제 고르는 법과 건강 루틴, 할인 소식</span>
+      </span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p><b>광고 고지</b> · 토스 픽 페이지의 상품 링크는 토스쇼핑 쉐어링크 활동의 일환으로, 링크를 통한 구매가 이루어지면 일정액의 수수료를 받을 수 있어요. Wellows 링크는 제휴 링크예요.</p>
+  <p>© 2026 jdstr86 · 마지막 업데이트 2026-12-13</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var b=document.getElementById('shareBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var url=location.href;
+    var done=function(){b.textContent='✅ 복사했어요';b.dataset.done='1';setTimeout(function(){b.textContent='🔗 링크 공유';b.dataset.done='0';},2000);};
+    if(navigator.share){navigator.share({title:document.title,url:url}).then(done).catch(function(){});return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){});}
+  });
+})();
+</script>
+</body>
+</html>
