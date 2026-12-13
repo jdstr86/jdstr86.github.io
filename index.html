@@ -79,6 +79,10 @@ h1 span{background:linear-gradient(transparent 64%,var(--brand-soft) 64%);paddin
 .primary .ico{width:52px;height:52px;border-radius:15px;font-size:26px}
 .primary .t{font-size:18px}
 .primary .d{font-size:13.5px}
+@media (min-width:761px){
+  .primary .card{flex-direction:column;align-items:flex-start;gap:10px;position:relative;padding:18px 18px 16px}
+  .primary .go{position:absolute;top:15px;right:15px;margin:0;align-self:auto}
+}
 
 /* 섹션 */
 section{margin-top:30px}
@@ -181,7 +185,7 @@ footer b{color:var(--ink);font-weight:600}
 
 <section>
   <div class="shead"><h2>AI · 수익화 채널</h2><span>2개</span></div>
-  <div class="list">
+  <div class="list two">
     <a class="card" href="https://geunyang-ai.beehiiv.com" target="_blank" rel="noopener" style="--accent:#1f6f4a;--soft:#e5f2ea">
       <span class="ico" aria-hidden="true">📰</span>
       <span class="tx">
