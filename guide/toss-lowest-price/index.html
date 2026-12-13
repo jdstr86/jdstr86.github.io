@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>토스쇼핑 ‘30일 최저가’ 배지, 정말 최저가일까 — 배송비·옵션·쿠폰 3중 검증 | 그냥의 링크 허브</title>
+<meta name="description" content="토스쇼핑의 ‘30일 최저가’ 표시와 최저가 보상제를 실구매가로 검증하는 방법. 토스 공식 문서에 적힌 판매가·최종 판매가·총 구매가 구조, 최저가 정보의 출처, 단위가격·배송비 포함 총액·옵션 일치 3단계와 보도로 확인된 보상 조건을 정리했습니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jdstr86.github.io/guide/toss-lowest-price/">
+<meta name="theme-color" content="#f6f8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1411" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="그냥의 링크 허브">
+<meta property="og:title" content="토스쇼핑 ‘30일 최저가’ 배지, 정말 최저가일까 — 배송비·옵션·쿠폰 3중 검증">
+<meta property="og:description" content="배지가 말해 주는 것과 말해 주지 않는 것. 토스 공식 가격 구조와 단위가격·배송비·옵션 3단계 검증.">
+<meta property="og:url" content="https://jdstr86.github.io/guide/toss-lowest-price/">
+<meta property="og:image" content="https://jdstr86.github.io/guide/assets/toss-lowest-price-definitions.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f6f4a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%94%97%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "토스쇼핑 ‘30일 최저가’ 배지, 정말 최저가일까 — 배송비·옵션·쿠폰 3중 검증",
+      "description": "토스쇼핑의 ‘30일 최저가’ 표시와 최저가 보상제를 실구매가로 검증하는 방법. 토스 공식 문서의 가격 구조, 최저가 정보의 출처, 3단계 검증.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "inLanguage": "ko",
+      "author": {"@type": "Person", "name": "그냥 (jdstr86)", "url": "https://jdstr86.github.io/about.html"},
+      "publisher": {"@type": "Organization", "name": "플랫앤퓨어"},
+      "mainEntityOfPage": "https://jdstr86.github.io/guide/toss-lowest-price/",
+      "image": "https://jdstr86.github.io/guide/assets/toss-lowest-price-definitions.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "링크 허브", "item": "https://jdstr86.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://jdstr86.github.io/guide/"},
+        {"@type": "ListItem", "position": 3, "name": "토스쇼핑 ‘30일 최저가’ 배지 검증", "item": "https://jdstr86.github.io/guide/toss-lowest-price/"}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f6f8f5;--paper:#ffffff;--ink:#131a16;--muted:#5c6961;--line:#e0e6e0;
+  --brand:#1f6f4a;--brand-soft:#e5f2ea;--chip:#eef2ee;
+  --warn:#a3661b;--warn-soft:#f8eeda;
+  --shadow:0 1px 2px rgba(14,26,20,.05),0 10px 26px -16px rgba(14,26,20,.28);
+  --radius:18px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,"D2Coding",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1411;--paper:#171e1a;--ink:#e8f0ea;--muted:#9aab9f;--line:#2a352e;
+    --brand:#79d3a4;--brand-soft:#1d2f25;--chip:#1e2a23;
+    --warn:#e0b072;--warn-soft:#2a2218;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 26px -16px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.8;-webkit-text-size-adjust:100%;word-break:keep-all}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 56px;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.brandline{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+.nav a{color:var(--muted);text-decoration:none;padding:2px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);outline:none}
+.nav a[aria-current="page"]{color:var(--brand);border-bottom-color:var(--brand)}
+.crumb{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--brand)}
+h1{margin:0 0 10px;font-size:clamp(27px,6.2vw,38px);line-height:1.24;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.sub{margin:0 0 10px;font-size:16px;color:var(--muted)}
+.meta{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.summary{background:var(--brand-soft);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:20px 0 0}
+.summary h2{margin:0 0 8px;font-size:14px;letter-spacing:.02em;color:var(--brand)}
+.summary ul{margin:0;padding-left:18px}
+.summary li{font-size:14.5px;margin:0 0 6px;line-height:1.7}
+.summary li:last-child{margin-bottom:0}
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0 26px;box-shadow:var(--shadow)}
+.toc h2{margin:0 0 8px;font-size:14px;color:var(--muted);letter-spacing:.02em}
+.toc ol{margin:0;padding-left:20px;font-size:14.5px}
+.toc li{margin:0 0 4px}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{color:var(--brand);border-bottom-color:var(--brand)}
+h2.sec{margin:34px 0 10px;font-size:21px;line-height:1.4;letter-spacing:-.015em;font-weight:800;scroll-margin-top:18px}
+h3{margin:22px 0 6px;font-size:16px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 13px;font-size:15.5px}
+ul.plain,ol.plain{margin:0 0 14px;padding-left:20px}
+ul.plain li,ol.plain li{margin:0 0 7px;font-size:15.5px}
+b,strong{font-weight:700}
+.formula{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px;display:grid;gap:7px}
+.formula b{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.03em;font-weight:700}
+.formula code{font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--ink);word-break:keep-all}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 8px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:540px}
+.tbl caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);padding:0 0 8px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.tbl thead th{background:var(--chip);font-size:12.5px;color:var(--muted);white-space:nowrap;font-weight:700}
+.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl .hot{color:var(--brand);font-weight:800}
+.tbl .cold{color:var(--muted)}
+.cap{font-size:12.5px;color:var(--muted);line-height:1.6;margin:6px 0 20px}
+figure{margin:0 0 6px}
+figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.checklist{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.checklist li{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.65;box-shadow:var(--shadow)}
+.checklist li::before{content:"□";flex:none;color:var(--brand);font-weight:700;font-size:17px;line-height:1.4}
+.cta{background:linear-gradient(180deg,var(--brand-soft) 0%,var(--paper) 100%);border:1px solid var(--brand);border-radius:18px;padding:22px 20px;margin:16px 0 12px;text-align:center}
+.cta h2{margin:0 0 6px;font-size:17.5px;letter-spacing:-.01em}
+.cta p{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:13px 24px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;line-height:1.3}
+.btn:hover,.btn:focus-visible{filter:brightness(1.06);outline:none}
+.btn:focus-visible{box-shadow:0 0 0 4px var(--brand-soft)}
+@media (prefers-color-scheme: dark){.btn{color:#0d1511}}
+.note{background:var(--warn-soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0}
+.note p{margin:0;font-size:14px;line-height:1.75}
+.note b{color:var(--warn)}
+.related{display:grid;gap:10px;margin:14px 0 22px}
+.related a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+.related a:hover{border-color:var(--brand)}
+.related .k{display:block;font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.02em}
+.related .t{display:block;font-size:15.5px;font-weight:700;margin:2px 0 2px;line-height:1.45}
+.related .d{display:block;font-size:13px;color:var(--muted);line-height:1.6}
+.src{margin:0 0 14px;padding-left:20px}
+.src li{font-size:13.5px;color:var(--muted);margin:0 0 6px;line-height:1.65}
+.src a{color:var(--muted)}
+a,code{overflow-wrap:anywhere}
+@media (max-width:600px){
+  .tbl{min-width:0;font-size:12.5px}
+  .tbl th,.tbl td{padding:7px 6px}
+  .tbl thead th{white-space:normal;font-size:11.5px;line-height:1.35}
+  .tbl .opt{display:none}
+  .cap{font-size:12px}
+}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:grid;gap:8px}
+footer p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+footer b{color:var(--ink);font-weight:600}
+footer .flinks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+footer .flinks a{color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line);padding:2px 0}
+footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <p class="brandline">jdstr86 · 그냥</p>
+  <nav class="nav" aria-label="사이트 안내">
+    <a href="/">링크 허브</a>
+    <a href="/guide/" aria-current="page">가이드</a>
+    <a href="/about.html">서비스 소개 · 문의</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+  </nav>
+</div>
+
+<p class="crumb"><a href="/">링크 허브</a> › <a href="/guide/">가이드</a> › 토스쇼핑 ‘30일 최저가’ 배지 검증</p>
+
+<h1>토스쇼핑 ‘30일 최저가’ 배지, 정말 최저가일까 — 배송비·옵션·쿠폰 3중 검증</h1>
+<p class="sub">배지는 “이 가격이 싸다”가 아니라 “이 가격이 어디까지 왔는지”를 말합니다. 확인해야 할 것은 세 가지입니다.</p>
+<p class="meta">작성 2026-12-13 · 수정 2026-12-13 · 읽는 시간 약 8분 · 운영 플랫앤퓨어 (jdstr86)</p>
+
+<div class="summary">
+  <h2>3줄 요약</h2>
+  <ul>
+    <li>토스쇼핑이 ‘30일 최저가’ 표시의 판정 기준을 공개한 문서는 찾지 못했습니다. 공개된 것으로는 <b>최저가 정보를 셀러가 전달하고 토스가 그대로 화면에 반영</b>한다는 파트너 약관 제13조가 가장 직접적인 근거입니다.</li>
+    <li>토스 공식 문서에서 확인되는 가격은 세 개입니다. <b>최종 판매가 = 판매가 + 배송비 − 셀러부담 쿠폰</b>, 앱에서 보는 <b>총 구매가 = 최종 판매가 − 추가 할인 − 토스부담 쿠폰</b>. 그래서 표시가와 내 결제액은 다를 수 있습니다.</li>
+    <li>그래서 순서는 ① 100g·1개당 단위가격 ② 배송비 포함 총액 ③ 옵션·구성 일치입니다. 이 3단계를 통과하지 못하면 배지가 붙어 있어도 내 기준 최저가는 아닙니다. 최저가 보상제 조건은 공식 문서가 아니라 <b>2026년 6월 보도 기준</b>으로만 정리했습니다.</li>
+  </ul>
+</div>
+
+<nav class="toc" aria-label="목차">
+  <h2>목차</h2>
+  <ol>
+    <li><a href="#badge">배지가 말하는 것, 말하지 않는 것</a></li>
+    <li><a href="#prices">토스 공식 문서에 적힌 가격 3개</a></li>
+    <li><a href="#seller">최저가 정보는 누가 넣는가</a></li>
+    <li><a href="#unit">검증 1. 단위가격으로 환산하기</a></li>
+    <li><a href="#total">검증 2. 배송비 포함 총액</a></li>
+    <li><a href="#option">검증 3. 옵션·구성 일치</a></li>
+    <li><a href="#guarantee">최저가 보상제 — 확인된 것과 확인되지 않은 것</a></li>
+    <li><a href="#claim">신청한다면 준비할 4가지</a></li>
+    <li><a href="#toss">오늘 살 만한 것만 보기</a></li>
+    <li><a href="#checklist">구매 전 체크리스트</a></li>
+    <li><a href="#ref">참고용 안내와 출처</a></li>
+  </ol>
+</nav>
+
+<h2 class="sec" id="badge">1. 배지가 말하는 것, 말하지 않는 것</h2>
+<p>토스쇼핑 상품 목록에는 ‘30일 최저가’ 같은 표시가 붙습니다. 이름만 읽으면 “최근 30일 중 가장 싸다”는 뜻처럼 보입니다. 그런데 여기서 세 가지가 빠져 있습니다.</p>
+<ul class="plain">
+  <li><b>누구와 비교했는가.</b> 30일은 <b>한 판매처 안에서의 시간</b>입니다. 쿠팡·네이버·11번가의 오늘 가격과 비교한 값이 아닙니다.</li>
+  <li><b>무엇을 비교했는가.</b> 배송비를 뺀 상품가인지, 쿠폰을 적용한 금액인지에 따라 순위가 바뀝니다.</li>
+  <li><b>언제 기준인가.</b> 가격은 수집·표시 시점의 값입니다. 오늘 밤에 바뀔 수 있습니다.</li>
+</ul>
+<p>그래서 이 글은 배지의 뜻을 해석하는 대신, <b>배지와 무관하게 통하는 검증 절차</b>를 다룹니다. 배지가 맞든 틀리든, 내가 낼 돈을 계산하는 방법은 같습니다.</p>
+<div class="note">
+  <p><b>먼저 밝혀 둘 것.</b> 토스쇼핑이 ‘30일 최저가’ 표시의 정의·산정 방식을 고객에게 공개한 문서는 2026-12-13 기준으로 찾지 못했습니다. 이 글에서 ‘공식’이라고 적은 것은 ① 토스쇼핑 서비스 이용약관 ② 토스쇼핑 서비스 파트너 이용약관 ③ 토스쇼핑 파트너 운영 가이드(가격 관리·카탈로그)뿐입니다. 최저가 보상제의 세부 조건은 보도 내용으로만 표기했습니다.</p>
+</div>
+
+<h2 class="sec" id="prices">2. 토스 공식 문서에 적힌 가격 3개</h2>
+<p>토스쇼핑 파트너 운영 가이드의 ‘가격 관리’ 문서에는 가격이 세 층으로 나뉘어 적혀 있습니다. 이 구조를 알면 “표시가가 싼데 결제는 왜 다르지” 하는 상황이 이해됩니다.</p>
+<div class="tablewrap">
+  <table class="tbl">
+    <caption>표 1. 토스쇼핑 파트너 가이드에 정의된 가격</caption>
+    <thead>
+      <tr><th scope="col">가격명</th><th scope="col">정의 (공식 문구)</th><th scope="col">내가 보는 화면</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>아이템위너가</b></td>
+        <td>홈 화면에서 더 많은 고객에게 노출되기 위한 기준 가격</td>
+        <td>보이지 않음(판매자용 지표)</td>
+      </tr>
+      <tr>
+        <td><b>최종 판매가</b></td>
+        <td><code>판매가 + 배송비 − 셀러부담 전체유저 대상 쿠폰 할인가</code></td>
+        <td>상품 화면의 기준 가격</td>
+      </tr>
+      <tr>
+        <td><b>총 구매가</b></td>
+        <td><code>최종 판매가 − 추가 할인 − 토스부담 쿠폰할인</code></td>
+        <td>결제 직전에 보는 금액</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="cap">출처: 토스쇼핑 파트너 운영 가이드 〈가격 관리 사용하기〉. 문서에는 “고객이 보는 가격은 ‘총 구매가’”라고 함께 적혀 있습니다.</p>
+<figure>
+  <img src="/guide/assets/toss-lowest-price-definitions.png" width="722" height="319" alt="토스쇼핑 파트너 운영 가이드의 가격 관리 용어 표. 아이템위너가, 최종 판매가는 판매가+배송비-셀러부담 쿠폰 할인가, 총 구매가는 최종 판매가-추가 할인-토스부담 쿠폰할인으로 정의되어 있다." loading="lazy">
+</figure>
+<p class="cap">공식 문서를 그대로 캡처했습니다. 배송비가 ‘최종 판매가’에 이미 들어가고, 쿠폰은 두 종류(셀러부담·토스부담)로 나뉜다는 점이 핵심입니다.</p>
+<p>여기서 실전 규칙 두 개가 나옵니다.</p>
+<div class="formula">
+  <b>비교할 때 쓰는 식</b>
+  <code>실구매가 = 상품가 + 배송비 − 내가 실제로 적용받은 할인</code>
+  <code>단위가격 = 실구매가 ÷ 총 용량(또는 개수)</code>
+</div>
+<p>같은 상품이라도 쿠폰이 붙었는지에 따라 ‘총 구매가’가 달라집니다. 반대로 <b>쿠폰을 빼고 비교해야 하는 순간</b>도 있습니다. 아래 7장의 최저가 보상제가 그렇습니다.</p>
+
+<h2 class="sec" id="seller">3. 최저가 정보는 누가 넣는가</h2>
+<p>파트너 약관 제13조(상품에 대한 보증)는 이렇게 적혀 있습니다.</p>
+<div class="formula">
+  <b>토스쇼핑 서비스 파트너 이용약관 제13조 ①</b>
+  <code>‘회사’는 ‘토스’와의 합의를 통해 최저가 상품을 제공하기로 한 경우</code>
+  <code>‘토스’에게 제공한 ‘상품’이 최저가임을 보장하고</code>
+  <code>‘토스’는 ‘회사’가 전달한 ‘상품’ 최저가 정보를 그대로 화면에 반영한다.</code>
+</div>
+<p>읽어야 할 부분은 <b>“회사가 전달한 최저가 정보를 그대로 반영한다”</b>입니다. 최저가라는 주장의 출발점이 판매자에게 있고, 토스는 그 값을 화면에 옮긴다는 구조입니다. 같은 조 ②항은 최저가가 아닌 것으로 확인되면 판매 전에 토스에 알리도록 하고, ③항은 이를 어겨 토스에 손해가 나면 판매자가 배상하도록 정하고 있습니다.</p>
+<figure>
+  <img src="/guide/assets/toss-lowest-price-terms.png" width="790" height="294" alt="토스쇼핑 서비스 파트너 이용약관 제13조 상품에 대한 보증. ①항에 회사가 최저가임을 보장하고 토스가 회사가 전달한 최저가 정보를 그대로 화면에 반영한다고 적혀 있다." loading="lazy">
+</figure>
+<p class="cap">토스쇼핑 서비스 파트너 이용약관(2026.10.22 게시) 제13조. 판매자가 최저가를 보장하고, 토스는 전달받은 정보를 그대로 화면에 반영합니다.</p>
+<p>이 구조는 소비자에게 두 가지를 뜻합니다. 첫째, <b>배지가 붙었다는 것은 토스가 외부 시세를 실시간으로 조회해 검증했다는 뜻이 아닙니다.</b> 둘째, 판매자가 값을 잘못 넣으면 배지도 틀릴 수 있고, 그 책임은 판매자에게 있습니다. 그래서 배지는 “싸다”의 증거가 아니라 “싸다고 판매자가 신고했다”의 기록으로 읽는 편이 정확합니다.</p>
+<p>참고로 카탈로그(같은 상품을 여러 판매자가 파는 묶음)에서 대표 상품을 고르는 기준은 공식 가이드에 이렇게 적혀 있습니다. <b>“동일한 상품이 여러 판매자에 의해 판매되는 경우, 배송비를 포함한 총 가격이 가장 합리적인 상품이 우선됩니다.”</b> 플랫폼 안에서도 비교의 단위가 ‘배송비 포함 총액’이라는 뜻입니다.</p>
+
+<h2 class="sec" id="unit">4. 검증 1. 단위가격으로 환산하기</h2>
+<p>“30일 최저가”를 확인하는 첫 단계는 <b>같은 단위로 바꾸는 것</b>입니다. 200g 13,900원과 500g 24,900원은 총액만 보면 후자가 비싸지만, 100g당으로 바꾸면 답이 달라집니다.</p>
+<div class="formula">
+  <b>계산 두 줄</b>
+  <code>100g당 = 실구매가 ÷ (총 중량 ÷ 100)</code>
+  <code>1개당 = 실구매가 ÷ 총 개수</code>
+</div>
+<p>예를 들어 200g 13,900원이면 100g당 6,950원, 500g 24,900원이면 100g당 4,980원입니다. 총액은 1.8배인데 단위가격은 0.72배입니다. 화장지·세제처럼 개수가 많은 상품은 ‘1개당’이, 식품은 ‘100g당’이 판단에 가깝습니다.</p>
+<div class="note">
+  <p><b>주의.</b> 단위가격은 구성이 같을 때만 의미가 있습니다. 200g 2팩과 500g 1팩은 총량이 같아도 개봉 후 보관·사용 기간이 다릅니다. 유통기한이 짧은 식품이라면 단위가격이 조금 비싸도 작은 구성이 합리적일 수 있습니다.</p>
+</div>
+
+<h2 class="sec" id="total">5. 검증 2. 배송비 포함 총액</h2>
+<p>두 번째는 배송비입니다. 10,900원짜리가 3,000원 배송비를 달고 오면 13,900원이 됩니다. 13,900원 무료배송 상품과 같은 값입니다. 그런데 화면에서는 10,900원이 더 싸 보입니다.</p>
+<div class="tablewrap">
+  <table class="tbl">
+    <caption>표 2. 같은 상품 200g 기준, 경로별 실구매가 비교 (예시)</caption>
+    <thead>
+      <tr><th scope="col">경로</th><th scope="col">표시가</th><th scope="col">배송비</th><th scope="col">결제 총액</th><th scope="col">100g당</th><th scope="col">판정</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>A</b> (배지 상품)</td>
+        <td class="n">13,900</td>
+        <td class="n">0</td>
+        <td class="n">13,900</td>
+        <td class="n">6,950</td>
+        <td class="hot">기준</td>
+      </tr>
+      <tr>
+        <td><b>B</b> (다른 판매자)</td>
+        <td class="n">12,900</td>
+        <td class="n">0</td>
+        <td class="n">12,900</td>
+        <td class="n">6,450</td>
+        <td class="hot">A보다 1,000원 싸다</td>
+      </tr>
+      <tr>
+        <td><b>C</b> (표시가 최저)</td>
+        <td class="n">10,900</td>
+        <td class="n">3,000</td>
+        <td class="n">13,900</td>
+        <td class="n">7,722</td>
+        <td class="cold">총액은 A와 같고 100g당은 가장 비싸다</td>
+      </tr>
+      <tr>
+        <td><b>D</b> (쿠폰 적용)</td>
+        <td class="n">11,900</td>
+        <td class="n">0</td>
+        <td class="n">11,900</td>
+        <td class="n">5,950</td>
+        <td class="cold">쿠폰 2,000원 조건부 할인 → 보상 비교 대상 아님</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="cap">금액은 계산 방법을 보여 주기 위한 가상의 예시입니다. C는 180g 기준으로 100g당을 계산했습니다.</p>
+<p>이 표에서 배지 상품 A는 <b>실구매가 기준으로 B보다 1,000원(약 7.8%) 비쌉니다.</b> 그런데 A에만 ‘30일 최저가’가 붙어 있을 수 있습니다. 서로 다른 판매처를 비교한 값이 아니기 때문입니다. 배지는 A의 지난 30일과 A를 비교했고, B는 다른 판매자입니다.</p>
+<p>배송비는 <b>묶음 여부</b>로도 달라집니다. 같은 판매자에서 두 개를 사면 배송비가 한 번만 붙는 경우가 많습니다. 한 개만 살 때와 두 개 살 때의 단위가격을 각각 계산해 두면, “하나 더 사서 배송비를 없애는 게 이득인지”가 숫자로 보입니다.</p>
+
+<h2 class="sec" id="option">6. 검증 3. 옵션·구성 일치</h2>
+<p>세 번째는 같은 물건인지 확인하는 일입니다. 가격 비교에서 가장 자주 틀리는 지점이 여기입니다.</p>
+<ul class="plain">
+  <li><b>용량·개수</b> — 200g 1개 / 200g 2개 / 100g 4개는 다른 상품입니다.</li>
+  <li><b>옵션</b> — 색상·사이즈·맛이 다르면 같은 상품명이라도 가격이 다릅니다. 최저가는 보통 <b>가장 싼 옵션 1개</b> 기준으로 표시됩니다. 파트너 가이드도 “최저가 옵션은 하나의 상품(옵션 묶음) 안에서 가장 저렴한 가격을 가진 옵션 1개”라고 설명합니다.</li>
+  <li><b>구성품</b> — 본품만인지, 사은품·케이스가 포함인지 확인합니다.</li>
+  <li><b>판매자·배송</b> — 같은 상품이라도 판매자가 다르면 배송 기간과 교환·반품 조건이 다릅니다.</li>
+</ul>
+<p>이 네 가지가 하나라도 어긋나면 최저가 비교는 성립하지 않습니다. 반대로 네 가지가 모두 맞는데 1,000원 이상 차이가 난다면, 그때가 배지를 의심할 지점입니다.</p>
+<div class="note">
+  <p><b>토스쇼핑은 통신판매중개자입니다.</b> 이용약관 제4조는 “상품의 주문, 배송 및 환불 등 통신판매에 관련한 의무와 책임은 ‘토스’가 아닌 ‘회사’에게 있습니다”라고 적고 있습니다. 최저가 검증만큼이나 <b>판매자가 누구인지</b>를 확인하는 일이 중요합니다.</p>
+</div>
+
+<h2 class="sec" id="guarantee">7. 최저가 보상제 — 확인된 것과 확인되지 않은 것</h2>
+<p>토스쇼핑은 더 싼 상품을 찾으면 차액을 돌려주는 최저가 보상제를 운영해 왔습니다. 다만 <b>신청 조건을 고객용 약관으로 공개한 문서는 찾지 못했습니다.</b> 토스쇼핑 서비스 이용약관에도, 고객센터 FAQ에도 해당 조항이 없습니다. 조건은 앱의 보상 신청 화면에서 확인해야 합니다.</p>
+<p>공개된 것 중 가장 가까운 설명은 2026년 6월 보도입니다. 아래 표는 <b>보도 기준</b>으로 정리한 것이며, 실제 적용 조건은 신청 화면의 안내가 우선입니다.</p>
+<div class="tablewrap">
+  <table class="tbl">
+    <caption>표 3. 최저가 보상제 조건 (2026-06-29 보도 기준)</caption>
+    <thead>
+      <tr><th scope="col">조건</th><th scope="col">내용</th><th scope="col">내가 확인할 방법</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>신청 기한</b></td>
+        <td>결제 후 <b>24시간 이내</b> 신청 완료</td>
+        <td>결제 직후 알람을 걸어 둔다</td>
+      </tr>
+      <tr>
+        <td><b>비교 기준</b></td>
+        <td><b>배송비를 포함한 최종 결제 금액</b>으로 비교</td>
+        <td>양쪽 다 장바구니 총액을 캡처</td>
+      </tr>
+      <tr>
+        <td><b>동일 조건</b></td>
+        <td><b>옵션·수량·구성이 완전히 같아야</b> 함</td>
+        <td>옵션명·수량·구성품을 나란히 적어 둔다</td>
+      </tr>
+      <tr>
+        <td><b>제외 ①</b></td>
+        <td>쿠폰, 회원 등급 할인, 카드사·통신사 제휴 할인 등 <b>조건부 할인 가격</b>은 보상 대상에서 제외</td>
+        <td>비교 상품이 ‘누구나 받는 가격’인지 본다</td>
+      </tr>
+      <tr>
+        <td><b>제외 ②</b></td>
+        <td>타임딜·공동구매·멤버십 전용가 등은 <b>비교 대상이 아님</b></td>
+        <td>행사 배지가 붙었는지 확인</td>
+      </tr>
+      <tr>
+        <td><b>제출 방식</b></td>
+        <td>더 싼 상품의 <b>가격 화면 캡처와 URL</b>을 첨부해 직접 제보</td>
+        <td>캡처·URL·결제 내역을 한 번에 모아 둔다</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="cap">출처: 스마트비즈 「토스쇼핑, ‘최저가 보상제’ 승부수와 명암」(2026-06-29) 및 같은 기사 네이트뉴스 전재. 보도 시점 이후 조건이 바뀌었을 수 있으므로 신청 전 앱 안내를 확인하세요.</p>
+<p>표를 읽고 나면 알 수 있는 것이 하나 있습니다. <b>조건부 할인을 뺀 가격으로 비교해야 한다</b>는 조항 때문에, 쿠폰을 적용해 싸게 산 사람은 보상을 받기 어렵습니다. 반대로 쿠폰 없이 샀는데 다른 곳이 더 싸다면 신청할 이유가 생깁니다.</p>
+
+<h2 class="sec" id="claim">8. 신청한다면 준비할 4가지</h2>
+<p>24시간 안에 끝내야 하므로, 결제 전에 준비해 두는 편이 낫습니다.</p>
+<ol class="plain">
+  <li><b>내 주문의 총액 캡처</b> — 상품가, 배송비, 적용 쿠폰이 모두 보이게. 주문 내역 화면이면 충분합니다.</li>
+  <li><b>더 싼 상품의 가격 화면 캡처</b> — 상품명·옵션·수량·배송비가 함께 보이게.</li>
+  <li><b>그 상품의 URL</b> — 앱이 아니라 브라우저 주소를 복사해 둡니다. 앱 링크는 심사에서 열리지 않는 경우가 있습니다.</li>
+  <li><b>옵션·구성 대조표</b> — 내가 산 것과 비교 대상의 옵션명·수량·구성품을 한 줄씩 적어 둡니다. 이게 ‘동일 조건’의 증거입니다.</li>
+</ol>
+<p>여기에 하나 더. <b>비교 상품에 조건부 할인이 붙어 있지 않은지</b> 확인하세요. 첫 구매 쿠폰, 등급 할인, 카드 청구 할인이 붙은 가격은 보상 비교에서 빠집니다. 화면에 “쿠폰 적용가”가 보이면 그 가격은 기준이 되기 어렵습니다.</p>
+
+<h2 class="sec" id="toss">9. 오늘 살 만한 것만 보기</h2>
+<p>매일 상품을 하나씩 열어 단위가격을 계산하는 일은 오래 못 갑니다. 그래서 <b>오늘의 토스 픽</b> 페이지에 그날 확인한 특가와 계산 결과를 짧게 정리해 두고 있습니다. 배지 문구를 그대로 옮기지 않고, 100g당·1개당과 배송비 포함 총액을 함께 적는 방식입니다.</p>
+<div class="cta">
+  <h2>오늘의 특가, 계산해서 보기</h2>
+  <p>30일 내 최저가 특가와 매일 토스 돈 모으기 루틴을 한 페이지에 정리했습니다.</p>
+  <a class="btn" href="https://jdstr86.github.io/nemodong-kitchen/toss-pick/">🪙 오늘의 토스 픽 열기</a>
+</div>
+<p class="cap" style="text-align:center">이 페이지의 상품 링크는 토스쇼핑 쉐어링크 활동의 일환으로, 링크를 통한 구매가 이루어지면 일정액의 수수료를 받을 수 있습니다. 수수료가 가격이나 글의 판단을 바꾸지 않습니다.</p>
+
+<h2 class="sec" id="checklist">10. 구매 전 체크리스트</h2>
+<ul class="checklist">
+  <li>배지가 ‘다른 쇼핑몰과의 비교’가 아니라는 점을 알고 있다</li>
+  <li>100g당 또는 1개당으로 환산해 비교했다</li>
+  <li>배송비를 더한 결제 총액으로 비교했다</li>
+  <li>용량·수량·옵션이 완전히 같은 상품끼리 비교했다</li>
+  <li>최저가 표시가 가장 싼 옵션 기준일 수 있음을 확인했다</li>
+  <li>쿠폰·카드 할인이 붙은 가격은 보상 비교에서 빠진다는 점을 안다</li>
+  <li>판매자가 누구인지, 교환·반품 조건은 어떤지 확인했다</li>
+  <li>보상을 노린다면 결제 후 24시간 안에 낼 캡처·URL을 준비했다</li>
+</ul>
+
+<h2 class="sec" id="ref">11. 참고용 안내와 출처</h2>
+<div class="note">
+  <p><b>참고용 안내.</b> 이 글은 특정 상품이나 판매자를 지목하지 않고, 토스가 공개한 문서와 보도된 내용만 정리했습니다. 표의 금액은 계산 방법을 보여 주기 위한 예시입니다. 최저가 보상제의 조건·운영 여부는 예고 없이 바뀔 수 있으므로, 실제 신청 전에 앱의 신청 화면과 공지사항을 확인하세요. 이 글은 구매를 권유하는 투자·소비 조언이 아닙니다.</p>
+</div>
+<h3>출처</h3>
+<ul class="src">
+  <li>토스쇼핑 파트너 운영 가이드, 〈가격 관리 사용하기〉(아이템위너가·최종 판매가·총 구매가 정의). <a href="https://shopping-docs.toss.im/shopping-operations/price/management" target="_blank" rel="noopener">shopping-docs.toss.im</a></li>
+  <li>토스쇼핑 파트너 운영 가이드, 〈카탈로그 운영 가이드〉(대표 아이템은 배송비 포함 총 가격 기준). <a href="https://shopping-docs.toss.im/shopping-operations/catalog/guide" target="_blank" rel="noopener">shopping-docs.toss.im</a></li>
+  <li>토스쇼핑 서비스 파트너 이용약관(2026.10.22 게시) 제13조 상품에 대한 보증. <a href="https://service.toss.im/terms/4358" target="_blank" rel="noopener">service.toss.im/terms/4358</a></li>
+  <li>토스쇼핑 서비스 이용약관(2024.06.03 시행) 제4조 서비스의 제공 — 통신판매중개자 지위. <a href="https://service.toss.im/terms/4096" target="_blank" rel="noopener">service.toss.im/terms/4096</a></li>
+  <li>토스쇼핑 파트너 운영 가이드, 〈상품 일괄 등록하기〉(최저가 옵션 정의). <a href="https://shopping-docs.toss.im/products/add/bulk_upload" target="_blank" rel="noopener">shopping-docs.toss.im</a></li>
+  <li>스마트비즈, 「[분석] 토스쇼핑, ‘최저가 보상제’ 승부수와 명암」, 2026-06-29. <a href="https://www.smartbizn.com/news/articleView.html?idxno=147170" target="_blank" rel="noopener">smartbizn.com</a> · 네이트뉴스 전재 <a href="https://news.nate.com/view/20260629n04160" target="_blank" rel="noopener">news.nate.com</a></li>
+  <li>오늘의 토스 픽 페이지 — <a href="https://jdstr86.github.io/nemodong-kitchen/toss-pick/" target="_blank" rel="noopener">jdstr86.github.io/nemodong-kitchen/toss-pick</a></li>
+</ul>
+
+<h3>이어서 읽을 글</h3>
+<div class="related">
+  <a href="/guide/supplement-daily-cost/">
+    <span class="k">가이드 1</span>
+    <span class="t">30포가 보름치인 이유 — 건강식품 1일 원가 30초 계산</span>
+    <span class="d">‘1포당’ 가격이 왜 하루 비용과 다른지, 같은 방식으로 계산하는 법.</span>
+  </a>
+  <a href="/guide/card-delivery-spending/">
+    <span class="k">가이드 7</span>
+    <span class="t">카드 내역에서 배달·야식만 뽑는 법 — 결제대행사 이름에 속지 않기</span>
+    <span class="d">쇼핑 지출이 새는 곳을 카드 내역으로 확인하는 방법.</span>
+  </a>
+</div>
+
+<footer>
+  <p><b>광고 고지</b> · 토스 픽 페이지의 상품 링크는 토스쇼핑 쉐어링크 활동의 일환으로, 링크를 통한 구매가 이루어지면 일정액의 수수료를 받을 수 있어요. 광고주는 이 글의 내용을 검수하지 않습니다.</p>
+  <p class="flinks"><a href="/">링크 허브</a><a href="/guide/">가이드</a><a href="/about.html">서비스 소개 · 문의</a><a href="/privacy.html">개인정보처리방침</a></p>
+  <p>© 2026 플랫앤퓨어 · jdstr86 · 문의 <a href="mailto:chamanike@gmail.com">chamanike@gmail.com</a></p>
+</footer>
+
+</div>
+</body>
+</html>
