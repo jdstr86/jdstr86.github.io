@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>카드 내역에서 배달·야식만 뽑는 법 — 결제대행사 이름에 속지 않기 | 그냥의 링크 허브</title>
+<meta name="description" content="카드 이용내역을 엑셀·CSV로 받아 배달·야식 지출만 골라내는 방법. 카드사별 조회·저장 경로, CSV 한글 깨짐(인코딩) 해결, 가맹점명에 찍히는 결제대행사(PG) 이름 구분표, 21~03시·22~04시 시간 창 비교, 취소·할부 처리까지 정리했습니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jdstr86.github.io/guide/card-delivery-spending/">
+<meta name="theme-color" content="#f6f8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1411" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="그냥의 링크 허브">
+<meta property="og:title" content="카드 내역에서 배달·야식만 뽑는 법 — 결제대행사 이름에 속지 않기">
+<meta property="og:description" content="카드 내역의 가맹점명에 찍히는 결제대행사 이름을 구분하고, 배송비 없이 배달·야식만 세는 실전 기준표.">
+<meta property="og:url" content="https://jdstr86.github.io/guide/card-delivery-spending/">
+<meta property="og:image" content="https://jdstr86.github.io/guide/assets/card-delivery-spending-report.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f6f4a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%94%97%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "카드 내역에서 배달·야식만 뽑는 법 — 결제대행사 이름에 속지 않기",
+      "description": "카드 이용내역을 엑셀·CSV로 받아 배달·야식 지출만 골라내는 방법. 카드사별 조회·저장 경로, CSV 인코딩, 가맹점명에 찍히는 결제대행사 이름 구분표, 시간 창 비교.",
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "inLanguage": "ko",
+      "author": {"@type": "Person", "name": "그냥 (jdstr86)", "url": "https://jdstr86.github.io/about.html"},
+      "publisher": {"@type": "Organization", "name": "플랫앤퓨어"},
+      "mainEntityOfPage": "https://jdstr86.github.io/guide/card-delivery-spending/",
+      "image": "https://jdstr86.github.io/guide/assets/card-delivery-spending-report.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "링크 허브", "item": "https://jdstr86.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "가이드", "item": "https://jdstr86.github.io/guide/"},
+        {"@type": "ListItem", "position": 3, "name": "카드 내역에서 배달·야식만 뽑는 법", "item": "https://jdstr86.github.io/guide/card-delivery-spending/"}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f6f8f5;--paper:#ffffff;--ink:#131a16;--muted:#5c6961;--line:#e0e6e0;
+  --brand:#1f6f4a;--brand-soft:#e5f2ea;--chip:#eef2ee;
+  --warn:#a3661b;--warn-soft:#f8eeda;
+  --shadow:0 1px 2px rgba(14,26,20,.05),0 10px 26px -16px rgba(14,26,20,.28);
+  --radius:18px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,"D2Coding",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1411;--paper:#171e1a;--ink:#e8f0ea;--muted:#9aab9f;--line:#2a352e;
+    --brand:#79d3a4;--brand-soft:#1d2f25;--chip:#1e2a23;
+    --warn:#e0b072;--warn-soft:#2a2218;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 26px -16px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.8;-webkit-text-size-adjust:100%;word-break:keep-all}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 56px;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.brandline{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+.nav a{color:var(--muted);text-decoration:none;padding:2px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);outline:none}
+.nav a[aria-current="page"]{color:var(--brand);border-bottom-color:var(--brand)}
+.crumb{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--brand)}
+h1{margin:0 0 10px;font-size:clamp(27px,6.2vw,38px);line-height:1.24;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.sub{margin:0 0 10px;font-size:16px;color:var(--muted)}
+.meta{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.summary{background:var(--brand-soft);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:20px 0 0}
+.summary h2{margin:0 0 8px;font-size:14px;letter-spacing:.02em;color:var(--brand)}
+.summary ul{margin:0;padding-left:18px}
+.summary li{font-size:14.5px;margin:0 0 6px;line-height:1.7}
+.summary li:last-child{margin-bottom:0}
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0 26px;box-shadow:var(--shadow)}
+.toc h2{margin:0 0 8px;font-size:14px;color:var(--muted);letter-spacing:.02em}
+.toc ol{margin:0;padding-left:20px;font-size:14.5px}
+.toc li{margin:0 0 4px}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{color:var(--brand);border-bottom-color:var(--brand)}
+h2.sec{margin:34px 0 10px;font-size:21px;line-height:1.4;letter-spacing:-.015em;font-weight:800;scroll-margin-top:18px}
+h3{margin:22px 0 6px;font-size:16px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 13px;font-size:15.5px}
+ul.plain,ol.plain{margin:0 0 14px;padding-left:20px}
+ul.plain li,ol.plain li{margin:0 0 7px;font-size:15.5px}
+b,strong{font-weight:700}
+.formula{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px;display:grid;gap:7px}
+.formula b{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.03em;font-weight:700}
+.formula code{font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--ink);word-break:keep-all}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 8px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:540px}
+.tbl caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);padding:0 0 8px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.tbl thead th{background:var(--chip);font-size:12.5px;color:var(--muted);white-space:nowrap;font-weight:700}
+.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl .hot{color:var(--brand);font-weight:800}
+.tbl .cold{color:var(--muted)}
+.cap{font-size:12.5px;color:var(--muted);line-height:1.6;margin:6px 0 20px}
+figure{margin:0 0 6px}
+figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#0f1411}
+.checklist{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.checklist li{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.65;box-shadow:var(--shadow)}
+.checklist li::before{content:"□";flex:none;color:var(--brand);font-weight:700;font-size:17px;line-height:1.4}
+.cta{background:linear-gradient(180deg,var(--brand-soft) 0%,var(--paper) 100%);border:1px solid var(--brand);border-radius:18px;padding:22px 20px;margin:16px 0 12px;text-align:center}
+.cta h2{margin:0 0 6px;font-size:17.5px;letter-spacing:-.01em}
+.cta p{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:13px 24px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;line-height:1.3}
+.btn:hover,.btn:focus-visible{filter:brightness(1.06);outline:none}
+.btn:focus-visible{box-shadow:0 0 0 4px var(--brand-soft)}
+@media (prefers-color-scheme: dark){.btn{color:#0d1511}}
+.note{background:var(--warn-soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0}
+.note p{margin:0;font-size:14px;line-height:1.75}
+.note b{color:var(--warn)}
+.related{display:grid;gap:10px;margin:14px 0 22px}
+.related a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+.related a:hover{border-color:var(--brand)}
+.related .k{display:block;font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.02em}
+.related .t{display:block;font-size:15.5px;font-weight:700;margin:2px 0 2px;line-height:1.45}
+.related .d{display:block;font-size:13px;color:var(--muted);line-height:1.6}
+.src{margin:0 0 14px;padding-left:20px}
+.src li{font-size:13.5px;color:var(--muted);margin:0 0 6px;line-height:1.65}
+.src a{color:var(--muted)}
+a,code{overflow-wrap:anywhere}
+@media (max-width:600px){
+  .tbl{min-width:0;font-size:12.5px}
+  .tbl th,.tbl td{padding:7px 6px}
+  .tbl thead th{white-space:normal;font-size:11.5px;line-height:1.35}
+  .tbl .opt{display:none}
+  .cap{font-size:12px}
+}
+footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:grid;gap:8px}
+footer p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+footer b{color:var(--ink);font-weight:600}
+footer .flinks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+footer .flinks a{color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line);padding:2px 0}
+footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <p class="brandline">jdstr86 · 그냥</p>
+  <nav class="nav" aria-label="사이트 안내">
+    <a href="/">링크 허브</a>
+    <a href="/guide/" aria-current="page">가이드</a>
+    <a href="/about.html">서비스 소개 · 문의</a>
+    <a href="/privacy.html">개인정보처리방침</a>
+  </nav>
+</div>
+
+<p class="crumb"><a href="/">링크 허브</a> › <a href="/guide/">가이드</a> › 카드 내역에서 배달·야식만 뽑는 법</p>
+
+<h1>카드 내역에서 배달·야식만 뽑는 법 — 결제대행사 이름에 속지 않기</h1>
+<p class="sub">“배달에 얼마 썼지”는 카드사 앱의 월 합계로는 답이 나오지 않습니다. 파일을 내려받아 이름표를 붙이는 작업이 먼저입니다.</p>
+<p class="meta">작성 2026-12-13 · 수정 2026-12-13 · 읽는 시간 약 9분 · 운영 플랫앤퓨어 (jdstr86)</p>
+
+<div class="summary">
+  <h2>3줄 요약</h2>
+  <ul>
+    <li>카드사 앱은 월 합계와 결제 예정 금액을 보여 줄 뿐, 업종별 합계는 주지 않습니다. PC에서 <b>이용내역을 조회해 엑셀·CSV로 저장</b>해야 계산할 수 있고, 메뉴 이름과 조회 기간은 카드사마다 다릅니다.</li>
+    <li>온라인 결제는 가맹점 이름 대신 <b>결제대행사(PG) 이름</b>으로 찍히는 경우가 있습니다. 현대카드도 사업자용 안내에서 “온라인 PG결제 대행내역 및 가맹점 정보 확인 불가내역”을 구분해 다룹니다. 그래서 ‘배달’을 이름 하나로 찾으면 빠집니다.</li>
+    <li>순서를 정해 두면 10분이면 끝납니다. ① 이름 세 유형(브랜드·운영사·결제대행사)을 표로 정하고 ② 시간 창을 하나 골라(21~03시 또는 22~04시) ③ 취소·할부를 정리한 뒤 세면 됩니다. 도구를 쓰면 이 과정이 3초입니다.</li>
+  </ul>
+</div>
+
+<nav class="toc" aria-label="목차">
+  <h2>목차</h2>
+  <ol>
+    <li><a href="#why">카드사 앱으로는 왜 안 되는가</a></li>
+    <li><a href="#download">받는 경로 — 카드사별로 확인한 것</a></li>
+    <li><a href="#encoding">함정 1. 파일을 열자마자 한글이 깨질 때</a></li>
+    <li><a href="#names">함정 2. 가맹점명에 찍히는 이름은 세 가지다</a></li>
+    <li><a href="#table">실전 기준표 — 결제대행사 이름 어떻게 처리할까</a></li>
+    <li><a href="#cancel">함정 3. 취소·할부·시간 열</a></li>
+    <li><a href="#night">야식의 정의 — 21~03시인가, 22~04시인가</a></li>
+    <li><a href="#example">한 달치를 세어 보면</a></li>
+    <li><a href="#tool">파일 하나로 3초에 확인하기</a></li>
+    <li><a href="#checklist">내 카드 내역 점검 체크리스트</a></li>
+    <li><a href="#ref">참고용 안내와 출처</a></li>
+  </ol>
+</nav>
+
+<h2 class="sec" id="why">1. 카드사 앱으로는 왜 안 되는가</h2>
+<p>카드사 앱의 첫 화면이 보여 주는 것은 이번 달 결제 예정 금액과 최근 승인 건입니다. 여기서 “이번 달 배달 음식에 얼마”를 뽑아낼 방법은 없습니다. 업종 코드나 가맹점 분류로 합계를 내 주는 카드사도 일부 있지만, 내가 정한 기준(배달만, 야식만)으로 잘라 주지는 않습니다.</p>
+<p>그래서 필요한 것은 <b>거래 단위의 원본 파일</b>입니다. 카드사 홈페이지에서 기간을 지정해 조회한 뒤 엑셀(.xls) 또는 CSV로 저장하면, 한 행이 결제 한 건인 표가 나옵니다. 여기에 필터를 걸면 내 기준의 합계가 나옵니다.</p>
+<p>반대로 <b>인쇄용 PDF는 분석에 쓰기 어렵습니다.</b> 명세서 PDF는 표를 이미지처럼 배치한 경우가 많아 금액을 복사해도 열이 무너집니다. 증빙으로 보관할 파일과 계산할 파일은 다릅니다.</p>
+<div class="note">
+  <p><b>먼저 확인할 것.</b> 카드사 화면이 ‘승인’ 기준인지 ‘매입(청구)’ 기준인지도 다릅니다. 배달앱 결제는 승인 다음 날 매입되는 경우가 흔해서, 월 경계에서 한두 건이 옆 달로 넘어갑니다. 월별로 비교할 때는 같은 기준으로 뽑았는지 확인하세요.</p>
+</div>
+
+<h2 class="sec" id="download">2. 받는 경로 — 카드사별로 확인한 것</h2>
+<p>아래 표는 각 카드사가 공개한 안내에서 <b>직접 확인한 내용만</b> 옮겼습니다. 메뉴 위치와 조회 기간은 개편으로 자주 바뀌므로, 로그인 후 실제 화면에서 한 번 더 확인하는 것이 정확합니다.</p>
+<div class="tablewrap">
+  <table class="tbl">
+    <caption>표 1. 카드사별 이용내역 조회·파일 저장 경로 (공식 안내 확인분)</caption>
+    <thead>
+      <tr><th scope="col">카드사</th><th scope="col">공식 안내에 적힌 경로</th><th scope="col">확인된 범위·제한</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>KB국민카드</b></td>
+        <td>개인카드: 홈페이지 [개인 › My KB › 개인사업자 › 이용내역], KB Pay [카드 › 개인사업자 › 개인사업자용 이용내역]<br>사업자(기업)카드: [기업 › MyBiz › 이용내역 › 카드이용내역(부가세신고용)]</td>
+        <td>조회와 함께 <b>이메일·팩스 발송</b> 가능. 국내 일시불·할부 이용내역이며 SMS 이용료·연회비처럼 가맹점 이용이 아닌 금액은 제외</td>
+      </tr>
+      <tr>
+        <td><b>신한카드</b></td>
+        <td>개인사업자용 이용내역 조회·발송 서비스, ARS(1544-1130)에서도 조회·출력</td>
+        <td>부가세·종합소득세 신고용 자료로 안내. 신청 후 이메일·팩스로 받는 방식</td>
+      </tr>
+      <tr>
+        <td><b>삼성카드</b></td>
+        <td>법인카드 이용내역 화면에서 기간 조회 후 엑셀 다운로드</td>
+        <td>“엑셀다운 및 인쇄는 <b>PC에서 가능</b>”, 최근 1년 매출내역(하이패스·후불교통은 6개월)</td>
+      </tr>
+      <tr>
+        <td><b>현대카드</b></td>
+        <td>홈페이지 [My Account › 이용내역 › 이용대금명세서], 앱 [카드 이용 내역 › 이용대금 명세서]. 사업자용은 MY BUSINESS 메뉴</td>
+        <td>사업자용 안내에 “온라인 PG결제 대행내역 및 가맹점 정보 확인 불가내역”은 매입세액 공제 분류에서 제외된다고 명시</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="cap">출처는 아래 ‘참고용 안내와 출처’의 카드사 공지·안내 페이지입니다. 표에 없는 카드사도 PC 홈페이지의 ‘이용내역’ 계열 메뉴에 엑셀 저장이 있는 경우가 많으니, 메뉴명을 검색해 찾으면 됩니다.</p>
+<p>공통점이 하나 있습니다. <b>앱에서는 파일 저장이 안 되거나 제한되는 카드사가 있다</b>는 것입니다. 삼성카드 안내가 “엑셀다운 및 인쇄는 PC에서 가능”이라고 못 박은 것이 대표적입니다. 폰으로 대충 보고 싶으면 앱, 계산하려면 PC라고 생각하면 편합니다.</p>
+
+<h2 class="sec" id="encoding">3. 함정 1. 파일을 열자마자 한글이 깨질 때</h2>
+<p>CSV를 더블클릭했더니 가맹점 이름이 “?쇰ℓ?⑤”? 같은 글자로 바뀌는 경우가 있습니다. 파일이 망가진 것이 아니라 <b>엑셀이 글자를 읽는 규칙을 잘못 잡은 것</b>입니다.</p>
+<p>CSV는 서식이 없는 텍스트 파일이라, 파일 안에 “이 글자는 어떤 인코딩으로 쓰였다”는 표시가 없는 경우가 많습니다. 마이크로소프트 지원 문서도 <b>BOM(바이트 순서 표시)으로 저장된 CSV는 정상적으로 열리지만, 그렇지 않으면 별도 방법이 필요하다</b>고 안내합니다. Power Query 문서는 더 분명합니다. 파일 원본(문자 집합)은 자동으로 추론되지 않고, <b>UTF-8은 BOM이 있을 때만 추론</b>됩니다.</p>
+<div class="formula">
+  <b>엑셀에서 인코딩을 지정해 여는 순서</b>
+  <code>빈 통합 문서 → [데이터] 탭 → [텍스트/CSV에서] → 파일 선택</code>
+  <code>미리보기 창의 [파일 원본]에서 949: 한국어(CP949) 또는 65001: 유니코드(UTF-8) 선택</code>
+  <code>미리보기에서 한글이 제대로 보이는 쪽을 고른 뒤 [로드]</code>
+</div>
+<p>미리보기에서 두 인코딩을 번갈아 골라 보면 어느 쪽이 맞는지 1초에 판별됩니다. 한 번 열어서 깨진 상태로 저장하면 원본이 덮어써질 수 있으니, <b>깨진 창은 저장하지 말고 닫은 뒤 다시 여는 것</b>이 안전합니다.</p>
+
+<h2 class="sec" id="names">4. 함정 2. 가맹점명에 찍히는 이름은 세 가지다</h2>
+<p>카드 내역의 ‘가맹점명’ 칸은 결제가 어디서 일어났는지를 <b>카드사가 받은 이름 그대로</b> 적습니다. 그래서 같은 배달앱 결제라도 세 가지 다른 이름으로 찍힙니다.</p>
+<div class="tablewrap">
+  <table class="tbl">
+    <caption>표 2. 가맹점명 칸에 찍히는 이름의 세 유형</caption>
+    <thead>
+      <tr><th scope="col">유형</th><th scope="col">내역에 이렇게 찍히면</th><th scope="col">판정</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>① 서비스 브랜드명</b></td>
+        <td>배달의민족, 배민, 요기요, 쿠팡이츠, 땡겨요, 배달특급, 위메프오, 푸드플라이</td>
+        <td class="hot">배달로 확정</td>
+      </tr>
+      <tr>
+        <td><b>② 운영사 법인명</b></td>
+        <td>우아한형제들 (배달의민족 운영사)</td>
+        <td class="hot">배달로 확정 (이름 규칙에 추가)</td>
+      </tr>
+      <tr>
+        <td><b>③ 결제대행사(PG)명</b></td>
+        <td>토스페이먼츠, KG이니시스, 나이스정보통신 등</td>
+        <td class="cold">업종 불명 — 배달일 수도, 아닐 수도</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="cap">브랜드명은 배달앱 공식 사이트, 운영사명은 배달의민족 사이트 하단의 사업자 정보(우아한형제들)로 확인했습니다. 결제대행사 이름은 각 사가 스스로를 전자지급결제대행(PG) 사업자로 소개하는 문구로 확인했습니다.</p>
+<p>문제는 ③입니다. 결제대행사는 수많은 쇼핑몰의 결제를 대신 처리하는 회사라서, <b>같은 ‘토스페이먼츠’라는 이름이 배달앱 결제에도, 화장품몰 결제에도 찍힙니다.</b> 현대카드가 사업자용 안내에서 “온라인 PG결제 대행내역 및 가맹점 정보 확인 불가내역”을 따로 구분해 매입세액 공제 분류에서 빼는 것도 같은 이유입니다. 카드사도 그 이름만으로는 실제 가맹점을 특정할 수 없다는 뜻입니다.</p>
+<div class="note">
+  <p><b>그래서 ‘배달’을 이름 하나로 찾으면 두 방향으로 틀립니다.</b> ③을 전부 배달로 넣으면 쇼핑몰 결제가 배달로 둔갑하고, ③을 전부 빼면 배달 지출이 빠집니다. 이 글의 기준은 <b>③은 ‘판정 보류’로 두고, 같은 날짜·같은 금액의 배달앱 주문 내역이나 영수증으로 하나씩 확인</b>하는 것입니다.</p>
+</div>
+
+<h2 class="sec" id="table">5. 실전 기준표 — 결제대행사 이름 어떻게 처리할까</h2>
+<p>엑셀에서 쓸 분류 규칙을 표로 만들었습니다. 왼쪽부터 순서대로 적용하면 됩니다. 위쪽 규칙이 이깁니다.</p>
+<div class="tablewrap">
+  <table class="tbl">
+    <caption>표 3. 결제 내역의 이름 → 분류 규칙 (위에서부터 적용)</caption>
+    <thead>
+      <tr><th scope="col">내역에 보이는 이름</th><th scope="col">실제로 무엇인가</th><th scope="col">분류</th><th scope="col">사람이 할 일</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>배달의민족 · 배민 · 요기요 · 쿠팡이츠 · 땡겨요 · 배달특급 · 위메프오 · 푸드플라이</td><td>배달앱 서비스명</td><td class="hot">배달</td><td>없음</td></tr>
+      <tr><td>우아한형제들</td><td>배달의민족 운영사</td><td class="hot">배달</td><td>없음</td></tr>
+      <tr><td>쿠팡 · 네이버페이(쇼핑) · 무신사 · 올리브영 · G마켓 · 11번가 등</td><td>온라인 쇼핑</td><td>쇼핑</td><td>없음</td></tr>
+      <tr><td><b>토스페이먼츠 · KG이니시스 · 나이스정보통신</b> 등 결제대행사 이름</td><td>여러 가맹점의 결제를 대신 처리하는 PG</td><td class="cold">판정 보류</td><td>같은 날짜·같은 금액의 주문 내역과 대조</td></tr>
+      <tr><td>이마트 · GS25 · CU · 스타벅스 등 오프라인 매장</td><td>오프라인 결제</td><td>해당 없음</td><td>배달·야식 계산에서 제외</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="cap">결제대행사 이름만으로 업종을 확정하지 않는 것이 이 표의 핵심입니다. 보류 행은 월말에 한 번만 확인해도 전체의 90%는 정리됩니다.</p>
+<p>보류 행을 처리하는 요령은 <b>금액과 시각으로 찾는 것</b>입니다. 결제대행사 이름으로 찍힌 23,000원이 금요일 23:40에 있었다면, 그 시간대의 배달앱 주문 내역에서 23,000원짜리를 찾습니다. 찾으면 배달로 옮기고, 못 찾으면 ‘기타’로 남깁니다. 억지로 맞추지 않는 편이 다음 달 비교가 정확해집니다.</p>
+
+<h2 class="sec" id="cancel">6. 함정 3. 취소·할부·시간 열</h2>
+<p>합계를 낼 때 조용히 틀리는 지점이 세 군데 더 있습니다.</p>
+<ul class="plain">
+  <li><b>취소·환불은 마이너스 행으로 섞여 있습니다.</b> 배달 주문을 취소하면 원 결제 행과 취소 행이 함께 남습니다. 그대로 더하면 두 번 세게 됩니다. 합계를 낼 때 마이너스 행을 포함해 더하거나, 취소된 원 결제를 직접 빼야 합니다.</li>
+  <li><b>할부는 월별로 쪼개집니다.</b> 60만원을 6개월 할부로 샀다면 그 달 내역에는 10만원이 찍힙니다. ‘이번 달 쓴 돈’을 볼 때는 월 청구액이 맞고, ‘총 얼마짜리 물건을 샀나’를 볼 때는 총액이 맞습니다. 두 기준을 섞으면 두 배로 보입니다.</li>
+  <li><b>‘이용일시’ 열이 없으면 야식은 못 셉니다.</b> 파일에 날짜만 있고 시각이 없으면 시간 창을 적용할 수 없습니다. 이때는 요일·가맹점 기준으로만 보고, 시각이 있는 카드사 파일을 따로 받아 확인하는 편이 낫습니다.</li>
+</ul>
+<p>KB국민카드가 공지에서 “국내 일시불 또는 할부 이용내역이며, SMS 이용료·연회비 등 가맹점 이용이 아닌 금액은 제외됩니다”라고 적은 것도 기억해 둘 만합니다. <b>카드값 전체와 내가 가맹점에서 쓴 금액은 다른 숫자</b>입니다. 비중을 말할 때는 분모가 무엇인지 밝혀야 합니다.</p>
+
+<h2 class="sec" id="night">7. 야식의 정의 — 21~03시인가, 22~04시인가</h2>
+<p>“야식에 얼마”는 사실 정의하기 나름입니다. 저녁 9시에 시킨 치킨도 야식이고, 새벽 4시에 시킨 것도 야식입니다. 문제는 <b>창을 바꾸면 답이 달라진다</b>는 것입니다.</p>
+<div class="tablewrap">
+  <table class="tbl">
+    <caption>표 4. 시간 창에 따라 무엇이 달라지나</caption>
+    <thead>
+      <tr><th scope="col">결제 시각</th><th scope="col">21:00~03:00 창</th><th scope="col">22:00~04:00 창</th><th scope="col">성격</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>21:00~22:00</td><td class="hot">포함</td><td class="cold">제외</td><td>늦은 저녁 — 창에 따라 들어오고 빠짐</td></tr>
+      <tr><td>22:00~00:00</td><td class="hot">포함</td><td class="hot">포함</td><td>두 창 모두 포함</td></tr>
+      <tr><td>00:00~03:00</td><td class="hot">포함</td><td class="hot">포함</td><td>두 창 모두 포함 (심야)</td></tr>
+      <tr><td>03:00~04:00</td><td class="cold">제외</td><td class="hot">포함</td><td>새벽 — 창에 따라 들어오고 빠짐</td></tr>
+      <tr><td>04:00 이후</td><td class="cold">제외</td><td class="cold">제외</td><td>아침 — 야식으로 보지 않음</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="cap">어느 쪽이 정답은 아닙니다. 다만 <b>하나를 정하고 매달 같은 창을 쓰는 것</b>이 중요합니다. 창을 바꾸면 지출이 줄어든 것인지 기준이 바뀐 것인지 구분할 수 없습니다.</p>
+<p>이 글은 <b>21:00~03:00</b>을 기본으로 권합니다. 저녁 늦은 주문까지 포함해야 “야식이 습관인지”가 드러나기 때문입니다. 새벽 4시 주문은 월 1~2건 수준이라 결론을 바꾸지 않는 경우가 많습니다. 반대로 새벽 근무처럼 03~05시에 몰아 먹는 생활이라면 그 창을 쓰면 됩니다.</p>
+
+<h2 class="sec" id="example">8. 한 달치를 세어 보면</h2>
+<p>계산이 맞는지 확인할 때는 전체 합계부터 봅니다. 아래는 도구에 샘플 명세서(322건)를 넣은 결과입니다.</p>
+<figure>
+  <img src="/guide/assets/card-delivery-spending-report.png" width="760" height="863" alt="흑역사 영수증 도구에 샘플 카드 명세서(322건)를 넣은 결과 화면. 카드 결제 전체 7,810,600원 중 배달·쇼핑 3,323,400원(42.5%), 그중 배달 1,329,000원, 쇼핑 1,994,400원, 야식 비중 18%로 표시되어 있고, 인식한 열은 이용일시·가맹점명·이용금액이다." loading="lazy">
+</figure>
+<p class="cap">카드 결제 전체 7,810,600원 중 배달·쇼핑이 42.5%. 그중 배달 1,329,000원, 야식 비중 18%(22:00~04:00 기준). 도구가 읽은 열은 ‘이용일시·가맹점명·이용금액’ 세 개입니다.</p>
+<p>여기서 확인할 것은 세 가지입니다. ① 내가 아는 카드값과 전체 금액이 맞는가 ② ‘배달’로 잡힌 금액이 체감과 맞는가 ③ 야식 비중이 생각보다 높은가. 이 중 하나라도 어긋나면 위의 표 3에서 빠진 이름이 있는지 먼저 봅니다.</p>
+<figure>
+  <img src="/guide/assets/card-delivery-spending-top5.png" width="760" height="966" alt="같은 분석 결과의 가맹점 TOP 5 화면. 이마트 1,395,000원(15건), SKT 통신요금 770,000원(14건), 배달의민족 768,000원(29건), 교통카드충전 596,500원(16건), 쿠팡 465,600원(13건) 순으로 표시되어 있다." loading="lazy">
+</figure>
+<p class="cap">가맹점 TOP 5에 배달의민족이 3위로 들어옵니다. 금액은 이마트의 절반이지만 <b>건수는 29건으로 가장 많습니다</b> — 작은 결제가 자주 일어나는 것이 배달 지출의 특징입니다.</p>
+<p>이 표에서 배달의민족이 보이지 않는다면, 내 파일의 배달 결제가 결제대행사 이름으로만 찍혀 있을 가능성이 큽니다. 그때는 표 3의 보류 행을 직접 확인해야 합니다.</p>
+
+<h2 class="sec" id="tool">9. 파일 하나로 3초에 확인하기</h2>
+<p><b>흑역사 영수증</b>은 카드·은행 이용내역 파일을 넣으면 배달·쇼핑 비중과 야식 시간대를 계산해 주는 도구입니다. 파일은 서버로 전송되지 않고 브라우저 안에서만 읽습니다.</p>
+<ul class="plain">
+  <li><b>받는 형식:</b> .csv 또는 .txt. 엑셀(.xls·.xlsx)로 받았다면 엑셀에서 [다른 이름으로 저장 → CSV UTF-8]로 한 번 바꿔 주세요.</li>
+  <li><b>인코딩:</b> UTF-8과 EUC-KR(CP949)을 자동으로 구분합니다. 위 3장의 인코딩 문제를 도구가 대신 처리하는 셈입니다.</li>
+  <li><b>열 인식:</b> 날짜·가맹점·금액 열을 자동으로 찾습니다. 카드번호·주민번호 같은 값은 읽지 않습니다.</li>
+  <li><b>배달 판정:</b> 가맹점명에 배달앱 이름(배달의민족·배민·요기요·쿠팡이츠·땡겨요·배달특급·위메프오·푸드플라이)이 남아 있는 결제만 배달로 잡습니다. 결제대행사 이름만 남은 결제는 배달로 잡히지 않습니다.</li>
+  <li><b>야식 기준:</b> 22:00~04:00 결제. 이 글의 21:00~03:00과 1시간씩 다르니, 숫자를 비교할 때 창을 맞춰 읽으세요.</li>
+</ul>
+<div class="cta">
+  <h2>내 카드 내역, 3초에 갈라 보기</h2>
+  <p>CSV를 넣으면 배달·쇼핑 비중과 야식 시간대를 계산합니다. 파일은 브라우저 밖으로 나가지 않습니다.</p>
+  <a class="btn" href="https://jdstr86.github.io/nemodong-kitchen/receipt-report/">🧾 흑역사 영수증 열기</a>
+</div>
+
+<h2 class="sec" id="checklist">10. 내 카드 내역 점검 체크리스트</h2>
+<ul class="checklist">
+  <li>PC에서 카드사 이용내역을 기간 지정해 조회했다(앱 저장이 안 되는 카드사가 있다)</li>
+  <li>인쇄용 PDF가 아니라 엑셀·CSV 원본을 받았다</li>
+  <li>파일을 열 때 인코딩(949 또는 65001)을 지정해 한글이 깨지지 않게 했다</li>
+  <li>가맹점명에 배달앱 브랜드·운영사 법인명·결제대행사 이름이 섞여 있는지 확인했다</li>
+  <li>결제대행사 이름은 업종을 확정하지 않고 ‘보류’로 두었다</li>
+  <li>취소·환불 마이너스 행을 합계에 반영했다</li>
+  <li>할부는 ‘월 청구액’과 ‘총액’ 중 무엇을 볼지 정했다</li>
+  <li>야식 시간 창을 하나 정하고 매달 같게 썼다(21~03시 또는 22~04시)</li>
+  <li>분모(카드값 전체)와 분자(가맹점 이용금액)가 무엇인지 밝혀 적었다</li>
+</ul>
+
+<h2 class="sec" id="ref">11. 참고용 안내와 출처</h2>
+<div class="note">
+  <p><b>참고용 안내.</b> 이 글은 특정 카드사나 배달앱을 권하거나 비판하지 않고, 공개된 공식 안내에 적힌 내용만 정리했습니다. 카드사 메뉴와 정책은 개편으로 바뀌므로 결제 전·조회 전에 해당 카드사 화면에서 최종 확인하세요. 표와 그림의 금액은 계산 방법을 보여 주기 위한 예시이며 실제 지출이 아닙니다.</p>
+</div>
+<h3>출처</h3>
+<ul class="src">
+  <li>KB국민카드, 「2026년 상반기 부가가치세 신고를 위한 카드이용내역 조회·출력 및 이메일 발송 안내」, 2026-06-17. <a href="https://card.kbcard.com/CMN/DVIEW/HSEMCXCRSCTC0001?ARTICLE_SERIAL=12224&amp;ROUTE_TYPE=VIEW" target="_blank" rel="noopener">card.kbcard.com</a></li>
+  <li>신한카드, 「부가가치세 신고를 위한 이용내역 조회·발송(이메일/팩스) 서비스」, 2025-06-30. <a href="https://www.shinhancard.com/pconts/html/helpdesk/dataRoom/MOBFM164/1234457_1118.html" target="_blank" rel="noopener">shinhancard.com</a></li>
+  <li>삼성카드 법인, 카드 이용내역 화면 안내(엑셀다운 PC 전용, 최근 1년). <a href="https://www.samsungcard.com/corporation/card/activity/UHPCRP0267M0.jsp" target="_blank" rel="noopener">samsungcard.com</a></li>
+  <li>현대카드, MY BUSINESS 사업지원서비스 안내(온라인 PG결제 대행내역·가맹점 정보 확인 불가내역 매입세액 공제 분류 제외). <a href="https://www.hyundaicard.com/docfiles/resources/mo/html/carDtl/MPQMB_MO.html" target="_blank" rel="noopener">hyundaicard.com</a></li>
+  <li>Microsoft 지원, 「Excel에서 CSV UTF-8 파일을 올바르게 열기」. <a href="https://support.microsoft.com/ko-kr/excel/opening-csv-utf-8-files-correctly-in-excel" target="_blank" rel="noopener">support.microsoft.com</a></li>
+  <li>Microsoft Learn, Power Query Text/CSV 커넥터(파일 원본·문자 집합 추론). <a href="https://learn.microsoft.com/en-us/power-query/connectors/text-csv" target="_blank" rel="noopener">learn.microsoft.com</a></li>
+  <li>토스페이먼츠(전자결제(PG) 서비스 소개) — <a href="https://www.tosspayments.com/" target="_blank" rel="noopener">tosspayments.com</a> · KG이니시스(전자지급결제대행(PG) 기업) — <a href="https://www.inicis.com/" target="_blank" rel="noopener">inicis.com</a> · 나이스정보통신(전자지급결제대행(PG)서비스 이용약관) — <a href="https://www.nicevan.co.kr/" target="_blank" rel="noopener">nicevan.co.kr</a></li>
+  <li>배달의민족 운영사 표기 확인(사이트 하단 사업자 정보). <a href="https://www.baemin.com/" target="_blank" rel="noopener">baemin.com</a></li>
+  <li>흑역사 영수증 도구 — <a href="https://jdstr86.github.io/nemodong-kitchen/receipt-report/" target="_blank" rel="noopener">jdstr86.github.io/nemodong-kitchen/receipt-report</a></li>
+</ul>
+
+<h3>이어서 읽을 글</h3>
+<div class="related">
+  <a href="/guide/toss-lowest-price/">
+    <span class="k">가이드 10</span>
+    <span class="t">토스쇼핑 ‘30일 최저가’ 배지, 정말 최저가일까 — 배송비·옵션·쿠폰 3중 검증</span>
+    <span class="d">배지가 말해 주는 것과 말해 주지 않는 것, 실구매가로 비교하는 세 단계.</span>
+  </a>
+  <a href="/guide/">
+    <span class="k">가이드 모음</span>
+    <span class="t">계산으로 확인하는 가이드 6편</span>
+    <span class="d">1일 원가, 당류, 식품유형, HACCP·GMP, 카드 내역, 최저가 배지까지 한 목록에서.</span>
+  </a>
+</div>
+
+<footer>
+  <p><b>광고 고지</b> · 이 페이지에는 제휴·광고 링크가 없습니다. 사이트 운영 비용을 위해 다른 페이지에 Google AdSense 광고가 표시될 수 있으며, 광고주는 이 글의 내용을 검수하지 않습니다.</p>
+  <p class="flinks"><a href="/">링크 허브</a><a href="/guide/">가이드</a><a href="/about.html">서비스 소개 · 문의</a><a href="/privacy.html">개인정보처리방침</a></p>
+  <p>© 2026 플랫앤퓨어 · jdstr86 · 문의 <a href="mailto:chamanike@gmail.com">chamanike@gmail.com</a></p>
+</footer>
+
+</div>
+</body>
+</html>
