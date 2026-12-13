@@ -60,6 +60,12 @@ h1 span{background:linear-gradient(transparent 64%,var(--brand-soft) 64%);paddin
 .share:hover,.share:focus-visible{border-color:var(--brand);outline:none}
 .share[data-done="1"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
 
+/* 사이트 내비 */
+.sitenav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:-6px 0 20px;font-size:13.5px;font-weight:600}
+.sitenav a{color:var(--muted);text-decoration:none;padding:2px 0;border-bottom:1px solid transparent}
+.sitenav a:hover,.sitenav a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);outline:none}
+.sitenav a[aria-current="page"]{color:var(--brand);border-bottom-color:var(--brand)}
+
 /* 공통 카드 */
 .card{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .16s ease,border-color .16s ease;min-width:0;-webkit-tap-highlight-color:transparent}
 .card:hover{transform:translateY(-2px);border-color:var(--accent)}
@@ -113,6 +119,13 @@ footer .flinks a:hover,footer .flinks a:focus-visible{color:var(--brand);border-
   <h1>그냥의 <span>링크 허브</span></h1>
   <p class="lead">매일 쓰는 도구 7개와 채널 7개를 한 화면에 모았어요. 누르면 바로 열려요.</p>
 </header>
+
+<nav class="sitenav" aria-label="사이트 안내">
+  <a href="/" aria-current="page">링크 허브</a>
+  <a href="/guide/">가이드</a>
+  <a href="/about.html">서비스 소개 · 문의</a>
+  <a href="/privacy.html">개인정보처리방침</a>
+</nav>
 
 <section aria-label="지금 바로">
   <div class="primary">
@@ -256,7 +269,7 @@ footer .flinks a:hover,footer .flinks a:focus-visible{color:var(--brand);border-
 
 <footer>
   <p><b>광고 고지</b> · 토스 픽 페이지의 상품 링크는 토스쇼핑 쉐어링크 활동의 일환으로, 링크를 통한 구매가 이루어지면 일정액의 수수료를 받을 수 있어요. Wellows 링크는 제휴 링크예요.</p>
-  <p class="flinks"><a href="/about.html">서비스 소개 · 문의</a><a href="/privacy.html">개인정보처리방침</a></p>
+  <p class="flinks"><a href="/guide/">가이드</a><a href="/about.html">서비스 소개 · 문의</a><a href="/privacy.html">개인정보처리방침</a></p>
   <p>© 2026 플랫앤퓨어 · jdstr86 · 마지막 업데이트 2026-12-13</p>
 </footer>
 
