@@ -96,6 +96,9 @@ section{margin-top:30px}
 footer{margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:grid;gap:8px}
 footer p{margin:0}
 footer b{color:var(--ink);font-weight:600}
+footer .flinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:2px;font-size:13px}
+footer .flinks a{color:var(--ink);text-decoration:none;font-weight:600;padding:2px 0;border-bottom:1px solid var(--line);transition:color .15s ease,border-color .15s ease}
+footer .flinks a:hover,footer .flinks a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);outline:none}
 @media (prefers-reduced-motion:reduce){.card,.share{transition:none}.card:hover{transform:none}}
 </style>
 </head>
@@ -253,7 +256,8 @@ footer b{color:var(--ink);font-weight:600}
 
 <footer>
   <p><b>광고 고지</b> · 토스 픽 페이지의 상품 링크는 토스쇼핑 쉐어링크 활동의 일환으로, 링크를 통한 구매가 이루어지면 일정액의 수수료를 받을 수 있어요. Wellows 링크는 제휴 링크예요.</p>
-  <p>© 2026 jdstr86 · 마지막 업데이트 2026-12-13</p>
+  <p class="flinks"><a href="/about.html">서비스 소개 · 문의</a><a href="/privacy.html">개인정보처리방침</a></p>
+  <p>© 2026 플랫앤퓨어 · jdstr86 · 마지막 업데이트 2026-12-13</p>
 </footer>
 
 </div>
