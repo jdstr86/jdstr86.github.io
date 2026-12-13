@@ -25,6 +25,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://jdstr86.github.io/guide/food-type-label/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jdstr86.github.io/guide/haccp-gmp/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://jdstr86.github.io/about.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
