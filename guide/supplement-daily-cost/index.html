@@ -136,6 +136,13 @@ figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px so
 .src li{font-size:13.5px;color:var(--muted);margin:0 0 6px;line-height:1.65}
 .src a{color:var(--muted)}
 a,code{overflow-wrap:anywhere}
+@media (max-width:600px){
+  .tbl{min-width:0;font-size:12.5px}
+  .tbl th,.tbl td{padding:7px 6px}
+  .tbl thead th{white-space:normal;font-size:11.5px;line-height:1.35}
+  .tbl .opt{display:none}
+  .cap{font-size:12px}
+}
 footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:grid;gap:8px}
 footer p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
 footer b{color:var(--ink);font-weight:600}
@@ -203,11 +210,11 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
   <table class="tbl">
     <caption>표 1. 같은 결제 금액, 다른 1일 원가 (계산 예시)</caption>
     <thead>
-      <tr><th scope="col">구성</th><th scope="col">결제가</th><th scope="col">1일 섭취</th><th scope="col">며칠분</th><th scope="col">1일 원가</th><th scope="col">30일 환산</th></tr>
+      <tr><th scope="col">구성</th><th scope="col">결제가</th><th scope="col">1일 섭취</th><th scope="col">며칠분</th><th scope="col">1일 원가</th><th scope="col" class="opt">30일 환산</th></tr>
     </thead>
     <tbody>
-      <tr><td>30포</td><td class="n">39,900원</td><td class="n">2포</td><td class="n">15일</td><td class="n hot">2,660원</td><td class="n">79,800원</td></tr>
-      <tr><td>60포</td><td class="n">39,900원</td><td class="n">1포</td><td class="n">60일</td><td class="n hot">665원</td><td class="n">19,950원</td></tr>
+      <tr><td>30포</td><td class="n">39,900원</td><td class="n">2포</td><td class="n">15일</td><td class="n hot">2,660원</td><td class="n opt">79,800원</td></tr>
+      <tr><td>60포</td><td class="n">39,900원</td><td class="n">1포</td><td class="n">60일</td><td class="n hot">665원</td><td class="n opt">19,950원</td></tr>
     </tbody>
   </table>
 </div>
@@ -230,11 +237,11 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
   <table class="tbl">
     <caption>표 2. 배송비를 포함한 1일 원가 (계산 예시)</caption>
     <thead>
-      <tr><th scope="col">구성</th><th scope="col">상품가</th><th scope="col">배송비</th><th scope="col">결제 총액</th><th scope="col">며칠분</th><th scope="col">배송비 포함 1일 원가</th><th scope="col">배송비가 더한 몫</th></tr>
+      <tr><th scope="col">구성</th><th scope="col" class="opt">상품가</th><th scope="col">배송비</th><th scope="col">결제 총액</th><th scope="col">며칠분</th><th scope="col">배송비 포함 1일 원가</th><th scope="col">배송비가 더한 몫</th></tr>
     </thead>
     <tbody>
-      <tr><td>30포</td><td class="n">39,900원</td><td class="n">3,000원</td><td class="n">42,900원</td><td class="n">15일</td><td class="n hot">2,860원</td><td class="n">+200원</td></tr>
-      <tr><td>60포</td><td class="n">39,900원</td><td class="n">3,000원</td><td class="n">42,900원</td><td class="n">60일</td><td class="n hot">715원</td><td class="n">+50원</td></tr>
+      <tr><td>30포</td><td class="n opt">39,900원</td><td class="n">3,000원</td><td class="n">42,900원</td><td class="n">15일</td><td class="n hot">2,860원</td><td class="n">+200원</td></tr>
+      <tr><td>60포</td><td class="n opt">39,900원</td><td class="n">3,000원</td><td class="n">42,900원</td><td class="n">60일</td><td class="n hot">715원</td><td class="n">+50원</td></tr>
     </tbody>
   </table>
 </div>
