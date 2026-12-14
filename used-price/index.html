@@ -275,7 +275,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
     </div>
 
     <div class="field">
-      <label for="cond">상태</label>
+      <label for="cond">상태 <span class="hint">(사용 기간이 미개봉이면 계산에서 빠집니다)</span></label>
       <select id="cond" name="cond">
         <option value="s">S급 · 흠집 없음</option>
         <option value="a" selected>A급 · 생활 흠집</option>
@@ -541,8 +541,11 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
     $("out").hidden = false;
 
     var residual = RESIDUAL[cat][age];
-    var statusAdj = STATUS[cond];
+    var isNew = (age === "new");
+    var statusAdj = isNew ? 0 : STATUS[cond];
     var wAdj = warranty ? WARRANTY_BONUS : 0;
+    var condDesc = isNew ? "미개봉" : (COND_LABEL[cond] + " · " + AGE_LABEL[age]);
+    var condText = isNew ? "미개봉" : (AGE_LABEL[age] + " 사용 · " + COND_LABEL[cond]);
     var mult = (1 + statusAdj) * (1 + wAdj);
     var fair = Math.min(newP, roundPrice(newP * residual * mult));
     var greenPrice = roundPrice(fair * 0.92);
@@ -567,7 +570,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
       }
     } else if (usedTotal > fair * 1.15) {
       tier = "red"; badge = "🔴 차라리 새상품 추천"; tag = "적정가보다 " + money(usedTotal - fair) + " 높음";
-      sentence = "요청하신 " + money(usedTotal) + "은 적정가 " + money(fair) + "보다 " + money(usedTotal - fair) + " 비쌉니다. " + COND_LABEL[cond] + " · " + AGE_LABEL[age] + " 기준으로는 " + money(fair) + " 이하가 적정선이고, 그 아래로 내려오지 않으면 새상품 " + money(newP) + "에 보증을 받는 편이 낫습니다.";
+      sentence = "요청하신 " + money(usedTotal) + "은 적정가 " + money(fair) + "보다 " + money(usedTotal - fair) + " 비쌉니다. " + condDesc + " 기준으로는 " + money(fair) + " 이하가 적정선이고, 그 아래로 내려오지 않으면 새상품 " + money(newP) + "에 보증을 받는 편이 낫습니다.";
     } else {
       tier = "red"; badge = "🔴 차라리 새상품 추천"; tag = "절약률 " + pct(rate) + "로 부족";
       sentence = "새상품과 차이가 " + money(saving) + "(" + pct(rate) + ")뿐입니다. 보증·AS·이동 시간을 생각하면 이 정도 차이는 새상품으로 사는 편이 낫습니다.";
@@ -583,11 +586,11 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
     $("nUsed").innerHTML = money(usedTotal) + "<small>중고 " + money(usedP) + " + 교통·배송 " + money(ship) + "</small>";
     $("nSave").innerHTML = money(saving) + "<small>" + (saving > 0 ? "새상품 − 중고 총비용" : "마이너스 — 더 비쌈") + "</small>";
     $("nRate").textContent = pct(rate);
-    $("nFair").innerHTML = money(fair) + "<small>" + man(fair) + " · " + COND_LABEL[cond] + " · " + AGE_LABEL[age] + "</small>";
+    $("nFair").innerHTML = money(fair) + "<small>" + man(fair) + " · " + condDesc + "</small>";
     $("nGreen").innerHTML = money(greenPrice) + "<small>적정가의 92% 이하</small>";
 
-    $("basis").textContent = "계산: 새상품가 " + money(newP) + " × 잔존가치 " + Math.round(residual*100) + "% × 상태 " +
-      COND_LABEL[cond] + (statusAdj === 0 ? "(±0%)" : "(" + (statusAdj>0?"+":"") + Math.round(statusAdj*100) + "%)") +
+    $("basis").textContent = "계산: 새상품가 " + money(newP) + " × 잔존가치 " + Math.round(residual*100) + "%" +
+      (isNew ? " (미개봉)" : " × 상태 " + COND_LABEL[cond] + (statusAdj === 0 ? "(보정 없음)" : "(" + (statusAdj>0?"+":"") + Math.round(statusAdj*100) + "%)")) +
       (warranty ? " × 보증 +4%" : "") + " = " + money(fair);
 
     var target = fair;
@@ -596,12 +599,12 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
 
     $("msg1").value =
       "안녕하세요, " + who + " 보고 연락드립니다.\n" +
-      "새상품 최저가가 " + money(newP) + "인 걸 확인했고, " + AGE_LABEL[age] + " 사용 · " + COND_LABEL[cond] +
+      "새상품 최저가가 " + money(newP) + "인 걸 확인했고, " + condText +
       (warranty ? " · 보증 남음" : "") + " 조건이면 중고 적정선이 " + money(target) + " 정도로 계산됩니다.\n" +
       "혹시 " + money(ask) + "에 가능할까요? 직거래·택배 모두 괜찮고, 오늘 바로 결정할 수 있습니다.";
 
     $("msg2").value =
-      "말씀 감사합니다. " + COND_LABEL[cond] + " · " + AGE_LABEL[age] + " 기준 적정선이 " + money(target) +
+      "말씀 감사합니다. " + condDesc + " 기준 적정선이 " + money(target) +
       "이라 " + money(ask) + "까지면 바로 거래하겠습니다.\n" +
       "어려우시면 괜찮습니다. 좋은 거래 되시길 바랍니다.";
   }
