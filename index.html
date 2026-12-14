@@ -321,7 +321,7 @@ footer .flinks a:hover,footer .flinks a:focus-visible{color:var(--brand);border-
 <footer>
   <p><b>광고 고지</b> · 토스 픽 페이지의 상품 링크는 토스쇼핑 쉐어링크 활동의 일환으로, 링크를 통한 구매가 이루어지면 일정액의 수수료를 받을 수 있어요. Wellows 링크는 제휴 링크예요.</p>
   <p class="flinks"><a href="/guide/">가이드</a><a href="/about.html">서비스 소개 · 문의</a><a href="/privacy.html">개인정보처리방침</a></p>
-  <p>© 2026 플랫앤퓨어 · jdstr86 · 마지막 업데이트 2026-12-14</p>
+  <p>© 2026 플랫앤퓨어 · jdstr86 · 마지막 업데이트 2026-12-15</p>
 </footer>
 
 </div>
@@ -358,6 +358,25 @@ footer .flinks a:hover,footer .flinks a:focus-visible{color:var(--brand);border-
     if(!io||(hero&&hero.contains(el))){ el.classList.add('is-in'); return; }
     io.observe(el);
   });
+  /* 빠르게 지나쳐 IO가 놓친 요소도 위치상 화면에 들어왔으면 바로 보이게 */
+  var ticking=false;
+  function scan(){
+    ticking=false;
+    var vh=window.innerHeight||document.documentElement.clientHeight;
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(el.classList.contains('is-in')) continue;
+      if(el.getBoundingClientRect().top<vh*0.94) el.classList.add('is-in');
+    }
+  }
+  function onScroll(){
+    if(ticking) return;
+    ticking=true;
+    if(window.requestAnimationFrame){ requestAnimationFrame(scan); } else { setTimeout(scan,16); }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  scan();
 })();
 </script>
 </body>
