@@ -166,6 +166,7 @@ h1{
 
 /* ── 툴바 ── */
 .toolbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:16px 0 8px;margin-top:8px}
+.feedzone{position:relative}
 .toolbar.is-stuck{box-shadow:0 8px 16px -16px rgba(25,31,40,.5);border-bottom:1px solid var(--line)}
 .search{position:relative;display:block}
 .search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
@@ -411,6 +412,7 @@ footer b{color:var(--ink-2);font-weight:700}
     </p>
   </header>
 
+  <div class="feedzone">
   <div class="toolbar" id="toolbar">
     <label class="search" for="q">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
@@ -444,6 +446,7 @@ footer b{color:var(--ink-2);font-weight:700}
   <main class="feed" id="feed" hidden></main>
   <div id="empty" class="empty" hidden></div>
   <p class="sr-only" id="live" aria-live="polite"></p>
+  </div>
 
   <section class="appbanner" aria-label="토스 앱 안내">
     <div class="ab-ico" aria-hidden="true">📱</div>
