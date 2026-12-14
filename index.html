@@ -115,13 +115,13 @@ footer .flinks a{color:var(--ink);text-decoration:none;font-weight:600;padding:2
 footer .flinks a:hover,footer .flinks a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);outline:none}
 /* ── 모션: 스태거 진입 · 호버 글로우 ── */
 @keyframes revealUp{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
-.motion .hero>*,.motion .sitenav a,.motion .card{opacity:0;translate:0 10px}
+.motion .hero>:not(.is-in),.motion .sitenav a:not(.is-in),.motion .card:not(.is-in){opacity:0;translate:0 10px}
 .motion .is-in{animation:revealUp .55s cubic-bezier(.22,1,.36,1) var(--rd,0ms) both}
 @media (prefers-reduced-motion:reduce){
   .card,.share,.go{transition:none}
   .card:hover,.card:active,.share:hover,.share:active{transform:none}
   .card:hover .go{transform:none}
-  .motion .hero>*,.motion .sitenav a,.motion .card{opacity:1;translate:none}
+  .motion .hero>:not(.is-in),.motion .sitenav a:not(.is-in),.motion .card:not(.is-in){opacity:1;translate:none}
   .motion .is-in{animation:none}
 }
 </style>
