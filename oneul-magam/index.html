@@ -130,6 +130,7 @@ a{color:inherit}
 @media (min-width:720px){.appbar-in{padding:8px 24px}}
 .appbar b{color:var(--ink);font-weight:700}
 .appbar .dot{color:var(--line-2)}
+@media (max-width:599px){.appbar .ab-more{display:none}}
 
 /* ── 히어로 ── */
 .hero{padding:24px 0 16px;display:grid;gap:8px}
@@ -215,7 +216,7 @@ h1{
 
 /* ── 카드 ── */
 .feed{display:grid;gap:16px;margin-top:16px}
-@media (min-width:840px){.feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}}
+@media (min-width:840px){.feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
 .item{
   display:flex;flex-direction:column;
   padding:16px;background:var(--paper);border:1px solid var(--line);
@@ -245,7 +246,7 @@ h1{
 .reward .cnt{font-size:13px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
 .meta{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted);font-weight:500}
 .meta .k{color:var(--ink-2);font-weight:600}
-.actions{display:flex;gap:8px;margin-top:16px}
+.actions{display:flex;gap:8px;margin-top:auto;padding-top:16px}
 .cta{
   flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
   min-height:44px;padding:0 16px;border-radius:var(--r-sm);
@@ -384,7 +385,7 @@ footer b{color:var(--ink-2);font-weight:700}
 <div class="appbar">
   <div class="appbar-in">
     <span aria-hidden="true">📱</span>
-    <span>토스 앱 검색창에 <b>'오늘마감'</b> — 같은 피드를 앱에서도 봐요 <span class="dot">·</span> 매일 08:30 새로 고침</span>
+    <span>토스 앱 검색창에 <b>'오늘마감'</b> — 같은 피드를 앱에서도 봐요<span class="ab-more"> <span class="dot">·</span> 매일 08:30 새로 고침</span></span>
   </div>
 </div>
 
