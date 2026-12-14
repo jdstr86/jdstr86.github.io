@@ -29,6 +29,7 @@
   "description": "상품·실전 도구, SNS, 당근카페를 한 화면에 모은 링크 허브"
 }
 </script>
+<script>if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("motion")}</script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -36,6 +37,7 @@
   --brand:#1f6f4a;--brand-soft:#e5f2ea;--chip:#eef2ee;
   --accent:#1f6f4a;--soft:#e5f2ea;
   --shadow:0 1px 2px rgba(14,26,20,.05),0 10px 26px -16px rgba(14,26,20,.28);
+  --lift:0 2px 4px rgba(14,26,20,.06),0 18px 34px -20px rgba(14,26,20,.34);
   --radius:18px;
   --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
 }
@@ -44,6 +46,7 @@
     --bg:#0f1411;--paper:#171e1a;--ink:#e8f0ea;--muted:#9aab9f;--line:#2a352e;
     --brand:#79d3a4;--brand-soft:#1d2f25;--chip:#1e2a23;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 26px -16px rgba(0,0,0,.8);
+    --lift:0 2px 6px rgba(0,0,0,.5),0 18px 34px -20px rgba(0,0,0,.9);
     color-scheme:dark;
   }
 }
@@ -57,8 +60,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 h1{margin:0;font-size:clamp(32px,7.4vw,46px);line-height:1.14;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
 h1 span{background:linear-gradient(transparent 64%,var(--brand-soft) 64%);padding:0 2px}
 .lead{margin:0;color:var(--muted);font-size:15.5px;max-width:46ch}
-.share{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 13.5px/1 var(--font);cursor:pointer;transition:border-color .15s ease,background .15s ease}
-.share:hover,.share:focus-visible{border-color:var(--brand);outline:none}
+.share{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 13.5px/1 var(--font);cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease;-webkit-tap-highlight-color:transparent}
+.share:hover,.share:focus-visible{border-color:var(--brand);outline:none;box-shadow:0 6px 14px -10px rgba(14,26,20,.5)}
+.share:hover{transform:translateY(-1px)}
+.share:active{transform:translateY(0) scale(.97);transition-duration:.08s}
 .share[data-done="1"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
 
 /* 사이트 내비 */
@@ -68,16 +73,17 @@ h1 span{background:linear-gradient(transparent 64%,var(--brand-soft) 64%);paddin
 .sitenav a[aria-current="page"]{color:var(--brand);border-bottom-color:var(--brand)}
 
 /* 공통 카드 */
-.card{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .16s ease,border-color .16s ease;min-width:0;-webkit-tap-highlight-color:transparent}
-.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s ease,box-shadow .18s ease;min-width:0;-webkit-tap-highlight-color:transparent}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--lift),0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}
+.card:active{transform:translateY(0) scale(.985);transition-duration:.08s}
 .card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ico{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;line-height:1;background:var(--soft)}
 .tx{display:grid;gap:2px;min-width:0}
 .t{font-weight:700;font-size:16.5px;line-height:1.35;letter-spacing:-.01em;word-break:keep-all}
 .d{font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
 .m{font-size:12px;color:var(--brand);font-weight:600;margin-top:3px}
-.go{margin-left:auto;align-self:center;flex:none;color:var(--muted);font-size:15px;opacity:.6}
-.card:hover .go{opacity:1;color:var(--accent)}
+.go{margin-left:auto;align-self:center;flex:none;color:var(--muted);font-size:15px;opacity:.6;transition:opacity .18s ease,color .18s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+.card:hover .go{opacity:1;color:var(--accent);transform:translate(2px,-2px)}
 
 /* 1차 카드 3개 */
 .primary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -107,7 +113,17 @@ footer b{color:var(--ink);font-weight:600}
 footer .flinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:2px;font-size:13px}
 footer .flinks a{color:var(--ink);text-decoration:none;font-weight:600;padding:2px 0;border-bottom:1px solid var(--line);transition:color .15s ease,border-color .15s ease}
 footer .flinks a:hover,footer .flinks a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);outline:none}
-@media (prefers-reduced-motion:reduce){.card,.share{transition:none}.card:hover{transform:none}}
+/* ── 모션: 스태거 진입 · 호버 글로우 ── */
+@keyframes revealUp{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.motion .hero>*,.motion .sitenav a,.motion .card{opacity:0;translate:0 10px}
+.motion .is-in{animation:revealUp .55s cubic-bezier(.22,1,.36,1) var(--rd,0ms) both}
+@media (prefers-reduced-motion:reduce){
+  .card,.share,.go{transition:none}
+  .card:hover,.card:active,.share:hover,.share:active{transform:none}
+  .card:hover .go{transform:none}
+  .motion .hero>*,.motion .sitenav a,.motion .card{opacity:1;translate:none}
+  .motion .is-in{animation:none}
+}
 </style>
 </head>
 <body>
@@ -318,6 +334,29 @@ footer .flinks a:hover,footer .flinks a:focus-visible{color:var(--brand);border-
     var done=function(){b.textContent='✅ 복사했어요';b.dataset.done='1';setTimeout(function(){b.textContent='🔗 링크 공유';b.dataset.done='0';},2000);};
     if(navigator.share){navigator.share({title:document.title,url:url}).then(done).catch(function(){});return;}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){});}
+  });
+})();
+</script>
+<script>
+/* 진입 모션: 히어로는 즉시, 아래 섹션 카드는 화면에 들어올 때 한 번만 */
+(function(){
+  if(!document.documentElement.classList.contains('motion')) return;
+  var sel='.hero>*,.sitenav a,.card';
+  var els=Array.prototype.slice.call(document.querySelectorAll(sel));
+  if(!els.length) return;
+  var seen=new Map();
+  els.forEach(function(el){
+    var g=el.parentNode||document.body,i=seen.get(g)||0;
+    seen.set(g,i+1);
+    el.style.setProperty('--rd',(Math.min(i,6)*35)+'ms');
+  });
+  var hero=document.querySelector('.hero');
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  },{rootMargin:'0px 0px -6% 0px',threshold:.06}):null;
+  els.forEach(function(el){
+    if(!io||(hero&&hero.contains(el))){ el.classList.add('is-in'); return; }
+    io.observe(el);
   });
 })();
 </script>
