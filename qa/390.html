@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>QA · 390px 렌더 확인</title>
+<style>
+  html,body{margin:0;background:#e9eeeb;font-family:system-ui,sans-serif}
+  .bar{padding:8px 12px;font-size:13px;color:#131a16;background:#fff;border-bottom:1px solid #d9e2d8}
+  #fr{display:block;width:390px;height:1700px;border:0;background:#fff;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="bar">390px QA — <span id="who">-</span></div>
+<iframe id="fr" title="qa"></iframe>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var p = q.get('p') || '/';
+  var h = parseInt(q.get('h') || '1700', 10);
+  var fr = document.getElementById('fr');
+  document.getElementById('who').textContent = p;
+  fr.style.height = h + 'px';
+  fr.src = p + (p.indexOf('?') >= 0 ? '&' : '?') + 'qa=1';
+})();
+</script>
+</body>
+</html>
