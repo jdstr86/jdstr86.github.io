@@ -365,7 +365,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
 
 <h2 class="sec" id="src">기준일과 출처</h2>
 <p class="cap" style="margin:0 0 8px"><b>2026-12-16 기준 · 2026년 귀속(2027년 1~2월 연말정산)</b></p>
-<p>공제율과 한도는 국세청 <b>연말정산 종합 안내</b>(nts.go.kr)와 조세특례제한법 제126조의2(신용카드)·제95조의2(월세)·제87조(주택청약)·제58조(고향사랑기부금), 소득세법 제59조의3(연금계좌)·제59조의4(기부금) 현행 조문을 기준으로 정리했습니다. 세법은 매년 바뀌므로, 제출 직전에 국세청 안내와 홈택스 간소화 서비스를 한 번 더 확인하세요. 이 페이지는 세무 대리나 신고를 대신하지 않습니다.</p>
+<p>공제율과 한도는 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7794&amp;mi=2304" target="_blank" rel="noopener">국세청 연말정산 종합 안내</a>와 조세특례제한법 제126조의2(신용카드)·제95조의2(월세)·제87조(주택청약)·제58조(고향사랑기부금), 소득세법 제59조의3(연금계좌)·제59조의4(기부금) 현행 조문을 기준으로 정리했습니다. 세법은 매년 바뀌므로, 제출 직전에 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스 연말정산 간소화 서비스</a>에서 본인 자료를 한 번 더 확인하세요. 이 페이지는 세무 대리나 신고를 대신하지 않습니다.</p>
 
 <h3>이어서 볼 것</h3>
 <div class="related">
@@ -588,7 +588,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
     lines.push("");
     lines.push("놓치기 쉬운 공제 TOP 3");
     top.forEach(function(it, i){
-      var plain = it.eff.replace(/<span>.*?<\/span>/g, "").replace(/<[^>]+>/g, "");
+      var plain = it.eff.replace(/<span>(.*?)<\/span>/g, "$1: ").replace(/<[^>]+>/g, "");
       lines.push((i+1) + ". " + it.title + (plain ? " — " + plain : ""));
     });
     lines.push("");
