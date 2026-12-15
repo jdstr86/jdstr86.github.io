@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Analytics 4 (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4NQ6HPEVG"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-Y4NQ6HPEVG');
+</script>
+<title>2027 설 명절 예산·선물 계산기 · 플랫앤퓨어</title>
+<meta name="description" content="2027년 설날(2월 7일)까지 남은 날짜와 함께, 만나는 어른·아이 수와 선물 등급, 차례·식비, 교통비, 세뱃돈을 고르면 총 예상 예산·항목별 비중·1인당 부담·절약 금액이 바로 나옵니다.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jdstr86.github.io/seollal-budget/">
+<meta name="theme-color" content="#f6f8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1411" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="플랫앤퓨어 링크 허브">
+<meta property="og:title" content="2027 설 명절 예산·선물 계산기 — 총액·비중·1인당 부담">
+<meta property="og:description" content="어른·아이 수, 선물 등급, 차례·식비, 교통비, 세뱃돈을 고르면 설 예산 총액과 항목별 비중, 지금 줄일 수 있는 금액이 나옵니다.">
+<meta property="og:url" content="https://jdstr86.github.io/seollal-budget/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f6f4a'/%3E%3Ctext x='50' y='69' font-size='56' text-anchor='middle'%3E%F0%9F%A7%A7%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 설 명절 예산·선물 계산기",
+      "url": "https://jdstr86.github.io/seollal-budget/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "description": "2027년 설날 예산을 선물·차례·교통·세뱃돈으로 나눠 계산하고, 항목별 비중과 절약 금액을 보여 줍니다. 입력한 값은 브라우저 안에서만 계산됩니다.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "publisher": {"@type": "Organization", "name": "플랫앤퓨어"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "짤랑이 머니 오늘판", "item": "https://jdstr86.github.io/"},
+        {"@type": "ListItem", "position": 2, "name": "설 명절 예산 계산기", "item": "https://jdstr86.github.io/seollal-budget/"}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f6f8f5;--paper:#ffffff;--ink:#131a16;--muted:#5c6961;--line:#e0e6e0;
+  --brand:#1f6f4a;--brand-soft:#e5f2ea;--chip:#eef2ee;
+  --amber:#8a6412;--amber-soft:#fbf1d8;
+  --shadow:0 1px 2px rgba(14,26,20,.05),0 10px 26px -16px rgba(14,26,20,.28);
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1411;--paper:#171e1a;--ink:#e8f0ea;--muted:#9aab9f;--line:#2a352e;
+    --brand:#79d3a4;--brand-soft:#1d2f25;--chip:#1e2a23;
+    --amber:#e5c069;--amber-soft:#2a2415;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 26px -16px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.75;-webkit-text-size-adjust:100%;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 56px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.brandline{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+.nav a{color:var(--muted);text-decoration:none;padding:2px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);outline:none}
+.crumb{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--brand)}
+h1{margin:0 0 8px;font-size:clamp(26px,6vw,36px);line-height:1.24;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.sub{margin:0 0 8px;font-size:16px;color:var(--muted);line-height:1.65}
+.meta{margin:0;font-size:12.5px;color:var(--muted)}
+.summary{background:var(--brand-soft);border:1px solid var(--line);border-radius:16px;padding:16px;margin:24px 0 0}
+.summary h2{margin:0 0 8px;font-size:13px;letter-spacing:.04em;color:var(--brand);font-weight:800}
+.summary ul{margin:0;padding-left:18px}
+.summary li{font-size:14.5px;margin:0 0 6px;line-height:1.7}
+.summary li:last-child{margin-bottom:0}
+
+/* ── 계산 카드 ── */
+.checkcard{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px 16px;margin:24px 0 0;scroll-margin-top:16px}
+.checkcard .kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.checkcard h2{margin:6px 0 4px;font-size:19px;letter-spacing:-.015em;font-weight:800;line-height:1.35}
+.checkcard .lead{margin:0 0 16px;font-size:13px;color:var(--muted);line-height:1.6}
+.q{margin:0 0 16px}
+.q:last-of-type{margin-bottom:20px}
+.q-l{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.01em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.q-l i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--paper);font-style:normal;font-size:12px;font-weight:800;flex:none}
+.q-l em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;background:var(--brand-soft);border-radius:999px;padding:2px 9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px/1.2 var(--font);letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .16s ease,background .16s ease,color .16s ease,transform .16s ease}
+.chip:hover{border-color:var(--brand)}
+.chip:active{transform:scale(.98)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--paper);font-weight:700}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#0f1411}}
+
+/* 슬라이더 */
+.slider{display:block;width:100%;height:44px;margin:0;padding:0 2px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.slider::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--brand);border:3px solid var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.slider::-moz-range-track{height:6px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+.slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--brand);border:3px solid var(--paper)}
+.slider:focus-visible{outline:3px solid var(--brand);outline-offset:4px;border-radius:999px}
+.slider-scale{display:flex;justify-content:space-between;margin:-6px 2px 0;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ── 결과 ── */
+.out{margin-top:8px;padding-top:20px;border-top:1px dashed var(--line)}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.g{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.g b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.25}
+.g b small{font-size:12px;font-weight:700;margin-left:1px}
+.g span{display:block;margin-top:2px;font-size:11.5px;color:var(--muted);line-height:1.45}
+.g.key{background:var(--brand-soft);border-color:var(--brand)}
+.g.key b{color:var(--brand)}
+@media (max-width:420px){
+  .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .glance .g.key{grid-column:1/-1}
+  .g b{font-size:17px}
+}
+.bars{margin:0 0 8px;padding:0;list-style:none;display:grid;gap:9px}
+.bars li{display:grid;grid-template-columns:74px minmax(0,1fr) 76px;gap:8px;align-items:center;font-size:13px}
+.bars .nm{font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.bars .track{height:10px;border-radius:999px;background:var(--chip);border:1px solid var(--line);overflow:hidden}
+.bars .fill{display:block;height:100%;border-radius:999px;background:var(--brand);transition:width .35s ease}
+.bars .fill.b2{background:#3f8f66}
+.bars .fill.b3{background:#6aa886}
+.bars .fill.b4{background:#9cc3ab}
+.bars .fill.b5{background:#c7d9cc}
+@media (prefers-color-scheme:dark){.bars .fill.b2{background:#66c191}.bars .fill.b3{background:#54a67b}.bars .fill.b4{background:#3f7f61}.bars .fill.b5{background:#2f5c47}}
+.bars .am{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;white-space:nowrap}
+.bars .am span{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.levers{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.levers li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.55}
+.levers .lt{font-weight:700;letter-spacing:-.01em}
+.levers .ld{display:block;font-size:12px;font-weight:500;color:var(--muted);line-height:1.5}
+.levers .lv{font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lever-sum{margin:12px 0 0;font-size:13.5px;line-height:1.7;background:var(--brand-soft);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.lever-sum b{font-variant-numeric:tabular-nums}
+.copyrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.copy-main{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:12px 20px;border-radius:12px;border:1px solid var(--brand);background:var(--brand);color:var(--paper);font:800 15px/1.2 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .16s ease,transform .16s ease}
+.copy-main:hover{filter:brightness(1.06)}
+.copy-main:active{transform:scale(.99)}
+.copy-main[data-done="1"]{background:var(--brand-soft);color:var(--brand)}
+.copyhint{margin:0;font-size:12px;color:var(--muted);line-height:1.6}
+@media (max-width:460px){.copy-main{width:100%}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:60;background:#131a16;color:#fff;font:700 13.5px/1 var(--font);padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-color-scheme: dark){.toast{background:#e8f0ea;color:#131a16}}
+
+/* ── 본문 ── */
+h2.sec{margin:40px 0 8px;font-size:20px;line-height:1.4;letter-spacing:-.015em;font-weight:800;scroll-margin-top:18px}
+h3{margin:24px 0 6px;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 12px;font-size:15.5px}
+ul.plain,ol.plain{margin:0 0 14px;padding-left:20px}
+ul.plain li,ol.plain li{margin:0 0 7px;font-size:15.5px;line-height:1.7}
+b,strong{font-weight:700}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 8px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);padding:0 0 8px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top;line-height:1.6}
+.tbl thead th{background:var(--chip);font-size:12.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.tbl td:first-child{font-weight:700}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cap{font-size:12.5px;color:var(--muted);line-height:1.65;margin:8px 0 20px}
+.checklist{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.checklist li{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.65;box-shadow:var(--shadow)}
+.checklist li::before{content:"□";flex:none;color:var(--brand);font-weight:700;font-size:17px;line-height:1.4}
+.note{background:var(--amber-soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0}
+.note p{margin:0;font-size:14px;line-height:1.75}
+.note b{color:var(--amber)}
+.faq{display:grid;gap:10px;margin:14px 0 20px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 16px;box-shadow:var(--shadow)}
+.faq summary{font-size:15px;font-weight:700;cursor:pointer;list-style:none;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::marker{content:""}
+.faq details p{margin:8px 0 0;font-size:14.5px;color:var(--muted);line-height:1.75}
+.related{display:grid;gap:10px;margin:14px 0 8px}
+.related a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+.related a:hover{border-color:var(--brand)}
+.related .k{display:block;font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.02em}
+.related .t{display:block;font-size:15.5px;font-weight:700;margin:2px 0;line-height:1.45}
+.related .d{display:block;font-size:13px;color:var(--muted);line-height:1.6}
+.nl{display:block;margin:12px 0 20px;padding:13px 15px;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:12px;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.65;text-decoration:none}
+.nl b{color:var(--brand)}
+.nl:hover{border-color:var(--brand)}
+.src{margin:0 0 14px;padding-left:20px}
+.src li{font-size:13.5px;color:var(--muted);margin:0 0 6px;line-height:1.65}
+.src a{color:var(--muted)}
+a,code{overflow-wrap:anywhere}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;display:grid;gap:8px}
+footer p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+footer b{color:var(--ink);font-weight:700}
+footer .flinks{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+footer .flinks a{color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line);padding:2px 0;min-height:36px;display:inline-flex;align-items:center}
+footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
+@media (max-width:600px){
+  .tablewrap{overflow-x:visible}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+  .tbl{font-size:14px}
+  .tbl caption{display:block;width:100%;white-space:normal;font-size:12.5px;padding:0 0 8px}
+  .tbl thead{display:none}
+  .tbl tr{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:4px 0;margin:0 0 8px;box-shadow:var(--shadow)}
+  .tbl td{border:none;padding:6px 12px;font-size:14px;line-height:1.6}
+  .tbl td:first-child{font-size:15px;font-weight:800;padding-top:10px}
+  .tbl td+td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:1px}
+  .checkcard{padding:18px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <p class="brandline">jdstr86 · 플랫앤퓨어</p>
+  <nav class="nav" aria-label="사이트 안내">
+    <a href="/">링크 허브</a>
+    <a href="/kitchen/">부엌 도구</a>
+    <a href="/guide/">가이드</a>
+    <a href="/about.html">서비스 소개 · 문의</a>
+  </nav>
+</div>
+
+<p class="crumb"><a href="/">링크 허브</a> › 설 명절 예산 계산기</p>
+
+<h1>2027 설 명절 예산·선물 계산기</h1>
+<p class="sub">2027년 설날은 <b>2월 7일(일)</b>입니다. 만나는 어른·아이 수와 선물 등급, 차례·식비, 교통비, 세뱃돈을 고르면 <b>총 예상 예산</b>과 항목별 비중, 지금 줄일 수 있는 금액이 바로 나옵니다.</p>
+<p class="meta">기준일 2026-12-16 · 2027년 설날 2월 7일(일) · 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다</p>
+
+<div class="summary">
+  <h2>3줄 요약</h2>
+  <ul>
+    <li>2027년 설날은 <b>2월 7일(일)</b>이고, 연휴는 2월 6일(토)~8일(월)에 <b>2월 9일(화) 대체공휴일</b>까지 붙어 <b>4일</b>입니다. 남은 날짜는 계산기 상단에 D-day로 표시됩니다(2026년 12월 16일 기준 53일).</li>
+    <li>설 예산은 네 덩어리입니다. <b>선물 + 차례·식비 + 교통비 + 세뱃돈</b>. 여기에 잡비 5%를 더해 총액을 잡으면 결제일에 놀랄 일이 줄어듭니다.</li>
+    <li>가장 빨리 줄어드는 건 <b>선물 등급 한 단계</b>와 <b>세뱃돈 1만원</b>입니다. 아래 계산기에서 두 개만 낮춰도 실제로 얼마가 빠지는지 금액으로 보여 줍니다.</li>
+  </ul>
+</div>
+
+<!-- ───────── 계산기 ───────── -->
+<section class="checkcard" id="calc" aria-labelledby="calc-h">
+  <span class="kicker">설 예산 계산</span>
+  <h2 id="calc-h">내 설날, 얼마나 들까</h2>
+  <p class="lead">기본값으로도 결과가 나옵니다. 내 상황과 다른 것만 눌러 주세요. 모든 금액은 <b>참고용 추정치</b>입니다.</p>
+
+  <div class="q">
+    <p class="q-l"><i aria-hidden="true">1</i>설날에 만나는 친지 어른 <em id="vAdults">4명</em></p>
+    <div class="chips" role="group" aria-label="만나는 어른 수">
+      <button type="button" class="chip" data-q="adults" data-v="2" aria-pressed="false">2명</button>
+      <button type="button" class="chip" data-q="adults" data-v="4" aria-pressed="true">4명</button>
+      <button type="button" class="chip" data-q="adults" data-v="6" aria-pressed="false">6명</button>
+      <button type="button" class="chip" data-q="adults" data-v="8" aria-pressed="false">8명 이상</button>
+    </div>
+  </div>
+
+  <div class="q">
+    <p class="q-l"><i aria-hidden="true">2</i>같이 오는 아이 (초등 이하) <em id="vKids">2명</em></p>
+    <div class="chips" role="group" aria-label="아이 수">
+      <button type="button" class="chip" data-q="kids" data-v="0" aria-pressed="false">없음</button>
+      <button type="button" class="chip" data-q="kids" data-v="1" aria-pressed="false">1명</button>
+      <button type="button" class="chip" data-q="kids" data-v="2" aria-pressed="true">2명</button>
+      <button type="button" class="chip" data-q="kids" data-v="3" aria-pressed="false">3명 이상</button>
+    </div>
+  </div>
+
+  <div class="q">
+    <p class="q-l"><i aria-hidden="true">3</i>선물 등급 (1인당) <em id="vGift">표준 5만원</em></p>
+    <div class="chips" role="group" aria-label="선물 등급">
+      <button type="button" class="chip" data-q="gift" data-v="30000" aria-pressed="false">실속 3만원</button>
+      <button type="button" class="chip" data-q="gift" data-v="50000" aria-pressed="true">표준 5만원</button>
+      <button type="button" class="chip" data-q="gift" data-v="100000" aria-pressed="false">프리미엄 10만원</button>
+    </div>
+  </div>
+
+  <div class="q">
+    <p class="q-l"><i aria-hidden="true">4</i>선물 드리는 분 <em id="vGiftTo">부모님 2분</em></p>
+    <div class="chips" role="group" aria-label="선물 대상">
+      <button type="button" class="chip" data-q="giftTo" data-v="2" aria-pressed="true">부모님 2분</button>
+      <button type="button" class="chip" data-q="giftTo" data-v="4" aria-pressed="false">부모님 + 친지 4분</button>
+      <button type="button" class="chip" data-q="giftTo" data-v="0" aria-pressed="false">선물 안 함</button>
+    </div>
+  </div>
+
+  <div class="q">
+    <p class="q-l"><i aria-hidden="true">5</i>차례·식비 <em id="vMeal">25만원</em></p>
+    <input type="range" class="slider" id="meal" min="0" max="800000" step="10000" value="250000" aria-label="차례·식비" aria-describedby="mealScale">
+    <div class="slider-scale" id="mealScale"><span>0원</span><span>40만</span><span>80만원</span></div>
+  </div>
+
+  <div class="q">
+    <p class="q-l"><i aria-hidden="true">6</i>왕복 교통비 <em id="vTrans">7만원</em></p>
+    <input type="range" class="slider" id="trans" min="0" max="500000" step="10000" value="70000" aria-label="왕복 교통비" aria-describedby="transScale">
+    <div class="slider-scale" id="transScale"><span>0원</span><span>25만</span><span>50만원</span></div>
+  </div>
+
+  <div class="q">
+    <p class="q-l"><i aria-hidden="true">7</i>세뱃돈 (아이 1인당) <em id="vSebae">3만원</em></p>
+    <div class="chips" role="group" aria-label="세뱃돈">
+      <button type="button" class="chip" data-q="sebae" data-v="0" aria-pressed="false">안 줌</button>
+      <button type="button" class="chip" data-q="sebae" data-v="10000" aria-pressed="false">1만원</button>
+      <button type="button" class="chip" data-q="sebae" data-v="30000" aria-pressed="true">3만원</button>
+      <button type="button" class="chip" data-q="sebae" data-v="50000" aria-pressed="false">5만원</button>
+      <button type="button" class="chip" data-q="sebae" data-v="100000" aria-pressed="false">10만원</button>
+    </div>
+  </div>
+
+  <div class="out" id="out" aria-live="polite">
+    <div class="glance">
+      <div class="g key"><b id="gTotal">0<small>원</small></b><span>총 예상 예산</span></div>
+      <div class="g"><b id="gPer">0<small>원</small></b><span>참석 1인당</span></div>
+      <div class="g"><b id="gDday">D-53</b><span>2027 설날까지</span></div>
+    </div>
+
+    <ul class="bars" id="bars" aria-label="항목별 비중"></ul>
+
+    <ul class="levers" id="levers" aria-label="줄일 수 있는 금액"></ul>
+    <p class="lever-sum" id="leverSum"></p>
+
+    <div class="copyrow">
+      <button type="button" class="copy-main" id="copyAll" data-ga-label="설 예산 결과 복사">📋 설 예산 결과 복사</button>
+      <p class="copyhint">총액·비중·1인당 부담·절약안을 한 번에 복사합니다. 가족 단톡방에 붙여 넣어 나눠 내기 좋아요.</p>
+    </div>
+  </div>
+</section>
+
+<h2 class="sec" id="date">2027년 설날 날짜와 연휴 — 하루가 아니라 나흘입니다</h2>
+<p>2027년 설날(음력 1월 1일)은 <b>양력 2월 7일 일요일</b>입니다. 설날 당일이 일요일이라 평일에 쉬는 날이 줄어드는 대신, <b>2월 9일 화요일이 대체공휴일</b>로 붙습니다.</p>
+<div class="tablewrap">
+  <table class="tbl">
+    <caption>표 1. 2027년 설 연휴 (한국천문연구원 달력자료·우주항공청 월력요항)</caption>
+    <thead>
+      <tr><th scope="col">날짜</th><th scope="col">요일</th><th scope="col">구분</th><th scope="col">이날 할 일</th></tr>
+    </thead>
+    <tbody>
+      <tr><td data-label="날짜">2월 6일</td><td data-label="요일">토</td><td data-label="구분">설 전날 공휴일</td><td data-label="이날 할 일">이동·장보기. 차례 재료는 이날 오전에 사야 마감을 피합니다</td></tr>
+      <tr><td data-label="날짜">2월 7일</td><td data-label="요일">일</td><td data-label="구분">설날 (음력 1월 1일)</td><td data-label="이날 할 일">차례·세배·성묘</td></tr>
+      <tr><td data-label="날짜">2월 8일</td><td data-label="요일">월</td><td data-label="구분">설 다음 날 공휴일</td><td data-label="이날 할 일">친지 방문, 남은 음식 정리</td></tr>
+      <tr><td data-label="날짜">2월 9일</td><td data-label="요일">화</td><td data-label="구분">대체공휴일</td><td data-label="이날 할 일">복귀 이동. 이날 오후 열차·버스가 가장 붐빕니다</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="cap">주 5일 근무 기준이면 토·일·월·화 나흘을 그대로 쉬고, 평일 연차는 쓰지 않아도 됩니다. 대신 쉬는 날이 길어지는 만큼 친지 방문·식사 횟수가 늘어 예산도 같이 늘기 쉽습니다.</p>
+
+<h2 class="sec" id="grade">선물 등급 세 가지 — 3만·5만·10만원</h2>
+<p>설 선물은 등급을 먼저 정하면 예산이 흔들리지 않습니다. 아래는 같은 등급 안에서 무엇을 고를지 정할 때 쓰는 기준입니다.</p>
+<div class="tablewrap">
+  <table class="tbl">
+    <caption>표 2. 선물 등급별 실속 구성 예시 (가격대만 기준, 특정 상품 추천 아님)</caption>
+    <thead>
+      <tr><th scope="col">등급</th><th scope="col">1인당</th><th scope="col">이 등급에서 고르는 것</th><th scope="col">주의할 점</th></tr>
+    </thead>
+    <tbody>
+      <tr><td data-label="등급">실속 3만원</td><td data-label="1인당" class="n">3만원</td><td data-label="이 등급에서 고르는 것">생필품·식품 세트, 지역 특산물 소용량</td><td data-label="주의할 점">포장이 빈약하면 값이 더 싸 보입니다. 상자 크기보다 내용량을 보세요</td></tr>
+      <tr><td data-label="등급">표준 5만원</td><td data-label="1인당" class="n">5만원</td><td data-label="이 등급에서 고르는 것">건강식품·차·과일 세트, 생활용품 선물세트</td><td data-label="주의할 점">'30포'처럼 개수만 적힌 제품은 1일 원가로 비교해야 합니다</td></tr>
+      <tr><td data-label="등급">프리미엄 10만원</td><td data-label="1인당" class="n">10만원</td><td data-label="이 등급에서 고르는 것">한우·굴비·인삼 같은 명절 대표 선물</td><td data-label="주의할 점">할인율이 큰 상품일수록 원가 대비 실속이 낮을 수 있습니다</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="cap">받는 분이 두 분이면 등급 차이 하나가 <b>4만원</b>, 네 분이면 <b>8만원</b> 차이입니다. 등급을 올릴지 말지는 이 숫자를 보고 정하는 편이 낫습니다.</p>
+
+<h2 class="sec" id="order">예산 잡는 순서 — 이 순서로 하면 안 새요</h2>
+<ol class="plain">
+  <li><b>고정비를 먼저 뺍니다.</b> 교통비와 차례 재료비는 내가 줄일 수 없는 돈에 가깝습니다. 이 둘을 먼저 정하고 남은 돈에서 선물·세뱃돈을 배분하세요.</li>
+  <li><b>선물은 인원 × 등급으로 한 번에 계산합니다.</b> 한 분씩 고르면 총액을 놓칩니다. 2분 × 5만원 = 10만원처럼 먼저 곱해 두고, 그 안에서 상품을 고릅니다.</li>
+  <li><b>세뱃돈은 현금을 미리 빼 둡니다.</b> 당일에 ATM을 찾으면 수수료가 붙고, 봉투를 사느라 편의점에서 돈을 더 씁니다. 12월에 미리 바꿔 두면 이 두 가지가 사라집니다.</li>
+  <li><b>잡비 5%를 남겨 둡니다.</b> 주차비, 봉투·포장, 다과, 아이 간식처럼 계산서에 안 남는 돈이 반드시 생깁니다.</li>
+  <li><b>총액을 참석 인원으로 나눠 봅니다.</b> 1인당 얼마인지 보이면 "이 정도면 과한가"를 스스로 판단할 수 있습니다.</li>
+</ol>
+
+<h2 class="sec" id="save">지금 줄일 수 있는 세 가지</h2>
+<ul class="plain">
+  <li><b>선물 등급을 한 단계 낮추기.</b> 프리미엄에서 표준으로 내리면 1인당 5만원이 빠집니다. 받는 분이 두 분이면 10만원입니다. 등급을 낮추는 대신 손편지를 붙이면 체감 차이는 생각보다 작습니다.</li>
+  <li><b>세뱃돈을 1만원 낮추기.</b> 아이가 둘이면 2만원, 셋이면 3만원이 바로 빠집니다. 아이 입장에서는 봉투를 받는 것 자체가 기쁨이라 금액 차이를 크게 느끼지 않습니다.</li>
+  <li><b>차례 재료비를 10% 줄이기.</b> 차례 음식은 대부분 남습니다. 품목 수를 하나 줄이거나, 자주 먹는 것만 남기고 양을 줄이는 쪽이 체감 손해가 적습니다.</li>
+</ul>
+<p>교통비는 이미 예매했다면 줄이기 어렵습니다. 대신 <b>복귀일을 하루 앞당기거나 늦추면</b> 같은 구간에서 더 싼 좌석이 남아 있는 경우가 많습니다. 설 연휴 열차·버스는 일찍 마감되므로 예매 일정을 미리 확인해 두세요.</p>
+
+<div class="note">
+  <p><b>참고용 안내.</b> 이 계산기의 모든 금액은 <b>참고용 추정치</b>이며 공식 공고·안내 기준이 아닙니다. 선물 가격과 교통 요금은 판매처·구간·시점에 따라 달라지므로, 실제 결제 전에 확인한 금액으로 다시 계산하세요. 설날 날짜와 연휴는 한국천문연구원 달력자료와 우주항공청 월력요항을 따랐습니다.</p>
+</div>
+
+<h2 class="sec" id="faq">자주 묻는 질문</h2>
+<div class="faq">
+  <details>
+    <summary>설날이 2월 7일이면 작년보다 빨라지나요?</summary>
+    <p>2026년 설날은 2월 17일이었고 2027년은 2월 7일이라 열흘 빠릅니다. 연휴가 열흘 앞당겨지면 예매·장보기 일정도 그만큼 당겨집니다. 12월 말까지 교통 예매를 끝내고, 1월 중순에 선물을 주문하면 마감 직전 가격 인상을 피할 수 있습니다.</p>
+  </details>
+  <details>
+    <summary>세뱃돈은 얼마가 적당한가요? 기준이 있나요?</summary>
+    <p>정해진 기준은 없습니다. 다만 아이가 여러 명이면 1인당 금액을 통일하는 편이 뒤탈이 없습니다. 1인당 3만원을 기준으로 잡으면 아이 셋에 9만원, 다섯에 15만원입니다. 형제 간 아이 수가 다르면 총액이 아니라 1인당으로 맞추는 쪽이 서로 편합니다.</p>
+  </details>
+  <details>
+    <summary>차례를 지내지 않으면 얼마나 아끼나요?</summary>
+    <p>계산기에서 차례·식비 슬라이더를 0원으로 내리면 차이가 바로 나옵니다. 다만 차례를 지내지 않아도 식사는 하게 되므로, 완전히 0원이 아니라 '집밥 재료비' 정도로 잡는 편이 현실적입니다. 외식으로 바꾸면 인원 × 1인 식대가 되므로 참석 인원이 많을수록 집에서 하는 쪽이 유리합니다.</p>
+  </details>
+  <details>
+    <summary>부부가 나눠 내면 어떻게 계산하나요?</summary>
+    <p>결과의 총액을 둘로 나누면 1인 부담입니다. 선물·세뱃돈은 각자 가족 쪽을 맡고, 교통·식비만 공동으로 나누는 방식도 흔합니다. 복사 버튼으로 결과를 그대로 보내면 누가 얼마를 맡을지 정하기가 빨라집니다.</p>
+  </details>
+  <details>
+    <summary>계산한 금액을 실제로 지키려면?</summary>
+    <p>총액을 항목별로 나눠 각각 상한을 정하세요. 예를 들어 50만원이면 선물 10만원·차례·식비 25만원·교통 7만원·세뱃돈 6만원·잡비 2만원처럼 나눕니다. 항목별로 상한이 있으면 하나가 넘쳐도 다른 항목에서 조정됩니다.</p>
+  </details>
+</div>
+
+<h2 class="sec" id="src">기준일과 출처</h2>
+<p class="cap" style="margin:0 0 8px"><b>2026-12-16 기준</b></p>
+<ul class="src">
+  <li>한국천문연구원, 「2027년 달력자료」 — 음력 1월 1일(설날) = 2027년 2월 7일, 2027년 국경일·공휴일. <a href="https://astro.kasi.re.kr/kor/life/post/calendarData?search_year=2027" target="_blank" rel="noopener">astro.kasi.re.kr</a></li>
+  <li>우주항공청, 「2027년 월력요항」 — 설 연휴(2월 6일~8일)와 대체공휴일(2월 9일) 지정.</li>
+  <li>선물 가격대·교통비·차례 비용은 계산을 위한 <b>참고용 추정치</b>이며, 공식 통계나 공고가 아닙니다.</li>
+</ul>
+
+<h3>이어서 볼 것</h3>
+<div class="related">
+  <a href="/oneul-magam/">
+    <span class="k">오늘마감</span>
+    <span class="t">오늘 끝나는 무로그인 혜택 모아보기</span>
+    <span class="d">설 준비 하다가 놓친 오늘 마감 혜택까지 한 화면에.</span>
+  </a>
+  <a href="/kitchen/">
+    <span class="k">부엌 도구</span>
+    <span class="t">차례 음식 계량·인분 계산기</span>
+    <span class="d">숟가락·컵·인분·밥물 계산으로 재료비를 실제로 줄이는 도구.</span>
+  </a>
+  <a href="/">
+    <span class="k">짤랑이 머니</span>
+    <span class="t">돈 새는 자리를 막는 도구 일곱 가지</span>
+    <span class="d">오늘 마감 · 토스 픽 · 중고 적정가 · 연말정산 · 건강식품 판독 · 설 예산 · 새해 지원금.</span>
+  </a>
+</div>
+<a class="nl" href="https://geunyang-ai.beehiiv.com/subscribe" target="_blank" rel="noopener"><b>AI 실전노트</b> — 매일 아침 돈 되는 AI 활용 한 편, 무료로 받아보기 →</a>
+
+<footer>
+  <p><b>광고 고지</b> · 이 페이지에는 제휴·광고 링크가 없습니다. 사이트 운영 비용을 위해 Google AdSense 광고가 표시될 수 있으며, 광고주는 이 페이지의 내용을 검수하지 않습니다.</p>
+  <p><b>참고용 안내</b> · 이 계산기는 예산을 미리 잡아 보도록 돕는 도구이며, 결제 금액을 확정하지 않습니다. 모든 금액은 참고용 추정치입니다. 입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</p>
+  <p class="flinks"><a href="/">링크 허브</a><a href="/kitchen/">부엌 도구</a><a href="/guide/">가이드</a><a href="/about.html">서비스 소개 · 문의</a><a href="/privacy.html">개인정보처리방침</a></p>
+  <p>© 2026 플랫앤퓨어 · jdstr86 · 문의 <a href="mailto:chamanike@gmail.com">chamanike@gmail.com</a></p>
+</footer>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사됨</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var SEOL = "2027-02-07";
+
+  var sel = { adults:"4", kids:"2", gift:"50000", giftTo:"2", sebae:"30000" };
+  var meal = 250000, trans = 70000;
+  var CUSHION = 0.05;
+
+  function won(n){ return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function man(n){
+    var m = n/10000, r = Math.round(m*10)/10;
+    return (Number.isInteger(r) ? r : r.toFixed(1)) + "만원";
+  }
+  function nameOf(k, v){
+    if (k === "adults") return v === "8" ? "8명 이상" : v + "명";
+    if (k === "kids")   return v === "0" ? "없음" : (v === "3" ? "3명 이상" : v + "명");
+    if (k === "gift")   return v === "30000" ? "실속 3만원" : (v === "50000" ? "표준 5만원" : "프리미엄 10만원");
+    if (k === "giftTo") return v === "2" ? "부모님 2분" : (v === "4" ? "부모님 + 친지 4분" : "선물 안 함");
+    if (k === "sebae")  return v === "0" ? "안 줌" : man(parseInt(v,10));
+    return v;
+  }
+
+  function calc(){
+    var adults = parseInt(sel.adults,10);
+    var kids   = parseInt(sel.kids,10);
+    var gift   = parseInt(sel.gift,10);
+    var giftTo = parseInt(sel.giftTo,10);
+    var sebae  = parseInt(sel.sebae,10);
+
+    var giftSum = gift * giftTo;
+    var sebaeSum = sebae * kids;
+    var sub = giftSum + meal + trans + sebaeSum;
+    var cushion = Math.round(sub * CUSHION);
+    var total = sub + cushion;
+
+    var people = adults + kids + 2; /* 본인 + 배우자 포함 */
+    var per = people > 0 ? total / people : total;
+
+    var d = new Date();
+    var t = new Date(SEOL + "T00:00:00+09:00");
+    var days = Math.max(0, Math.ceil((t - d) / 86400000));
+    var months = Math.max(1, Math.ceil(days / 30));
+
+    var rows = [
+      { k:"선물", amt:giftSum, cls:"" },
+      { k:"차례·식비", amt:meal, cls:"b2" },
+      { k:"교 통", amt:trans, cls:"b3" },
+      { k:"세뱃돈", amt:sebaeSum, cls:"b4" },
+      { k:"잡 비", amt:cushion, cls:"b5" }
+    ];
+
+    /* 절약 레버 */
+    var levers = [];
+    if (gift > 30000 && giftTo > 0){
+      var lower = gift === 100000 ? 50000 : 30000;
+      levers.push({ t:"선물 등급 한 단계 낮추기", d:nameOf("gift",sel.gift) + " → " + man(lower) + " × " + giftTo + "분", v:(gift - lower) * giftTo });
+    }
+    if (sebae > 10000 && kids > 0){
+      var cut = Math.min(sebae - 10000, 10000);
+      levers.push({ t:"세뱃돈 1만원 낮추기", d:"1인당 " + man(sebae) + " → " + man(sebae - cut) + " × " + (kids === 3 ? "3명 이상" : kids + "명"), v:cut * kids });
+    }
+    if (meal > 0){
+      levers.push({ t:"차례·식비 10% 줄이기", d:"품목 하나 줄이거나 양을 줄이기", v:Math.round(meal * 0.1) });
+    }
+    if (trans > 0){
+      levers.push({ t:"복귀일 하루 조정", d:"같은 구간에서 더 싼 좌석 확인 (15% 가정)", v:Math.round(trans * 0.15) });
+    }
+    levers.sort(function(a,b){ return b.v - a.v; });
+    levers = levers.slice(0,3);
+
+    return { adults:adults, kids:kids, gift:gift, giftTo:giftTo, sebae:sebae,
+             giftSum:giftSum, sebaeSum:sebaeSum, meal:meal, trans:trans, cushion:cushion,
+             total:total, per:per, people:people, days:days, months:months, rows:rows, levers:levers };
+  }
+
+  var SNAP = { text:"" };
+
+  function render(){
+    var r = calc();
+    $("vAdults").textContent = nameOf("adults", sel.adults);
+    $("vKids").textContent   = nameOf("kids", sel.kids);
+    $("vGift").textContent   = nameOf("gift", sel.gift);
+    $("vGiftTo").textContent = nameOf("giftTo", sel.giftTo);
+    $("vSebae").textContent  = nameOf("sebae", sel.sebae);
+    $("vMeal").textContent   = man(r.meal);
+    $("vTrans").textContent  = man(r.trans);
+
+    $("gTotal").innerHTML = won(r.total).replace("원","<small>원</small>");
+    $("gPer").innerHTML   = won(Math.round(r.per)).replace("원","<small>원</small>");
+    $("gDday").textContent = "D-" + r.days;
+
+    var max = Math.max.apply(null, r.rows.map(function(x){ return x.amt; })) || 1;
+    var h = "";
+    r.rows.forEach(function(x){
+      var pct = r.total > 0 ? Math.round(x.amt / r.total * 100) : 0;
+      var w = Math.max(2, Math.round(x.amt / max * 100));
+      h += '<li><span class="nm">' + x.k + '</span>' +
+           '<span class="track"><span class="fill ' + x.cls + '" style="width:' + w + '%"></span></span>' +
+           '<span class="am">' + man(x.amt) + '<span>' + pct + '%</span></span></li>';
+    });
+    $("bars").innerHTML = h;
+
+    var lh = "";
+    r.levers.forEach(function(l){
+      lh += '<li><span><span class="lt">' + l.t + '</span><span class="ld">' + l.d + '</span></span>' +
+            '<span class="lv">-' + man(l.v) + '</span></li>';
+    });
+    $("levers").innerHTML = lh;
+
+    var sum = r.levers.reduce(function(a,b){ return a + b.v; }, 0);
+    var after = Math.max(0, r.total - sum);
+    $("leverSum").innerHTML = "위 세 가지를 그대로 하면 <b>-" + man(sum) + "</b> · 총 예상 " +
+      "<b>" + man(r.total) + " → " + man(after) + "</b> (참석 " + r.people + "명 1인당 " +
+      man(after / r.people) + ")";
+
+    var L = [];
+    L.push("[2027 설 명절 예산 · 2026-12-16 기준]");
+    L.push("설날 2027년 2월 7일(일) · 연휴 2월 6일~9일 · D-" + r.days);
+    L.push("");
+    L.push("내 조건: 만나는 어른 " + nameOf("adults", sel.adults) + " · 아이 " + nameOf("kids", sel.kids) +
+           " · 선물 " + nameOf("gift", sel.gift) + " × " + nameOf("giftTo", sel.giftTo) +
+           " · 세뱃돈 " + nameOf("sebae", sel.sebae));
+    L.push("");
+    L.push("총 예상 예산 " + won(r.total));
+    r.rows.forEach(function(x){
+      L.push(" · " + x.k + " " + won(x.amt) + " (" + (r.total > 0 ? Math.round(x.amt/r.total*100) : 0) + "%)");
+    });
+    L.push("참석 " + r.people + "명 기준 1인당 " + won(Math.round(r.per)) + " · 둘이 나누면 1인 " + won(Math.round(r.total/2)));
+    L.push("");
+    if (r.levers.length){
+      L.push("줄일 수 있는 것");
+      r.levers.forEach(function(l){ L.push(" · " + l.t + " -" + won(l.v)); });
+      L.push(" → 합계 -" + won(sum) + " · 조정 후 " + won(after));
+      L.push("");
+    }
+    L.push("※ 참고용 추정치이며 공식 공고·안내 기준이 아닙니다. 결제 전 실제 금액으로 다시 계산하세요.");
+    L.push("jdstr86.github.io/seollal-budget/");
+    SNAP.text = L.join("\n");
+  }
+
+  document.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-q]") : null;
+    if (!b) return;
+    var k = b.getAttribute("data-q"), v = b.getAttribute("data-v");
+    if (!(k in sel)) return;
+    sel[k] = v;
+    var chips = document.querySelectorAll('.chip[data-q="' + k + '"]');
+    Array.prototype.forEach.call(chips, function(c){
+      c.setAttribute("aria-pressed", c === b ? "true" : "false");
+    });
+    render();
+  });
+
+  $("#meal").addEventListener("input", function(){ meal = parseInt(this.value,10) || 0; render(); });
+  $("#trans").addEventListener("input", function(){ trans = parseInt(this.value,10) || 0; render(); });
+
+  var toastEl = $("toast"), toastTimer = null;
+  function toast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 1900);
+  }
+
+  var copyAll = $("copyAll");
+  if (copyAll){
+    copyAll.addEventListener("click", function(){
+      var text = SNAP.text;
+      if (!text) { toast("먼저 항목을 골라 주세요"); return; }
+      var done = function(){
+        copyAll.dataset.done = "1";
+        copyAll.textContent = "✓ 복사됨";
+        toast("설 예산 결과를 복사했어요");
+        if (typeof gtag === "function"){
+          try { gtag("event","copy_result",{ page_group:"money", page_path:location.pathname, transport_type:"beacon" }); } catch(e){}
+        }
+        setTimeout(function(){ copyAll.dataset.done = "0"; copyAll.textContent = "📋 설 예산 결과 복사"; }, 1800);
+      };
+      var fallback = function(){
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly","");
+        ta.style.position = "fixed"; ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch(e){ toast("복사가 막혔어요 — 길게 눌러 선택해 주세요"); }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  render();
+})();
+</script>
+<script>
+/* GA4 link_click — 외부·내부 링크 및 주요 CTA 클릭 (표시만 하고 동작은 건드리지 않음) */
+(function(){
+  var PG='money';
+  function label(el){
+    var n=el.getAttribute('data-ga-label')||el.getAttribute('aria-label')||el.getAttribute('title');
+    if(!n){
+      var b=el.querySelector('b,strong,h1,h2,h3');
+      n=b?b.textContent.trim():'';
+    }
+    if(!n) n=(el.textContent||'').replace(/\s+/g,' ').trim();
+    n=(n||'').slice(0,100);
+    return n;
+  }
+  function fire(name,url){
+    if(typeof gtag!=='function'||!name) return;
+    try{
+      gtag('event','link_click',{
+        link_name:name,
+        link_url:url,
+        page_group:PG,
+        page_path:location.pathname,
+        transport_type:'beacon'
+      });
+    }catch(e){}
+  }
+  function abs(href){
+    try{ return new URL(href,location.href).href; }catch(e){ return href; }
+  }
+  function closest(el,sel){
+    while(el&&el!==document){
+      if(el.nodeType===1&&el.matches&&el.matches(sel)) return el;
+      el=el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||t.nodeType!==1) return;
+    var a=closest(t,'a[href]');
+    if(a){
+      if(a.hasAttribute('data-no-ga')) return;
+      var href=a.getAttribute('href')||'';
+      if(!href||href.charAt(0)==='#'||/^javascript:/i.test(href)) return;
+      fire(label(a),abs(href));
+      return;
+    }
+    var b=closest(t,'button,[role="button"],input[type="button"],input[type="submit"],label[for],summary');
+    if(!b||b.hasAttribute('data-no-ga')) return;
+    var name=label(b);
+    if(!name){
+      var it=b.querySelector('input[type="button"],input[type="submit"]');
+      name=it?(it.value||''):'';
+    }
+    var id=b.id||'';
+    fire(name,abs(id?'#'+id:'#'+((b.tagName||'').toLowerCase())));
+  },true);
+})();
+</script>
+</body>
+</html>

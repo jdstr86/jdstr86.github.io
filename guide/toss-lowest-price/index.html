@@ -25,7 +25,7 @@ gtag('config','G-Y4NQ6HPEVG');
 <meta property="og:image" content="https://jdstr86.github.io/guide/assets/toss-lowest-price-definitions.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-13">
-<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-16">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231f6f4a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle'%3E%F0%9F%94%97%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -37,7 +37,7 @@ gtag('config','G-Y4NQ6HPEVG');
       "headline": "토스쇼핑 ‘30일 최저가’ 배지, 정말 최저가일까 — 배송비·옵션·쿠폰 3중 검증",
       "description": "토스쇼핑의 ‘30일 최저가’ 표시와 최저가 보상제를 실구매가로 검증하는 방법. 토스 공식 문서의 가격 구조, 최저가 정보의 출처, 3단계 검증.",
       "datePublished": "2026-12-13",
-      "dateModified": "2026-12-13",
+      "dateModified": "2026-12-16",
       "inLanguage": "ko",
       "author": {"@type": "Person", "name": "플랫앤퓨어 (jdstr86)", "url": "https://jdstr86.github.io/about.html"},
       "publisher": {"@type": "Organization", "name": "플랫앤퓨어"},
@@ -160,6 +160,24 @@ footer b{color:var(--ink);font-weight:600}
 footer .flinks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
 footer .flinks a{color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line);padding:2px 0}
 footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
+/* ── 핵심 요약 복사 · 상호 링크 · 기준일 (2026-12-16 추가) ── */
+.cs-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.cs-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:12px 20px;border-radius:12px;border:1px solid var(--brand);background:var(--brand);color:#fff;font:800 15px/1.2 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .16s ease,transform .16s ease}
+@media (prefers-color-scheme:dark){.cs-btn{color:#0d1511}}
+.cs-btn:hover{filter:brightness(1.06)}
+.cs-btn:active{transform:scale(.99)}
+.cs-btn[data-done="1"]{background:var(--brand-soft);color:var(--brand)}
+.cs-hint{margin:0;font-size:12px;color:var(--muted);line-height:1.6}
+@media (max-width:460px){.cs-btn{width:100%}}
+.gx-basis{margin:16px 0 0;font-size:12.5px;color:var(--muted);line-height:1.75}
+.gx-basis b{color:var(--ink)}
+.gx-nl{display:block;margin:12px 0 0;padding:13px 15px;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:12px;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.65;text-decoration:none}
+.gx-nl b{color:var(--brand)}
+.gx-nl:hover{border-color:var(--brand)}
+.cs-toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:60;background:#131a16;color:#fff;font:700 13.5px/1 var(--font);padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.cs-toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-color-scheme:dark){.cs-toast{background:#e8f0ea;color:#131a16}}
+@media (prefers-reduced-motion:reduce){.cs-btn,.cs-toast{transition:none}}
 </style>
 </head>
 <body>
@@ -179,7 +197,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
 
 <h1>토스쇼핑 ‘30일 최저가’ 배지, 정말 최저가일까 — 배송비·옵션·쿠폰 3중 검증</h1>
 <p class="sub">배지는 “이 가격이 싸다”가 아니라 “이 가격이 어디까지 왔는지”를 말합니다. 확인해야 할 것은 세 가지입니다.</p>
-<p class="meta">작성 2026-12-13 · 수정 2026-12-13 · 읽는 시간 약 8분 · 운영 플랫앤퓨어 (jdstr86)</p>
+<p class="meta">작성 2026-12-13 · 수정 2026-12-16 · 읽는 시간 약 8분 · 운영 플랫앤퓨어 (jdstr86)</p>
 
 <div class="summary">
   <h2>3줄 요약</h2>
@@ -188,6 +206,11 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
     <li>토스 공식 문서에서 확인되는 가격은 세 개입니다. <b>최종 판매가 = 판매가 + 배송비 − 셀러부담 쿠폰</b>, 앱에서 보는 <b>총 구매가 = 최종 판매가 − 추가 할인 − 토스부담 쿠폰</b>. 그래서 표시가와 내 결제액은 다를 수 있습니다.</li>
     <li>그래서 순서는 ① 100g·1개당 단위가격 ② 배송비 포함 총액 ③ 옵션·구성 일치입니다. 이 3단계를 통과하지 못하면 배지가 붙어 있어도 내 기준 최저가는 아닙니다. 최저가 보상제 조건은 공식 문서가 아니라 <b>2026년 6월 보도 기준</b>으로만 정리했습니다.</li>
   </ul>
+
+<div class="cs-row">
+  <button type="button" class="cs-btn" id="copySummary" data-ga-label="핵심 요약 복사" data-src="토스쇼핑 파트너 운영 가이드(가격 관리·카탈로그), 토스쇼핑 이용약관 제4조·제13조">📋 핵심 요약 복사</button>
+  <p class="cs-hint">3줄 요약과 출처·기준일을 한 번에 복사합니다. 메모나 단톡방에 붙여 쓰세요.</p>
+</div>
 </div>
 
 <nav class="toc" aria-label="목차">
@@ -455,6 +478,22 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
   </a>
 </div>
 
+<h3>같이 쓰면 좋은 도구</h3>
+<div class="related">
+  <a href="/oneul-magam/">
+    <span class="k">오늘마감</span>
+    <span class="t">오늘 끝나는 무로그인 혜택 모아보기</span>
+    <span class="d">읽고 나서 바로 신청할 수 있는 오늘 마감 혜택을 한 화면에.</span>
+  </a>
+  <a href="/">
+    <span class="k">짤랑이 머니</span>
+    <span class="t">돈 새는 자리를 막는 도구 일곱 가지</span>
+    <span class="d">오늘 마감 · 중고 적정가 · 연말정산 · 설 예산 · 2027 새해 지원금.</span>
+  </a>
+</div>
+<p class="gx-basis"><b>2026-12-16 기준</b> · 출처: 토스쇼핑 파트너 운영 가이드(가격 관리·카탈로그), 토스쇼핑 이용약관 제4조·제13조</p>
+<a class="gx-nl" href="https://geunyang-ai.beehiiv.com/subscribe" target="_blank" rel="noopener"><b>AI 실전노트</b> — 쇼핑 최저가를 직접 검증하는 법, 매일 한 편 →</a>
+
 <footer>
   <p><b>광고 고지</b> · 토스 픽 페이지의 상품 링크는 토스쇼핑 쉐어링크 활동의 일환으로, 링크를 통한 구매가 이루어지면 일정액의 수수료를 받을 수 있어요. 광고주는 이 글의 내용을 검수하지 않습니다.</p>
   <p class="flinks"><a href="/">링크 허브</a><a href="/guide/">가이드</a><a href="/about.html">서비스 소개 · 문의</a><a href="/privacy.html">개인정보처리방침</a></p>
@@ -520,6 +559,65 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
     var id=b.id||'';
     fire(name,abs(id?'#'+id:'#'+((b.tagName||'').toLowerCase())));
   },true);
+})();
+</script>
+<div class="cs-toast" id="csToast" role="status" aria-live="polite"></div>
+<script>
+/* 핵심 요약 복사 + GA4 copy_result (2026-12-16 추가) */
+(function(){
+  var btn=document.getElementById('copySummary');
+  if(!btn) return;
+  var toastEl=document.getElementById('csToast'), tmr=null;
+  function toast(m){
+    if(!toastEl) return;
+    toastEl.textContent=m; toastEl.classList.add('show');
+    clearTimeout(tmr); tmr=setTimeout(function(){ toastEl.classList.remove('show'); },1900);
+  }
+  function build(){
+    var lines=[], h1=document.querySelector('h1');
+    var title=h1?h1.textContent.replace(/\s+/g,' ').trim():document.title;
+    lines.push('['+title+']'); lines.push('');
+    var items=document.querySelectorAll('.summary li');
+    if(items.length){
+      for(var i=0;i<items.length;i++){
+        var s=items[i].textContent.replace(/\s+/g,' ').trim();
+        if(s) lines.push('· '+s);
+      }
+    } else {
+      var posts=document.querySelectorAll('.posts .post');
+      for(var j=0;j<posts.length;j++){
+        var no=posts[j].querySelector('.no'), tt=posts[j].querySelector('.t');
+        if(!tt) continue;
+        lines.push('· '+(no?no.textContent.trim()+' — ':'')+tt.textContent.replace(/\s+/g,' ').trim());
+      }
+    }
+    var src=btn.getAttribute('data-src')||'';
+    if(src){ lines.push(''); lines.push('출처: '+src); }
+    lines.push('기준일 2026-12-16 · 참고용 정보이며 공식 기준은 원문 안내를 확인하세요');
+    lines.push('jdstr86.github.io'+location.pathname.replace(/index\.html$/,''));
+    return lines.join('\n');
+  }
+  btn.addEventListener('click',function(){
+    var text=build();
+    var done=function(){
+      btn.dataset.done='1'; btn.textContent='✓ 복사됨';
+      toast('핵심 요약을 복사했어요');
+      if(typeof gtag==='function'){
+        try{ gtag('event','copy_result',{ page_group:'guide', page_path:location.pathname, transport_type:'beacon' }); }catch(e){}
+      }
+      setTimeout(function(){ btn.dataset.done='0'; btn.textContent='📋 핵심 요약 복사'; },1800);
+    };
+    var fallback=function(){
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ toast('복사가 막혔어요 — 길게 눌러 선택해 주세요'); }
+      document.body.removeChild(ta);
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(fallback); }
+    else { fallback(); }
+  });
 })();
 </script>
 </body>
