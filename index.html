@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Analytics 4 (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4NQ6HPEVG"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-Y4NQ6HPEVG');
+</script>
 <title>짤랑이 머니 오늘판 — 오늘 마감 · 토스 픽 · 중고 적정가</title>
 <meta name="description" content="오늘 끝나는 무로그인 혜택과 오늘의 토스 픽, 중고 적정가·건강식품 판독까지 돈 새는 곳을 막는 도구를 한 화면에.">
 <meta name="google-site-verification" content="8je7o_852P9W6Pl8bup7aXffK_CnEwBYX4eda__0bp0">
@@ -298,6 +306,43 @@ svg.ic{display:block}
   if(from==='ig') kill('sns-ig');
 })();
 
+</script>
+<script>
+(function(){
+  var PG='money';
+  function label(a){
+    var b=a.querySelector('.tx b');
+    var t=b?b.textContent.trim():'';
+    if(!t){ var h=a.querySelector('h1,h2,h3'); t=h?h.textContent.trim():''; }
+    if(!t) t=(a.textContent||'').trim().replace(/\s+/g,' ').slice(0,60);
+    return t||a.getAttribute('href')||'(제목 없음)';
+  }
+  function fire(name,url){
+    if(typeof gtag!=='function') return;
+    gtag('event','link_click',{
+      link_name:name,
+      link_url:url,
+      page_group:PG,
+      page_path:location.pathname,
+      transport_type:'beacon'
+    });
+  }
+  function closestA(el){
+    while(el&&el!==document){
+      if(el.tagName==='A'&&el.getAttribute('href')) return el;
+      el=el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener('click',function(e){
+    var a=closestA(e.target); if(!a) return;
+    var href=a.getAttribute('href')||'';
+    if(!href||href.charAt(0)==='#') return;
+    var abs=href; try{ abs=new URL(href,location.href).href; }catch(err){}
+    /* 같은 탭으로 이동해도 GA4가 pagehide 시점에 beacon으로 내보낸다 */
+    fire(label(a),abs);
+  },true);
+})();
 </script>
 </body>
 </html>
