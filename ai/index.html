@@ -85,16 +85,14 @@ h1 span{background:linear-gradient(transparent 68%,var(--soft) 68%);padding:0 2p
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,181,115,.45)}50%{box-shadow:0 0 0 5px rgba(34,181,115,0)}}
 }
 .board-date{margin:0;font-size:var(--fs-xs);color:var(--muted);font-variant-numeric:tabular-nums}
-.nums{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s4)}
-.num{padding-right:var(--s3);border-right:1px solid var(--line)}
-.num:last-child{padding-right:0;padding-left:var(--s3);border-right:0}
-.num b{display:block;font-size:var(--fs-xl);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.num b em{font-style:normal;font-size:var(--fs-sm);font-weight:700;margin-left:2px;color:var(--muted)}
-.num span{display:block;margin-top:var(--s1);font-size:var(--fs-xs);color:var(--muted);line-height:1.4}
+.tags{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s4) 0 0;padding:0;list-style:none}
+.tags li{display:inline-flex;align-items:baseline;gap:5px;padding:6px 12px;border-radius:999px;
+  background:var(--soft);border:1px solid var(--line);color:var(--fg);
+  font-size:var(--fs-xs);font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.tags li b{font-weight:800;color:var(--pri);font-variant-numeric:tabular-nums}
 .board-note{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);justify-content:space-between;
   margin:var(--s4) 0 0;font-size:var(--fs-xs);color:var(--muted)}
 .board-note .cd{font-variant-numeric:tabular-nums;font-weight:700;color:var(--fg)}
-.board.is-fallback .num b{color:var(--muted)}
 .board-cta{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:var(--s4);
   min-height:52px;border-radius:var(--r-md);background:var(--pri);color:var(--pri-fg);
   font-weight:800;font-size:var(--fs-sm);letter-spacing:-.01em;
@@ -161,16 +159,18 @@ svg.ic{display:block}
   <p class="lead anim" style="--d:50ms">읽고 바로 써먹는 AI 자동화 노트, 내 브랜드가 AI 답변에 나오는지 보는 진단, 같이 배우는 카페.</p>
 </header>
 
-<section class="board anim" id="board" style="--d:70ms" aria-label="오늘판 실시간 요약">
+<section class="board anim" id="board" style="--d:70ms" aria-label="AI 실전노트 한눈 요약">
 <div class="board-top">
-<p class="tag"><span class="dot" aria-hidden="true"></span>오늘판</p>
-<p class="board-date" id="boardDate">오늘 기준</p>
+<p class="tag"><span class="dot" aria-hidden="true"></span>AI 실전노트</p>
+<p class="board-date">실전 도구 4개</p>
 </div>
-<div class="nums">
-<div class="num"><b id="numMagam">&ndash;<em>건</em></b><span>오늘 마감 무로그인</span></div>
-<div class="num"><b id="numPick">&ndash;<em>건</em></b><span>오늘의 토스 픽</span></div>
-</div>
-<p class="board-note" id="boardNote"><span>매일 오전 8:30 자동 갱신</span></p>
+<ul class="tags">
+<li>뉴스레터</li>
+<li>AI 검색 노출 진단</li>
+<li>당근 카페</li>
+<li>X 자동화 실험 기록</li>
+</ul>
+<p class="board-note"><span>네 가지 모두 무료로 시작할 수 있어요</span></p>
 </section>
 
 <section class="sec"><div class="sec-head"><h2>AI 실전 도구</h2><span>4개</span></div><div class="rows">
@@ -186,82 +186,6 @@ svg.ic{display:block}
   <nav class="fnav" aria-label="사이트 안내"><a href="/guide/">가이드</a><a href="/about.html">소개 · 문의</a><a href="/privacy.html">개인정보처리방침</a></nav>
 </footer>
 </div>
-<script>
-(function(){
-  var FEED='https://jdstr86.github.io/oneul-magam/feed.json';
-  var PICK='https://jdstr86.github.io/nemodong-kitchen/toss-pick/data.json';
-  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var board=document.getElementById('board');
-  var elMagam=document.getElementById('numMagam');
-  var elPick=document.getElementById('numPick');
-  var elNote=document.getElementById('boardNote');
-  var elDate=document.getElementById('boardDate');
-  var elCd=document.getElementById('cd');
-  function kstShift(d){ return new Date(d.getTime()+9*3600*1000); }
-  function kstKey(d){ return kstShift(d).toISOString().slice(0,10); }
-  var todayKey=kstKey(new Date());
-  try{
-    var df=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'short'});
-    elDate.textContent=df.format(new Date())+' 기준';
-  }catch(e){ elDate.textContent='오늘 기준'; }
-  function countTo(el,n){
-    if(!el) return;
-    if(reduced||!n){ el.innerHTML=n+'<em>건</em>'; return; }
-    var t0=null,dur=620;
-    function step(ts){
-      if(t0===null) t0=ts;
-      var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3);
-      el.innerHTML=Math.round(n*e)+'<em>건</em>';
-      if(p<1&&window.requestAnimationFrame) window.requestAnimationFrame(step);
-      else el.innerHTML=n+'<em>건</em>';
-    }
-    if(window.requestAnimationFrame) window.requestAnimationFrame(step);
-    else el.innerHTML=n+'<em>건</em>';
-  }
-  function fail(){
-    if(board) board.classList.add('is-fallback');
-    if(elNote) elNote.innerHTML='<span>지금은 숫자를 못 불러왔어요 · 잠시 뒤 새로고침해 주세요</span>';
-  }
-  var pending=2, ok=0;
-  function done(){ pending--; if(pending===0&&ok===0) fail(); }
-  function get(url){ return fetch(url,{cache:'no-store'}).then(function(r){
-    if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }); }
-
-  if(elMagam){
-    get(FEED).then(function(d){
-      var items=(d&&d.items)||[];
-      var n=0;
-      for(var i=0;i<items.length;i++){
-        var it=items[i]||{};
-        if(it.no_login!==true) continue;
-        if(it.feed_status==='closed') continue;
-        if(!it.deadline_at) continue;
-        var dd=new Date(it.deadline_at);
-        if(isNaN(dd.getTime())) continue;
-        if(kstKey(dd)===todayKey) n++;
-      }
-      ok++; countTo(elMagam,n);
-    }).catch(function(){}).then(done);
-  } else { pending--; }
-
-  if(elPick){
-    get(PICK).then(function(d){
-      var items=(d&&d.items)||[];
-      ok++; countTo(elPick,items.length);
-    }).catch(function(){}).then(done);
-  } else { pending--; }
-
-  if(elCd){
-    function tick(){
-      var s=kstShift(new Date());
-      var e=new Date(s.getTime()); e.setUTCHours(24,0,0,0);
-      var ms=Math.max(0,e-s), h=Math.floor(ms/3600000), m=Math.floor(ms%3600000/60000);
-      elCd.textContent='오늘 마감까지 '+h+'시간 '+String(m).padStart(2,'0')+'분';
-    }
-    tick(); setInterval(tick,30000);
-  }
-})();
-</script>
 <script>
 (function(){
   var b=document.getElementById('shareBtn');
