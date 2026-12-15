@@ -180,10 +180,14 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}
 footer .flinks a{color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line);padding:2px 0;min-height:36px;display:inline-flex;align-items:center}
 footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
 @media (max-width:600px){
-  .tbl{font-size:12.5px}
-  .tbl th,.tbl td{padding:8px 6px}
-  .tbl thead th{white-space:normal;font-size:11.5px}
-  .tbl td:first-child{white-space:normal}
+  .tablewrap{overflow-x:visible}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
+  .tbl{font-size:14px}
+  .tbl thead{display:none}
+  .tbl tr{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:4px 0;margin:0 0 8px;box-shadow:var(--shadow)}
+  .tbl td{border:none;padding:6px 12px;font-size:14px;line-height:1.6}
+  .tbl td:first-child{font-size:15px;font-weight:800;padding-top:10px;white-space:normal}
+  .tbl td+td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:1px}
   .checkcard{padding:18px 14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -300,29 +304,29 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
     </thead>
     <tbody>
       <tr>
-        <td>신용카드 등<br>소득공제</td>
-        <td>신용 15% · 체크·현금영수증 30% · 전통시장·대중교통 40%<br>(총급여 7,000만원 이하면 도서·공연·체육시설 30%)</td>
-        <td>총급여 25% 초과분부터. 기본 한도 300만원(7,000만원 초과 250만원), 20세 이하 자녀 1명당 50만원 가산. 전통시장·대중교통 추가 한도 300만원(초과 200만원)</td>
+        <td data-label="항목">신용카드 등<br>소득공제</td>
+        <td data-label="공제율">신용 15% · 체크·현금영수증 30% · 전통시장·대중교통 40%<br>(총급여 7,000만원 이하면 도서·공연·체육시설 30%)</td>
+        <td data-label="한도·요건">총급여 25% 초과분부터. 기본 한도 300만원(7,000만원 초과 250만원), 20세 이하 자녀 1명당 50만원 가산. 전통시장·대중교통 추가 한도 300만원(초과 200만원)</td>
       </tr>
       <tr>
-        <td>월세<br>세액공제</td>
-        <td>17%(총급여 5,500만원 이하) · 15%(5,500~8,000만원)</td>
-        <td>연 월세 1,000만원까지. 무주택 세대주, 국민주택규모(85㎡) 이하 또는 기준시가 4억원 이하 주택</td>
+        <td data-label="항목">월세<br>세액공제</td>
+        <td data-label="공제율">17%(총급여 5,500만원 이하) · 15%(5,500~8,000만원)</td>
+        <td data-label="한도·요건">연 월세 1,000만원까지. 무주택 세대주, 국민주택규모(85㎡) 이하 또는 기준시가 4억원 이하 주택</td>
       </tr>
       <tr>
-        <td>연금저축·IRP<br>세액공제</td>
-        <td>16.5%(총급여 5,500만원 이하) · 13.2%(초과)</td>
-        <td>연금저축 600만원, IRP 합산 900만원까지. 12월 31일까지 납입한 금액이 대상</td>
+        <td data-label="항목">연금저축·IRP<br>세액공제</td>
+        <td data-label="공제율">16.5%(총급여 5,500만원 이하) · 13.2%(초과)</td>
+        <td data-label="한도·요건">연금저축 600만원, IRP 합산 900만원까지. 12월 31일까지 납입한 금액이 대상</td>
       </tr>
       <tr>
-        <td>주택청약<br>소득공제</td>
-        <td>납입액의 40%</td>
-        <td>연 300만원까지(공제 최대 120만원). 총급여 7,000만원 이하 무주택 세대주·배우자, 무주택확인서를 다음 해 2월 말까지 은행에 제출</td>
+        <td data-label="항목">주택청약<br>소득공제</td>
+        <td data-label="공제율">납입액의 40%</td>
+        <td data-label="한도·요건">연 300만원까지(공제 최대 120만원). 총급여 7,000만원 이하 무주택 세대주·배우자, 무주택확인서를 다음 해 2월 말까지 은행에 제출</td>
       </tr>
       <tr>
-        <td>기부금<br>세액공제</td>
-        <td>15%(1,000만원 초과분 30%) · 고향사랑기부금은 10만원까지 100%, 10만~20만원 40%</td>
-        <td>일반기부금은 소득금액의 30% 한도(종교단체만이면 10%). 12월 31일까지 낸 금액이 대상</td>
+        <td data-label="항목">기부금<br>세액공제</td>
+        <td data-label="공제율">15%(1,000만원 초과분 30%) · 고향사랑기부금은 10만원까지 100%, 10만~20만원 40%</td>
+        <td data-label="한도·요건">일반기부금은 소득금액의 30% 한도(종교단체만이면 10%). 12월 31일까지 낸 금액이 대상</td>
       </tr>
     </tbody>
   </table>
