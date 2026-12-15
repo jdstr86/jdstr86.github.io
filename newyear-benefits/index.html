@@ -555,9 +555,13 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
   function pick(){
     var out = ITEMS.map(function(it){
       var s = 0;
-      if (it.age.indexOf(sel.age) >= 0) s += 3;
-      if (it.job.indexOf(sel.job) >= 0) s += 2;
-      if (it.home.indexOf(sel.home) >= 0) s += 2;
+      var a = it.age.indexOf(sel.age) >= 0;
+      var h = it.home.indexOf(sel.home) >= 0;
+      var j = it.job.indexOf(sel.job) >= 0;
+      if (a && it.age.length < 5) s += 3;   /* 모든 연령에 해당하는 항목은 가점 없음 */
+      if (j && it.job.length < 4) s += 2;
+      if (h && it.home.length < 4) s += 2;
+      if (a && h && j) s += 1;
       return { it:it, s:s };
     });
     out.sort(function(a,b){ return (b.s - a.s) || (b.it.pri - a.it.pri); });
