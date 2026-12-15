@@ -470,7 +470,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
 
   var ITEMS = [
     {
-      id:"childallow", pri:92,
+      id:"childallow", grp:"child", pri:92,
       age:["30","40"], home:["couple","parents"], job:["care","worker"],
       title:"아동수당 — 2027년은 10세 미만까지",
       why:"2026년까지는 9세 미만이었습니다. 10세 생일이 든 달의 전달까지 받으므로, 2018년생 이후는 2027년 1년을 그대로 받습니다.",
@@ -479,7 +479,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
       when:"2027년"
     },
     {
-      id:"childapply", pri:88,
+      id:"childapply", grp:"child", pri:88,
       age:["30","40"], home:["couple","parents"], job:["care","worker"],
       title:"아동수당 신청 없이 지급 — 1월 21일부터",
       why:"신청하지 않아도 출생한 달부터 지급됩니다. 보호자의 수급 의사만 확인하는 방식으로 바뀝니다. 다만 시행일 이후 태어난 아이부터 적용됩니다.",
@@ -488,7 +488,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
       when:"1월 21일"
     },
     {
-      id:"rent", pri:93,
+      id:"rent", grp:"housing", pri:93,
       age:["20","30","40"], home:["wolse","solo"], job:["worker","self"],
       title:"월세 세액공제 — 한도 1,400만원, 청년은 17%",
       why:"무주택 세대주가 낸 월세의 15%(총급여 5,500만원 이하면 17%)를 세금에서 뺍니다. 15~34세 청년은 소득 요건과 상관없이 2029년 말까지 17%입니다.",
@@ -497,7 +497,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
       when:"1월 1일 지급분부터"
     },
     {
-      id:"median", pri:75,
+      id:"median", grp:"income", pri:75,
       age:["20","30","40","50","60"], home:["solo","couple","parents"], job:["worker","self","alba","care"],
       title:"기준 중위소득 6.70% 인상 — 복지 선정기준이 올라갑니다",
       why:"생계·의료·주거·교육급여와 80개 복지사업의 기준선입니다. 4인 가구 649만 4,738원 → 692만 9,885원, 1인 273만 6,042원입니다.",
@@ -506,7 +506,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
       when:"1월 1일"
     },
     {
-      id:"pension", pri:95,
+      id:"pension", grp:"pay", pri:95,
       age:["30","40","50","60"], home:["solo","couple","parents","wolse"], job:["worker","self"],
       title:"국민연금 보험료율 10% — 1월분부터",
       why:"9.5%에서 10%로 0.5%포인트 오릅니다. 직장인은 회사와 절반씩 내서 본인 5.0%, 자영업·프리랜서는 10% 전액을 냅니다.",
@@ -515,7 +515,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
       when:"1월분부터"
     },
     {
-      id:"minwage", pri:90,
+      id:"minwage", grp:"pay", pri:90,
       age:["20","30","40","50","60"], home:["solo","couple","parents","wolse"], job:["alba","worker","self"],
       title:"최저임금 10,700원 — 월 2,236,300원",
       why:"올해 10,320원보다 380원(3.7%) 오릅니다. 업종 구분 없이 모든 사업장에 같게 적용되고, 주 40시간·209시간 기준 월 환산액이 2,236,300원입니다.",
@@ -524,7 +524,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
       when:"1월 1일"
     },
     {
-      id:"health", pri:70,
+      id:"health", grp:"pay", pri:70,
       age:["30","40","50","60"], home:["solo","couple","parents","wolse"], job:["worker","self","alba","care"],
       title:"건강보험료율 7.19% 동결 — 오르지 않습니다",
       why:"2026년과 같은 요율입니다. 대신 함께 내는 장기요양보험료가 올라 총 공제액은 조금 늘어납니다.",
@@ -533,7 +533,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
       when:"1월 1일"
     },
     {
-      id:"ltci", pri:60,
+      id:"ltci", grp:"pay", pri:60,
       age:["50","60"], home:["solo","couple","parents"], job:["worker","self","care"],
       title:"장기요양보험료율 0.9994% — 세대당 월 1,100원",
       why:"건강보험료에 13.90%를 곱해 냅니다. 세대 평균은 19,029원 → 20,129원입니다. 부모님 돌봄을 준비 중이라면 함께 볼 항목입니다.",
@@ -542,7 +542,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
       when:"1월 1일"
     },
     {
-      id:"holiday", pri:50,
+      id:"holiday", grp:"cal", pri:50,
       age:["20","30","40","50","60"], home:["solo","couple","parents","wolse"], job:["worker","self","alba","care"],
       title:"설 연휴 4일 — 2월 6일~9일",
       why:"설날이 2월 7일 일요일이라 2월 9일 화요일이 대체공휴일로 붙습니다. 2026년(2월 17일)보다 열흘 빠릅니다.",
@@ -565,7 +565,15 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
       return { it:it, s:s };
     });
     out.sort(function(a,b){ return (b.s - a.s) || (b.it.pri - a.it.pri); });
-    return out.slice(0,3).map(function(x){ return x.it; });
+    /* 같은 갈래(아동수당·신청 / 국민연금·최저임금 등)가 TOP 3를 독차지하지 않게 한 갈래는 한 번만 */
+    var seen = {}, top = [];
+    for (var i = 0; i < out.length && top.length < 3; i++) {
+      var g = out[i].it.grp || out[i].it.id;
+      if (seen[g]) continue;
+      seen[g] = 1;
+      top.push(out[i].it);
+    }
+    return top;
   }
 
   var SNAP = { text:"" };
