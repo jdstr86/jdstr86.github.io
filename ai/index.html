@@ -173,10 +173,11 @@ svg.ic{display:block}
 <p class="board-note" id="boardNote"><span>매일 오전 8:30 자동 갱신</span></p>
 </section>
 
-<section class="sec"><div class="sec-head"><h2>AI 실전 도구</h2><span>3개</span></div><div class="rows">
+<section class="sec"><div class="sec-head"><h2>AI 실전 도구</h2><span>4개</span></div><div class="rows">
 <a class="row anim" href="https://geunyang-ai.beehiiv.com" target="_blank" rel="noopener" style="--d:130ms" id="a-news"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5.6" width="16.8" height="12.8" rx="2.6"/><path d="M4.6 7.6l7.4 5 7.4-5"/></svg><span class="tx"><b>AI 실전노트 뉴스레터</b><span>코딩 없이 일과 생활에 바로 쓰는 AI 자동화 실전 노트</span></span><span class="go">구독<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 6.2l5.6 5.8-5.6 5.8"/></svg></span></a>
 <a class="row anim" href="https://tolt.link/jdstr" target="_blank" rel="noopener sponsored" style="--d:170ms" id="a-well"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.4"/><path d="M20 20l-4.3-4.3"/></svg><span class="tx"><b>AI 검색 노출 무료 진단<span class="badge">제휴</span></b><span>ChatGPT · Gemini · AI 개요가 내 브랜드를 인용하는지 4분 진단</span></span><span class="go">진단<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 6.2l5.6 5.8-5.6 5.8"/></svg></span></a>
 <a class="row anim" href="https://cafe.daangn.com/ai-jadonghwa-ke" target="_blank" rel="noopener" style="--d:210ms" id="a-cafe"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.4c0 3.9-3.6 7.1-8 7.1-1 0-2-.2-2.9-.5L4 20.2l1.2-3.7A6.7 6.7 0 014 12.4c0-3.9 3.6-7.1 8-7.1s8 3.2 8 7.1z"/></svg><span class="tx"><b>AI 자동화 클로드 피클 뮤즈 당근 카페</b><span>AI 도구를 일과 생활에 써먹은 팁·후기·질문을 나누는 곳</span></span><span class="go">가입<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 6.2l5.6 5.8-5.6 5.8"/></svg></span></a>
+<a class="row anim" href="https://x.com/jjust_doit" target="_blank" rel="noopener" style="--d:250ms" id="a-x"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M17.53 3h3.02l-6.6 7.54L21.75 21h-5.7l-4.46-5.83L6.4 21H3.38l7.06-8.07L2.6 3h5.84l4.03 5.33L17.53 3zm-1.06 16.2h1.67L6.6 4.7H4.8l11.67 14.5z"/></svg><span class="tx"><b>X (@jjust_doit)</b><span>AI 실전 실험·자동화 기록</span></span><span class="go">팔로우<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 6.2l5.6 5.8-5.6 5.8"/></svg></span></a>
 </div></section>
 
 <footer class="foot">
@@ -272,6 +273,22 @@ svg.ic{display:block}
     if(navigator.share){ navigator.share({title:document.title,url:url}).catch(function(){}); return; }
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done).catch(function(){}); }
   });
+})();
+</script>
+<script>
+(function(){
+  var from=null;
+  try{ from=new URLSearchParams(location.search).get('from'); }catch(e){}
+  var kill=function(id){
+    var el=document.getElementById(id); if(!el) return;
+    var sec=el.closest('.sec'); el.remove();
+    if(!sec) return;
+    var rows=sec.querySelectorAll('.row');
+    if(!rows.length){ sec.remove(); return; }
+    var c=sec.querySelector('.sec-head span');
+    if(c) c.textContent=rows.length+'개';
+  };
+  if(from==='x') kill('a-x');
 })();
 </script>
 <script>
