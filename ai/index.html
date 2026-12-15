@@ -168,9 +168,9 @@ svg.ic{display:block}
 <li>뉴스레터</li>
 <li>AI 검색 노출 진단</li>
 <li>당근 카페</li>
-<li>X 자동화 실험 기록</li>
+<li id="tagX">X 자동화 실험 기록</li>
 </ul>
-<p class="board-note"><span>네 가지 모두 무료로 시작할 수 있어요</span></p>
+<p class="board-note"><span>모두 무료로 시작할 수 있어요</span></p>
 </section>
 
 <section class="sec"><div class="sec-head"><h2>AI 실전 도구</h2><span>4개</span></div><div class="rows">
@@ -212,7 +212,11 @@ svg.ic{display:block}
     var c=sec.querySelector('.sec-head span');
     if(c) c.textContent=rows.length+'개';
   };
-  if(from==='x') kill('a-x');
+  if(from==='x'){
+    kill('a-x');
+    var tx=document.getElementById('tagX'); if(tx) tx.remove();
+    var bd=document.querySelector('.board-date'); if(bd) bd.textContent='실전 도구 3개';
+  }
 })();
 </script>
 <script>
