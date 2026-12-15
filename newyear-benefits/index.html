@@ -270,7 +270,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
   <div class="out" id="out" aria-live="polite">
     <div class="glance">
       <div class="g key"><b id="gCnt">3<small>가지</small></b><span>내가 챙길 것</span></div>
-      <div class="g"><b id="gSoon">1/1</b><span>가장 빠른 시행일</span></div>
+      <div class="g"><b id="gDday">D-16</b><span>2027년 1월 1일까지</span></div>
       <div class="g"><b>9<small>건</small></b><span>확정 제도 전체</span></div>
     </div>
 
@@ -578,7 +578,10 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
     });
     ol.innerHTML = h;
     $("gCnt").innerHTML = top.length + "<small>가지</small>";
-    $("gSoon").textContent = top[0] ? top[0].when.split(" ")[0] : "1/1";
+    try{
+      var days = Math.max(0, Math.ceil((new Date("2027-01-01T00:00:00+09:00") - new Date()) / 86400000));
+      $("gDday").textContent = "D-" + days;
+    }catch(e){}
 
     var L = [];
     L.push("[2027 새해 지원금·달라지는 제도 3초 체크]");

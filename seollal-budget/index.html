@@ -607,8 +607,8 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
     render();
   });
 
-  $("#meal").addEventListener("input", function(){ meal = parseInt(this.value,10) || 0; render(); });
-  $("#trans").addEventListener("input", function(){ trans = parseInt(this.value,10) || 0; render(); });
+  $("meal").addEventListener("input", function(){ meal = parseInt(this.value,10) || 0; render(); });
+  $("trans").addEventListener("input", function(){ trans = parseInt(this.value,10) || 0; render(); });
 
   var toastEl = $("toast"), toastTimer = null;
   function toast(msg){
