@@ -157,8 +157,8 @@ b,strong{font-weight:700}
 .tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .cap{font-size:12.5px;color:var(--muted);line-height:1.65;margin:8px 0 20px}
 .checklist{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
-.checklist li{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.65;box-shadow:var(--shadow)}
-.checklist li::before{content:"□";flex:none;color:var(--brand);font-weight:700;font-size:17px;line-height:1.4}
+.checklist li{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px 11px 34px;font-size:15px;line-height:1.65;box-shadow:var(--shadow)}
+.checklist li::before{content:"□";position:absolute;left:12px;top:11px;color:var(--brand);font-weight:700;font-size:17px;line-height:1.4}
 .note{background:var(--amber-soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0}
 .note p{margin:0;font-size:14px;line-height:1.75}
 .note b{color:var(--amber)}
@@ -197,6 +197,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
   .tbl td{border:none;padding:6px 12px;font-size:14px;line-height:1.6}
   .tbl td:first-child{font-size:15px;font-weight:800;padding-top:10px}
   .tbl td+td::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:1px}
+  .tbl td,.tbl td.n{white-space:normal}
   .checkcard{padding:18px 14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
