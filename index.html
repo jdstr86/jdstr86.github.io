@@ -113,6 +113,12 @@ h1 span{background:linear-gradient(transparent 68%,var(--soft) 68%);padding:0 2p
 .board-cta .ic{width:18px;height:18px;flex:none}
 .board-cta:hover{filter:brightness(1.06);transform:translateY(-1px)}
 .board-cta:active{transform:scale(.99)}
+.board-cta-alt{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:var(--s2);
+  min-height:48px;border-radius:var(--r-md);border:1px solid var(--line-2);background:transparent;
+  color:var(--fg);font-weight:800;font-size:var(--fs-sm);letter-spacing:-.01em;
+  transition:border-color .18s var(--ease),color .18s var(--ease)}
+.board-cta-alt .ic{width:17px;height:17px;flex:none}
+.board-cta-alt:hover,.board-cta-alt:focus-visible{border-color:var(--pri);color:var(--pri);outline:none}
 .noscript{margin:var(--s3) 0 0;font-size:var(--fs-xs);color:var(--muted)}
 
 /* ── 목록 ── */
@@ -156,8 +162,8 @@ svg.ic{display:block}
   .anim{animation:rise .5s var(--ease) both;animation-delay:var(--d,0ms)}
 }
 @media (prefers-reduced-motion:reduce){
-  .row,.board-cta,.share{transition:none}
-  .row:hover,.row:active,.board-cta:hover,.board-cta:active,.share:active{transform:none}
+  .row,.board-cta,.board-cta-alt,.share{transition:none}
+  .row:hover,.row:active,.board-cta:hover,.board-cta:active,.board-cta-alt:hover,.share:active{transform:none}
 }
 </style>
 <!-- Google AdSense -->
@@ -185,6 +191,7 @@ svg.ic{display:block}
 </div>
 <p class="board-note" id="boardNote"><span>매일 오전 8:30 자동 갱신</span><span class="cd" id="cd">오늘 마감까지 계산 중</span></p>
 <a class="board-cta" href="/oneul-magam/">오늘 마감 보기<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 6.2l5.6 5.8-5.6 5.8"/></svg></a>
+<a class="board-cta-alt" href="https://tossminiapp.com/s/lhNKO3Dm" target="_blank" rel="noopener" data-ga-label="오늘마감_토스공유링크_허브"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 6.2l5.6 5.8-5.6 5.8"/></svg>토스 앱에서 바로 열기</a>
 </section>
 
 <section class="sec"><div class="sec-head"><h2>오늘 바로 쓰는 도구</h2><span>7개</span></div><div class="rows">
@@ -320,6 +327,8 @@ svg.ic{display:block}
 (function(){
   var PG='money';
   function label(a){
+    var g=a.getAttribute('data-ga-label');
+    if(g) return g;
     var b=a.querySelector('.tx b');
     var t=b?b.textContent.trim():'';
     if(!t){ var h=a.querySelector('h1,h2,h3'); t=h?h.textContent.trim():''; }
@@ -345,6 +354,7 @@ svg.ic{display:block}
   }
   document.addEventListener('click',function(e){
     var a=closestA(e.target); if(!a) return;
+    if(a.hasAttribute('data-no-link')) return;
     var href=a.getAttribute('href')||'';
     if(!href||href.charAt(0)==='#') return;
     var abs=href; try{ abs=new URL(href,location.href).href; }catch(err){}

@@ -182,7 +182,7 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
 <div class="cs-box">
   <h2>한 번에 저장하기</h2>
   <div class="cs-row">
-    <button type="button" class="cs-btn" id="copySummary" data-ga-label="핵심 요약 복사" data-src="가이드마다 출처를 본문 하단에 표기했습니다">📋 핵심 요약 복사</button>
+    <button type="button" class="cs-btn" id="copySummary" data-no-link data-ga-label="핵심 요약 복사" data-src="가이드마다 출처를 본문 하단에 표기했습니다">📋 핵심 요약 복사</button>
     <p class="cs-hint">가이드 6편 제목과 링크, 기준일을 한 번에 복사합니다.</p>
   </div>
 </div>
@@ -334,14 +334,16 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
     if(!t||t.nodeType!==1) return;
     var a=closest(t,'a[href]');
     if(a){
-      if(a.hasAttribute('data-no-ga')) return;
+      if(a.closest('[data-no-ga],[data-no-link]')) return;
       var href=a.getAttribute('href')||'';
       if(!href||href.charAt(0)==='#'||/^javascript:/i.test(href)) return;
       fire(label(a),abs(href));
       return;
     }
     var b=closest(t,'button,[role="button"],input[type="button"],input[type="submit"],label[for],summary');
-    if(!b||b.hasAttribute('data-no-ga')) return;
+    if(!b||b.closest('[data-no-ga],[data-no-link]')) return;
+    /* 복사 버튼은 link_click에서 빼고 copy_result로만 남긴다 */
+    if(b.id==='copyAll'||b.id==='copySummary'||/(^|\s|-)copy(\s|-|$)/.test(b.className||'')) return;
     var name=label(b);
     if(!name){
       var it=b.querySelector('input[type="button"],input[type="submit"]');

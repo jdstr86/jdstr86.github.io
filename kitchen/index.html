@@ -211,6 +211,8 @@ svg.ic{display:block}
 (function(){
   var PG='kitchen';
   function label(a){
+    var g=a.getAttribute('data-ga-label');
+    if(g) return g;
     var b=a.querySelector('.tx b');
     var t=b?b.textContent.trim():'';
     if(!t){ var h=a.querySelector('h1,h2,h3'); t=h?h.textContent.trim():''; }
@@ -236,6 +238,7 @@ svg.ic{display:block}
   }
   document.addEventListener('click',function(e){
     var a=closestA(e.target); if(!a) return;
+    if(a.hasAttribute('data-no-link')) return;
     var href=a.getAttribute('href')||'';
     if(!href||href.charAt(0)==='#') return;
     var abs=href; try{ abs=new URL(href,location.href).href; }catch(err){}

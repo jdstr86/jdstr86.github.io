@@ -332,6 +332,30 @@ h1{
   display:inline-block;padding:1px 6px;border-radius:4px;background:var(--paper);
   border:1px solid var(--line);font:700 12.5px/1.5 var(--font);color:var(--ink);
 }
+.appbanner .ab-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+  min-height:44px;padding:10px 16px;border-radius:999px;
+  border:1px solid var(--line-2);background:var(--paper);color:var(--ink);
+  font-weight:800;font-size:13.5px;letter-spacing:-.01em;text-decoration:none;
+}
+.appbanner .ab-link:hover,.appbanner .ab-link:focus-visible{border-color:var(--brand);color:var(--brand-ink);outline:none}
+
+/* ── 토스 공유 링크 CTA ── */
+.tosscta{
+  display:flex;align-items:center;gap:10px;margin-top:12px;
+  min-height:56px;padding:12px 16px;border-radius:var(--r-md);
+  background:var(--brand);color:#fff;text-decoration:none;
+  box-shadow:0 10px 24px -18px rgba(31,111,235,.95);
+  transition:filter .18s ease,transform .18s ease;
+}
+.tosscta .tc-ico{font-size:18px;line-height:1;flex:none}
+.tosscta .tc-tx{display:grid;gap:1px;min-width:0}
+.tosscta .tc-tx b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+.tosscta .tc-tx span{font-size:12px;color:rgba(255,255,255,.84);font-weight:600;letter-spacing:-.01em}
+.tosscta .tc-arrow{margin-left:auto;font-size:16px;font-weight:800;flex:none}
+@media (hover:hover){.tosscta:hover{filter:brightness(1.07);transform:translateY(-1px)}}
+.tosscta:active{transform:scale(.995)}
+.tosscta:focus-visible{outline:3px solid var(--brand-soft);outline-offset:2px}
 
 /* ── 가이드 ── */
 .guide{margin-top:32px}
@@ -437,6 +461,11 @@ footer b{color:var(--ink-2);font-weight:700}
       <span class="sep" aria-hidden="true">·</span>
       <span id="nextUpdate">매일 08:30 자동 갱신</span>
     </p>
+    <a class="tosscta" href="https://tossminiapp.com/s/lhNKO3Dm" target="_blank" rel="noopener" data-ga-label="오늘마감_토스공유링크">
+      <span class="tc-ico" aria-hidden="true">📱</span>
+      <span class="tc-tx"><b>토스 앱에서 바로 열기 ↗</b><span>토스 앱이 있다면 설치 없이 이 피드가 앱에서 열려요</span></span>
+      <span class="tc-arrow" aria-hidden="true">›</span>
+    </a>
   </header>
 
   <div class="feedzone">
@@ -481,6 +510,7 @@ footer b{color:var(--ink-2);font-weight:700}
       <h2>토스 앱에서 <b>'오늘마감'</b>을 검색해 보세요</h2>
       <p>토스 앱 검색창에 <span class="kbd">오늘마감</span> 을 입력하면 미니앱이 열려요. 오늘 마감되는 무로그인 이벤트와 공모주 청약 일정을 앱에서도 같은 순서로 볼 수 있어요.</p>
       <p>이 페이지의 피드는 매일 아침 8시 30분에 자동으로 새로 고쳐지고, 마감된 항목은 그때 목록에서 빠져요.</p>
+      <a class="ab-link" href="https://tossminiapp.com/s/lhNKO3Dm" target="_blank" rel="noopener" data-ga-label="오늘마감_토스공유링크_앱안내">토스 앱에서 바로 열기 ↗</a>
     </div>
   </section>
 
@@ -1057,14 +1087,16 @@ footer b{color:var(--ink-2);font-weight:700}
     if(!t||t.nodeType!==1) return;
     var a=closest(t,'a[href]');
     if(a){
-      if(a.hasAttribute('data-no-ga')) return;
+      if(a.closest('[data-no-ga],[data-no-link]')) return;
       var href=a.getAttribute('href')||'';
       if(!href||href.charAt(0)==='#'||/^javascript:/i.test(href)) return;
       fire(label(a),abs(href));
       return;
     }
     var b=closest(t,'button,[role="button"],input[type="button"],input[type="submit"],label[for],summary');
-    if(!b||b.hasAttribute('data-no-ga')) return;
+    if(!b||b.closest('[data-no-ga],[data-no-link]')) return;
+    /* 복사 버튼은 link_click에서 빼고 copy_result로만 남긴다 */
+    if(b.id==='copyAll'||b.id==='copySummary'||/(^|\s|-)copy(\s|-|$)/.test(b.className||'')) return;
     var name=label(b);
     if(!name){
       var it=b.querySelector('input[type="button"],input[type="submit"]');
