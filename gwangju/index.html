@@ -242,7 +242,7 @@ svg.ic{display:block}
   }
   document.addEventListener('click',function(e){
     var a=closestA(e.target); if(!a) return;
-    if(a.hasAttribute('data-no-link')) return;
+    if(a.closest('[data-no-ga],[data-no-link]')) return;
     var href=a.getAttribute('href')||'';
     if(!href||href.charAt(0)==='#') return;
     var abs=href; try{ abs=new URL(href,location.href).href; }catch(err){}

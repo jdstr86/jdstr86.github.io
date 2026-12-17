@@ -673,6 +673,9 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
       var done = function(){
         btn.textContent = "복사됨";
         btn.dataset.done = "1";
+        if (typeof gtag === "function") {
+          try { gtag("event", "copy_result", { page_group:"money", page_path:location.pathname, copy_target:btn.getAttribute("data-target")||"", transport_type:"beacon" }); } catch(e) {}
+        }
         setTimeout(function(){ btn.textContent = "복사"; btn.dataset.done = "0"; }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -776,6 +779,8 @@ footer .flinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
     }
     var b=closest(t,'button,[role="button"],input[type="button"],input[type="submit"],label[for],summary');
     if(!b||b.closest('[data-no-ga],[data-no-link]')) return;
+    /* 복사 계열 버튼은 이름에 복사/copy가 있으면 link_click을 남기지 않는다 */
+    if(/(복사|copy)/i.test(label(b))) return;
     /* 복사 버튼은 link_click에서 빼고 copy_result로만 남긴다 */
     if(b.id==='copyAll'||b.id==='copySummary'||/(^|\s|-)copy(\s|-|$)/.test(b.className||'')) return;
     var name=label(b);
