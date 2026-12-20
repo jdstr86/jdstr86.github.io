@@ -14,6 +14,7 @@
   --line:#dfe7e3;--line2:#cfdad4;--pri:#0f5c3f;--pri-soft:#e3f3ea;--pri-fg:#ffffff;
   --green:#0f7a4b;--green-soft:#e2f4ea;--amber:#a85b00;--amber-soft:#fdf1dc;
   --red:#b3261e;--red-soft:#fde9e7;--blue:#1f4fa3;--blue-soft:#e7eefc;--gray-soft:#eceff1;
+  --ok:#34d399;--warn:#fbbf24;--bad:#f87171;
   --shadow:0 1px 2px rgba(15,30,22,.05),0 10px 26px -20px rgba(15,30,22,.30);
   --r-lg:16px;--r-md:12px;--r-sm:8px;
   --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
@@ -24,6 +25,7 @@
   --line:#26342c;--line2:#33443a;--pri:#62d49d;--pri-soft:#123326;--pri-fg:#0b110e;
   --green:#63d69e;--green-soft:#123326;--amber:#f0b45b;--amber-soft:#33260f;
   --red:#f28b82;--red-soft:#3a1a17;--blue:#9ab8ff;--blue-soft:#182747;--gray-soft:#1e2a24;
+  --ok:#34d399;--warn:#fbbf24;--bad:#f87171;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -20px rgba(0,0,0,.8);
   color-scheme:dark;
 }
@@ -33,6 +35,7 @@
     --line:#26342c;--line2:#33443a;--pri:#62d49d;--pri-soft:#123326;--pri-fg:#0b110e;
     --green:#63d69e;--green-soft:#123326;--amber:#f0b45b;--amber-soft:#33260f;
     --red:#f28b82;--red-soft:#3a1a17;--blue:#9ab8ff;--blue-soft:#182747;--gray-soft:#1e2a24;
+    --ok:#34d399;--warn:#fbbf24;--bad:#f87171;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px -20px rgba(0,0,0,.8);
     color-scheme:dark;
   }
@@ -115,6 +118,20 @@ main.wrap{padding-bottom:36px}
 .chip.blk{background:var(--red-soft);color:var(--red)}
 .chip.info{background:var(--blue-soft);color:var(--blue)}
 .chip.gray{background:var(--gray-soft);color:var(--muted)}
+/* v13: ⚡ 봇별 사용량 도넛 게이지 (원형 링 SVG + 아래 봇 이름, 4열 × 2줄) */
+.usage-gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 2px;margin-top:0;padding:1px 0 0}
+.ug-item{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:2px 0 1px;border-radius:10px;cursor:pointer}
+.ug-item:hover,.ug-item:active{background:var(--card2)}
+.ug-ring{display:block;width:38px;height:38px;flex:none}
+.ug-track{fill:none;stroke:var(--line2);stroke-width:4.2}
+.ug-fill{fill:none;stroke-width:4.2;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.ug-fill.ok{stroke:var(--ok)}
+.ug-fill.warn{stroke:var(--warn)}
+.ug-fill.bad{stroke:var(--bad)}
+.ug-pct{font-size:10.5px;font-weight:800;fill:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.ug-pct.long{font-size:8.6px;letter-spacing:-.04em}
+.ug-name{display:block;max-width:100%;font-size:11.5px;font-weight:700;color:var(--fg);line-height:1.25;white-space:nowrap;letter-spacing:-.01em}
+@media (max-width:420px){.ug-name{font-size:11px}.usage-gauges{gap:8px 2px}}
 
 /* ── 공통 섹션 ── */
 .section{margin-top:26px}
@@ -1234,6 +1251,59 @@ function renderOwnerDecisions(m) {
     '<div class="od-foot"><b>[✅ 승인] · [⏸ 보류]</b> = PIN 1회 입력(이 브라우저에 저장) → 디스코드 #🚨-긴급알림에 <b>[대표 결정: 승인/보류] 제목</b> 즉시 전송 + 15분 감시기가 노션 기록·후속 처리 — 처리 후 새로고침하면 자동 반영</div>';
 }
 
+/* ── v13-gauge-helpers:start ⚡ 봇별 사용량 도넛 게이지 순수 함수 (단위 테스트용) ── */
+const BU_GAUGE_R = 16;             // SVG viewBox 40×40 안 링 반지름
+const BU_GAUGE_MAX = 8;            // 도넛 게이지 최대 표시 수 (4열 × 2줄)
+const BU_GAUGE_FULL_LOAD = 24;     // 부하 점수 24 = 100% (무거움 4 × 6회 환산)
+const BU_GAUGE_ROSTER = ["피클", "뮤즈", "클로드 (맥)", "클로드 (PC)", "DB muse", "버드", "X manager", "그냥(피클)"];
+const BU_GAUGE_SHORT = {
+  "피클": "피클", "뮤즈": "뮤즈", "클로드맥": "클(맥)", "클로드pc": "클(PC)",
+  "dbmuse": "DB뮤즈", "버드": "버드", "xmanager": "X매니저", "그냥피클": "그냥",
+  "클로드듀엣": "클듀엣", "트레이딩": "트레이딩",
+};
+function buGaugeKey(name) { return String(name || "").replace(/[\s()]/g, "").toLowerCase(); }
+function buGaugeShortName(bot) {
+  const k = buGaugeKey(bot);
+  return BU_GAUGE_SHORT[k] || String(bot || "").replace(/\s+/g, "").slice(0, 6) || "—";
+}
+function buGaugeHasPct(x) {
+  if (!x) return false;
+  const v = x.usage_pct;
+  return v !== null && v !== undefined && v !== "" && !isNaN(Number(v));
+}
+function buGaugePct(x) {
+  if (!x) return 0;
+  const raw = buGaugeHasPct(x) ? Number(x.usage_pct) : (Number(x.load_score) || 0) / BU_GAUGE_FULL_LOAD * 100;
+  if (!isFinite(raw)) return 0;
+  return Math.max(0, Math.min(100, Math.round(raw)));
+}
+function buGaugeLevel(pct) {
+  const p = Number(pct) || 0;
+  return p >= 85 ? "bad" : p >= 60 ? "warn" : "ok";
+}
+function buGaugeItems(buBots) {
+  const out = [], seen = new Set();
+  for (const x of (buBots || [])) {
+    if (!x || !x.bot || out.length >= BU_GAUGE_MAX) continue;
+    const k = buGaugeKey(x.bot);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    const pct = buGaugePct(x);
+    out.push(Object.assign({}, x, { _short: buGaugeShortName(x.bot), _pct: pct, _level: buGaugeLevel(pct), _recorded: true }));
+  }
+  for (const name of BU_GAUGE_ROSTER) {
+    if (out.length >= BU_GAUGE_MAX) break;
+    const k = buGaugeKey(name);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    const rec = { bot: name, usage_pct: null, load_score: 0, runs_today: 0, heavy_runs: 0, light_runs: 0, medium_runs: 0 };
+    const pct = buGaugePct(rec);
+    out.push(Object.assign(rec, { _short: buGaugeShortName(name), _pct: pct, _level: buGaugeLevel(pct), _recorded: false }));
+  }
+  return out;
+}
+/* ── v13-gauge-helpers:end ── */
+
 /* ── KPI 렌더 ── */
 function renderKpi(m) {
   // KPI 1 — 오늘 수익 + 누적 순수익 (주간 상세·비용률은 섹션 2 접힘으로 이동)
@@ -1276,35 +1346,58 @@ function renderKpi(m) {
     '<div class="kpi-foot"><span class="' + (probN ? 'warn-text' : '') + '">' + (probN ? '⚠ 문제 루틴 ' + probN + '건' + (warnBits.length ? ' (' + warnBits.join(' · ') + ')' : '') : '문제 루틴 없음') + '</span>' +
     '<span>대기 ' + fmtInt((rt.by_status || {})["대기"] || 0) + '</span></div>';
 
-  // KPI 3 — ⚡ 봇별 오늘 사용량(부하) (v12: routine_logs + routine-runs 실행무게, usage_pct 우선)
+  // KPI 3 — ⚡ 봇별 오늘 사용량(부하) (v13: 도넛 게이지 — 실측 usage_pct 우선, 없으면 부하/24 → 0~100%, 초록/노랑/빨강)
   const bu = m.botUsage || {};
   const buBots = Array.isArray(bu.bots) ? bu.bots : [];
   const buRuns = num(bu.total_runs_today) || 0;
   const buScore = num(bu.total_load_score) || 0;
   const buTop = buBots.length ? buBots[0] : null;
-  const buHasPct = (x) => x.usage_pct !== null && x.usage_pct !== undefined && !isNaN(Number(x.usage_pct));
+  const buHasPct = (x) => x.usage_pct !== null && x.usage_pct !== undefined && x.usage_pct !== "" && !isNaN(Number(x.usage_pct));
   const buPct = (p) => String(Math.round(Number(p) * 10) / 10) + "%";
   const k3 = $("kpiUsage");
   k3.className = "kpi";
-  const buChips = buBots.slice(0, 6).map((x, i) => {
+  const buItems = m.botUsage ? buGaugeItems(buBots) : [];
+  const buCirc = +(2 * Math.PI * BU_GAUGE_R).toFixed(2);
+  const buGauges = buItems.map((x) => {
+    const pct = x._pct;
     const hasPct = buHasPct(x);
-    const cls = hasPct ? "info" : i === 0 ? "warn" : "gray";
-    const label = esc(x.bot) + " " + (hasPct ? buPct(x.usage_pct) : fmtInt(x.load_score) + "점");
-    const tip = esc(x.bot) + " · 오늘 " + fmtInt(x.runs_today) + "회 · 무거움 " + fmtInt(x.heavy_runs) + "회 · 부하 " + fmtInt(x.load_score) +
-      (hasPct ? " · usage_pct " + buPct(x.usage_pct) : "");
-    return '<span class="chip ' + cls + '" title="' + tip + '">' + label + '</span>';
+    const pctText = pct + "%";
+    const tip = esc(x.bot) + " · " + (hasPct
+      ? "사용률 " + buPct(x.usage_pct)
+      : "부하 " + fmtInt(x.load_score) + "점 (" + pct + "%)") + " · 오늘 실행 " + fmtInt(x.runs_today) + "회";
+    const dash = Math.max(buCirc * pct / 100, 0.01);
+    return '<div class="ug-item" role="listitem" tabindex="0" title="' + tip + '" aria-label="' + tip + '" data-bot="' + esc(x.bot) + '" data-pct="' + pct + '" data-level="' + x._level + '" data-recorded="' + (x._recorded ? "1" : "0") + '">' +
+      '<svg class="ug-ring" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false">' +
+        '<circle class="ug-track" cx="20" cy="20" r="' + BU_GAUGE_R + '"/>' +
+        '<circle class="ug-fill ' + x._level + '" cx="20" cy="20" r="' + BU_GAUGE_R + '" stroke-dasharray="' + dash.toFixed(2) + ' ' + buCirc + '" transform="rotate(-90 20 20)"/>' +
+        '<text class="ug-pct' + (pctText.length >= 4 ? " long" : "") + '" x="20" y="20" text-anchor="middle" dominant-baseline="central">' + pctText + '</text>' +
+      '</svg>' +
+      '<span class="ug-name">' + esc(x._short) + '</span>' +
+    '</div>';
   }).join("");
-  const buMore = buBots.length > 6 ? '<span class="chip gray">+' + (buBots.length - 6) + '</span>' : "";
   k3.innerHTML =
     '<div class="kpi-head"><span class="kpi-label">⚡ 봇별 사용량</span>' + srcBadge(false) + '</div>' +
     (buBots.length
       ? '<div class="kpi-value sm">오늘 ' + fmtInt(buRuns) + '회 · 부하 ' + fmtInt(buScore) + '</div>' +
-        '<div class="kpi-sub">최고 부하 <b>' + esc(buTop.bot) + '</b> ' + (buHasPct(buTop) ? buPct(buTop.usage_pct) : fmtInt(buTop.load_score) + '점') +
-          ' · ' + fmtInt(buBots.length) + '봇 실행</div>' +
-        '<div class="chips">' + buChips + buMore + '</div>'
+        '<div class="kpi-sub">' + (buHasPct(buTop)
+          ? '최고 <b>' + esc(buTop.bot) + '</b> 사용률 ' + buPct(buTop.usage_pct)
+          : '최고 부하 <b>' + esc(buTop.bot) + '</b> ' + fmtInt(buTop.load_score) + '점 (' + buGaugePct(buTop) + '%)') +
+          ' · ' + fmtInt(buBots.length) + '봇 실행</div>'
       : '<div class="kpi-value sm">오늘 기록 없음</div>' +
         '<div class="kpi-sub muted">루틴 실행 로그가 아직 없습니다</div>') +
+    (buItems.length
+      ? '<div class="usage-gauges" role="list" aria-label="봇별 사용량 도넛 게이지" title="도넛 = 실측 usage_pct, 없으면 부하 점수 ÷ 24 (최대 100%) · 초록 0~59% · 노랑 60~84% · 빨강 85~100%">' + buGauges + '</div>'
+      : '') +
     '<div class="kpi-foot"><span>실측 usage_pct 우선 · 미보고 봇은 실행무게 환산</span></div>';
+  const buGrid = k3.querySelector(".usage-gauges");
+  if (buGrid) {
+    const buTip = (ev) => {
+      const it = ev.target && ev.target.closest ? ev.target.closest(".ug-item") : null;
+      if (it && it.getAttribute("title")) showToast(it.getAttribute("title"));
+    };
+    buGrid.addEventListener("click", buTip);
+    buGrid.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); buTip(ev); } });
+  }
 
   // KPI 4 — 긴급 알림
   const al = m.alerts || { total: 0, unresolved: 0, recent: [] };
@@ -2221,7 +2314,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
-    '<div><b>암호화 스냅샷(data.enc.json · PBKDF2 + AES-256-GCM · PIN 잠금)</b> — 공개 repo 에는 평문 data.json · trending-keywords.json 을 두지 않으며(삭제), 브라우저에서 PIN으로만 복호화합니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(6채널 고정 실측 퍼널) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>암호화 스냅샷(data.enc.json · PBKDF2 + AES-256-GCM · PIN 잠금)</b> — 공개 repo 에는 평문 data.json · trending-keywords.json 을 두지 않으며(삭제), 브라우저에서 PIN으로만 복호화합니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(6채널 고정 실측 퍼널) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 도넛 게이지 8봇: 초록 0~59% · 노랑 60~84% · 빨강 85~100%) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿과 PIN이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼 · 잠금은 🔒 버튼.</div>';
 }
 
