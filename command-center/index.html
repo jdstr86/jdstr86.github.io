@@ -3172,12 +3172,13 @@ function renderMoneyChart(m) {
         '</div>' + gwChipsHtml + '</div>'
     : "";
   // v21: 거래소 트레이딩 수익률 (빗썸 · 업비트 · OKX 선물 — Supabase routine_logs 실시간 파싱)
-  const trLogs = (m.routineLogs || []).filter((r) => String(r.bot_name || "").trim() === "트레이딩" && /빗썸|업비트|OKX/i.test(String(r.metric || "")));
+  const trLogs = (m.routineLogs || []).filter((r) => String(r.bot_name || "").trim() === "트레이딩" && /빗썸|업비트|OKX|MMT/i.test(String(r.metric || "")));
   const latestTr = trLogs.length ? trLogs[0] : null;
   const exDefs = [
     { key: "bithumb", label: "빗썸", icon: "🟠", re: /빗썸\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
     { key: "upbit", label: "업비트", icon: "🔵", re: /업비트\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
     { key: "okx", label: "OKX 선물", icon: "⚫", re: /OKX(?:\s*선물)?\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
+    { key: "mmt", label: "MMT 유동성 풀", icon: "💧", re: /MMT(?:\s*유동성\s*풀|\s*풀)?\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
   ];
   const exCells = exDefs.map((ex) => {
     let pct = null, sub = "그록 보고 대기";
@@ -3198,7 +3199,7 @@ function renderMoneyChart(m) {
   const exBadge = latestTr ? '<span class="gw-live" title="Supabase routine_logs 실시간 조회"><i class="breath-dot"></i>실시간</span>' : '<span class="src-badge snap">보고 대기</span>';
   const exAsOf = latestTr && latestTr.ran_at ? fmtDT(latestTr.ran_at) + " 기준" : "트레이딩 봇 연동";
   const exHtml = '<div class="gw-box" id="exchangeBox"><div class="gw-head"><span>📈 거래소 트레이딩 수익률 ' + exBadge + '</span><span class="gw-asof">' + esc(exAsOf) + '</span></div>' +
-    '<div class="gw-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + exCells.join("") + '</div></div>';
+    '<div class="gw-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + exCells.join("") + '</div></div>';
   const moneyTip = (msItems.length || paItems.length || gwCells.length) ? '<div class="chart-foot" style="border-top:0;padding-top:0">사업 마스터·누적 손익·revenue/costs·GMGN·거래소(트레이딩 봇) 실시간 계산</div>' : "";
   $("chartMoney").innerHTML =
     '<div class="chart-head"><h3>💰 돈 흐름 <span class="ch-sub">발생 항목만 · 세로 막대</span></h3></div>' +
