@@ -1,4 +1,0 @@
-id,text,priority,due,done
-t1,시트에서 온 할일 1,high,오늘,false
-t2,시트에서 온 할일 2,low,내일,true
-t3,시트에서 온 할일 3,mid,오후,false
