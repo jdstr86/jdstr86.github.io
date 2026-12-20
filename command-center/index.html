@@ -222,6 +222,68 @@ main.wrap{padding-bottom:36px}
 .fchip .cnt{font-size:11px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
 .fchip.on{background:var(--pri);color:var(--pri-fg);border-color:var(--pri)}
 .fchip.on .cnt{color:var(--pri-fg);opacity:.85}
+/* v15: 🔑 키워드 ROI 4단계 판정 필터 칩·배지·이유 */
+.kwf-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.kwf-chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;
+  background:var(--card);color:var(--muted);border:1px solid var(--line2);cursor:pointer;transition:border-color .12s ease,background .12s ease,color .12s ease}
+.kwf-chip:hover{border-color:var(--pri);color:var(--fg)}
+.kwf-chip .cnt{font-size:11px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.kwf-chip.on{background:var(--pri);color:var(--pri-fg);border-color:var(--pri)}
+.kwf-chip.on .cnt{color:var(--pri-fg);opacity:.85}
+.kwf-chip.expand.on{background:#16a34a;border-color:#16a34a}
+.kwf-chip.fix_cta.on{background:#d97706;border-color:#d97706}
+.kwf-chip.drop.on{background:#dc2626;border-color:#dc2626}
+.kwf-chip.testing.on{background:#64748b;border-color:#64748b}
+.kv-badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:850;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.kv-badge.expand{background:rgba(22,163,74,.15);color:#15803d;border-color:rgba(22,163,74,.4)}
+.kv-badge.fix_cta{background:rgba(217,119,6,.15);color:#b45309;border-color:rgba(217,119,6,.4)}
+.kv-badge.drop{background:rgba(220,38,38,.13);color:#b91c1c;border-color:rgba(220,38,38,.4)}
+.kv-badge.testing{background:var(--card2);color:var(--muted);border-color:var(--line)}
+.kv-reason{font-size:12px;color:var(--muted);font-weight:650}
+.kv-empty{margin:8px 0 2px;padding:10px 12px;border:1px dashed var(--line2);border-radius:10px;font-size:12.5px;color:var(--muted);background:var(--card2)}
+[data-theme="dark"] .kv-badge.expand{color:#4ade80}
+[data-theme="dark"] .kv-badge.fix_cta{color:#fbbf24}
+[data-theme="dark"] .kv-badge.drop{color:#f87171}
+/* v15: 📅 중요 업무 캘린더 — 월간 미니 달력 + D-Day 일정 목록 */
+.cal-wrap{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:860px){.cal-wrap{grid-template-columns:1fr}}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cal-title{font-size:14px;font-weight:850}
+.cal-nav{display:inline-flex;gap:4px}
+.cal-nav button{border:1px solid var(--line2);background:var(--card);color:var(--fg);border-radius:8px;padding:2px 9px;font-size:12px;font-weight:800;cursor:pointer;line-height:1.7}
+.cal-nav button:hover{border-color:var(--pri)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cal-dow{font-size:11px;font-weight:800;color:var(--muted);text-align:center;padding:3px 0}
+.cal-dow.sun{color:#dc2626}.cal-dow.sat{color:#2563eb}
+.cal-cell{position:relative;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--fg);padding:4px 0 5px;min-height:40px;font-size:12.5px;font-weight:750;font-variant-numeric:tabular-nums;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px}
+.cal-cell:hover{background:var(--card2)}
+.cal-cell.blank{visibility:hidden;pointer-events:none}
+.cal-cell.today{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri)}
+.cal-cell.sel{background:var(--pri);color:var(--pri-fg);border-color:var(--pri)}
+.cal-dots{display:flex;gap:2px;height:5px;align-items:center}
+.cal-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--pri)}
+.cal-dot.key{background:#dc2626}
+.cal-cell.sel .cal-dot{background:var(--pri-fg)}
+.cal-legend{display:flex;gap:10px;font-size:11px;color:var(--muted);margin-top:8px;flex-wrap:wrap;align-items:center}
+.cal-legend .cal-dot{margin-right:3px}
+.cal-list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.cal-ev{display:flex;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card2);margin-bottom:6px;align-items:flex-start;min-width:0}
+.cal-ev.today{border-color:var(--pri)}
+.cal-ev.past{opacity:.55}
+.cal-ev.key{border-left:4px solid #dc2626}
+.cal-dday{flex:0 0 auto;min-width:54px;text-align:center;font-size:11.5px;font-weight:850;padding:3px 6px;border-radius:8px;background:var(--card);border:1px solid var(--line2);font-variant-numeric:tabular-nums}
+.cal-dday.d0{background:#dc2626;color:#fff;border-color:#dc2626}
+.cal-dday.d7{background:#d97706;color:#fff;border-color:#d97706}
+.cal-dday.dn{color:var(--muted)}
+.cal-ev-main{min-width:0;flex:1}
+.cal-ev-sum{font-size:13px;font-weight:800;line-height:1.35;word-break:keep-all}
+.cal-ev-meta{font-size:11.5px;color:var(--muted);font-weight:650;margin-top:2px}
+.cal-ev-desc{font-size:12px;color:var(--muted);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cal-tag{display:inline-block;font-size:10.5px;font-weight:850;padding:1px 6px;border-radius:6px;margin-right:4px;background:color-mix(in srgb,var(--pri) 14%,transparent);color:var(--pri)}
+.cal-more{font-size:12px;font-weight:800;padding:5px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--fg);cursor:pointer}
+.cal-more:hover{border-color:var(--pri)}
+.cal-empty{font-size:12.5px;color:var(--muted);padding:10px 4px}
+.cal-past-head{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line2)}
 /* 플랫폼 배지 */
 .plat-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:1px 7px;border-radius:6px;white-space:nowrap;line-height:1.55;
   background:color-mix(in srgb,var(--pc,#8796a0) 16%,transparent);color:color-mix(in srgb,var(--pc,#8796a0) 78%,var(--fg))}
@@ -233,6 +295,7 @@ main.wrap{padding-bottom:36px}
 .plat-badge.p-youtube{--pc:#d93025}
 .plat-badge.p-postype{--pc:#7c3aed}
 .plat-badge.p-news{--pc:#0f7a4b}
+.plat-badge.p-naver{--pc:#03c75a}
 .plat-badge.p-misc{--pc:#8796a0}
 .kw-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--green)}
 .kw-dot.bad{background:var(--amber)}
@@ -416,7 +479,7 @@ table.mx tr:last-child td{border-bottom:0}
 .ci-fill{display:block;height:100%;border-radius:999px;background:var(--pri);min-width:2px}
 .ci-fill.p-insta{background:#d63384}.ci-fill.p-insta2{background:#c2185b}.ci-fill.p-threads{background:#4b5563}
 .ci-fill.p-x{background:#1d9bf0}.ci-fill.p-daangn{background:#e0700a}.ci-fill.p-youtube{background:#d93025}
-.ci-fill.p-postype{background:#7c3aed}.ci-fill.p-news{background:#0f7a4b}.ci-fill.p-other{background:#8796a0}
+.ci-fill.p-postype{background:#7c3aed}.ci-fill.p-news{background:#0f7a4b}.ci-fill.p-naver{background:#03c75a}.ci-fill.p-other{background:#8796a0}
 /* ── 미진행 루틴 백업 상태 배지 ── */
 .bk-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;line-height:1.45;border:1px solid transparent}
 .bk-badge.bk-running{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,transparent)}
@@ -692,6 +755,18 @@ footer b{color:var(--fg)}
     <article class="card chart-card" id="chartChannel"></article>
   </section>
 
+  <!-- ── v15: 📅 중요 업무 캘린더 (구글 캘린더 비공개 ICS → data/important-calendar.json · 월간 미니 달력 + D-Day 목록) ── -->
+  <section class="section" id="sec-calendar" aria-label="중요 업무 캘린더">
+    <div class="sec-head">
+      <h2>📅 중요 업무 캘린더 <span class="h2-sub">(마감·체크·세무·반복 결산 — 구글 캘린더 주요 일정)</span></h2>
+      <div class="sec-meta" id="calMeta"></div>
+    </div>
+    <div class="cal-wrap">
+      <div class="card card-pad cal-left" id="calMonth"></div>
+      <div class="card card-pad cal-right" id="calList"></div>
+    </div>
+  </section>
+
   <!-- ── 섹션 1: 사업 마스터 (기본 접힘 · 얇은 요약 바 + 자세히 보기) ── -->
   <section class="section" id="sec-business">
     <div class="sec-head">
@@ -777,6 +852,10 @@ const state = {
   error: null,
   loading: false,
   bizFilter: "todo",
+  kwFilter: "action",
+  calYM: null,
+  calSel: null,
+  calMore: false,
   open: { money: false, problems: false, kwWarn: false, business: false, decisions: false },
 };
 
@@ -1154,7 +1233,7 @@ function buildModel() {
   };
   state.prevLive = business.live || routineLogs.live || alerts.live || costsLiveFlag;
 
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null };
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null };
 }
 
 function normalizeBusinessRow(r) {
@@ -1369,25 +1448,34 @@ function buGroupItems(buBots, buGroups) {
   return BU_GROUP_DEFS.map((def) => {
     const g = gByKey.get(buGroupNorm(def.group)) || gByKey.get(buGroupNorm(def.label)) || null;
     const recs = def.members.map((m) => byKey.get(buGroupNorm(m))).filter(Boolean);
-    let load = 0, runs = 0, heavy = 0, rawPct = null;
+    let load = 0, runs = 0, heavy = 0, rawPct = null, measuredPct = null, anchor = null, pctSource = null;
     if (g) {
       load = n0(g.load_score); runs = n0(g.runs_today); heavy = n0(g.heavy_runs);
-      if (buGroupHasPct(g.usage_pct)) rawPct = Number(g.usage_pct);
+      anchor = g.anchor || null;
+      // v15: 백엔드가 계산한 최종 pct(Anchor 환산 · 주간 용량 환산 포함) 우선 — 없으면 기존 규칙(usage_pct → 부하/24)
+      if (buGroupHasPct(g.pct)) rawPct = Number(g.pct);
+      if (buGroupHasPct(g.usage_pct)) { measuredPct = Number(g.usage_pct); if (rawPct === null) rawPct = measuredPct; }
+      else if (g.pct_source === "anchor" && rawPct !== null) measuredPct = rawPct;
+      pctSource = g.pct_source || (measuredPct !== null ? "direct" : (rawPct !== null ? "load" : null));
     } else {
       for (const r of recs) {
         load += n0(r.load_score); runs += n0(r.runs_today); heavy += n0(r.heavy_runs);
-        if (rawPct === null && buGroupHasPct(r.usage_pct)) rawPct = Number(r.usage_pct);
+        if (measuredPct === null && buGroupHasPct(r.usage_pct)) measuredPct = Number(r.usage_pct);
       }
+      if (measuredPct !== null) rawPct = measuredPct;
+      pctSource = measuredPct !== null ? "direct" : "load";
     }
     const pct = rawPct !== null
       ? Math.max(0, Math.min(100, Math.round(rawPct)))
       : Math.max(0, Math.min(100, Math.round(load / BU_GROUP_FULL_LOAD * 100)));
     const level = pct >= 85 ? "bad" : pct >= 60 ? "warn" : "ok";
+    const anchorTip = (anchor && anchor.applied && anchor.tip) ? String(anchor.tip) : null;
     return {
       bot: def.label, group: def.group, label: def.label, _short: def.label,
       _members: def.members.slice(), _merged: def.members.length > 1,
       _pct: pct, _level: level, _recorded: g ? !!(g.recorded || recs.length) : recs.length > 0,
-      usage_pct: rawPct, load_score: load, runs_today: runs, heavy_runs: heavy,
+      _anchor: anchor, _anchorTip: anchorTip, _pctSource: pctSource,
+      usage_pct: measuredPct, load_score: load, runs_today: runs, heavy_runs: heavy,
     };
   });
 }
@@ -1474,11 +1562,12 @@ function renderKpi(m) {
     const hasPct = buHasPct(x);
     const pctText = pct + "%";
     const tipName = esc(x.bot) + (x._merged && x._members && x._members.length ? " (" + esc(x._members.join("+")) + ")" : "");
+    const anchorTip = x._anchorTip ? " · " + esc(x._anchorTip) : "";
     const tip = tipName + " · " + (hasPct
       ? "사용률 " + buPct(x.usage_pct)
-      : "부하 " + fmtInt(x.load_score) + "점 (" + pct + "%)") + " · 오늘 실행 " + fmtInt(x.runs_today) + "회";
+      : "부하 " + fmtInt(x.load_score) + "점 (" + pct + "%)") + " · 오늘 실행 " + fmtInt(x.runs_today) + "회" + anchorTip;
     const dash = Math.max(buCirc * pct / 100, 0.01);
-    return '<div class="ug-item" role="listitem" tabindex="0" title="' + tip + '" aria-label="' + tip + '" data-bot="' + esc(x.bot) + '" data-group="' + esc(x.group) + '" data-members="' + esc(x._members.join("+")) + '" data-pct="' + pct + '" data-level="' + x._level + '" data-recorded="' + (x._recorded ? "1" : "0") + '" data-merged="' + (x._merged ? "1" : "0") + '">' +
+    return '<div class="ug-item" role="listitem" tabindex="0" title="' + tip + '" aria-label="' + tip + '" data-bot="' + esc(x.bot) + '" data-group="' + esc(x.group) + '" data-members="' + esc(x._members.join("+")) + '" data-pct="' + pct + '" data-level="' + x._level + '" data-pct-source="' + esc(x._pctSource || "") + '" data-anchor-applied="' + (x._anchorTip ? "1" : "0") + '" data-recorded="' + (x._recorded ? "1" : "0") + '" data-merged="' + (x._merged ? "1" : "0") + '">' +
       '<svg class="ug-ring" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false">' +
         '<circle class="ug-track" cx="20" cy="20" r="' + BU_GAUGE_R + '"/>' +
         '<circle class="ug-fill ' + x._level + '" cx="20" cy="20" r="' + BU_GAUGE_R + '" stroke-dasharray="' + dash.toFixed(2) + ' ' + buCirc + '" transform="rotate(-90 20 20)"/>' +
@@ -1813,6 +1902,168 @@ function buildKeywordMatrix(pkb) {
   return { rows, cols, blank };
 }
 
+/* ── v15-roi-helpers:start 🔑 키워드 ROI 4단계 자동 판정 필터 (액션 필요 기본) ── */
+const ROI_VERDICT_FILTERS = [
+  { key: "action", label: "⚡ 액션 필요", title: "확장 + 보완 + 교체 — 바로 손댈 키워드" },
+  { key: "expand", label: "🔥 확장", title: "조회 ≥ 100 · (클릭 ≥ 1 또는 참여율 ≥ 3% 또는 수익 > 0)" },
+  { key: "fix_cta", label: "🔧 보완", title: "조회 ≥ 100 · 클릭 0 — CTA 보완" },
+  { key: "drop", label: "💤 교체", title: "3편 이상 · 편당 평균 조회 < 30 · 클릭 0 — 주제 교체" },
+  { key: "testing", label: "🧪 테스트", title: "1~2편뿐이거나 표본 부족" },
+];
+const ROI_ACTION_VERDICTS = ["expand", "fix_cta", "drop"];
+function roiVerdictOf(x) {
+  const v = x && x.verdict;
+  return (v === "expand" || v === "fix_cta" || v === "drop" || v === "testing") ? v : "testing";
+}
+function roiVerdictLabel(x) {
+  if (x && x.verdict_label) return String(x.verdict_label);
+  const v = roiVerdictOf(x);
+  if (v === "expand") return "🔥 확장";
+  if (v === "fix_cta") return "🔧 CTA 보완";
+  if (v === "drop") return "💤 주제 교체";
+  return "🧪 테스트 중";
+}
+function roiVerdictCounts(items) {
+  const c = { expand: 0, fix_cta: 0, drop: 0, testing: 0 };
+  for (const x of (items || [])) c[roiVerdictOf(x)]++;
+  c.action = c.expand + c.fix_cta + c.drop;
+  c.all = (items || []).length;
+  return c;
+}
+function roiVerdictFilter(items, filter) {
+  const arr = items || [];
+  if (filter === "all") return arr.slice();
+  if (filter === "action") return arr.filter((x) => ROI_ACTION_VERDICTS.indexOf(roiVerdictOf(x)) >= 0);
+  if (filter === "expand" || filter === "fix_cta" || filter === "drop" || filter === "testing") return arr.filter((x) => roiVerdictOf(x) === filter);
+  return arr.slice();
+}
+function roiKeywordItems(k) {
+  if (!k) return [];
+  if (Array.isArray(k.verdict_keywords) && k.verdict_keywords.length) return k.verdict_keywords;
+  return Array.isArray(k.top_keywords) ? k.top_keywords : [];
+}
+/* ── v15-roi-helpers:end ── */
+
+/* ── v15-cal-helpers:start 📅 중요 업무 캘린더 (월간 미니 달력 + D-Day 일정 목록) ── */
+const CAL_DOW_KO = ["일", "월", "화", "수", "목", "금", "토"];
+function calPad2(n) { return (n < 10 ? "0" : "") + n; }
+function calDateKey(y, m, d) { return y + "-" + calPad2(m) + "-" + calPad2(d); }
+function calAddMonth(ym, delta) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(ym || ""));
+  if (!m) return String(ym || "");
+  const y0 = Number(m[1]), m0 = Number(m[2]) - 1 + Number(delta || 0);
+  const y = y0 + Math.floor(m0 / 12), mm = ((m0 % 12) + 12) % 12;
+  return y + "-" + calPad2(mm + 1);
+}
+function calMonthMatrix(ym) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(ym || ""));
+  if (!m) return [];
+  const y = Number(m[1]), mo = Number(m[2]);
+  const first = new Date(y, mo - 1, 1);
+  const days = new Date(y, mo, 0).getDate();
+  const startDow = first.getDay();
+  const cells = [];
+  for (let i = 0; i < startDow; i++) cells.push(null);
+  for (let d = 1; d <= days; d++) cells.push({ date: calDateKey(y, mo, d), day: d, dow: (startDow + d - 1) % 7 });
+  while (cells.length % 7 !== 0) cells.push(null);
+  return cells;
+}
+function calEventsByDate(events) {
+  const map = {};
+  for (const e of (events || [])) {
+    const k = e && e.start_date ? String(e.start_date).slice(0, 10) : "";
+    if (!k) continue;
+    (map[k] || (map[k] = [])).push(e);
+  }
+  return map;
+}
+function calIsKeyEvent(e) {
+  const s = String((e && e.summary) || "");
+  return /^\[(체크|마감|세무|기한)\]/.test(s) || /마감|세무|신고|2FA|만료/.test(s);
+}
+function calDdayClass(e) {
+  const d = Number(e && e.dday);
+  if (!isFinite(d)) return "dn";
+  if (d === 0) return "d0";
+  if (d >= 1 && d <= 3) return "d7";
+  if (d >= 4 && d <= 14) return "d14";
+  if (d < 0) return "dn";
+  return "";
+}
+function calEvHtml(e) {
+  const d = Number(e.dday);
+  const cls = "cal-ev" + (e.is_today ? " today" : "") + ((e.is_past && !e.is_today) || d < 0 ? " past" : "") + (calIsKeyEvent(e) ? " key" : "");
+  const tm = e.all_day ? "종일" : (e.start_time ? e.start_time + (e.end_time ? "–" + e.end_time : "") : "");
+  const tagMatch = /^\[([^\]]+)\]/.exec(String(e.summary || ""));
+  const tag = tagMatch ? '<span class="cal-tag">' + esc(tagMatch[1]) + '</span>' : "";
+  const sum = tagMatch ? String(e.summary).replace(/^\[[^\]]+\]\s*/, "") : String(e.summary || "");
+  return '<div class="' + cls + '" data-date="' + esc(e.start_date || "") + '">' +
+    '<span class="cal-dday ' + calDdayClass(e) + '">' + esc(e.dday_label || "—") + '</span>' +
+    '<div class="cal-ev-main"><div class="cal-ev-sum">' + tag + esc(sum) + (e.recurring ? ' <span class="tiny muted">🔁</span>' : '') + '</div>' +
+    '<div class="cal-ev-meta">' + esc(String(e.start_date || "").slice(5).replace("-", "/")) + (tm ? ' (' + esc(tm) + ')' : '') + '</div>' +
+    (e.description ? '<div class="cal-ev-desc">' + esc(e.description) + '</div>' : '') + '</div></div>';
+}
+/* ── v15-cal-helpers:end ── */
+
+function renderCalendar(m) {
+  const left = $("calMonth"), right = $("calList"), meta = $("calMeta");
+  if (!left || !right) return;
+  const cal = (m && m.calendar) || null;
+  if (!cal || !(cal.events || []).length) {
+    if (meta) meta.innerHTML = '<span>중요 일정 없음</span>';
+    left.innerHTML = '<div class="empty small">중요 업무 캘린더 데이터가 없습니다.</div>';
+    right.innerHTML = '';
+    return;
+  }
+  const todayStr = String(cal.today || "").slice(0, 10);
+  if (!state.calYM) state.calYM = todayStr.slice(0, 7);
+  const ym = state.calYM;
+  const parts = ym.split("-");
+  const yy = Number(parts[0]) || 0, mm = Number(parts[1]) || 1;
+  const byDate = calEventsByDate(cal.events);
+  const cells = calMonthMatrix(ym);
+  const grid = '<div class="cal-grid">' + CAL_DOW_KO.map((d, i) => '<div class="cal-dow' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + d + '</div>').join('') +
+    cells.map((c) => {
+      if (!c) return '<div class="cal-cell blank" aria-hidden="true"></div>';
+      const evs = byDate[c.date] || [];
+      const has = evs.length > 0;
+      const key = evs.some(calIsKeyEvent);
+      const cls = ["cal-cell"];
+      if (c.date === todayStr) cls.push("today");
+      if (state.calSel === c.date) cls.push("sel");
+      if (has) cls.push("has-ev");
+      const dots = has ? '<span class="cal-dots">' + evs.slice(0, 3).map((e) => '<i class="cal-dot' + (calIsKeyEvent(e) ? ' key' : '') + '"></i>').join('') + (evs.length > 3 ? '<i class="cal-dot"></i>' : '') + '</span>' : '';
+      return '<button type="button" class="' + cls.join(" ") + '" data-caldate="' + c.date + '" aria-label="' + c.date + (has ? ' 일정 ' + evs.length + '건' : '') + '" title="' + esc(c.date + (has ? ' · ' + evs.map((e) => e.summary).join(' / ') : '')) + '"><span>' + c.day + '</span>' + dots + '</button>';
+    }).join('') + '</div>';
+  left.innerHTML =
+    '<div class="cal-head"><div class="cal-title">📅 ' + yy + '년 ' + mm + '월</div>' +
+      '<div class="cal-nav"><button type="button" data-calnav="-1" aria-label="이전 달">◀</button><button type="button" data-calnav="0" aria-label="이번 달" title="오늘 달로">오늘</button><button type="button" data-calnav="1" aria-label="다음 달">▶</button></div></div>' +
+    grid +
+    '<div class="cal-legend"><span><i class="cal-dot key"></i> 핵심 마감·체크</span><span><i class="cal-dot"></i> 일정</span><span>날짜를 누르면 그날 일정만 표시</span></div>';
+
+  const evsAll = cal.events.slice().sort((a, b) => String(a.start_date + " " + (a.start_time || "00:00")).localeCompare(String(b.start_date + " " + (b.start_time || "00:00"))));
+  let head, list;
+  if (state.calSel) {
+    const dayEvs = byDate[state.calSel] || [];
+    head = '<div class="cal-list-head"><div class="cal-title">🗓 ' + state.calSel.slice(5).replace("-", "/") + ' 일정 ' + dayEvs.length + '건</div><button type="button" class="cal-more" data-calclear="1">← 전체 예정 일정 보기</button></div>';
+    list = dayEvs.length ? dayEvs.map(calEvHtml).join("") : '<div class="cal-empty">선택한 날짜에 일정이 없습니다.</div>';
+  } else {
+    const upcoming = evsAll.filter((e) => (Number(e.dday) >= 0));
+    const past = evsAll.filter((e) => (Number(e.dday) < 0));
+    const limit = state.calMore ? upcoming.length : 8;
+    const shown = upcoming.slice(0, limit);
+    head = '<div class="cal-list-head"><div class="cal-title">⏰ 다가오는 주요 일정 <span class="tiny muted">' + upcoming.length + '건 · 오늘 ' + (upcoming.filter((e) => e.is_today).length) + '건</span></div>' +
+      (upcoming.length > 8 ? '<button type="button" class="cal-more" data-calm="' + (state.calMore ? '0' : '1') + '">' + (state.calMore ? '접기 ▴' : '더보기 +' + (upcoming.length - 8) + ' ▾') + '</button>' : '') + '</div>';
+    list = shown.length ? shown.map(calEvHtml).join("") : '<div class="cal-empty">다가오는 일정이 없습니다.</div>';
+    if (past.length) {
+      const pastShown = state.calMore ? past.slice(-6).reverse() : [];
+      list += '<div class="cal-past-head tiny muted">지난 일정 ' + past.length + '건' + (state.calMore ? ' (최근 6건)' : ' — 더보기로 함께 표시') + '</div>' + pastShown.map(calEvHtml).join("");
+    }
+  }
+  if (meta) meta.innerHTML = '<span>구글 캘린더 ICS · ' + fmtInt(cal.count) + '건(예정 ' + fmtInt(cal.upcoming_count) + ') · 오늘 ' + esc(todayStr) + ' 기준</span>';
+  right.innerHTML = head + list;
+}
+
 function renderFunnel(m) {
   const r = m.reactions || {};
   const all = r.by_platform || [];
@@ -1825,21 +2076,22 @@ function renderFunnel(m) {
   const fcRows = (fc && Array.isArray(fc.rows)) ? fc.rows : [];
   const ft = (fc && fc.totals) ? fc.totals : null;
   const fcAsOf = (fc && fc.as_of) ? String(fc.as_of).slice(5).replace("-", "/") : null;
-  $("funnelMeta").innerHTML = '<span>전환 추적 6채널 고정 실측' + (fcAsOf ? ' · 기준 ' + esc(fcAsOf) : '') + ' · 제외 SNS ' + excluded.length + '개</span>' + srcBadge(!!state.sources.reactions);
+  const fcChannelCount = fcRows.length || 9;
+  $("funnelMeta").innerHTML = '<span>전환 추적 ' + fcChannelCount + '채널 고정 실측' + (fcAsOf ? ' · 기준 ' + esc(fcAsOf) : '') + ' · 제외 SNS ' + excluded.length + '개</span>' + srcBadge(!!state.sources.reactions);
 
   let funnelHtml;
   if (fcRows.length) {
-    // v8: 6채널(앱인토스 미니앱 3 + 쿠팡 파트너스 + 토스 쉐어링크 + 텐핑) 고정 실측 표 — 데이터가 0이어도 6행을 항상 표시
+    // v8/v15: 9채널(앱인토스 미니앱 3 + 쿠팡 파트너스 + 토스 쉐어링크 + 텐핑 + 웹 (GA4) + 크몽 + 검은망고) 고정 실측 표 — 데이터가 0이어도 전행을 항상 표시
     const purchases = ft ? num(ft.purchases) || 0 : 0;
     const sales = ft ? num(ft.sales) || 0 : 0;
     funnelHtml =
-      '<h3 class="card-title">🔻 전환 퍼널 <span class="tiny muted">6채널 고정 실측 — 앱인토스 미니앱 3종 · 쿠팡 파트너스 · 토스 쉐어링크 · 텐핑</span></h3>' +
+      '<h3 class="card-title">🔻 전환 퍼널 <span class="tiny muted">' + fcChannelCount + '채널 고정 실측 — 앱인토스 미니앱 3종 · 쿠팡 파트너스 · 토스 쉐어링크 · 텐핑 · 웹 (GA4) · 크몽 · 검은망고</span></h3>' +
       '<div class="funnel">' +
         '<div class="fstep"><div class="f-label">노출</div><div class="f-val">' + (ft ? fmtInt(ft.impressions || 0) : '—') + '</div><div class="f-rate">앱인토스 광고 노출</div></div>' +
         '<div class="fstep"><div class="f-label">자연 유입</div><div class="f-val">' + (ft ? fmtInt(ft.natural_inflow || 0) : '—') + '</div><div class="f-rate">목표 ' + (ft ? fmtInt(ft.natural_goal || 0) : '—') + '명' + (ft && ft.natural_goal ? ' (' + fmtPct((ft.natural_inflow || 0) / ft.natural_goal * 100, 2) + ')' : '') + '</div></div>' +
         '<div class="fstep"><div class="f-label">클릭</div><div class="f-val">' + (ft ? fmtInt(ft.clicks || 0) : '—') + '</div><div class="f-rate">쿠팡 파트너스 · 쉐어링크 · 텐핑</div></div>' +
         '<div class="fstep"><div class="f-label">전환·이용</div><div class="f-val">' + (ft ? fmtInt(ft.dau || 0) : '—') + '</div><div class="f-rate">DAU ' + (ft ? fmtInt(ft.dau || 0) : '—') + ' · 구매·판매 ' + fmtInt(purchases + sales) + '</div></div>' +
-        '<div class="fstep"><div class="f-label">수익</div><div class="f-val">' + (ft ? fmtKRW(ft.revenue_krw || 0) : '—') + '</div><div class="f-rate">6채널 합계</div></div>' +
+        '<div class="fstep"><div class="f-label">수익</div><div class="f-val">' + (ft ? fmtKRW(ft.revenue_krw || 0) : '—') + '</div><div class="f-rate">' + fcChannelCount + '채널 합계</div></div>' +
       '</div>' +
       '<div class="tbl-wrap"><table class="tbl funnel-tbl"><thead><tr><th>채널</th><th>게시/노출</th><th>유입/클릭</th><th>전환/구매</th><th class="num">전환율</th><th class="num">수익</th><th>비고/마감</th></tr></thead><tbody>' +
       fcRows.map((row) => {
@@ -1855,7 +2107,7 @@ function renderFunnel(m) {
           '<td>' + esc(c["비고/마감"] || "—") + '</td></tr>';
       }).join("") +
       '</tbody></table></div>' +
-      '<p class="tiny muted" style="margin:6px 0 0">전환율 = 미니앱 자연 유입 ÷ 목표 500 · 파트너스/쉐어링크/텐핑 구매(판매) ÷ 클릭 · 6채널 고정 실측(데이터 0이어도 행 표시)</p>';
+      '<p class="tiny muted" style="margin:6px 0 0">전환율 = 미니앱 자연 유입 ÷ 목표 500 · 파트너스/쉐어링크/텐핑 구매(판매) ÷ 클릭 · 웹 (GA4) link_click ÷ 조회 · ' + fcChannelCount + '채널 고정 실측(데이터 0이어도 행 표시)</p>';
   } else {
     // 이전 data.json(funnel_channels 없음) 폴백
     funnelHtml =
@@ -1983,8 +2235,39 @@ function renderFunnel(m) {
     ? '<div class="chips">' + k.top_reaction_keywords.slice(0, 10).map((x) => '<span class="chip ' + (x.matched ? 'ok' : 'gray') + '">' + esc(x.keyword) + ' · ' + fmtInt(x.posts) + '건' + (x.matched ? ' ✓' : '') + '</span>').join("") + '</div>'
     : '<div class="muted small">반응 키워드가 없습니다.</div>';
 
+  // v15: 🔑 키워드 ROI 4단계 판정 — 상단 필터 칩(기본 = ⚡ 액션 필요) + 표 + 1줄 이유(verdict_reason)
+  const kwItems = roiKeywordItems(k);
+  const kwCounts = roiVerdictCounts(kwItems);
+  if (!ROI_VERDICT_FILTERS.some((f) => f.key === state.kwFilter)) state.kwFilter = "action";
+  const kwChips = ROI_VERDICT_FILTERS.map((f) =>
+    '<button type="button" class="kwf-chip ' + f.key + (state.kwFilter === f.key ? ' on' : '') + '" data-kwf="' + f.key + '" aria-pressed="' + (state.kwFilter === f.key) + '" title="' + esc(f.title || f.label) + '">' +
+      esc(f.label) + ' <span class="cnt">' + fmtInt(f.key === "action" ? kwCounts.action : kwCounts[f.key]) + '</span></button>'
+  ).join("");
+  const kwShown = roiVerdictFilter(kwItems, state.kwFilter);
+  let kwVerdictBody;
+  if (kwShown.length) {
+    kwVerdictBody = '<div class="tbl-wrap"><table class="tbl kv-table"><thead><tr><th>판정</th><th>키워드</th><th>이유</th><th class="num">게시</th><th class="num">조회</th><th class="num">반응</th><th class="num">클릭</th><th class="num">수익</th></tr></thead><tbody>' +
+      kwShown.map((x) => {
+        const vd = roiVerdictOf(x);
+        return '<tr class="kv-row" data-verdict="' + vd + '"><td><span class="kv-badge ' + vd + '">' + esc(roiVerdictLabel(x)) + '</span></td>' +
+          '<td><b>' + esc(x.keyword || "") + '</b>' + (x.matched === false ? ' <span class="tiny muted">미매칭</span>' : '') + (x.category ? ' <span class="tiny muted">' + esc(x.category) + '</span>' : '') + '</td>' +
+          '<td><span class="kv-reason">' + esc(x.verdict_reason || "—") + '</span></td>' +
+          '<td class="num">' + fmtInt(x.posts) + '</td><td class="num">' + fmtInt(x.views) + '</td><td class="num">' + fmtInt(x.reactions) + '</td>' +
+          '<td class="num">' + fmtInt(x.clicks) + '</td><td class="num">' + fmtKRW(x.revenue_krw) + '</td></tr>';
+      }).join("") + '</tbody></table></div>';
+  } else if (state.kwFilter === "action") {
+    kwVerdictBody = '<div class="kv-empty">아직 기준 도달 키워드 없음 · 🧪 테스트 ' + fmtInt(kwCounts.testing) + '건 — <b>🧪 테스트</b> 탭을 누르면 전체가 보입니다.</div>';
+  } else {
+    kwVerdictBody = '<div class="kv-empty">「' + esc((ROI_VERDICT_FILTERS.find((f) => f.key === state.kwFilter) || {}).label || state.kwFilter) + '」 판정 키워드가 없습니다.</div>';
+  }
+  const kwVerdictHtml = '<div class="sub-block kwv-block"><div class="sub-head"><span>🎯 키워드 ROI 4단계 판정</span><span class="sum">' +
+      (state.kwFilter === "action" ? "액션 필요 " + fmtInt(kwCounts.action) + "건 (확장+보완+교체)" : "표시 " + fmtInt(kwShown.length) + " / 전체 " + fmtInt(kwCounts.all) + "건") + '</span></div>' +
+    '<div class="kwf-chips" role="group" aria-label="키워드 ROI 판정 필터">' + kwChips + '</div>' + kwVerdictBody +
+    '<p class="tiny muted" style="margin:6px 0 0">기준 — 🔥 확장: 조회 ≥ 100 & (클릭 ≥ 1 · 참여율 ≥ 3% · 수익 > 0) · 🔧 보완: 조회 ≥ 100 & 클릭 0 · 💤 교체: 3편 이상 & 편당 평균 조회 < 30 & 클릭 0 · 🧪 테스트: 나머지</p></div>';
+
   kc.innerHTML =
     '<h3 class="card-title">🔑 키워드 ROI <span class="tiny muted">생성 ' + fmtDT(k.generated_at) + ' · 키워드 ' + fmtInt(k.keyword_count) + '개</span></h3>' +
+    kwVerdictHtml +
     '<div class="week-strip" style="grid-template-columns:repeat(4,minmax(0,1fr))">' +
       '<div class="week-cell"><div class="w-label">게시</div><div class="w-val">' + fmtInt(kt.posts) + '</div></div>' +
       '<div class="week-cell"><div class="w-label">조회</div><div class="w-val">' + fmtInt(kt.views) + '</div></div>' +
@@ -2271,8 +2554,10 @@ function renderChannelChart(m) {
     if (/유튜브/.test(s)) return "p-youtube";
     if (/포스타입/.test(s)) return "p-postype";
     if (/뉴스레터/.test(s)) return "p-news";
+    if (/네이버/.test(s)) return "p-naver";
     return "p-other";
   };
+  // v15: 플랫폼 표시 순서는 백엔드 CHANNEL_PLATFORMS 고정 순서(당근·인스타·유튜브·X·스레드·포스타입·뉴스레터·네이버 블로그)를 그대로 따른다 — 조회수순 등으로 재정렬하지 않는다.
   const rowsHtml = plats.map((p) => {
     const v = num(p.views);
     const w = v === null ? 0 : clamp(v / vmax * 100, 0, 100);
@@ -2344,7 +2629,7 @@ function renderChannelChart(m) {
       '<div class="ch-stats">' +
         '<span class="ch-stat">누적 조회수 <b>' + fmtInt(totals.views) + '</b>' + (tv !== null ? ' ' + ciDeltaSpan(tv, tb) : '') + '</span>' +
         '<span class="ch-stat" title="구독자 = 유튜브 + 뉴스레터">구독자 <b>' + (subT === null ? "—" : fmtInt(subT)) + '</b>' + (tsubD !== null ? ' ' + ciDeltaSpan(tsubD, tb) : '') + '</span>' +
-        '<span class="ch-stat" title="팔로워 = 인스타 + 스레드 + X + 포스타입">팔로워 <b>' + (folT === null ? "—" : fmtInt(folT)) + '</b>' + (tfolD !== null ? ' ' + ciDeltaSpan(tfolD, tb) : '') + '</span>' +
+        '<span class="ch-stat" title="팔로워 = 인스타 + 스레드 + X + 포스타입 + 네이버 블로그(이웃)">팔로워 <b>' + (folT === null ? "—" : fmtInt(folT)) + '</b>' + (tfolD !== null ? ' ' + ciDeltaSpan(tfolD, tb) : '') + '</span>' +
         '<span class="ch-stat" title="멤버 = 당근 카페">멤버 <b>' + (memT === null ? "—" : fmtInt(memT)) + '</b>' + (tmemD !== null ? ' ' + ciDeltaSpan(tmemD, tb) : '') + '</span>' +
         '<span class="ch-stat">게시 <b>' + fmtInt(totals.posts) + '</b></span>' +
         '<span class="ch-stat" title="반응 ' + fmtInt(totals.reactions || 0) + ' ÷ 조회 ' + fmtInt(totals.views) + ' × 100%">참여율 <b>' + (totEr === null ? "—" : fmtPct(totEr, 2) + (totals.reactions_partial ? '*' : '')) + '</b></span>' +
@@ -2354,7 +2639,7 @@ function renderChannelChart(m) {
     '<div class="chart-foot">계정 ' + fmtInt(totals.accounts) + '개 최신 집계 합(기간 계정마다 상이)' + (asTxt ? ' · ' + esc(asTxt) : '') +
       ' · 게시 ' + fmtInt(totals.posts) + '건(인사이트 메모·반응 기록 DB 기준)' + (othersN ? ' · 그 외 ' + fmtInt(othersN) + '개 채널은 스냅샷 others' : '') +
       ' · <b>게시당 평균 조회</b> = 조회÷게시 · <b>참여율</b> = 반응(좋아요+댓글+공유+저장)÷조회×100% · 게시 0·반응 0·미집계는 — · <b>*</b> 일부 계정 반응 미기재' +
-      ' · 상단 구독자=유튜브+뉴스레터 · 팔로워=인스타+스레드+X+포스타입 · 멤버=당근' +
+      ' · 상단 구독자=유튜브+뉴스레터 · 팔로워=인스타+스레드+X+포스타입+네이버 블로그(이웃) · 멤버=당근' +
       ' · 증감은 일별 히스토리(channel-insights-history.jsonl) 직전 기록 대비 · 뉴스레터 구독자는 수동 확인값</div>';
 }
 
@@ -2445,7 +2730,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
-    '<div><b>암호화 스냅샷(data.enc.json · PBKDF2 + AES-256-GCM · PIN 잠금)</b> — 공개 repo 에는 평문 data.json · trending-keywords.json 을 두지 않으며(삭제), 브라우저에서 PIN으로만 복호화합니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(6채널 고정 실측 퍼널) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 계정 그룹 도넛 8개 4열×2줄 고정 순서(피클·그냥·뮤즈·DB뮤즈·클(맥)·클(PC)·버드·그록=X manager+트레이딩 합산): 초록 0~59% · 노랑 60~84% · 빨강 85~100%) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>암호화 스냅샷(data.enc.json · PBKDF2 + AES-256-GCM · PIN 잠금)</b> — 공개 repo 에는 평문 data.json · trending-keywords.json 을 두지 않으며(삭제), 브라우저에서 PIN으로만 복호화합니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(9채널 고정 실측 퍼널 — 앱인토스 3종·쿠팡 파트너스·토스 쉐어링크·텐핑·웹 GA4·크몽·검은망고) · calendar(📅 중요 업무 캘린더 — 구글 캘린더 ICS 주요 일정) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율 — 8개 플랫폼 고정 순서: 당근·인스타·유튜브·X·스레드·포스타입·뉴스레터·네이버 블로그) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 계정 그룹 도넛 8개 4열×2줄 고정 순서(피클·그냥·뮤즈·DB뮤즈·클(맥)·클(PC)·버드·그록=X manager+트레이딩 합산): 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 주간 초기화(클로드 목 03:00·그록 수 08:49) + 실측 Anchor 기준점) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿과 PIN이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼 · 잠금은 🔒 버튼.</div>';
 }
 
@@ -2457,6 +2742,7 @@ function renderAll() {
   renderCharts(m);
   renderBusiness(m);
   renderMoney(m);
+  renderCalendar(m);
   renderFunnel(m);
   renderTrending(m);
   renderRoutines(m);
@@ -2499,6 +2785,30 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!(key in state.open)) return;
     state.open[key] = !state.open[key];
     renderAll();
+  });
+  // v15: 🔑 키워드 ROI 판정 필터 칩 · 📅 중요 업무 캘린더 월 이동/날짜 선택/더보기
+  document.addEventListener("click", (e) => {
+    const kwb = e.target.closest("button[data-kwf]");
+    if (kwb) { state.kwFilter = kwb.dataset.kwf || "action"; renderFunnel(buildModel()); return; }
+    const nav = e.target.closest("button[data-calnav]");
+    if (nav) {
+      const cur = state.calYM || String(((buildModel().calendar || {}).today || "")).slice(0, 7);
+      const v = nav.dataset.calnav;
+      if (v === "0") state.calYM = String(((buildModel().calendar || {}).today || "")).slice(0, 7) || cur;
+      else state.calYM = calAddMonth(cur, Number(v) || 0);
+      renderCalendar(buildModel());
+      return;
+    }
+    const cell = e.target.closest("button[data-caldate]");
+    if (cell) {
+      const d = cell.dataset.caldate;
+      state.calSel = (state.calSel === d) ? null : d;
+      renderCalendar(buildModel());
+      return;
+    }
+    if (e.target.closest("button[data-calclear]")) { state.calSel = null; renderCalendar(buildModel()); return; }
+    const cm = e.target.closest("button[data-calm]");
+    if (cm) { state.calMore = cm.dataset.calm === "1"; renderCalendar(buildModel()); return; }
   });
   // 바로 재촉 — PIN 1회 입력 후 localStorage 저장, Supabase Edge Function(nudge-bot)으로 POST
   document.addEventListener("click", (e) => {
