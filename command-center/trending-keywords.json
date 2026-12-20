@@ -1,15 +1,15 @@
 {
  "schema": 2,
- "generated_at": "2026-12-20T19:12:49+09:00",
+ "generated_at": "2026-12-20T19:34:17+09:00",
  "public_url": "https://jdstr86.github.io/command-center/trending-keywords.json",
- "audience": "콘텐츠 봇(버드 · X manager · 뮤즈 · DB muse · 그냥(피클)) + 지휘통제실",
+ "audience": "콘텐츠 봇(버드 · X manager · 뮤즈 · DB muse · 그냥(피클) · 클로드(맥)) + 지휘통제실",
  "as_of": {
   "searchad": "2026-12-20",
   "saturation": "2026-12-20",
   "trends": "2026-12-19"
  },
  "min_monthly": 100,
- "formula": "황금지수 = round(월간 검색량 ÷ max(블로그 포화도, 1) × 100, 1) · 점수 = 황금지수 × (1 + clamp(모멘텀%, −50, 100) ÷ 200) · 모멘텀 = 최근 7일 평균 검색비율 ÷ 직전 7일 평균 − 1 (%)",
+ "formula": "황금지수 = round(월간 검색량 ÷ max(블로그 포화도, 1) × 100, 1) · 점수 = 황금지수 × (1 + clamp(모멘텀%, −50, 100) ÷ 200) · 모멘텀 = 최근 7일 평균 검색비율 ÷ 직전 7일 평균 − 1 (%) · 캐시에 없으면 노션 키워드 DB 의 월간 검색량·황금지수·점수 폴백",
  "category_order": [
   "건강·PB",
   "지원금·세금",
@@ -24,6 +24,9 @@
    "qualified_count": 5,
    "source_categories": [
     "건강·PB"
+   ],
+   "sources": [
+    "피클"
    ]
   },
   "지원금·세금": {
@@ -33,6 +36,9 @@
    "qualified_count": 5,
    "source_categories": [
     "지원금·시즈널"
+   ],
+   "sources": [
+    "피클"
    ]
   },
   "부업·AI": {
@@ -42,19 +48,52 @@
    "qualified_count": 5,
    "source_categories": [
     "부업·이벤트"
+   ],
+   "sources": [
+    "피클"
    ]
   },
   "SNS·숏폼·기타": {
    "icon": "📱",
    "desc": "광주 로컬·최저가·SNS·숏폼·기타",
-   "count": 3,
-   "qualified_count": 2,
+   "count": 5,
+   "qualified_count": 5,
    "source_categories": [
-    "기타"
+    "강아지",
+    "기타",
+    "다른 동물"
+   ],
+   "sources": [
+    "클로드 (맥)",
+    "피클"
    ]
   }
  },
- "category_rule": "🔑 키워드 분석 DB 원본 카테고리 매핑(겹침·누락 없음): 건강·PB→건강·PB · 지원금·시즈널→지원금·세금 · 부업·이벤트→부업·AI · 기타→SNS·숏폼·기타",
+ "category_rule": "🔑 키워드 분석 DB + 타 봇 키워드 DB 행을 공백 무시 정규화로 병합·중복 제거 후 4분류 매핑(겹침·누락 없음): 건강·PB→건강·PB · 지원금·시즈널→지원금·세금 · 부업·이벤트→부업·AI · 기타/타 봇 분류(유튜브 동물 등)→SNS·숏폼·기타",
+ "sources": [
+  {
+   "source": "피클",
+   "db": "🔑 키워드 분석 DB (피클)",
+   "kind": "keyword_db",
+   "discovered_by": "core",
+   "rows": 69,
+   "candidates": 56
+  },
+  {
+   "source": "클로드 (맥)",
+   "db": "유튜브 키워드 분석 (클로드)",
+   "kind": "youtube",
+   "discovered_by": "search",
+   "rows": 20,
+   "candidates": 16
+  }
+ ],
+ "source_counts": {
+  "피클": 56,
+  "클로드 (맥)": 16
+ },
+ "external_keyword_rows": 20,
+ "notion_errors": [],
  "by_category": {
   "건강·PB": [
    {
@@ -71,6 +110,12 @@
     "score": 389.7,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 1,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -95,6 +140,12 @@
     "score": 137.8,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 3,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -119,6 +170,12 @@
     "score": 128.2,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 5,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -143,6 +200,12 @@
     "score": 127.0,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 2,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -167,6 +230,12 @@
     "score": 121.2,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 4,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -193,6 +262,12 @@
     "score": 70.9,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 10,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -217,6 +292,12 @@
     "score": 59.3,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 7,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -241,6 +322,11 @@
     "score": 37.7,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -265,6 +351,11 @@
     "score": 22.0,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -289,6 +380,11 @@
     "score": 20.7,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -315,6 +411,11 @@
     "score": 34.0,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -339,6 +440,11 @@
     "score": 26.3,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -363,6 +469,11 @@
     "score": 19.9,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -387,6 +498,11 @@
     "score": 0.5,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -395,7 +511,7 @@
     "usage_label": "미사용",
     "bots": [],
     "bot_names": [],
-    "overall_rank": 43
+    "overall_rank": 51
    },
    {
     "rank": 5,
@@ -411,6 +527,11 @@
     "score": 0.5,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -419,12 +540,53 @@
     "usage_label": "미사용",
     "bots": [],
     "bot_names": [],
-    "overall_rank": 44
+    "overall_rank": 52
    }
   ],
   "SNS·숏폼·기타": [
    {
     "rank": 1,
+    "keyword": "시바견",
+    "category": "강아지",
+    "group": "SNS·숏폼·기타",
+    "note": "유튜브 쇼츠 · 19위 · 중앙 조회 17만 · +0.8% · 뚜쉬딱!",
+    "golden_index": 7.7,
+    "monthly_search": 19390,
+    "blog_saturation": 251398,
+    "momentum_pct": 9.6,
+    "trend": "상승",
+    "score": 8.1,
+    "qualified": true,
+    "below_min": false,
+    "source": "클로드 (맥)",
+    "sources": [
+     "클로드 (맥)"
+    ],
+    "data_source": "cache",
+    "youtube": {
+     "rank": 19,
+     "median_views": 170572,
+     "prev_median_views": 169177,
+     "change_pct": 0.8,
+     "top_views": 3381711,
+     "small_channel_ratio": 0.9,
+     "channel": "뚜쉬딱!",
+     "example_title": "마성의 시바 뱃살🐕",
+     "sample_n": 20,
+     "collected_on": "2026-12-20"
+    },
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
+    "overall_rank": 29
+   },
+   {
+    "rank": 2,
     "keyword": "광주 양동시장 맛집",
     "category": "기타",
     "group": "SNS·숏폼·기타",
@@ -437,6 +599,11 @@
     "score": 6.0,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -445,46 +612,39 @@
     "usage_label": "미사용",
     "bots": [],
     "bot_names": [],
-    "overall_rank": 30
-   },
-   {
-    "rank": 2,
-    "keyword": "광주 맛집",
-    "category": "기타",
-    "group": "SNS·숏폼·기타",
-    "note": "광주 로컬",
-    "golden_index": 1.1,
-    "monthly_search": 54960,
-    "blog_saturation": 4812081,
-    "momentum_pct": 1.9,
-    "trend": "유지",
-    "score": 1.1,
-    "qualified": true,
-    "below_min": false,
-    "posts": 0,
-    "views": 0,
-    "reactions": 0,
-    "revenue_krw": 0,
-    "used": false,
-    "usage_label": "미사용",
-    "bots": [],
-    "bot_names": [],
-    "overall_rank": 38
+    "overall_rank": 31
    },
    {
     "rank": 3,
-    "keyword": "광주 소상공인",
-    "category": "기타",
+    "keyword": "치와와",
+    "category": "강아지",
     "group": "SNS·숏폼·기타",
-    "note": "광주 소상공인",
-    "golden_index": 0.0,
-    "monthly_search": 50,
-    "blog_saturation": 184345,
-    "momentum_pct": null,
-    "trend": "데이터 없음",
-    "score": 0.0,
-    "qualified": false,
-    "below_min": true,
+    "note": "유튜브 쇼츠 · 1위 · 중앙 조회 826만 · -6.3% · KARTHIK._.999",
+    "golden_index": 4.9,
+    "monthly_search": 19810,
+    "blog_saturation": 404850,
+    "momentum_pct": -5.8,
+    "trend": "하락",
+    "score": 4.8,
+    "qualified": true,
+    "below_min": false,
+    "source": "클로드 (맥)",
+    "sources": [
+     "클로드 (맥)"
+    ],
+    "data_source": "cache",
+    "youtube": {
+     "rank": 1,
+     "median_views": 8264089,
+     "prev_median_views": 8817562,
+     "change_pct": -6.3,
+     "top_views": 114930069,
+     "small_channel_ratio": 0.8,
+     "channel": "KARTHIK._.999",
+     "example_title": "Funny dog videos 😂😂 #funnydog #chihuahua #funnyanimals",
+     "sample_n": 20,
+     "collected_on": "2026-12-20"
+    },
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -493,11 +653,93 @@
     "usage_label": "미사용",
     "bots": [],
     "bot_names": [],
-    "overall_rank": null
+    "overall_rank": 33
+   },
+   {
+    "rank": 4,
+    "keyword": "수달",
+    "category": "다른 동물",
+    "group": "SNS·숏폼·기타",
+    "note": "유튜브 쇼츠 · 18위 · 중앙 조회 24만 · +0.4% · 수달랑",
+    "golden_index": 4.0,
+    "monthly_search": 21950,
+    "blog_saturation": 551431,
+    "momentum_pct": 18.0,
+    "trend": "상승",
+    "score": 4.4,
+    "qualified": true,
+    "below_min": false,
+    "source": "클로드 (맥)",
+    "sources": [
+     "클로드 (맥)"
+    ],
+    "data_source": "cache",
+    "youtube": {
+     "rank": 18,
+     "median_views": 240206,
+     "prev_median_views": 239366,
+     "change_pct": 0.4,
+     "top_views": 3376432,
+     "small_channel_ratio": 0.7,
+     "channel": "수달랑",
+     "example_title": "손 잡고 떠 있던 해달이 딱 한 번 손 놓았더니?!",
+     "sample_n": 20,
+     "collected_on": "2026-12-20"
+    },
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
+    "overall_rank": 36
+   },
+   {
+    "rank": 5,
+    "keyword": "햄스터",
+    "category": "다른 동물",
+    "group": "SNS·숏폼·기타",
+    "note": "유튜브 쇼츠 · 3위 · 중앙 조회 572만 · -5.4% · AnimalRankiing",
+    "golden_index": 4.0,
+    "monthly_search": 22320,
+    "blog_saturation": 563074,
+    "momentum_pct": -10.0,
+    "trend": "하락",
+    "score": 3.8,
+    "qualified": true,
+    "below_min": false,
+    "source": "클로드 (맥)",
+    "sources": [
+     "클로드 (맥)"
+    ],
+    "data_source": "cache",
+    "youtube": {
+     "rank": 3,
+     "median_views": 5719535,
+     "prev_median_views": 6046437,
+     "change_pct": -5.4,
+     "top_views": 46324841,
+     "small_channel_ratio": 0.4,
+     "channel": "AnimalRankiing",
+     "example_title": "Ranking Best Hamster Moments",
+     "sample_n": 20,
+     "collected_on": "2026-12-20"
+    },
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
+    "overall_rank": 37
    }
   ]
  },
- "how_to_use": "콘텐츠 봇은 제목·캡션 작성 전 자기 채널·분야에 맞는 by_category[분류]의 keyword 를 메인 키워드로 고르고(예: 건강·PB=버드·뮤즈, 지원금·세금=그냥(피클)·X manager, 부업·AI=뮤즈·그냥(피클)), 게시 직후 반응 기록 DB에 핵심 키워드(단어)와 게시 링크를 남긴다. 전체 위계는 top10, 분류별 위계는 by_category 의 rank 를 본다. 게시 후 반응 수치는 이 JSON의 posts·views·reactions 로 되돌아온다. 노션 🔑 키워드 분석 DB 의 뜨는 순위 속성도 같은 순위를 가리킨다.",
+ "how_to_use": "콘텐츠 봇은 제목·캡션 작성 전 자기 채널·분야에 맞는 by_category[분류]의 keyword 를 메인 키워드로 고르고(예: 건강·PB=버드·뮤즈, 지원금·세금=그냥(피클)·X manager, 부업·AI=뮤즈·그냥(피클)), 게시 직후 반응 기록 DB에 핵심 키워드(단어)와 게시 링크를 남긴다. 전체 위계는 top10, 분류별 위계는 by_category 의 rank 를 본다. 각 키워드의 source/sources 는 조사 출처(피클·클로드 (맥)·DB muse 등)이고, 게시 후 반응 수치는 이 JSON의 posts·views·reactions 로 되돌아온다. 노션 🔑 키워드 분석 DB 의 뜨는 순위 속성도 같은 순위를 가리킨다.",
  "count": 10,
  "top10": [
   {
@@ -514,6 +756,12 @@
    "score": 389.7,
    "qualified": true,
    "below_min": false,
+   "source": "피클",
+   "sources": [
+    "피클"
+   ],
+   "data_source": "cache",
+   "db_rank": 1,
    "posts": 0,
    "views": 0,
    "reactions": 0,
@@ -538,6 +786,12 @@
    "score": 137.8,
    "qualified": true,
    "below_min": false,
+   "source": "피클",
+   "sources": [
+    "피클"
+   ],
+   "data_source": "cache",
+   "db_rank": 3,
    "posts": 0,
    "views": 0,
    "reactions": 0,
@@ -562,6 +816,12 @@
    "score": 128.2,
    "qualified": true,
    "below_min": false,
+   "source": "피클",
+   "sources": [
+    "피클"
+   ],
+   "data_source": "cache",
+   "db_rank": 5,
    "posts": 0,
    "views": 0,
    "reactions": 0,
@@ -586,6 +846,12 @@
    "score": 127.0,
    "qualified": true,
    "below_min": false,
+   "source": "피클",
+   "sources": [
+    "피클"
+   ],
+   "data_source": "cache",
+   "db_rank": 2,
    "posts": 0,
    "views": 0,
    "reactions": 0,
@@ -610,6 +876,12 @@
    "score": 121.2,
    "qualified": true,
    "below_min": false,
+   "source": "피클",
+   "sources": [
+    "피클"
+   ],
+   "data_source": "cache",
+   "db_rank": 4,
    "posts": 0,
    "views": 0,
    "reactions": 0,
@@ -634,6 +906,12 @@
    "score": 70.9,
    "qualified": true,
    "below_min": false,
+   "source": "피클",
+   "sources": [
+    "피클"
+   ],
+   "data_source": "cache",
+   "db_rank": 10,
    "posts": 0,
    "views": 0,
    "reactions": 0,
@@ -658,6 +936,12 @@
    "score": 65.6,
    "qualified": true,
    "below_min": false,
+   "source": "피클",
+   "sources": [
+    "피클"
+   ],
+   "data_source": "cache",
+   "db_rank": 6,
    "posts": 0,
    "views": 0,
    "reactions": 0,
@@ -682,6 +966,12 @@
    "score": 59.3,
    "qualified": true,
    "below_min": false,
+   "source": "피클",
+   "sources": [
+    "피클"
+   ],
+   "data_source": "cache",
+   "db_rank": 7,
    "posts": 0,
    "views": 0,
    "reactions": 0,
@@ -706,6 +996,12 @@
    "score": 58.7,
    "qualified": true,
    "below_min": false,
+   "source": "피클",
+   "sources": [
+    "피클"
+   ],
+   "data_source": "cache",
+   "db_rank": 8,
    "posts": 0,
    "views": 0,
    "reactions": 0,
@@ -730,6 +1026,12 @@
    "score": 42.9,
    "qualified": true,
    "below_min": false,
+   "source": "피클",
+   "sources": [
+    "피클"
+   ],
+   "data_source": "cache",
+   "db_rank": 9,
    "posts": 0,
    "views": 0,
    "reactions": 0,
