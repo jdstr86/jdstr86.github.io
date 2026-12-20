@@ -55,7 +55,7 @@
   /* 샘플 위젯이 config.json에 widgets.inventory가 없을 때 쓰는 기본 데이터 */
   var DEFAULT_INVENTORY = [
     { name: '드라이플라워 리필', qty: 2, par: 5, unit: '박스' },
-    { name: '포장 박스 (중)', qty: 18, par: 20, unit: '개' },
+    { name: '포장 박스 (중)', qty: 22, par: 20, unit: '개' },
     { name: '리본·태그 세트', qty: 24, par: 15, unit: '세트' },
     { name: '화분 받침 (소)', qty: 4, par: 6, unit: '개' },
     { name: '케이터링 테이블 천', qty: 9, par: 6, unit: '장' }
@@ -126,9 +126,18 @@
         }).join('');
 
         var need = counts.low + counts.mid;
+        var summaryText;
+        if (!need) {
+          summaryText = '<span style="color:var(--good);font-weight:700">발주가 필요한 품목이 없어요</span>';
+        } else {
+          var parts = [];
+          if (counts.low) parts.push('<strong>' + counts.low + '건 부족</strong>');
+          if (counts.mid) parts.push('주의 ' + counts.mid + '건');
+          summaryText = '확인 필요 ' + parts.join(' · ');
+        }
         el.innerHTML =
           '<div class="w-summary">' +
-            '<span>' + (need ? '확인 필요 <strong>' + counts.low + '건 부족</strong> · 주의 ' + counts.mid + '건' : '<span style="color:var(--good);font-weight:700">발주가 필요한 품목이 없어요</span>') + '</span>' +
+            '<span>' + summaryText + '</span>' +
             '<span>발주 완료 ' + counts.ordered + ' / ' + items.length + '</span>' +
           '</div>' +
           '<ul class="w-list">' + rows + '</ul>' +
