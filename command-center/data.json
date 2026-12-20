@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T17:00:53+09:00",
- "generated_at_utc": "2026-12-20T08:00:53Z",
+ "generated_at": "2026-12-20T17:29:02+09:00",
+ "generated_at_utc": "2026-12-20T08:29:02Z",
  "timezone": "Asia/Seoul",
  "meta": {
   "title": "실시간 AI 지휘통제실 데이터 스냅샷",
@@ -81,7 +81,7 @@
   ],
   "cost_ratio_pct": 3324.5,
   "margin_pct": -3224.5,
-  "computed_at": "2026-12-20T17:00:54+09:00",
+  "computed_at": "2026-12-20T17:29:03+09:00",
   "formula": "주간 순수익 = 수익(revenue 주간 신규분) − 비용(costs 합)"
  },
  "today_revenue": {
@@ -341,7 +341,7 @@
   ]
  },
  "keyword_roi": {
-  "generated_at": "2026-12-20T16:41:29+09:00",
+  "generated_at": "2026-12-20T17:18:32+09:00",
   "totals": {
    "posts": 16,
    "views": 0,
@@ -471,6 +471,7 @@
   "platform_keyword_breakdown": [
    {
     "platform": "인스타 릴스",
+    "platform_source": "select",
     "bot": "뮤즈",
     "keyword": "(키워드 없음)",
     "matched": false,
@@ -484,6 +485,7 @@
    },
    {
     "platform": "당근 카페",
+    "platform_source": "select",
     "bot": "그냥(피클)",
     "keyword": "건강검진 스케일링 과태료",
     "matched": false,
@@ -497,6 +499,7 @@
    },
    {
     "platform": "당근 카페",
+    "platform_source": "select",
     "bot": "그냥(피클)",
     "keyword": "고양이 겨울 물 섭취",
     "matched": false,
@@ -510,6 +513,7 @@
    },
    {
     "platform": "당근 카페",
+    "platform_source": "select",
     "bot": "그냥(피클)",
     "keyword": "광주 국밥 칼국수",
     "matched": false,
@@ -523,6 +527,7 @@
    },
    {
     "platform": "당근 카페",
+    "platform_source": "select",
     "bot": "그냥(피클)",
     "keyword": "남구 빛여울초 시설관리",
     "matched": false,
@@ -536,6 +541,7 @@
    },
    {
     "platform": "당근 카페",
+    "platform_source": "select",
     "bot": "그냥(피클)",
     "keyword": "북구 구립도서관 주말",
     "matched": false,
@@ -549,6 +555,7 @@
    },
    {
     "platform": "당근 카페",
+    "platform_source": "select",
     "bot": "그냥(피클)",
     "keyword": "서구 장애인일자리",
     "matched": false,
@@ -562,6 +569,7 @@
    },
    {
     "platform": "당근 카페",
+    "platform_source": "select",
     "bot": "그냥(피클)",
     "keyword": "제미나이 맥 무료",
     "matched": false,
@@ -575,6 +583,7 @@
    },
    {
     "platform": "당근 카페",
+    "platform_source": "select",
     "bot": "그냥(피클)",
     "keyword": "챗GPT 카메라 화면 공유",
     "matched": false,
@@ -588,6 +597,7 @@
    },
    {
     "platform": "당근 카페",
+    "platform_source": "select",
     "bot": "그냥(피클)",
     "keyword": "클로드 코드 실시간 답장",
     "matched": false,
@@ -601,6 +611,7 @@
    },
    {
     "platform": "스레드",
+    "platform_source": "select",
     "bot": "뮤즈",
     "keyword": "(키워드 없음)",
     "matched": false,
@@ -614,6 +625,7 @@
    },
    {
     "platform": "스레드",
+    "platform_source": "select",
     "bot": "뮤즈",
     "keyword": "2027 신년운세",
     "matched": false,
@@ -626,8 +638,23 @@
     "revenue_krw": 0
    },
    {
-    "platform": "(미지정)",
-    "bot": "(미지정)",
+    "platform": "인스타 게시물",
+    "platform_source": "select",
+    "bot": "뮤즈",
+    "keyword": "(키워드 없음)",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": true,
+    "posts": 3,
+    "views": 8,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "포스타입",
+    "platform_source": "select",
+    "bot": "그냥(피클)",
     "keyword": "(키워드 없음)",
     "matched": false,
     "matched_keyword": "",
@@ -639,8 +666,9 @@
     "revenue_krw": 0
    },
    {
-    "platform": "(미지정)",
-    "bot": "(미지정)",
+    "platform": "포스타입",
+    "platform_source": "select",
+    "bot": "그냥(피클)",
     "keyword": "계약결혼",
     "matched": false,
     "matched_keyword": "",
@@ -652,8 +680,9 @@
     "revenue_krw": 0
    },
    {
-    "platform": "(미지정)",
-    "bot": "(미지정)",
+    "platform": "포스타입",
+    "platform_source": "select",
+    "bot": "그냥(피클)",
     "keyword": "재회",
     "matched": false,
     "matched_keyword": "",
@@ -665,8 +694,9 @@
     "revenue_krw": 0
    },
    {
-    "platform": "(미지정)",
-    "bot": "(미지정)",
+    "platform": "포스타입",
+    "platform_source": "select",
+    "bot": "그냥(피클)",
     "keyword": "토끼띠 운세",
     "matched": false,
     "matched_keyword": "",
@@ -678,8 +708,9 @@
     "revenue_krw": 0
    },
    {
-    "platform": "(미지정)",
-    "bot": "(미지정)",
+    "platform": "포스타입",
+    "platform_source": "select",
+    "bot": "그냥(피클)",
     "keyword": "현대로맨스",
     "matched": false,
     "matched_keyword": "",
@@ -691,8 +722,9 @@
     "revenue_krw": 0
    },
    {
-    "platform": "(미지정)",
-    "bot": "(미지정)",
+    "platform": "포스타입",
+    "platform_source": "select",
+    "bot": "그냥(피클)",
     "keyword": "후회남",
     "matched": false,
     "matched_keyword": "",
@@ -702,31 +734,18 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0
-   },
-   {
-    "platform": "인스타 게시물",
-    "bot": "뮤즈",
-    "keyword": "(키워드 없음)",
-    "matched": false,
-    "matched_keyword": "",
-    "category": "",
-    "blank": true,
-    "posts": 3,
-    "views": 8,
-    "reactions": 0,
-    "revenue_krw": 0
    }
   ],
   "warning": {
-   "generated_at": "2026-12-20T16:41:29+09:00",
+   "generated_at": "2026-12-20T17:18:32+09:00",
    "window_days": 7,
    "total_rows": 56,
    "flagged_total": 56,
    "blank_count": 43,
    "unmatched_count": 13,
    "partial_count": 0,
-   "new_count": 2,
-   "line": "키워드 누락·미매칭 56건(공백 43·미매칭 13·일부 0) — 인스타 릴스 37건(뮤즈) · 당근 카페 9건(그냥(피클)) · 스레드 4건(뮤즈) · (미지정) 3건((미지정)) · 인스타 게시물 3건(뮤즈) | 신규 +2건: 당근 카페 2건(그냥(피클))",
+   "new_count": 0,
+   "line": "키워드 누락·미매칭 56건(공백 43·미매칭 13·일부 0) — 인스타 릴스 37건(뮤즈) · 당근 카페 9건(그냥(피클)) · 스레드 4건(뮤즈) · 인스타 게시물 3건(뮤즈) · 포스타입 3건(그냥(피클)) | 신규 0건",
    "by_platform": [
     {
      "platform": "인스타 릴스",
@@ -767,7 +786,7 @@
      "blank": 0,
      "unmatched": 9,
      "partial": 0,
-     "new_count": 2,
+     "new_count": 0,
      "examples": [
       {
        "title": "[일자리] 북구 구립도서관 주말 근무자 10명 모집 — 23일부터 이틀간 접수",
@@ -835,8 +854,40 @@
      ]
     },
     {
-     "platform": "(미지정)",
-     "bot": "(미지정)",
+     "platform": "인스타 게시물",
+     "bot": "뮤즈",
+     "count": 3,
+     "blank": 3,
+     "unmatched": 0,
+     "partial": 0,
+     "new_count": 0,
+     "examples": [
+      {
+       "title": "12/10 1컵 계량 카드",
+       "keyword": "(비어 있음)",
+       "reason": "blank",
+       "unmatched_tokens": [],
+       "posted_on": "2026-12-10"
+      },
+      {
+       "title": "12/11 찹쌀호떡 카드",
+       "keyword": "(비어 있음)",
+       "reason": "blank",
+       "unmatched_tokens": [],
+       "posted_on": "2026-12-11"
+      },
+      {
+       "title": "12/10 요리말 5개 카드",
+       "keyword": "(비어 있음)",
+       "reason": "blank",
+       "unmatched_tokens": [],
+       "posted_on": "2026-12-10"
+      }
+     ]
+    },
+    {
+     "platform": "포스타입",
+     "bot": "그냥(피클)",
      "count": 3,
      "blank": 1,
      "unmatched": 2,
@@ -872,38 +923,6 @@
        "posted_on": "2026-12-16"
       }
      ]
-    },
-    {
-     "platform": "인스타 게시물",
-     "bot": "뮤즈",
-     "count": 3,
-     "blank": 3,
-     "unmatched": 0,
-     "partial": 0,
-     "new_count": 0,
-     "examples": [
-      {
-       "title": "12/10 1컵 계량 카드",
-       "keyword": "(비어 있음)",
-       "reason": "blank",
-       "unmatched_tokens": [],
-       "posted_on": "2026-12-10"
-      },
-      {
-       "title": "12/11 찹쌀호떡 카드",
-       "keyword": "(비어 있음)",
-       "reason": "blank",
-       "unmatched_tokens": [],
-       "posted_on": "2026-12-11"
-      },
-      {
-       "title": "12/10 요리말 5개 카드",
-       "keyword": "(비어 있음)",
-       "reason": "blank",
-       "unmatched_tokens": [],
-       "posted_on": "2026-12-10"
-      }
-     ]
     }
    ],
    "by_bot": [
@@ -922,24 +941,14 @@
     },
     {
      "bot": "그냥(피클)",
-     "count": 9,
-     "blank": 0,
-     "unmatched": 9,
-     "partial": 0,
-     "new_count": 2,
-     "platforms": [
-      "당근 카페"
-     ]
-    },
-    {
-     "bot": "(미지정)",
-     "count": 3,
+     "count": 12,
      "blank": 1,
-     "unmatched": 2,
+     "unmatched": 11,
      "partial": 0,
      "new_count": 0,
      "platforms": [
-      "(미지정)"
+      "당근 카페",
+      "포스타입"
      ]
     }
    ],
@@ -1373,7 +1382,7 @@
     "ctr_pct": 0.0
    },
    {
-    "platform": "(미지정)",
+    "platform": "포스타입",
     "posts": 1,
     "views": 5,
     "reactions": 0,
@@ -1421,7 +1430,7 @@
    },
    {
     "posted_on": "2026-12-16",
-    "platform": "(미지정)",
+    "platform": "포스타입",
     "keyword": "2027년 쥐띠, 돈은 모이는데 계약 한 번에 샙니다.",
     "views": 5,
     "reactions": 0,
