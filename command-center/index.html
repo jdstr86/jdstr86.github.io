@@ -654,7 +654,7 @@ footer b{color:var(--fg)}
   <section class="kpi-grid" aria-label="핵심 지표">
     <article class="kpi" id="kpiProfit"><div class="kpi-label">💰 오늘 수익 · 누적 순수익</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
     <article class="kpi" id="kpiRoutine"><div class="kpi-label">⏱ 루틴 정상 진행률</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
-    <article class="kpi" id="kpiBusiness"><div class="kpi-label">🚀 사업 마스터</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
+    <article class="kpi" id="kpiUsage"><div class="kpi-label">⚡ 봇별 사용량</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
     <article class="kpi" id="kpiAlerts"><div class="kpi-label">🚨 긴급 알림</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
   </section>
 
@@ -1112,11 +1112,11 @@ function buildModel() {
   state.sources = {
     business: business.live, routineLogs: routineLogs.live, alerts: alerts.live,
     routines: routinesLiveFlag, reactions: reactionsLiveFlag, revenue: revenueLiveFlag,
-    costs: costsLiveFlag, week: weekLive,
+    costs: costsLiveFlag, week: weekLive, botUsage: !!d.bot_usage,
   };
   state.prevLive = business.live || routineLogs.live || alerts.live || costsLiveFlag;
 
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null };
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null };
 }
 
 function normalizeBusinessRow(r) {
@@ -1276,22 +1276,36 @@ function renderKpi(m) {
     '<div class="kpi-foot"><span class="' + (probN ? 'warn-text' : '') + '">' + (probN ? '⚠ 문제 루틴 ' + probN + '건' + (warnBits.length ? ' (' + warnBits.join(' · ') + ')' : '') : '문제 루틴 없음') + '</span>' +
     '<span>대기 ' + fmtInt((rt.by_status || {})["대기"] || 0) + '</span></div>';
 
-  // KPI 3 — 사업 마스터 (손댈 것만 = 🟢 정상 제외)
-  const st = { active: 0, watch: 0, review: 0, preparing: 0 };
-  m.business.forEach((b) => { const k = b.status === "stopped" ? "review" : b.status; if (k in st) st[k]++; else st.preparing++; });
-  const todoN = st.watch + st.review + st.preparing;
-  const k3 = $("kpiBusiness");
-  k3.className = "kpi" + (todoN ? " k-warn" : "");
+  // KPI 3 — ⚡ 봇별 오늘 사용량(부하) (v12: routine_logs + routine-runs 실행무게, usage_pct 우선)
+  const bu = m.botUsage || {};
+  const buBots = Array.isArray(bu.bots) ? bu.bots : [];
+  const buRuns = num(bu.total_runs_today) || 0;
+  const buScore = num(bu.total_load_score) || 0;
+  const buTop = buBots.length ? buBots[0] : null;
+  const buHasPct = (x) => x.usage_pct !== null && x.usage_pct !== undefined && !isNaN(Number(x.usage_pct));
+  const buPct = (p) => String(Math.round(Number(p) * 10) / 10) + "%";
+  const k3 = $("kpiUsage");
+  k3.className = "kpi";
+  const buChips = buBots.slice(0, 6).map((x, i) => {
+    const hasPct = buHasPct(x);
+    const cls = hasPct ? "info" : i === 0 ? "warn" : "gray";
+    const label = esc(x.bot) + " " + (hasPct ? buPct(x.usage_pct) : fmtInt(x.load_score) + "점");
+    const tip = esc(x.bot) + " · 오늘 " + fmtInt(x.runs_today) + "회 · 무거움 " + fmtInt(x.heavy_runs) + "회 · 부하 " + fmtInt(x.load_score) +
+      (hasPct ? " · usage_pct " + buPct(x.usage_pct) : "");
+    return '<span class="chip ' + cls + '" title="' + tip + '">' + label + '</span>';
+  }).join("");
+  const buMore = buBots.length > 6 ? '<span class="chip gray">+' + (buBots.length - 6) + '</span>' : "";
   k3.innerHTML =
-    '<div class="kpi-head"><span class="kpi-label">🚀 사업 마스터</span>' + srcBadge(!!state.sources.business) + '</div>' +
-    '<div class="kpi-value sm">손댈 것만 ' + todoN + '건</div>' +
-    '<div class="chips" style="margin-top:2px">' +
-      '<span class="chip ok">🟢 정상 ' + st.active + '</span>' +
-      '<span class="chip warn">🟡 주의 ' + st.watch + '</span>' +
-      '<span class="chip blk">🔴 중단검토 ' + st.review + '</span>' +
-      '<span class="chip gray">⚪ 준비중 ' + st.preparing + '</span>' +
-    '</div>' +
-    '<div class="kpi-foot"><span>🟢 정상 제외</span><span>전체 ' + m.business.length + '개</span></div>';
+    '<div class="kpi-head"><span class="kpi-label">⚡ 봇별 사용량</span>' + srcBadge(!!state.sources.botUsage && !bu._carried_over) + '</div>' +
+    (buBots.length
+      ? '<div class="kpi-value sm">오늘 ' + fmtInt(buRuns) + '회 · 부하 ' + fmtInt(buScore) + '</div>' +
+        '<div class="kpi-sub">최고 부하 <b>' + esc(buTop.bot) + '</b> ' + (buHasPct(buTop) ? buPct(buTop.usage_pct) : fmtInt(buTop.load_score) + '점') +
+          ' · ' + fmtInt(buBots.length) + '봇 실행</div>' +
+        '<div class="chips">' + buChips + buMore + '</div>'
+      : '<div class="kpi-value sm">오늘 기록 없음</div>' +
+        '<div class="kpi-sub muted">루틴 실행 로그가 아직 없습니다</div>') +
+    '<div class="kpi-foot"><span>실측 usage_pct 우선 · 미보고 봇은 실행무게 환산</span>' +
+      (bu.today ? '<span>' + esc(String(bu.today).slice(5).replace("-", "/")) + ' KST</span>' : '') + '</div>';
 
   // KPI 4 — 긴급 알림
   const al = m.alerts || { total: 0, unresolved: 0, recent: [] };
@@ -2208,7 +2222,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
-    '<div><b>암호화 스냅샷(data.enc.json · PBKDF2 + AES-256-GCM · PIN 잠금)</b> — 공개 repo 에는 평문 data.json · trending-keywords.json 을 두지 않으며(삭제), 브라우저에서 PIN으로만 복호화합니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(6채널 고정 실측 퍼널) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>암호화 스냅샷(data.enc.json · PBKDF2 + AES-256-GCM · PIN 잠금)</b> — 공개 repo 에는 평문 data.json · trending-keywords.json 을 두지 않으며(삭제), 브라우저에서 PIN으로만 복호화합니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(6채널 고정 실측 퍼널) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿과 PIN이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼 · 잠금은 🔒 버튼.</div>';
 }
 
