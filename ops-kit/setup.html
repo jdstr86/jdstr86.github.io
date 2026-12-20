@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>설치 마법사 · Ops Kit</title>
+<meta name="description" content="소상공인 운영 대시보드 Ops Kit 설치 마법사. 모드 선택부터 연결 테스트, config.json 다운로드, Netlify Drop 무료 배포까지 5단계로 안내합니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f5f6f8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233182f6'/%3E%3Ctext x='50' y='69' font-size='56' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='700'%3EO%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:16px}
+:root{
+  --bg:#f5f6f8;--surface:#ffffff;--surface-2:#f8f9fb;--ink:#0e1525;--muted:#5f6b7d;--faint:#8a95a6;
+  --line:#e6e9ef;--line-strong:#d5dbe5;
+  --accent:#3182f6;--accent-ink:#ffffff;--accent-soft:#eaf2ff;
+  --good:#0e9f6e;--good-soft:#e6f6ef;
+  --danger:#e5484d;--danger-soft:#fdecec;
+  --warn:#a96500;--warn-soft:#fff4dd;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -18px rgba(16,24,40,.18);
+  --shadow-sm:0 1px 2px rgba(16,24,40,.05);
+  --radius:22px;--radius-sm:14px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#0b0f16;--surface:#111722;--surface-2:#0e141e;--ink:#e9eef6;--muted:#93a1b5;--faint:#6b7a90;
+  --line:#1e2938;--line-strong:#2a374a;
+  --accent:#4c8dff;--accent-ink:#ffffff;--accent-soft:rgba(76,141,255,.14);
+  --good:#3ecf8e;--good-soft:rgba(62,207,142,.13);
+  --danger:#ff6b6b;--danger-soft:rgba(255,107,107,.13);
+  --warn:#f2b84b;--warn-soft:rgba(242,184,75,.13);
+  --shadow:0 1px 1px rgba(0,0,0,.3),0 16px 40px -24px rgba(0,0,0,.8);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.6;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere;min-height:100vh;
+  background-image:radial-gradient(900px 420px at 50% -180px, var(--accent-soft), transparent 70%);
+  background-repeat:no-repeat;transition:background-color .2s ease,color .2s ease;
+}
+[hidden]{display:none !important}
+button{font-family:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{max-width:880px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand-mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--ink);color:var(--surface);font-weight:800;flex:none}
+html[data-theme="dark"] .brand-mark{background:var(--accent);color:#fff}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-name{font-weight:800;font-size:.98rem;letter-spacing:-.02em;white-space:nowrap}
+.brand-tag{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;
+  border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  font-size:.8125rem;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;box-shadow:var(--shadow-sm);
+  transition:border-color .15s ease,background .15s ease,transform .1s ease,filter .15s ease;
+}
+.btn:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent);filter:brightness(1.06)}
+.btn.big{min-height:52px;padding:0 22px;border-radius:15px;font-size:.98rem;font-weight:750;width:100%}
+.btn.ghost{background:transparent;box-shadow:none}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.theme-btn .t-ico{font-size:.95rem;opacity:.35;filter:grayscale(1)}
+html[data-theme="light"] .theme-btn .t-sun{opacity:1;filter:none}
+html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
+.theme-btn .t-label{font-size:.75rem;color:var(--muted);font-weight:600}
+
+.wrap{max-width:880px;margin:0 auto;padding:32px 24px 72px}
+.hero{margin-bottom:22px}
+.eyebrow{display:inline-flex;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.75rem;font-weight:700}
+.hero h1{margin:0 0 8px;font-size:1.6rem;line-height:1.3;letter-spacing:-.035em;font-weight:800}
+.hero p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.65}
+
+.stepper{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 22px;padding:0;list-style:none}
+.stepper li{display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.72rem;color:var(--muted);font-weight:600}
+.stepper b{color:var(--accent);font-weight:800}
+
+.step{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--shadow);margin-bottom:16px;
+}
+.step-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.step-num{
+  flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:.85rem;margin-top:1px;
+}
+.step-head h2{margin:0 0 3px;font-size:1.02rem;font-weight:750;letter-spacing:-.02em}
+.step-head p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.55}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+
+/* ① 모드 카드 */
+.mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mode-card{position:relative;display:flex;flex-direction:column;gap:5px;padding:16px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface-2);cursor:pointer;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+.mode-card:hover{border-color:var(--line-strong)}
+.mode-card input{position:absolute;opacity:0;width:1px;height:1px}
+.mode-card.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent)}
+.mode-card:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.mode-ico{font-size:1.25rem;line-height:1}
+.mode-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mode-top strong{font-size:.92rem;font-weight:750;letter-spacing:-.01em}
+.mode-rec{padding:2px 7px;border-radius:999px;background:var(--accent);color:#fff;font-size:.64rem;font-weight:700}
+.mode-rec.alt{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.mode-card p{margin:0;font-size:.76rem;color:var(--muted);line-height:1.55}
+
+/* ② 입력 폼 */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1 / -1}
+.field label,.field .field-label{font-size:.78rem;font-weight:650;color:var(--ink)}
+.field .req{color:var(--danger);margin-left:2px}
+.field .hint{font-size:.72rem;color:var(--muted);line-height:1.55}
+.input{
+  width:100%;min-height:46px;padding:0 13px;border-radius:12px;border:1px solid var(--line-strong);
+  background:var(--surface-2);color:var(--ink);font-size:.88rem;font-family:inherit;
+  transition:border-color .15s ease,box-shadow .15s ease,background .15s ease;
+}
+textarea.input{min-height:88px;padding:11px 13px;line-height:1.55;resize:vertical}
+.input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--surface)}
+.input.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem}
+.input.invalid{border-color:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
+.sub-block{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.sub-title{margin:0 0 10px;font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.01em}
+details.guide{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);font-size:.78rem;line-height:1.65}
+details.guide summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:.79rem}
+details.guide[open] summary{margin-bottom:8px}
+details.guide p{margin:6px 0;color:var(--muted)}
+details.guide ol{margin:6px 0;padding-left:20px;color:var(--muted)}
+details.guide li{margin-bottom:3px}
+.code{
+  margin:8px 0 0;padding:12px 14px;border-radius:12px;background:var(--ink);color:var(--bg);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.72rem;line-height:1.65;
+  overflow-x:auto;white-space:pre;
+}
+html[data-theme="dark"] .code{background:#060a10;color:#d7e2f0;border:1px solid var(--line)}
+.guide-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.72rem}
+.guide-table th,.guide-table td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.guide-table th{color:var(--muted);font-weight:700;white-space:nowrap}
+.guide-table code{font-size:.72rem;padding:1px 5px;border-radius:5px;background:var(--surface);border:1px solid var(--line)}
+
+/* ③ 연결 테스트 */
+.test-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.test-result{margin-top:14px;padding:14px 16px;border-radius:14px;font-size:.82rem;line-height:1.7}
+.test-result.ok{background:var(--good-soft);border:1px solid color-mix(in srgb, var(--good) 28%, transparent)}
+.test-result.fail{background:var(--danger-soft);border:1px solid color-mix(in srgb, var(--danger) 28%, transparent)}
+.test-result.info{background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.test-result strong{display:block;font-size:.86rem;margin-bottom:4px}
+.test-result ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.test-result li{display:flex;gap:7px;align-items:flex-start;word-break:break-word}
+.test-result li .t-ico{flex:none}
+.test-result .tip{display:block;margin-top:6px;color:var(--muted);font-size:.76rem}
+.spinner{display:inline-block;width:13px;height:13px;border:2px solid color-mix(in srgb, var(--accent) 30%, transparent);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ④ Netlify */
+.netlify-steps{margin:0 0 14px;padding:0;list-style:none;counter-reset:nl;display:flex;flex-direction:column;gap:8px}
+.netlify-steps li{position:relative;padding-left:30px;font-size:.83rem;line-height:1.6;color:var(--ink)}
+.netlify-steps li::before{counter-increment:nl;content:counter(nl);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:7px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);font-size:.68rem;font-weight:800;color:var(--muted)}
+.netlify-steps code{font-size:.78em;padding:1px 5px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line)}
+.netlify-link{display:inline-flex;align-items:center;gap:5px;margin:2px 0 14px;padding:9px 14px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);font-size:.8rem;font-weight:650;text-decoration:none;color:var(--ink)}
+.netlify-link:hover{border-color:var(--accent);color:var(--accent)}
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:13px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);font-size:.83rem;font-weight:600;cursor:pointer;line-height:1.55}
+.check-row input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);cursor:pointer}
+.check-row.checked{border-color:var(--accent);background:var(--accent-soft)}
+.check-row.invalid{border-color:var(--danger);box-shadow:0 0 0 3px var(--danger-soft)}
+
+/* ⑤ 다운로드 */
+.download-box{display:flex;flex-direction:column;gap:10px}
+.download-hint{margin:0;font-size:.78rem;color:var(--muted);line-height:1.6}
+.download-hint.warn{color:var(--danger);font-weight:600}
+.done-panel{margin-top:12px;padding:16px 18px;border-radius:16px;background:var(--good-soft);border:1px solid color-mix(in srgb, var(--good) 28%, transparent);font-size:.83rem;line-height:1.7}
+.done-panel strong{display:block;font-size:.9rem;margin-bottom:4px}
+.done-panel ol{margin:6px 0 0;padding-left:20px}
+details.preview{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);font-size:.78rem}
+details.preview summary{cursor:pointer;font-weight:700;font-size:.79rem}
+details.preview pre{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:.72rem;line-height:1.6;overflow:auto;max-height:360px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+
+.page-foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:.74rem;color:var(--faint);line-height:1.7}
+
+.toast{position:fixed;left:50%;bottom:26px;z-index:100;transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.82rem;font-weight:600;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transition:opacity .2s ease,transform .2s ease;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:720px){
+  .topbar-inner{padding:11px 16px}
+  .wrap{padding:22px 16px 56px}
+  .step{padding:18px 16px;border-radius:20px}
+  .mode-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .hero h1{font-size:1.35rem}
+  .brand-tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">O</span>
+      <span class="brand-text">
+        <span class="brand-name">Ops Kit · 설치 마법사</span>
+        <span class="brand-tag">5분이면 내 가게 대시보드 완성</span>
+      </span>
+    </a>
+    <div class="top-actions">
+      <a class="btn" href="index.html">← 대시보드</a>
+      <button type="button" class="btn theme-btn" id="theme-toggle" aria-label="라이트/다크 테마 전환">
+        <span class="t-ico t-sun" aria-hidden="true">☀️</span>
+        <span class="t-ico t-moon" aria-hidden="true">🌙</span>
+        <span class="t-label" id="theme-label">라이트</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">⚙️ 설치 마법사 · 비개발자용</p>
+    <h1>내 가게 데이터로 바꾸는<br>5단계 설정</h1>
+    <p>아래 순서대로만 따라 하면 돼요. 다 입력하면 <strong>완성된 config.json</strong> 파일 하나를 만들어 드립니다. 그 파일을 ops-kit 폴더에 넣고 Netlify Drop에 끌어다 놓으면 끝!</p>
+  </section>
+
+  <ol class="stepper" aria-label="설치 순서">
+    <li><b>1</b> 모드 선택</li>
+    <li><b>2</b> 정보 입력</li>
+    <li><b>3</b> 연결 테스트</li>
+    <li><b>4</b> Netlify 안내</li>
+    <li><b>5</b> config.json 다운로드</li>
+  </ol>
+
+  <!-- ① 모드 선택 -->
+  <section class="step" id="step-1" aria-labelledby="h-step-1">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">1</span>
+      <div>
+        <h2 id="h-step-1">어떤 방식으로 데이터를 넣을까요?</h2>
+        <p>하나만 고르세요. 나중에 setup.html을 다시 열어 언제든 바꿀 수 있어요.</p>
+      </div>
+    </div>
+    <fieldset>
+      <legend class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">데이터 모드 선택</legend>
+      <div class="mode-grid" id="mode-grid">
+        <label class="mode-card selected" data-mode-card="sheet">
+          <input type="radio" name="mode" value="sheet" checked>
+          <span class="mode-ico" aria-hidden="true">📊</span>
+          <span class="mode-top"><strong>구글 시트 CSV</strong><span class="mode-rec">초보자 추천</span></span>
+          <p>엑셀처럼 시트에 적고 ‘웹에 게시’만 하면 끝. 무료, 코딩 없음.</p>
+        </label>
+        <label class="mode-card" data-mode-card="supabase">
+          <input type="radio" name="mode" value="supabase">
+          <span class="mode-ico" aria-hidden="true">🤖</span>
+          <span class="mode-top"><strong>Supabase</strong><span class="mode-rec alt">AI 자동화용</span></span>
+          <p>ChatGPT·클로드 같은 AI가 매일 데이터를 자동으로 밀어 넣을 때 좋아요.</p>
+        </label>
+        <label class="mode-card" data-mode-card="demo">
+          <input type="radio" name="mode" value="demo">
+          <span class="mode-ico" aria-hidden="true">🧪</span>
+          <span class="mode-top"><strong>데모 (샘플)</strong><span class="mode-rec alt">둘러보기</span></span>
+          <p>샘플 데이터로 먼저 화면을 익혀 볼 때. 잠금 없이 바로 열려요.</p>
+        </label>
+      </div>
+    </fieldset>
+  </section>
+
+  <!-- ② 정보 입력 -->
+  <section class="step" id="step-2" aria-labelledby="h-step-2">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">2</span>
+      <div>
+        <h2 id="h-step-2">URL·키·브랜드명·PIN 입력</h2>
+        <p>내 가게 이름과 데이터가 있는 곳을 알려 주세요. 입력한 내용은 이 브라우저 밖으로 나가지 않아요.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="brand">브랜드명 (가게·상호명) <span class="req">*</span></label>
+        <input class="input" id="brand" type="text" maxlength="30" placeholder="예: 스튜디오 블룸" autocomplete="organization">
+      </div>
+      <div class="field">
+        <label for="tagline">한 줄 소개 (선택)</label>
+        <input class="input" id="tagline" type="text" maxlength="48" placeholder="예: 꽃과 식물 스튜디오 · 광주">
+      </div>
+      <div class="field">
+        <label for="goal-label">목표 이름 (선택)</label>
+        <input class="input" id="goal-label" type="text" maxlength="30" placeholder="예: 이번 주 순수익 목표" value="이번 주 순수익 목표">
+      </div>
+      <div class="field">
+        <label for="goal-amount">목표 금액 (원, 선택)</label>
+        <input class="input num" id="goal-amount" type="number" min="0" step="10000" inputmode="numeric" placeholder="예: 2800000">
+      </div>
+    </div>
+
+    <!-- 구글 시트 -->
+    <div class="sub-block" id="fields-sheet">
+      <p class="sub-title">📊 구글 시트 CSV 주소 (비워 둔 시트는 빈 카드로 표시)</p>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="sheet-finance">돈 흐름 시트 주소</label>
+          <input class="input mono" id="sheet-finance" type="url" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+        </div>
+        <div class="field full">
+          <label for="sheet-todos">할 일 시트 주소</label>
+          <input class="input mono" id="sheet-todos" type="url" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+        </div>
+        <div class="field full">
+          <label for="sheet-calendar">일정 시트 주소</label>
+          <input class="input mono" id="sheet-calendar" type="url" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+        </div>
+        <div class="field full">
+          <label for="sheet-links">바로가기 시트 주소</label>
+          <input class="input mono" id="sheet-links" type="url" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+        </div>
+      </div>
+
+      <details class="guide">
+        <summary>📋 구글 시트 준비 방법과 열(헤더) 이름 보기</summary>
+        <p>구글 시트에서 탭 4개(또는 시트 4개)를 만들고, 각각 <strong>파일 → 공유 → 웹에 게시</strong>에서 형식을 <strong>쉼표로 구분된 값(.csv)</strong>으로 고른 뒤 ‘게시’를 누르면 주소가 나와요. 그 주소를 위에 붙여넣으세요.</p>
+        <table class="guide-table">
+          <thead><tr><th>시트</th><th>첫 줄(헤더)</th><th>예시 행</th></tr></thead>
+          <tbody>
+            <tr><td>돈 흐름</td><td><code>date, revenue, expense</code></td><td>2026-12-21, 760000, 380000</td></tr>
+            <tr><td>할 일</td><td><code>id, text, priority, due, done</code></td><td>t1, 세금계산서 발행, high, 오늘, false</td></tr>
+            <tr><td>일정</td><td><code>id, title, date, type</code></td><td>c1, 부가세 납부, 2026-12-25, 세무</td></tr>
+            <tr><td>바로가기</td><td><code>category, label, url, icon</code></td><td>세무·행정, 홈택스, https://www.hometax.go.kr, 🏛️</td></tr>
+          </tbody>
+        </table>
+        <p>한국어 헤더도 인식해요. 예: <code>날짜, 매출, 비용</code> / <code>할일, 우선순위, 마감, 완료</code> / <code>제목, 날짜, 분류</code> / <code>분류, 이름, 주소, 아이콘</code>. 우선순위는 <code>high·mid·low</code>(또는 높음·보통·낮음), 완료는 <code>true·false</code>로 적으세요.</p>
+      </details>
+    </div>
+
+    <!-- Supabase -->
+    <div class="sub-block" id="fields-supabase" hidden>
+      <p class="sub-title">🤖 Supabase 연결 정보</p>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="supabase-url">Project URL</label>
+          <input class="input mono" id="supabase-url" type="url" spellcheck="false" placeholder="https://내프로젝트.supabase.co">
+        </div>
+        <div class="field">
+          <label for="supabase-key">anon (publishable) 키</label>
+          <input class="input mono" id="supabase-key" type="text" spellcheck="false" autocomplete="off" placeholder="eyJ... 또는 sb_publishable_...">
+          <span class="hint">공개돼도 되는 <strong>anon</strong> 키만 넣으세요. <strong>sb_secret_ / service_role</strong> 키는 절대 넣지 마세요.</span>
+        </div>
+        <div class="field">
+          <label for="supabase-table">테이블 이름</label>
+          <input class="input mono" id="supabase-table" type="text" spellcheck="false" value="ops_kit" placeholder="ops_kit">
+        </div>
+      </div>
+
+      <details class="guide">
+        <summary>🧱 Supabase 테이블 만들기 (SQL 복사용)</summary>
+        <p>Supabase 대시보드 → <strong>SQL Editor</strong>에 아래를 붙여넣고 실행하세요. 한 줄짜리 표 하나에 4가지 데이터를 모두 담는 구조예요.</p>
+        <pre class="code">create table if not exists ops_kit (
+  section text primary key,
+  payload jsonb not null,
+  updated_at timestamptz default now()
+);
+
+alter table ops_kit enable row level security;
+
+create policy "ops_kit_read" on ops_kit
+  for select using (true);</pre>
+        <p>데이터는 <code>section</code>에 <code>finance</code>·<code>todos</code>·<code>calendar</code>·<code>links</code>를 넣고, <code>payload</code>에 해당 내용을 JSON으로 넣습니다. 예: <code>{"section":"finance","payload":{"days":[{"date":"2026-12-21","revenue":760000,"expense":380000}]}}</code></p>
+        <p><strong>쓰기 정책은 만들지 마세요.</strong> 위 정책은 읽기만 공개하므로 anon 키가 공개돼도 데이터가 바뀌지 않아요. 데이터 입력은 AI가 서버(비밀 키)에서 하는 것을 권장합니다.</p>
+      </details>
+    </div>
+
+    <!-- 데모 -->
+    <div class="sub-block" id="fields-demo" hidden>
+      <p class="sub-title">🧪 데모 모드</p>
+      <p class="hint" style="margin:0;font-size:.8rem;color:var(--muted);line-height:1.65">주소나 키 없이 샘플 데이터(스튜디오 블룸)로 바로 열려요. 위에서 브랜드명만 바꾸면 내 이름으로 보여요. 데모 모드에서는 PIN 잠금이 걸리지 않습니다.</p>
+    </div>
+
+    <!-- PIN -->
+    <div class="sub-block">
+      <p class="sub-title">🔒 화면 잠금 PIN (선택)</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="pin">PIN (숫자 4~8자리, 비워 두면 잠금 없음)</label>
+          <input class="input num" id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="예: 1234">
+          <span class="hint">PIN은 SHA-256으로 변환해 저장하며, 데모 모드에서는 잠금 없이 바로 열려요. config.json을 아는 사람은 열 수 있으니 진짜 비밀번호는 넣지 마세요.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 연결 테스트 -->
+  <section class="step" id="step-3" aria-labelledby="h-step-3">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">3</span>
+      <div>
+        <h2 id="h-step-3">연결 테스트</h2>
+        <p>입력한 주소로 실제 요청을 보내 데이터를 읽을 수 있는지 확인해요. 실패해도 왜 그런지 한국어로 알려 드려요.</p>
+      </div>
+    </div>
+    <div class="test-row">
+      <button type="button" class="btn primary" id="test-btn">연결 테스트 실행</button>
+      <span class="hint" style="font-size:.76rem;color:var(--muted)" id="test-state">아직 테스트하지 않았어요.</span>
+    </div>
+    <div class="test-result" id="test-result" hidden role="status"></div>
+  </section>
+
+  <!-- ④ Netlify -->
+  <section class="step" id="step-4" aria-labelledby="h-step-4">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">4</span>
+      <div>
+        <h2 id="h-step-4">Netlify Drop 무료 배포 안내</h2>
+        <p>만든 파일을 인터넷 주소로 열려면 무료 호스팅에 올리면 돼요. 로그인만 하면 폴더를 끌어다 놓는 것으로 끝나요.</p>
+      </div>
+    </div>
+    <ol class="netlify-steps">
+      <li><a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer"><strong>app.netlify.com/drop</strong></a>을 새 탭에서 열고 <strong>무료 계정</strong>으로 로그인하세요 (GitHub·Google·이메일 가입 모두 무료).</li>
+      <li>내 컴퓨터의 <code>ops-kit</code> 폴더를 엽니다. ⑤에서 다운로드한 <code>config.json</code>을 이 폴더에 넣으세요 (index.html, setup.html, custom-widgets.js, ai-prompts.md와 같은 폴더).</li>
+      <li><code>ops-kit</code> 폴더 <strong>전체</strong>를 Netlify Drop 페이지 가운데로 끌어다 놓으세요.</li>
+      <li>잠시 뒤 생기는 주소(예: <code>내이름.netlify.app</code>)를 열어 대시보드가 보이면 완료! 주소는 즐겨찾기·휴대폰 홈 화면에 추가해 두세요.</li>
+    </ol>
+    <a class="netlify-link" href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer">🔗 Netlify Drop 새 탭으로 열기 ↗</a>
+    <div>
+      <label class="check-row" id="netlify-row" for="netlify-check">
+        <input type="checkbox" id="netlify-check">
+        <span>Netlify에 무료 로그인했고, ops-kit 폴더에 완성된 config.json을 넣어 끌어다 놓을 준비가 됐어요.</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- ⑤ 다운로드 -->
+  <section class="step" id="step-5" aria-labelledby="h-step-5">
+    <div class="step-head">
+      <span class="step-num" aria-hidden="true">5</span>
+      <div>
+        <h2 id="h-step-5">완성된 config.json 다운로드</h2>
+        <p>아래 버튼을 누르면 대시보드에 바로 넣을 수 있는 <code>config.json</code> 파일이 내려받아져요.</p>
+      </div>
+    </div>
+    <div class="download-box">
+      <button type="button" class="btn primary big" id="download-btn">⬇️ 완성된 config.json 다운로드</button>
+      <p class="download-hint" id="download-hint">③ 연결 테스트를 통과하고 ④ 체크박스를 확인하면 다운로드할 수 있어요.</p>
+      <div class="done-panel" id="done-panel" hidden>
+        <strong>✅ config.json을 내려받았어요!</strong>
+        <ol>
+          <li>다운로드된 <code>config.json</code>을 <code>ops-kit</code> 폴더에 넣으세요 (기존 파일이 있으면 덮어쓰기).</li>
+          <li>Netlify Drop에 <code>ops-kit</code> 폴더를 끌어다 놓으세요.</li>
+          <li>생긴 주소를 열어 내 가게 이름과 데이터가 보이는지 확인하세요.</li>
+        </ol>
+      </div>
+      <details class="preview">
+        <summary>👀 완성될 config.json 미리 보기</summary>
+        <pre id="config-preview"></pre>
+      </details>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    Ops Kit v1.0 · 입력한 값은 이 브라우저 안에서만 처리되며 어디에도 전송되지 않아요. 다운로드한 config.json은 내 사이트(Netlify·GitHub Pages 등)에 올려 쓰는 공개 설정 파일입니다. <br>도움이 필요하면 <a href="ai-prompts.md" target="_blank" rel="noopener">AI 확장 프롬프트 3종</a>을 확인하세요.
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ---------- 테마 ---------- */
+  var THEME_KEY = 'opskit:theme';
+  function getSavedTheme() { try { return JSON.parse(localStorage.getItem(THEME_KEY)); } catch (e) { return null; } }
+  function setSavedTheme(v) { try { localStorage.setItem(THEME_KEY, JSON.stringify(v)); } catch (e) {} }
+  function applyTheme(t) {
+    if (t !== 'light' && t !== 'dark') t = 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    var lbl = $('#theme-label'); if (lbl) lbl.textContent = t === 'dark' ? '다크' : '라이트';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#0b0f16' : '#f5f6f8');
+  }
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var saved = getSavedTheme();
+  applyTheme((saved === 'light' || saved === 'dark') ? saved : ((mq && mq.matches) ? 'dark' : 'light'));
+  $('#theme-toggle').addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next); setSavedTheme(next);
+  });
+
+  /* ---------- 토스트 ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- 공통 ---------- */
+  function safeUrl(u) {
+    try {
+      var url = new URL(String(u || '').trim());
+      if (url.protocol === 'http:' || url.protocol === 'https:') return url.href;
+    } catch (e) {}
+    return '';
+  }
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function parseCSV(text) {
+    var rows = [], row = [], cell = '', inQ = false;
+    text = String(text || '').replace(/^\uFEFF/, '');
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (inQ) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else { inQ = false; } }
+        else cell += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        row.push(cell); cell = '';
+        if (row.some(function (x) { return x.trim() !== ''; })) rows.push(row);
+        row = [];
+      } else cell += c;
+    }
+    if (cell.length || row.length) { row.push(cell); if (row.some(function (x) { return x.trim() !== ''; })) rows.push(row); }
+    return rows;
+  }
+  function hasAnyHeader(headers, aliases) {
+    return headers.some(function (h) { var n = String(h).replace(/\s+/g, '').toLowerCase(); return aliases.indexOf(n) !== -1; });
+  }
+  function fetchWithTimeout(url, opts, ms) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, ms || 14000);
+    return fetch(url, Object.assign({ cache: 'no-store' }, opts || {}, { signal: ctrl.signal })).then(function (res) { return res; }, function (e) {
+      if (e && e.name === 'AbortError') throw new Error('응답이 너무 느려요 (14초 초과)');
+      throw e;
+    }).finally(function () { clearTimeout(timer); });
+  }
+  function friendlyNet(e) {
+    var msg = (e && e.message) ? e.message : String(e);
+    if (/Failed to fetch|NetworkError|Load failed|fetch failed/i.test(msg)) return 'Failed to fetch (주소 오류 또는 CORS/공유 설정 문제)';
+    return msg;
+  }
+  function sha256Hex(str) {
+    if (!(window.crypto && window.crypto.subtle)) return Promise.reject(new Error('이 브라우저에서는 PIN 해시를 만들 수 없어요. https 주소로 열어 주세요.'));
+    return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    });
+  }
+
+  /* ---------- 상태 ---------- */
+  var state = { mode: 'sheet', testPassed: false, testMessage: '' };
+
+  function currentMode() {
+    var checked = $('input[name="mode"]:checked');
+    return checked ? checked.value : 'sheet';
+  }
+  function fieldVal(id) { var el = $('#' + id); return el ? el.value.trim() : ''; }
+
+  function readForm() {
+    return {
+      mode: currentMode(),
+      brand: fieldVal('brand'),
+      tagline: fieldVal('tagline'),
+      goalLabel: fieldVal('goal-label'),
+      goalAmount: fieldVal('goal-amount'),
+      sheet: {
+        financeCsvUrl: fieldVal('sheet-finance'),
+        todosCsvUrl: fieldVal('sheet-todos'),
+        calendarCsvUrl: fieldVal('sheet-calendar'),
+        linksCsvUrl: fieldVal('sheet-links')
+      },
+      supabase: {
+        url: fieldVal('supabase-url').replace(/\/+$/, ''),
+        anonKey: fieldVal('supabase-key'),
+        table: fieldVal('supabase-table') || 'ops_kit'
+      },
+      pin: fieldVal('pin')
+    };
+  }
+
+  /* ---------- 데모 샘플(다운로드용) ---------- */
+  var DEMO = {
+    finance: {
+      days: [
+        { date: '2026-12-15', revenue: 420000, expense: 210000 },
+        { date: '2026-12-16', revenue: 510000, expense: 265000 },
+        { date: '2026-12-17', revenue: 380000, expense: 195000 },
+        { date: '2026-12-18', revenue: 640000, expense: 310000 },
+        { date: '2026-12-19', revenue: 920000, expense: 430000 },
+        { date: '2026-12-20', revenue: 1180000, expense: 560000 },
+        { date: '2026-12-21', revenue: 760000, expense: 380000 }
+      ]
+    },
+    todos: [
+      { id: 't1', text: '거래처 세금계산서 2건 발행', priority: 'high', due: '오늘', done: false },
+      { id: 't2', text: '주말 워크숍 꽃다발 발주 확정', priority: 'high', due: '오전 11시', done: false },
+      { id: 't3', text: '인스타그램 신상품 예약 오픈 공지', priority: 'mid', due: '오후 5시', done: false },
+      { id: 't4', text: '카드 매출·비용 장부 정리', priority: 'mid', due: '오늘', done: true },
+      { id: 't5', text: '냉장고 온도 기록 점검', priority: 'low', due: '마감 전', done: false }
+    ],
+    calendar: [
+      { id: 'c1', title: '주간 발주 마감', inDays: 0, type: '발주' },
+      { id: 'c2', title: '부가세 예정고지 납부', inDays: 1, type: '세무' },
+      { id: 'c3', title: '크리스마스 픽업 예약 마감', inDays: 4, type: '예약' },
+      { id: 'c4', title: '건강보험·국민연금 납부', inDays: 10, type: '세무' },
+      { id: 'c5', title: '신년 시즌 상품 기획안 확정', inDays: 14, type: '기획' },
+      { id: 'c6', title: '1월 정기 휴무 안내 발송', inDays: 21, type: '운영' }
+    ],
+    links: [
+      { category: '세무·행정', items: [
+        { label: '홈택스', url: 'https://www.hometax.go.kr', icon: '🏛️' },
+        { label: '4대보험 정보연계센터', url: 'https://www.4insure.or.kr', icon: '🪪' }
+      ] },
+      { category: '매장·고객', items: [
+        { label: '네이버 스마트플레이스', url: 'https://smartplace.naver.com', icon: '📍' },
+        { label: '카카오톡 채널', url: 'https://center-pf.kakao.com', icon: '💬' },
+        { label: '인스타그램', url: 'https://www.instagram.com', icon: '📸' },
+        { label: '네이버 지도', url: 'https://map.naver.com', icon: '🗺️' }
+      ] },
+      { category: '업무 도구', items: [
+        { label: '구글 시트', url: 'https://docs.google.com/spreadsheets/', icon: '📊' },
+        { label: '구글 드라이브', url: 'https://drive.google.com', icon: '📁' }
+      ] }
+    ],
+    widgets: {
+      inventory: [
+        { name: '드라이플라워 리필', qty: 2, par: 5, unit: '박스' },
+        { name: '포장 박스 (중)', qty: 18, par: 20, unit: '개' },
+        { name: '리본·태그 세트', qty: 24, par: 15, unit: '세트' },
+        { name: '화분 받침 (소)', qty: 4, par: 6, unit: '개' },
+        { name: '케이터링 테이블 천', qty: 9, par: 6, unit: '장' }
+      ]
+    }
+  };
+
+  /* ---------- 설정 객체 만들기 ---------- */
+  function buildConfig(pinHash) {
+    var f = readForm();
+    var isDemo = f.mode === 'demo';
+    var cfg = {
+      mode: f.mode,
+      brand: f.brand || DEMO_NAME_FALLBACK,
+      tagline: f.tagline || '',
+      goal: {
+        label: f.goalLabel || '목표 금액',
+        amount: Math.max(0, Math.round(Number(f.goalAmount) || 0))
+      },
+      pinHash: pinHash || '',
+      sheet: f.mode === 'sheet' ? {
+        financeCsvUrl: safeUrl(f.sheet.financeCsvUrl),
+        todosCsvUrl: safeUrl(f.sheet.todosCsvUrl),
+        calendarCsvUrl: safeUrl(f.sheet.calendarCsvUrl),
+        linksCsvUrl: safeUrl(f.sheet.linksCsvUrl)
+      } : { financeCsvUrl: '', todosCsvUrl: '', calendarCsvUrl: '', linksCsvUrl: '' },
+      supabase: isDemo ? { url: '', anonKey: '', table: 'ops_kit' } : {
+        url: f.mode === 'supabase' ? f.supabase.url : '',
+        anonKey: f.mode === 'supabase' ? f.supabase.anonKey : '',
+        table: f.supabase.table || 'ops_kit'
+      },
+      finance: isDemo ? DEMO.finance : { days: [] },
+      todos: isDemo ? DEMO.todos : [],
+      calendar: isDemo ? DEMO.calendar : [],
+      links: isDemo ? DEMO.links : []
+    };
+    if (isDemo) cfg.widgets = DEMO.widgets;
+    return cfg;
+  }
+  var DEMO_NAME_FALLBACK = '내 가게';
+
+  /* ---------- 미리보기 ---------- */
+  var previewTimer = null;
+  function updatePreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(function () {
+      var f = readForm();
+      var cfg = buildConfig(f.pin ? '«PIN을 입력하면 SHA-256 해시로 변환됩니다»' : '');
+      if (!f.brand) cfg.brand = '«브랜드명을 입력하세요»';
+      $('#config-preview').textContent = JSON.stringify(cfg, null, 2);
+    }, 120);
+  }
+
+  /* ---------- 모드 전환 ---------- */
+  function applyMode(mode, resetTest) {
+    state.mode = mode;
+    $$('.mode-card').forEach(function (card) {
+      var on = card.getAttribute('data-mode-card') === mode;
+      card.classList.toggle('selected', on);
+      var radio = card.querySelector('input[type="radio"]');
+      if (radio) radio.checked = on;
+    });
+    $('#fields-sheet').hidden = mode !== 'sheet';
+    $('#fields-supabase').hidden = mode !== 'supabase';
+    $('#fields-demo').hidden = mode !== 'demo';
+    if (resetTest) resetTestState(mode);
+    updatePreview();
+  }
+
+  function resetTestState(mode) {
+    if (mode === 'demo') {
+      state.testPassed = true;
+      state.testMessage = '데모 모드';
+      $('#test-state').textContent = '데모 모드는 연결 테스트가 필요 없어요. 바로 ④로 넘어가세요.';
+      var box = $('#test-result');
+      box.hidden = false; box.className = 'test-result ok';
+      box.innerHTML = '<strong>🧪 데모 모드 준비 완료</strong>샘플 데이터(스튜디오 블룸)로 대시보드가 바로 열립니다.';
+      refreshDownloadHint();
+      return;
+    }
+    state.testPassed = false;
+    state.testMessage = '';
+    $('#test-state').textContent = '아직 테스트하지 않았어요.';
+    var res = $('#test-result');
+    res.hidden = true; res.className = 'test-result'; res.innerHTML = '';
+    refreshDownloadHint();
+  }
+
+  $$('input[name="mode"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      if (radio.checked) applyMode(radio.value, true);
+    });
+  });
+
+  /* ---------- 입력 변경 시 테스트 무효화 ---------- */
+  var watchedIds = ['brand', 'tagline', 'goal-label', 'goal-amount', 'sheet-finance', 'sheet-todos', 'sheet-calendar', 'sheet-links', 'supabase-url', 'supabase-key', 'supabase-table', 'pin'];
+  watchedIds.forEach(function (id) {
+    var el = $('#' + id);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      el.classList.remove('invalid');
+      if (id === 'pin') {
+        var isNum = /^[0-9]*$/.test(el.value);
+        if (!isNum || (el.value.length > 0 && (el.value.length < 4 || el.value.length > 8))) el.classList.add('invalid');
+      }
+      updatePreview();
+      if (state.mode !== 'demo' && state.testPassed) {
+        state.testPassed = false;
+        $('#test-state').textContent = '입력이 바뀌었어요. 다시 [연결 테스트]를 눌러 주세요.';
+        var res = $('#test-result');
+        res.hidden = false; res.className = 'test-result info';
+        res.innerHTML = '입력값이 바뀌어서 연결 확인을 다시 해야 해요.';
+        refreshDownloadHint();
+      }
+    });
+  });
+
+  $('#netlify-check').addEventListener('change', function (e) {
+    var row = $('#netlify-row');
+    row.classList.toggle('checked', e.target.checked);
+    row.classList.remove('invalid');
+    refreshDownloadHint();
+  });
+
+  /* ---------- ③ 연결 테스트 ---------- */
+  var SHEET_DEFS = [
+    { key: 'financeCsvUrl', label: '돈 흐름', need: [['date', '날짜', '일자', '일시'], ['revenue', '매출', '매출액', 'sales']], cols: 'date, revenue, expense' },
+    { key: 'todosCsvUrl', label: '할 일', need: [['text', '할일', '내용', '제목', 'task']], cols: 'id, text, priority, due, done' },
+    { key: 'calendarCsvUrl', label: '일정', need: [['title', '제목', '일정', '내용'], ['date', '날짜', '일자', '마감일']], cols: 'id, title, date, type' },
+    { key: 'linksCsvUrl', label: '바로가기', need: [['label', '이름', '제목', '링크명'], ['url', '주소', '링크']], cols: 'category, label, url, icon' }
+  ];
+
+  function setTestResult(kind, title, lines, tip) {
+    var box = $('#test-result');
+    box.hidden = false;
+    box.className = 'test-result ' + kind;
+    var html = '<strong>' + (kind === 'ok' ? '✅ ' : kind === 'fail' ? '❌ ' : 'ℹ️ ') + escapeHtml(title) + '</strong>';
+    if (lines && lines.length) {
+      html += '<ul>' + lines.map(function (l) {
+        return '<li><span class="t-ico" aria-hidden="true">' + (l.ok ? '✓' : '✗') + '</span><span>' + escapeHtml(l.text) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    if (tip) html += '<span class="tip">' + escapeHtml(tip) + '</span>';
+    box.innerHTML = html;
+  }
+
+  function runSheetTest(f) {
+    var filled = SHEET_DEFS.filter(function (d) { return f.sheet[d.key]; });
+    if (!filled.length) {
+      return Promise.resolve({ ok: false, lines: [], tip: '돈 흐름·할 일·일정·바로가기 중 최소 한 개의 구글 시트 CSV 주소를 입력해 주세요. (데모로 먼저 둘러보려면 ①에서 데모를 고르세요.)' });
+    }
+    var lines = [];
+    var jobs = SHEET_DEFS.map(function (def) {
+      var raw = f.sheet[def.key];
+      if (!raw) return Promise.resolve();
+      var url = safeUrl(raw);
+      if (!url) {
+        lines.push({ ok: false, text: def.label + ': 주소 형식이 올바르지 않아요 (https://로 시작해야 해요)' });
+        return Promise.resolve();
+      }
+      return fetchWithTimeout(url, {}, 14000).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      }).then(function (text) {
+        var rows = parseCSV(text);
+        if (!rows.length) throw new Error('내용이 비어 있어요');
+        var headers = rows[0].map(function (h) { return h.trim(); });
+        var missing = [];
+        def.need.forEach(function (aliases) {
+          if (!hasAnyHeader(headers, aliases)) missing.push(aliases[0]);
+        });
+        if (missing.length) throw new Error('필수 열이 없어요 (필요: ' + def.cols + ')');
+        var count = Math.max(0, rows.length - 1);
+        lines.push({ ok: true, text: def.label + ': 연결 성공 · ' + count + '행을 읽었어요' });
+      }).catch(function (e) {
+        var msg = friendlyNet(e);
+        var hint = '';
+        if (/Failed to fetch/i.test(msg)) hint = ' — 시트가 ‘웹에 게시’ 상태인지, 주소가 …/pub?output=csv 형태인지 확인하세요';
+        else if (/HTTP 404/.test(msg)) hint = ' — 주소를 다시 복사하세요: 파일 → 공유 → 웹에 게시';
+        lines.push({ ok: false, text: def.label + ': ' + msg + hint });
+      });
+    });
+    return Promise.all(jobs).then(function () {
+      lines.sort(function (a, b) { return (a.ok === b.ok) ? 0 : (a.ok ? -1 : 1); });
+      var okCount = lines.filter(function (l) { return l.ok; }).length;
+      var allOk = okCount > 0 && okCount === lines.length;
+      return {
+        ok: allOk,
+        lines: lines,
+        tip: allOk
+          ? '이제 ④ Netlify 안내 체크박스를 확인하고 ⑤에서 config.json을 내려받으세요.'
+          : '실패한 시트를 고친 뒤 다시 테스트하세요. 구글 시트가 공개(웹에 게시)되어야 브라우저에서 읽을 수 있어요. 계속 막히면 AI에게 “구글 시트 CSV CORS 오류 해결법”을 물어보거나 Supabase 모드를 쓰세요.'
+      };
+    });
+  }
+
+  function runSupabaseTest(f) {
+    var url = f.supabase.url, key = f.supabase.anonKey, table = f.supabase.table || 'ops_kit';
+    if (!url || !safeUrl(url)) return Promise.resolve({ ok: false, lines: [], tip: 'Project URL을 https://…supabase.co 형식으로 입력해 주세요.' });
+    if (!/\.supabase\.co$/i.test(url.replace(/\/+$/, '').replace(/^https?:\/\//i, ''))) {
+      // 커스텀 도메인도 있을 수 있으므로 경고만 하고 진행
+    }
+    if (!key) return Promise.resolve({ ok: false, lines: [], tip: 'anon (publishable) 키를 입력해 주세요.' });
+    if (/^sb_secret_/.test(key) || /service_role/i.test(key)) {
+      return Promise.resolve({ ok: false, lines: [], tip: '비밀 키(secret/service_role)는 config.json에 넣을 수 없어요. Supabase → Project Settings → API에서 anon(publishable) 키를 복사해 주세요.' });
+    }
+    var endpoint = url + '/rest/v1/' + encodeURIComponent(table) + '?select=section,payload&limit=5';
+    return fetchWithTimeout(endpoint, {
+      headers: { 'apikey': key, 'Authorization': 'Bearer ' + key, 'Accept': 'application/json' }
+    }, 14000).then(function (res) {
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) throw new Error('HTTP ' + res.status + ' — 키가 올바르지 않거나 읽기 권한(RLS)이 막혀 있어요. SQL의 create policy "ops_kit_read"를 실행했는지 확인하세요.');
+        if (res.status === 404) throw new Error('HTTP 404 — 테이블(' + table + ')을 찾을 수 없어요. SQL 편집기에서 안내된 SQL로 먼저 테이블을 만드세요.');
+        throw new Error('HTTP ' + res.status);
+      }
+      return res.json();
+    }).then(function (rows) {
+      if (!Array.isArray(rows)) throw new Error('응답이 배열이 아니에요');
+      var sections = rows.map(function (r) { return r && r.section; }).filter(Boolean);
+      var lines = [{ ok: true, text: 'Supabase 연결 성공 · ' + table + ' 테이블에서 ' + rows.length + '행을 확인했어요' + (sections.length ? ' (' + sections.join(', ') + ')' : '') }];
+      if (!rows.length) lines.push({ ok: true, text: '아직 데이터가 비어 있어요 — 연결은 정상이에요. AI로 첫 데이터를 넣어 보세요.' });
+      return { ok: true, lines: lines, tip: '이제 ④ Netlify 안내 체크박스를 확인하고 ⑤에서 config.json을 내려받으세요.' };
+    }).catch(function (e) {
+      var msg = friendlyNet(e);
+      var tip = 'Project URL과 anon 키를 다시 확인하세요. Failed to fetch라면 URL 오타이거나 네트워크 문제예요.';
+      if (/401|403/.test(msg)) tip = 'anon 키가 맞는지, SQL로 읽기 정책(select using (true))을 만들었는지 확인하세요.';
+      return { ok: false, lines: [{ ok: false, text: msg }], tip: tip };
+    });
+  }
+
+  var testBtn = $('#test-btn');
+  testBtn.addEventListener('click', function () {
+    var mode = currentMode();
+    if (mode === 'demo') { resetTestState('demo'); return; }
+    var f = readForm();
+    var brandEl = $('#brand');
+    if (!f.brand) {
+      brandEl.classList.add('invalid');
+      brandEl.focus();
+      setTestResult('fail', '브랜드명을 먼저 입력해 주세요', [], '②의 브랜드명(가게·상호명)은 꼭 필요해요.');
+      return;
+    }
+    testBtn.disabled = true;
+    var originalText = testBtn.textContent;
+    testBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span>테스트 중…';
+    $('#test-state').textContent = '연결을 확인하고 있어요…';
+    var box = $('#test-result');
+    box.hidden = false; box.className = 'test-result info'; box.innerHTML = '<span class="spinner" aria-hidden="true"></span>실제 요청을 보내는 중이에요…';
+
+    var runner = mode === 'sheet' ? runSheetTest(f) : runSupabaseTest(f);
+    runner.then(function (result) {
+      testBtn.disabled = false;
+      testBtn.textContent = originalText;
+      state.testPassed = !!result.ok;
+      state.testMessage = result.ok ? '연결 테스트 통과' : '연결 테스트 실패';
+      if (result.ok) {
+        $('#test-state').textContent = '연결 테스트 통과 ✓';
+        setTestResult('ok', '연결 테스트 통과!', result.lines, result.tip);
+        toast('연결 테스트를 통과했어요');
+      } else {
+        $('#test-state').textContent = '연결 테스트 실패 — 아래 안내를 확인하세요';
+        setTestResult('fail', '연결 테스트에 실패했어요', result.lines, result.tip);
+      }
+      refreshDownloadHint();
+    }).catch(function (e) {
+      testBtn.disabled = false;
+      testBtn.textContent = originalText;
+      state.testPassed = false;
+      $('#test-state').textContent = '테스트 중 문제가 생겼어요';
+      setTestResult('fail', '테스트 중 문제가 생겼어요', [{ ok: false, text: friendlyNet(e) }], '입력값을 확인하고 다시 시도해 주세요.');
+      refreshDownloadHint();
+    });
+  });
+
+  /* ---------- ⑤ 다운로드 ---------- */
+  function refreshDownloadHint() {
+    var hint = $('#download-hint');
+    var mode = state.mode;
+    if (mode !== 'demo' && !state.testPassed) {
+      hint.className = 'download-hint';
+      hint.textContent = mode === 'sheet'
+        ? '③에서 [연결 테스트 실행]을 눌러 통과하면 다운로드할 수 있어요.'
+        : '③에서 [연결 테스트 실행]을 눌러 통과하면 다운로드할 수 있어요.';
+      return;
+    }
+    if (!$('#netlify-check').checked) {
+      hint.className = 'download-hint';
+      hint.textContent = '마지막으로 ④의 “Netlify 무료 로그인·준비 완료” 체크박스를 체크해 주세요.';
+      return;
+    }
+    hint.className = 'download-hint';
+    hint.textContent = '모든 준비가 끝났어요! 아래 버튼을 눌러 config.json을 내려받으세요.';
+  }
+
+  var downloadBtn = $('#download-btn');
+  downloadBtn.addEventListener('click', function () {
+    var f = readForm();
+    var brandEl = $('#brand');
+    if (!f.brand) {
+      brandEl.classList.add('invalid');
+      brandEl.focus();
+      brandEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast('브랜드명을 입력해 주세요');
+      return;
+    }
+    if (f.pin && (!/^[0-9]+$/.test(f.pin) || f.pin.length < 4 || f.pin.length > 8)) {
+      var pinEl = $('#pin');
+      pinEl.classList.add('invalid');
+      pinEl.focus();
+      pinEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast('PIN은 숫자 4~8자리로 입력하거나 비워 두세요');
+      return;
+    }
+    if (state.mode !== 'demo' && !state.testPassed) {
+      $('#test-state').textContent = '먼저 ③ 연결 테스트를 통과해 주세요.';
+      $('#step-3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toast('먼저 ③ 연결 테스트를 통과해 주세요');
+      return;
+    }
+    var netlifyCheck = $('#netlify-check');
+    if (!netlifyCheck.checked) {
+      var row = $('#netlify-row');
+      row.classList.add('invalid');
+      netlifyCheck.focus();
+      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast('④ Netlify 안내 체크박스를 확인해 주세요');
+      return;
+    }
+
+    downloadBtn.disabled = true;
+    var pinPromise = f.pin ? sha256Hex(f.pin) : Promise.resolve('');
+    pinPromise.then(function (pinHash) {
+      var cfg = buildConfig(pinHash);
+      var text = JSON.stringify(cfg, null, 2) + '\n';
+      var blob = new Blob([text], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'config.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      downloadBtn.disabled = false;
+      $('#done-panel').hidden = false;
+      $('#download-hint').textContent = '다운로드 완료! 이제 config.json을 ops-kit 폴더에 넣고 Netlify Drop에 폴더를 끌어다 놓으세요.';
+      toast('config.json 다운로드 시작!');
+    }).catch(function (e) {
+      downloadBtn.disabled = false;
+      toast(e && e.message ? e.message : 'PIN 변환에 실패했어요');
+    });
+  });
+
+  /* ---------- 초기화 ---------- */
+  applyMode(currentMode(), true);
+  refreshDownloadHint();
+  updatePreview();
+})();
+</script>
+</body>
+</html>
