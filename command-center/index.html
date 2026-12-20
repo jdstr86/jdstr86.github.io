@@ -141,10 +141,10 @@ main.wrap{padding-bottom:36px}
 .biz-name{font-size:16px;font-weight:800;letter-spacing:-.01em;margin:0;line-height:1.3}
 .biz-id{font-size:11.5px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .st-pill{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.st-active{background:var(--green-soft);color:var(--green)}
-.st-watch{background:var(--amber-soft);color:var(--amber)}
-.st-review{background:var(--red-soft);color:var(--red)}
-.st-preparing{background:var(--gray-soft);color:var(--muted)}
+.st-pill.st-active{background:var(--green-soft);color:var(--green)}
+.st-pill.st-watch{background:var(--amber-soft);color:var(--amber)}
+.st-pill.st-review{background:var(--red-soft);color:var(--red)}
+.st-pill.st-preparing{background:var(--gray-soft);color:var(--muted)}
 .biz-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .metric-box{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-md);padding:9px 11px;min-width:0}
 .metric-box .m-label{font-size:11.5px;color:var(--muted);font-weight:700}
@@ -684,7 +684,7 @@ const STATUS_META = {
   stopped: { icon: "🔴", label: "중단검토", cls: "st-review" },
 };
 function renderBusiness(m) {
-  $("businessMeta").innerHTML = srcBadge(!!state.sources.business) + '<span>business_master ' + m.business.length + '개</span>';
+  $("businessMeta").innerHTML = '<span>business_master ' + m.business.length + '개</span>' + srcBadge(!!state.sources.business);
   const grid = $("bizGrid");
   if (!m.business.length) { grid.innerHTML = '<div class="card empty">사업 마스터 데이터가 없습니다.</div>'; return; }
   grid.innerHTML = m.business.map((b) => {
@@ -737,8 +737,9 @@ function renderMoney(m) {
   const confirmedTotal = revEntries.reduce((s, e) => s + (num(e.amount_krw) || 0), 0);
   const costsDoc = m.costsDoc || { entries: [], total_krw: 0 };
   const costEntries = costsDoc.entries || [];
-  $("moneyMeta").innerHTML = srcBadge(!!state.sources.week) + '<span>주간 손익</span>' + srcBadge(!!state.sources.revenue) +
-    '<span>수익</span>' + srcBadge(!!state.sources.costs) + '<span>비용</span>';
+  $("moneyMeta").innerHTML = '<span>주간 손익 ' + srcBadge(!!state.sources.week) + '</span>' +
+    '<span>수익 ' + srcBadge(!!state.sources.revenue) + '</span>' +
+    '<span>비용 ' + srcBadge(!!state.sources.costs) + '</span>';
 
   const revBar = rev + cost === 0 ? 0 : rev / (rev + cost) * 100;
   const costBar = rev + cost === 0 ? 0 : cost / (rev + cost) * 100;
@@ -829,7 +830,7 @@ function runSim() {
 function renderFunnel(m) {
   const r = m.reactions || {};
   const t = r.totals || { posts: 0, views: 0, reactions: 0, clicks: 0, revenue_krw: 0 };
-  $("funnelMeta").innerHTML = srcBadge(!!state.sources.reactions) + '<span>reactions ' + (r.count || 0) + '건</span>';
+  $("funnelMeta").innerHTML = '<span>reactions ' + (r.count || 0) + '건</span>' + srcBadge(!!state.sources.reactions);
 
   const funnelHtml =
     '<h3 class="card-title">🔻 반응 퍼널 <span class="tiny muted">조회 → 반응 → 클릭 → 수익</span></h3>' +
@@ -907,7 +908,7 @@ function renderRoutines(m) {
   const rawLogs = m.routineLogs || [];
   const logs = dedupeLogs(rawLogs);
   const today = todayLogs(rawLogs);
-  $("routineMeta").innerHTML = srcBadge(!!state.sources.routineLogs) + '<span>routine_logs ' + rawLogs.length + '건 · 오늘 ' + today.total + '건(중복 제거)</span>';
+  $("routineMeta").innerHTML = '<span>routine_logs ' + rawLogs.length + '건 · 오늘 ' + today.total + '건(중복 제거)</span>' + srcBadge(!!state.sources.routineLogs);
 
   const logHtml =
     '<h3 class="card-title">🧾 최신 루틴 실행 로그 <span class="tiny muted">성공률(오늘) ' + (today.total ? today.rate + '%' : '—') + ' · 원본 ' + rawLogs.length + '행 → 중복 제거 ' + logs.length + '건</span></h3>' +
