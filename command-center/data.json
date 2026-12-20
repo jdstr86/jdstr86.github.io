@@ -1,20 +1,21 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T17:51:01+09:00",
- "generated_at_utc": "2026-12-20T08:51:01Z",
+ "generated_at": "2026-12-20T18:20:33+09:00",
+ "generated_at_utc": "2026-12-20T09:20:33Z",
  "timezone": "Asia/Seoul",
  "meta": {
   "title": "실시간 AI 지휘통제실 데이터 스냅샷",
   "public_safe": true,
-  "note": "공개(anon) 조회가 막힌 테이블(revenue · reactions · routines · weekly_net_profit)과 keyword-roi.json 요약. 민감정보 마스킹 완료.",
+  "note": "공개(anon) 조회가 막힌 테이블(revenue · reactions · routines · weekly_net_profit)과 keyword-roi.json 요약 · 노션 계정별 인사이트 종합(channel_insights). 민감정보 마스킹 완료.",
   "generator": "tools/build_command_center.py",
   "sources": [
    "Supabase flatnpure-ops (business_master · routine_logs · urgent_alerts · costs · revenue)",
    "tools/calc_net_profit.py (주간 순수익)",
    "data/revenue.json · data/costs.json",
    "data/keyword-roi.json (sync_keyword_roi.py)",
-   "data/keyword-searchad.json · keyword-saturation.jsonl · keyword-trends.jsonl (뜨는 키워드 TOP 10)",
-   "data/routine-backup-map.json · urgent_alerts ([백업 착수/완료] 상태)"
+   "data/keyword-searchad.json · keyword-saturation.jsonl · keyword-trends.jsonl (뜨는 키워드 TOP 10 · 분류별)",
+   "data/routine-backup-map.json · urgent_alerts ([백업 착수/완료] 상태)",
+   "notion:📊 계정별 인사이트 · [보관] 반응 기록 → channel_insights · data/newsletter-snapshot.json"
   ]
  },
  "week": {
@@ -83,7 +84,7 @@
   ],
   "cost_ratio_pct": 3324.5,
   "margin_pct": -3224.5,
-  "computed_at": "2026-12-20T17:51:01+09:00",
+  "computed_at": "2026-12-20T18:20:34+09:00",
   "formula": "주간 순수익 = 수익(revenue 주간 신규분) − 비용(costs 합)"
  },
  "today_revenue": {
@@ -974,40 +975,500 @@
   }
  },
  "trending_keywords": {
-  "schema": 1,
-  "generated_at": "2026-12-20T17:51:01+09:00",
+  "schema": 2,
+  "generated_at": "2026-12-20T18:20:31+09:00",
   "public_url": "https://jdstr86.github.io/command-center/trending-keywords.json",
   "audience": "콘텐츠 봇(버드 · X manager · 뮤즈 · DB muse · 그냥(피클)) + 지휘통제실",
   "as_of": {
    "searchad": "2026-12-20",
    "saturation": "2026-12-20",
-   "trends": "2026-12-15"
+   "trends": "2026-12-19"
   },
   "min_monthly": 100,
   "formula": "황금지수 = round(월간 검색량 ÷ max(블로그 포화도, 1) × 100, 1) · 점수 = 황금지수 × (1 + clamp(모멘텀%, −50, 100) ÷ 200) · 모멘텀 = 최근 7일 평균 검색비율 ÷ 직전 7일 평균 − 1 (%)",
-  "how_to_use": "콘텐츠 봇은 제목·캡션 작성 전 이 목록의 keyword 를 메인 키워드로 참고하고, 게시 직후 반응 기록 DB에 핵심 키워드(단어)와 게시 링크를 남긴다. 게시 후 반응 수치는 이 JSON의 posts·views·reactions 로 되돌아온다. 노션 🔑 키워드 분석 DB 의 뜨는 순위 속성도 같은 순위를 가리킨다.",
+  "category_order": [
+   "건강·PB",
+   "지원금·세금",
+   "부업·AI",
+   "SNS·숏폼·기타"
+  ],
+  "category_meta": {
+   "건강·PB": {
+    "icon": "💊",
+    "desc": "건강식품·PB 원료·효능",
+    "count": 5,
+    "qualified_count": 5,
+    "source_categories": [
+     "건강·PB"
+    ]
+   },
+   "지원금·세금": {
+    "icon": "🏛️",
+    "desc": "지원금·정책자금·연말정산·세금·시즌",
+    "count": 5,
+    "qualified_count": 5,
+    "source_categories": [
+     "지원금·시즈널"
+    ]
+   },
+   "부업·AI": {
+    "icon": "💼",
+    "desc": "부업·이벤트·상품권·AI 수익화",
+    "count": 5,
+    "qualified_count": 5,
+    "source_categories": [
+     "부업·이벤트"
+    ]
+   },
+   "SNS·숏폼·기타": {
+    "icon": "📱",
+    "desc": "광주 로컬·최저가·SNS·숏폼·기타",
+    "count": 3,
+    "qualified_count": 2,
+    "source_categories": [
+     "기타"
+    ]
+   }
+  },
+  "category_rule": "🔑 키워드 분석 DB 원본 카테고리 매핑(겹침·누락 없음): 건강·PB→건강·PB · 지원금·시즈널→지원금·세금 · 부업·이벤트→부업·AI · 기타→SNS·숏폼·기타",
+  "by_category": {
+   "건강·PB": [
+    {
+     "rank": 1,
+     "keyword": "젖산마그네슘",
+     "category": "건강·PB",
+     "group": "건강·PB",
+     "note": "마그네슘 제형",
+     "golden_index": 449.2,
+     "monthly_search": 176900,
+     "blog_saturation": 39385,
+     "momentum_pct": -26.5,
+     "trend": "하락",
+     "score": 389.7,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 1
+    },
+    {
+     "rank": 2,
+     "keyword": "카무트 효소",
+     "category": "건강·PB",
+     "group": "건강·PB",
+     "note": "효소 PB 후보",
+     "golden_index": 136.3,
+     "monthly_search": 47910,
+     "blog_saturation": 35150,
+     "momentum_pct": 2.2,
+     "trend": "유지",
+     "score": 137.8,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 2
+    },
+    {
+     "rank": 3,
+     "keyword": "파로효소",
+     "category": "건강·PB",
+     "group": "건강·PB",
+     "note": "황금 1티어·PB 후보 1안",
+     "golden_index": 125.3,
+     "monthly_search": 13410,
+     "blog_saturation": 10704,
+     "momentum_pct": 4.7,
+     "trend": "유지",
+     "score": 128.2,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 3
+    },
+    {
+     "rank": 4,
+     "keyword": "대봉감효능",
+     "category": "건강·PB",
+     "group": "건강·PB",
+     "note": "황금지수 1위·시즈널",
+     "golden_index": 127.0,
+     "monthly_search": 15720,
+     "blog_saturation": 12377,
+     "momentum_pct": null,
+     "trend": "데이터 없음",
+     "score": 127.0,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 4
+    },
+    {
+     "rank": 5,
+     "keyword": "콘드로이친1200",
+     "category": "건강·PB",
+     "group": "건강·PB",
+     "note": "황금 1티어·건온연 1순위 직결",
+     "golden_index": 121.2,
+     "monthly_search": 35650,
+     "blog_saturation": 29420,
+     "momentum_pct": null,
+     "trend": "데이터 없음",
+     "score": 121.2,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 5
+    }
+   ],
+   "지원금·세금": [
+    {
+     "rank": 1,
+     "keyword": "근로장려금",
+     "category": "지원금·시즈널",
+     "group": "지원금·세금",
+     "note": "지원금·연말정산",
+     "golden_index": 47.3,
+     "monthly_search": 209000,
+     "blog_saturation": 441677,
+     "momentum_pct": 252.7,
+     "trend": "🔥 급상승",
+     "score": 70.9,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 6
+    },
+    {
+     "rank": 2,
+     "keyword": "2027 설 연휴",
+     "category": "지원금·시즈널",
+     "group": "지원금·세금",
+     "note": "블루오션 1위·설 선행",
+     "golden_index": 40.3,
+     "monthly_search": 12140,
+     "blog_saturation": 30152,
+     "momentum_pct": 94.2,
+     "trend": "🔥 급상승",
+     "score": 59.3,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 8
+    },
+    {
+     "rank": 3,
+     "keyword": "부가세계산기",
+     "category": "지원금·시즈널",
+     "group": "지원금·세금",
+     "note": "월 9.6만 회·1월 부가세 신고 도구",
+     "golden_index": 37.7,
+     "monthly_search": 93000,
+     "blog_saturation": 246384,
+     "momentum_pct": null,
+     "trend": "데이터 없음",
+     "score": 37.7,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 11
+    },
+    {
+     "rank": 4,
+     "keyword": "청년도약계좌",
+     "category": "지원금·시즈널",
+     "group": "지원금·세금",
+     "note": "청년 지원",
+     "golden_index": 22.7,
+     "monthly_search": 39240,
+     "blog_saturation": 173126,
+     "momentum_pct": -6.4,
+     "trend": "하락",
+     "score": 22.0,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 14
+    },
+    {
+     "rank": 5,
+     "keyword": "소상공인정책자금",
+     "category": "지원금·시즈널",
+     "group": "지원금·세금",
+     "note": "월 11.3만 회·정책자금 대표 검색어",
+     "golden_index": 20.7,
+     "monthly_search": 109800,
+     "blog_saturation": 531509,
+     "momentum_pct": null,
+     "trend": "데이터 없음",
+     "score": 20.7,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 16
+    }
+   ],
+   "부업·AI": [
+    {
+     "rank": 1,
+     "keyword": "당근알바",
+     "category": "부업·이벤트",
+     "group": "부업·AI",
+     "note": "월 7.1만 회·부업",
+     "golden_index": 34.0,
+     "monthly_search": 70500,
+     "blog_saturation": 207355,
+     "momentum_pct": null,
+     "trend": "데이터 없음",
+     "score": 34.0,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 12
+    },
+    {
+     "rank": 2,
+     "keyword": "아웃백상품권",
+     "category": "부업·이벤트",
+     "group": "부업·AI",
+     "note": "상품권·이벤트",
+     "golden_index": 26.3,
+     "monthly_search": 16160,
+     "blog_saturation": 61404,
+     "momentum_pct": null,
+     "trend": "데이터 없음",
+     "score": 26.3,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 13
+    },
+    {
+     "rank": 3,
+     "keyword": "배민상품권",
+     "category": "부업·이벤트",
+     "group": "부업·AI",
+     "note": "상품권·이벤트",
+     "golden_index": 19.9,
+     "monthly_search": 15630,
+     "blog_saturation": 78717,
+     "momentum_pct": null,
+     "trend": "데이터 없음",
+     "score": 19.9,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 18
+    },
+    {
+     "rank": 4,
+     "keyword": "토스 이벤트",
+     "category": "부업·이벤트",
+     "group": "부업·AI",
+     "note": "오늘마감·토스",
+     "golden_index": 0.4,
+     "monthly_search": 1590,
+     "blog_saturation": 406557,
+     "momentum_pct": 73.8,
+     "trend": "🔥 급상승",
+     "score": 0.5,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 43
+    },
+    {
+     "rank": 5,
+     "keyword": "AI 부업",
+     "category": "부업·이벤트",
+     "group": "부업·AI",
+     "note": "AI 수익화",
+     "golden_index": 0.4,
+     "monthly_search": 1190,
+     "blog_saturation": 265923,
+     "momentum_pct": 41.3,
+     "trend": "🔥 급상승",
+     "score": 0.5,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 44
+    }
+   ],
+   "SNS·숏폼·기타": [
+    {
+     "rank": 1,
+     "keyword": "광주 양동시장 맛집",
+     "category": "기타",
+     "group": "SNS·숏폼·기타",
+     "note": "블루오션 4위·광주 로컬",
+     "golden_index": 6.1,
+     "monthly_search": 890,
+     "blog_saturation": 14543,
+     "momentum_pct": -1.9,
+     "trend": "유지",
+     "score": 6.0,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 30
+    },
+    {
+     "rank": 2,
+     "keyword": "광주 맛집",
+     "category": "기타",
+     "group": "SNS·숏폼·기타",
+     "note": "광주 로컬",
+     "golden_index": 1.1,
+     "monthly_search": 54960,
+     "blog_saturation": 4812081,
+     "momentum_pct": 1.9,
+     "trend": "유지",
+     "score": 1.1,
+     "qualified": true,
+     "below_min": false,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": 38
+    },
+    {
+     "rank": 3,
+     "keyword": "광주 소상공인",
+     "category": "기타",
+     "group": "SNS·숏폼·기타",
+     "note": "광주 소상공인",
+     "golden_index": 0.0,
+     "monthly_search": 50,
+     "blog_saturation": 184345,
+     "momentum_pct": null,
+     "trend": "데이터 없음",
+     "score": 0.0,
+     "qualified": false,
+     "below_min": true,
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "overall_rank": null
+    }
+   ]
+  },
+  "how_to_use": "콘텐츠 봇은 제목·캡션 작성 전 자기 채널·분야에 맞는 by_category[분류]의 keyword 를 메인 키워드로 고르고(예: 건강·PB=버드·뮤즈, 지원금·세금=그냥(피클)·X manager, 부업·AI=뮤즈·그냥(피클)), 게시 직후 반응 기록 DB에 핵심 키워드(단어)와 게시 링크를 남긴다. 전체 위계는 top10, 분류별 위계는 by_category 의 rank 를 본다. 게시 후 반응 수치는 이 JSON의 posts·views·reactions 로 되돌아온다. 노션 🔑 키워드 분석 DB 의 뜨는 순위 속성도 같은 순위를 가리킨다.",
   "count": 10,
   "top10": [
    {
     "rank": 1,
     "keyword": "젖산마그네슘",
     "category": "건강·PB",
+    "group": "건강·PB",
     "note": "마그네슘 제형",
     "golden_index": 449.2,
     "monthly_search": 176900,
     "blog_saturation": 39385,
-    "momentum_pct": 30.5,
-    "trend": "🔥 급상승",
-    "score": 517.7,
+    "momentum_pct": -26.5,
+    "trend": "하락",
+    "score": 389.7,
+    "qualified": true,
+    "below_min": false,
     "posts": 0,
     "views": 0,
     "reactions": 0,
-    "revenue_krw": 0
+    "revenue_krw": 0,
+    "overall_rank": 1
    },
    {
     "rank": 2,
+    "keyword": "카무트 효소",
+    "category": "건강·PB",
+    "group": "건강·PB",
+    "note": "효소 PB 후보",
+    "golden_index": 136.3,
+    "monthly_search": 47910,
+    "blog_saturation": 35150,
+    "momentum_pct": 2.2,
+    "trend": "유지",
+    "score": 137.8,
+    "qualified": true,
+    "below_min": false,
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0,
+    "overall_rank": 2
+   },
+   {
+    "rank": 3,
+    "keyword": "파로효소",
+    "category": "건강·PB",
+    "group": "건강·PB",
+    "note": "황금 1티어·PB 후보 1안",
+    "golden_index": 125.3,
+    "monthly_search": 13410,
+    "blog_saturation": 10704,
+    "momentum_pct": 4.7,
+    "trend": "유지",
+    "score": 128.2,
+    "qualified": true,
+    "below_min": false,
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0,
+    "overall_rank": 3
+   },
+   {
+    "rank": 4,
     "keyword": "대봉감효능",
     "category": "건강·PB",
+    "group": "건강·PB",
     "note": "황금지수 1위·시즈널",
     "golden_index": 127.0,
     "monthly_search": 15720,
@@ -1015,31 +1476,19 @@
     "momentum_pct": null,
     "trend": "데이터 없음",
     "score": 127.0,
+    "qualified": true,
+    "below_min": false,
     "posts": 0,
     "views": 0,
     "reactions": 0,
-    "revenue_krw": 0
+    "revenue_krw": 0,
+    "overall_rank": 4
    },
    {
-    "rank": 3,
-    "keyword": "카무트 효소",
-    "category": "건강·PB",
-    "note": "효소 PB 후보",
-    "golden_index": 136.3,
-    "monthly_search": 47910,
-    "blog_saturation": 35150,
-    "momentum_pct": -14.9,
-    "trend": "하락",
-    "score": 126.1,
-    "posts": 0,
-    "views": 0,
-    "reactions": 0,
-    "revenue_krw": 0
-   },
-   {
-    "rank": 4,
+    "rank": 5,
     "keyword": "콘드로이친1200",
     "category": "건강·PB",
+    "group": "건강·PB",
     "note": "황금 1티어·건온연 1순위 직결",
     "golden_index": 121.2,
     "monthly_search": 35650,
@@ -1047,79 +1496,99 @@
     "momentum_pct": null,
     "trend": "데이터 없음",
     "score": 121.2,
+    "qualified": true,
+    "below_min": false,
     "posts": 0,
     "views": 0,
     "reactions": 0,
-    "revenue_krw": 0
-   },
-   {
-    "rank": 5,
-    "keyword": "파로효소",
-    "category": "건강·PB",
-    "note": "황금 1티어·PB 후보 1안",
-    "golden_index": 125.3,
-    "monthly_search": 13410,
-    "blog_saturation": 10704,
-    "momentum_pct": -9.4,
-    "trend": "하락",
-    "score": 119.4,
-    "posts": 0,
-    "views": 0,
-    "reactions": 0,
-    "revenue_krw": 0
+    "revenue_krw": 0,
+    "overall_rank": 5
    },
    {
     "rank": 6,
+    "keyword": "근로장려금",
+    "category": "지원금·시즈널",
+    "group": "지원금·세금",
+    "note": "지원금·연말정산",
+    "golden_index": 47.3,
+    "monthly_search": 209000,
+    "blog_saturation": 441677,
+    "momentum_pct": 252.7,
+    "trend": "🔥 급상승",
+    "score": 70.9,
+    "qualified": true,
+    "below_min": false,
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0,
+    "overall_rank": 6
+   },
+   {
+    "rank": 7,
     "keyword": "파로효소 효능",
     "category": "건강·PB",
+    "group": "건강·PB",
     "note": "PB 후보 1안",
     "golden_index": 69.3,
     "monthly_search": 4620,
     "blog_saturation": 6670,
-    "momentum_pct": -10.6,
+    "momentum_pct": -10.7,
     "trend": "하락",
     "score": 65.6,
+    "qualified": true,
+    "below_min": false,
     "posts": 0,
     "views": 0,
     "reactions": 0,
-    "revenue_krw": 0
+    "revenue_krw": 0,
+    "overall_rank": 7
    },
    {
-    "rank": 7,
+    "rank": 8,
     "keyword": "2027 설 연휴",
     "category": "지원금·시즈널",
+    "group": "지원금·세금",
     "note": "블루오션 1위·설 선행",
     "golden_index": 40.3,
     "monthly_search": 12140,
     "blog_saturation": 30152,
-    "momentum_pct": 89.3,
+    "momentum_pct": 94.2,
     "trend": "🔥 급상승",
-    "score": 58.3,
+    "score": 59.3,
+    "qualified": true,
+    "below_min": false,
     "posts": 0,
     "views": 0,
     "reactions": 0,
-    "revenue_krw": 0
+    "revenue_krw": 0,
+    "overall_rank": 8
    },
    {
-    "rank": 8,
+    "rank": 9,
     "keyword": "알부민 효능",
     "category": "건강·PB",
+    "group": "건강·PB",
     "note": "PB 후보 2안",
     "golden_index": 58.3,
     "monthly_search": 30390,
     "blog_saturation": 52134,
-    "momentum_pct": -1.0,
+    "momentum_pct": 1.3,
     "trend": "유지",
-    "score": 58.0,
+    "score": 58.7,
+    "qualified": true,
+    "below_min": false,
     "posts": 0,
     "views": 0,
     "reactions": 0,
-    "revenue_krw": 0
+    "revenue_krw": 0,
+    "overall_rank": 9
    },
    {
-    "rank": 9,
+    "rank": 10,
     "keyword": "소유래콘드로이친",
     "category": "건강·PB",
+    "group": "건강·PB",
     "note": "황금·소연골 대체 검색어",
     "golden_index": 42.9,
     "monthly_search": 7790,
@@ -1127,28 +1596,413 @@
     "momentum_pct": null,
     "trend": "데이터 없음",
     "score": 42.9,
+    "qualified": true,
+    "below_min": false,
     "posts": 0,
     "views": 0,
     "reactions": 0,
-    "revenue_krw": 0
-   },
-   {
-    "rank": 10,
-    "keyword": "근로장려금",
-    "category": "지원금·시즈널",
-    "note": "지원금·연말정산",
-    "golden_index": 47.3,
-    "monthly_search": 209000,
-    "blog_saturation": 441677,
-    "momentum_pct": -25.1,
-    "trend": "하락",
-    "score": 41.4,
-    "posts": 0,
-    "views": 0,
-    "reactions": 0,
-    "revenue_krw": 0
+    "revenue_krw": 0,
+    "overall_rank": 10
    }
   ]
+ },
+ "channel_insights": {
+  "generated_at": "2026-12-20T18:20:33+09:00",
+  "sources": [
+   "notion:📊 계정별 인사이트 (27행)",
+   "notion:[보관] 반응 기록 (56행)",
+   "data/newsletter-snapshot.json"
+  ],
+  "as_of": "2026-12-20",
+  "totals": {
+   "views": 543966,
+   "followers": 1079,
+   "posts": 215,
+   "accounts": 18,
+   "reaction_posts": 56,
+   "reaction_views": 47615
+  },
+  "platforms": [
+   {
+    "platform": "인스타",
+    "icon": "📸",
+    "followers_label": "팔로워",
+    "followers": 57,
+    "views": 102082,
+    "likes": 342,
+    "comments": 16,
+    "shares": 68,
+    "saves": 52,
+    "accounts": 5,
+    "posts": 40,
+    "tracked_posts": 40,
+    "reaction_views": 47560,
+    "posts_source": "반응 기록 DB",
+    "as_of": "2026-12-20",
+    "accounts_list": [
+     {
+      "account": "robot.recipe",
+      "followers": 5,
+      "views": 44927,
+      "as_of": "2026-12-20",
+      "period": "11/19–12/18",
+      "bot": "뮤즈",
+      "period_posts": null
+     },
+     {
+      "account": "eodige.world",
+      "followers": 46,
+      "views": 33422,
+      "as_of": "2026-12-20",
+      "period": "11/19–12/18",
+      "bot": "뮤즈",
+      "period_posts": null
+     },
+     {
+      "account": "@dongmul_.zip",
+      "followers": 5,
+      "views": 14630,
+      "as_of": "2026-12-20",
+      "period": "최근 30일 (~12/20)",
+      "bot": "뮤즈",
+      "period_posts": null
+     },
+     {
+      "account": "@mypi.bu",
+      "followers": 0,
+      "views": 7550,
+      "as_of": "2026-12-20",
+      "period": "11/19–12/18",
+      "bot": "뮤즈",
+      "period_posts": null
+     },
+     {
+      "account": "@jjallangi",
+      "followers": 1,
+      "views": 1553,
+      "as_of": "2026-12-20",
+      "period": "11/19–12/18",
+      "bot": "뮤즈",
+      "period_posts": null
+     }
+    ]
+   },
+   {
+    "platform": "스레드",
+    "icon": "🧵",
+    "followers_label": "팔로워",
+    "followers": 0,
+    "views": 917,
+    "likes": 1,
+    "comments": 8,
+    "shares": 0,
+    "saves": 0,
+    "accounts": 3,
+    "posts": 4,
+    "tracked_posts": 4,
+    "reaction_views": 50,
+    "posts_source": "반응 기록 DB",
+    "as_of": "2026-12-20",
+    "accounts_list": [
+     {
+      "account": "스레드 (포스타입 홍보)",
+      "followers": 0,
+      "views": 614,
+      "as_of": "2026-12-20",
+      "period": "11/21–12/20",
+      "bot": "뮤즈",
+      "period_posts": null
+     },
+     {
+      "account": "스레드 (쿠팡 게시)",
+      "followers": 0,
+      "views": 218,
+      "as_of": "2026-12-20",
+      "period": "11/18–12/17",
+      "bot": "그냥(피클)",
+      "period_posts": null
+     },
+     {
+      "account": "@jjallangi.money (스레드·토스픽)",
+      "followers": 0,
+      "views": 85,
+      "as_of": "2026-12-18",
+      "period": "11/18–12/17",
+      "bot": "피클",
+      "period_posts": null
+     }
+    ]
+   },
+   {
+    "platform": "X",
+    "icon": "𝕏",
+    "followers_label": "팔로워",
+    "followers": 883,
+    "views": 199423,
+    "likes": 2511,
+    "comments": 1105,
+    "shares": 420,
+    "saves": 160,
+    "accounts": 1,
+    "posts": null,
+    "tracked_posts": 0,
+    "reaction_views": 0,
+    "posts_source": null,
+    "as_of": "2026-12-17",
+    "accounts_list": [
+     {
+      "account": "@jjust_doit",
+      "followers": 883,
+      "views": 199423,
+      "as_of": "2026-12-17",
+      "period": "11/17–12/16",
+      "bot": "X manager",
+      "period_posts": null
+     }
+    ]
+   },
+   {
+    "platform": "뉴스레터",
+    "icon": "📰",
+    "followers_label": "구독자",
+    "followers": 1,
+    "views": null,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "accounts": 1,
+    "posts": 2,
+    "tracked_posts": 0,
+    "reaction_views": 0,
+    "posts_source": "공개 페이지",
+    "as_of": "2026-12-15",
+    "accounts_list": [
+     {
+      "account": "AI 실전노트 (beehiiv)",
+      "followers": 1,
+      "views": null,
+      "as_of": "2026-12-15",
+      "period": "2026-12-20",
+      "bot": "",
+      "period_posts": 2
+     }
+    ],
+    "note": "beehiiv 구독자 수는 로그인 대시보드에만 표시돼 자동 수집 전 — 마지막 확인값(2026-12-15 당시 Pro trial·구독자 1명). 게시 글 2편은 공개 페이지 확인(창간호 12/12 · 2호 12/18)."
+   },
+   {
+    "platform": "당근",
+    "icon": "🥕",
+    "followers_label": "멤버",
+    "followers": 57,
+    "views": 1915,
+    "likes": 34,
+    "comments": 46,
+    "shares": 0,
+    "saves": 0,
+    "accounts": 5,
+    "posts": 96,
+    "tracked_posts": 9,
+    "reaction_views": 0,
+    "posts_source": "인사이트 메모",
+    "as_of": "2026-12-20",
+    "accounts_list": [
+     {
+      "account": "당근 · 광주 일지",
+      "followers": 27,
+      "views": 1108,
+      "as_of": "2026-12-20",
+      "period": "12/13–12/20",
+      "bot": "그냥(피클)",
+      "period_posts": 26
+     },
+     {
+      "account": "당근 · 찾냥찾개",
+      "followers": 2,
+      "views": 444,
+      "as_of": "2026-12-20",
+      "period": "12/13–12/20",
+      "bot": "그냥(피클)",
+      "period_posts": 16
+     },
+     {
+      "account": "당근 · AI 자동화 클로드 피클 뮤즈",
+      "followers": 16,
+      "views": 151,
+      "as_of": "2026-12-20",
+      "period": "12/13–12/20",
+      "bot": "그냥(피클)",
+      "period_posts": 26
+     },
+     {
+      "account": "당근 · 광주 찐맛집지도",
+      "followers": 4,
+      "views": 111,
+      "as_of": "2026-12-20",
+      "period": "12/13–12/20",
+      "bot": "그냥(피클)",
+      "period_posts": 11
+     },
+     {
+      "account": "당근 · 광주 무병장수",
+      "followers": 8,
+      "views": 101,
+      "as_of": "2026-12-20",
+      "period": "12/13–12/20",
+      "bot": "그냥(피클)",
+      "period_posts": 17
+     }
+    ]
+   },
+   {
+    "platform": "유튜브",
+    "icon": "▶️",
+    "followers_label": "구독자",
+    "followers": 81,
+    "views": 239507,
+    "likes": 2029,
+    "comments": 41,
+    "shares": 0,
+    "saves": 0,
+    "accounts": 2,
+    "posts": 70,
+    "tracked_posts": 0,
+    "reaction_views": 0,
+    "posts_source": "인사이트 메모",
+    "as_of": "2026-12-20",
+    "accounts_list": [
+     {
+      "account": "@jjust_doit",
+      "followers": 65,
+      "views": 210125,
+      "as_of": "2026-12-20",
+      "period": "11/20–12/19",
+      "bot": "클로드",
+      "period_posts": 30
+     },
+     {
+      "account": "robot.recipe",
+      "followers": 16,
+      "views": 29382,
+      "as_of": "2026-12-20",
+      "period": "11/20–12/19",
+      "bot": "클로드",
+      "period_posts": 40
+     }
+    ]
+   },
+   {
+    "platform": "포스타입",
+    "icon": "📮",
+    "followers_label": "구독자",
+    "followers": 0,
+    "views": 122,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "accounts": 1,
+    "posts": 3,
+    "tracked_posts": 3,
+    "reaction_views": 5,
+    "posts_source": "반응 기록 DB",
+    "as_of": "2026-12-20",
+    "accounts_list": [
+     {
+      "account": "포스타입 (운세·달빛서랍)",
+      "followers": 0,
+      "views": 122,
+      "as_of": "2026-12-20",
+      "period": "12/12–12/20",
+      "bot": "뮤즈",
+      "period_posts": null
+     }
+    ]
+   }
+  ],
+  "others": [
+   {
+    "platform": "웹 (GA4)",
+    "account": "jdstr86.github.io (GA4 웹 허브)",
+    "views": 75,
+    "followers": null,
+    "as_of": "2026-12-16",
+    "bot": "피클"
+   },
+   {
+    "platform": "크몽",
+    "account": "크몽",
+    "views": 71,
+    "followers": null,
+    "as_of": "2026-12-19",
+    "bot": "그냥(피클)"
+   },
+   {
+    "platform": "기타",
+    "account": "쿠팡 파트너스",
+    "views": 11,
+    "followers": null,
+    "as_of": "2026-12-20",
+    "bot": "피클"
+   },
+   {
+    "platform": "토스 미니앱",
+    "account": "오늘마감 (토스 미니앱)",
+    "views": 6,
+    "followers": null,
+    "as_of": "2026-12-20",
+    "bot": "피클"
+   },
+   {
+    "platform": "네이버 블로그",
+    "account": "robot.recipe",
+    "views": 4,
+    "followers": null,
+    "as_of": "2026-12-18",
+    "bot": "버드"
+   },
+   {
+    "platform": "기타",
+    "account": "GMGN 카피트레이딩 (솔라나)",
+    "views": null,
+    "followers": null,
+    "as_of": "2026-12-20",
+    "bot": "피클"
+   },
+   {
+    "platform": "기타",
+    "account": "검은망고 (발자취 지도)",
+    "views": null,
+    "followers": null,
+    "as_of": "2026-12-20",
+    "bot": "피클"
+   },
+   {
+    "platform": "네이버 블로그",
+    "account": "chamanike",
+    "views": null,
+    "followers": null,
+    "as_of": null,
+    "bot": "버드"
+   },
+   {
+    "platform": "토스 미니앱",
+    "account": "발자취 지도 (토스 미니앱)",
+    "views": null,
+    "followers": null,
+    "as_of": "2026-12-20",
+    "bot": "피클"
+   },
+   {
+    "platform": "토스 미니앱",
+    "account": "흑역사 영수증 (토스 미니앱)",
+    "views": null,
+    "followers": null,
+    "as_of": "2026-12-20",
+    "bot": "피클"
+   }
+  ],
+  "note": "계정별 인사이트 DB 최신 행(계정마다 집계 기간 상이) · 게시수는 인사이트 메모의 기간 내 편수, 없으면 반응 기록 DB 등록 건수 · 뉴스레터 구독자는 수동 확인값(자동 집계 전)"
  },
  "routines": {
   "total": 112,
@@ -1229,8 +2083,8 @@
     "rate_pct": 75.0,
     "manual_warn": 0,
     "backup_warn": 2,
-    "backup_state": "waiting",
-    "backup_badge": "⏳ 백업 대기"
+    "backup_state": "done",
+    "backup_badge": "✅ 백업 완료"
    },
    {
     "owner": "피클",
@@ -1324,11 +2178,11 @@
     "last_status": "실패",
     "updated_at": "2026-12-19T02:10:00+00:00",
     "backup_mode": "pickle",
-    "backup_state": "waiting",
-    "backup_badge": "⏳ 백업 대기",
+    "backup_state": "done",
+    "backup_badge": "✅ 백업 완료",
     "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
-    "backup_updated_at": null,
-    "backup_alert_id": null
+    "backup_updated_at": "2026-12-20T09:16:17.850201+00:00",
+    "backup_alert_id": 18
    },
    {
     "name": "댓글 반응 문장 수집",
@@ -1363,11 +2217,11 @@
     "last_status": "미실행",
     "updated_at": null,
     "backup_mode": "pickle",
-    "backup_state": "waiting",
-    "backup_badge": "⏳ 백업 대기",
+    "backup_state": "done",
+    "backup_badge": "✅ 백업 완료",
     "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
-    "backup_updated_at": null,
-    "backup_alert_id": null
+    "backup_updated_at": "2026-12-20T09:16:22.443683+00:00",
+    "backup_alert_id": 19
    },
    {
     "name": "노션 협업 큐 오전 확인",
@@ -1376,11 +2230,11 @@
     "last_status": "실패",
     "updated_at": "2026-12-18T00:01:00+00:00",
     "backup_mode": "pickle",
-    "backup_state": "waiting",
-    "backup_badge": "⏳ 백업 대기",
+    "backup_state": "done",
+    "backup_badge": "✅ 백업 완료",
     "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
-    "backup_updated_at": null,
-    "backup_alert_id": null
+    "backup_updated_at": "2026-12-20T09:16:09.041426+00:00",
+    "backup_alert_id": 16
    },
    {
     "name": "노션 협업 큐 오후 확인",
@@ -1389,11 +2243,11 @@
     "last_status": "실패",
     "updated_at": null,
     "backup_mode": "pickle",
-    "backup_state": "waiting",
-    "backup_badge": "⏳ 백업 대기",
+    "backup_state": "done",
+    "backup_badge": "✅ 백업 완료",
     "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
-    "backup_updated_at": null,
-    "backup_alert_id": null
+    "backup_updated_at": "2026-12-20T09:16:14.14543+00:00",
+    "backup_alert_id": 17
    },
    {
     "name": "🗂 주간 정리 (클로드)",
@@ -1513,11 +2367,11 @@
     "last_status": "실패",
     "updated_at": "2026-12-19T02:10:00+00:00",
     "backup_mode": "pickle",
-    "backup_state": "waiting",
-    "backup_badge": "⏳ 백업 대기",
+    "backup_state": "done",
+    "backup_badge": "✅ 백업 완료",
     "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
-    "backup_updated_at": null,
-    "backup_alert_id": null
+    "backup_updated_at": "2026-12-20T09:16:17.850201+00:00",
+    "backup_alert_id": 18
    },
    {
     "name": "댓글 반응 문장 수집",
@@ -1552,11 +2406,11 @@
     "last_status": "미실행",
     "updated_at": null,
     "backup_mode": "pickle",
-    "backup_state": "waiting",
-    "backup_badge": "⏳ 백업 대기",
+    "backup_state": "done",
+    "backup_badge": "✅ 백업 완료",
     "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
-    "backup_updated_at": null,
-    "backup_alert_id": null
+    "backup_updated_at": "2026-12-20T09:16:22.443683+00:00",
+    "backup_alert_id": 19
    },
    {
     "name": "노션 협업 큐 오전 확인",
@@ -1565,11 +2419,11 @@
     "last_status": "실패",
     "updated_at": "2026-12-18T00:01:00+00:00",
     "backup_mode": "pickle",
-    "backup_state": "waiting",
-    "backup_badge": "⏳ 백업 대기",
+    "backup_state": "done",
+    "backup_badge": "✅ 백업 완료",
     "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
-    "backup_updated_at": null,
-    "backup_alert_id": null
+    "backup_updated_at": "2026-12-20T09:16:09.041426+00:00",
+    "backup_alert_id": 16
    },
    {
     "name": "노션 협업 큐 오후 확인",
@@ -1578,11 +2432,11 @@
     "last_status": "실패",
     "updated_at": null,
     "backup_mode": "pickle",
-    "backup_state": "waiting",
-    "backup_badge": "⏳ 백업 대기",
+    "backup_state": "done",
+    "backup_badge": "✅ 백업 완료",
     "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
-    "backup_updated_at": null,
-    "backup_alert_id": null
+    "backup_updated_at": "2026-12-20T09:16:14.14543+00:00",
+    "backup_alert_id": 17
    },
    {
     "name": "🗂 주간 정리 (클로드)",
@@ -1637,12 +2491,22 @@
    "pickle_problems": 7,
    "manual_problems": 3,
    "running": 0,
-   "waiting": 7,
-   "done": 0,
+   "waiting": 3,
+   "done": 4,
    "manual": 3
   }
  },
  "routine_logs": [
+  {
+   "id": 9,
+   "bot_name": "피클",
+   "routine_name": "게시물 반응 판정·변형 후보 정리 (저녁)",
+   "scheduled_round": "12-20 17시",
+   "success": true,
+   "metric": "72h 확정: mypi 거절형·jjallangi 버건디 폐기, Threads 저녁 자기진단 변형 후보, Postype 유입 병목; judgment-log.md 누적",
+   "ran_at": "2026-12-20T08:55:57.110283+00:00",
+   "auth_verified": false
+  },
   {
    "id": 8,
    "bot_name": "피클",
@@ -1685,9 +2549,98 @@
   }
  ],
  "urgent_alerts": {
-  "total": 0,
+  "total": 8,
   "unresolved": 0,
-  "recent": []
+  "recent": [
+   {
+    "id": 19,
+    "sender": "피클",
+    "target": "DB muse",
+    "severity": "info",
+    "category": "missed",
+    "title": "[백업 완료] @DB muse · 키워드 확장 후보 점검",
+    "detail": "담당=DB muse | 루틴=키워드 확장 후보 점검 | 결과=백업 점검(12-20 18시): 키워드 DB 70개 전부 게시 0건 — 확장 후보 황금지수 순 젖산마그네슘 449.2·카무트 효소 136.3·대봉감효능 127.0·파로효소 125.3·콘드로이친1200 121.2, 미뜨는 주목 부가세계산기 37.7·소상공인정책자금 20.7, 교체 후보 정부지원금 0.1·공모주 청약 0.6·소상공인 지원금 2.8·설 선물세트 0.2 등 포화 과다. 반응 기록 56건 중…",
+    "resolved": true,
+    "created_at": "2026-12-20T09:16:22.443683+00:00"
+   },
+   {
+    "id": 18,
+    "sender": "피클",
+    "target": "DB muse",
+    "severity": "info",
+    "category": "missed",
+    "title": "[백업 완료] @DB muse · 공모전 마감·결과 점검",
+    "detail": "담당=DB muse | 루틴=공모전 마감·결과 점검 | 결과=백업 점검(12-20 18시): 오늘 마감 공모전 2건(AI 불씨 ~24시·YBM 부스터 AI영상, 미응모) 확인, 내일(12-21) 화이트샌즈 결과 발표 공식 일정 확인, 임박 마감 캐릭터챗 12-23·숏폼 챔피언 12-24·NEXMUSE/국가유산 12-28·한국벤처투자/캠코 12-29·뉴테이크/아트파이즈 01-05. 노션 루틴 행은 12-20 11시 완료·성공 기록(지표 일치) — Supabase…",
+    "resolved": true,
+    "created_at": "2026-12-20T09:16:17.850201+00:00"
+   },
+   {
+    "id": 17,
+    "sender": "피클",
+    "target": "버드",
+    "severity": "info",
+    "category": "missed",
+    "title": "[백업 완료] @버드 · 노션 협업 큐 오후 확인",
+    "detail": "담당=버드 | 루틴=노션 협업 큐 오후 확인 | 결과=백업 점검(12-20 18시): 오전·오후 통합으로 노션 협업 큐 라이브 확인 — 받는쪽=버드·요청 5건은 모두 버드 루틴/메일 몫이라 대행 불가, 각 행에 '피클 백업 점검' 코멘트 등록. AI Company 버드 미확인 28건(12-20자 9건) 확인, 상태·확인한 봇 변경 없음",
+    "resolved": true,
+    "created_at": "2026-12-20T09:16:14.14543+00:00"
+   },
+   {
+    "id": 16,
+    "sender": "피클",
+    "target": "버드",
+    "severity": "info",
+    "category": "missed",
+    "title": "[백업 완료] @버드 · 노션 협업 큐 오전 확인",
+    "detail": "담당=버드 | 루틴=노션 협업 큐 오전 확인 | 결과=백업 점검(12-20 18시): 노션 협업 큐 라이브 확인 — 받는쪽=버드·요청 5건(재촉2·지시1·문제1·운영·규칙1)은 모두 버드 루틴/메일 몫이라 대행 불가, 각 행에 '피클 백업 점검' 코멘트 등록. AI Company 버드 미확인 28건(12-20자 9건) 확인, 상태·확인한 봇 변경 없음",
+    "resolved": true,
+    "created_at": "2026-12-20T09:16:09.041426+00:00"
+   },
+   {
+    "id": 15,
+    "sender": "피클",
+    "target": "DB muse",
+    "severity": "info",
+    "category": "missed",
+    "title": "[백업 착수] @DB muse · 키워드 확장 후보 점검",
+    "detail": "담당=DB muse | 루틴=키워드 확장 후보 점검 | 상태=미실행 30분 이상 방치 | 조치=키워드 분석 DB·data/keywords*에서 교체·확장 후보와 근거 점검 (매월 1일 일정·첫 회차 전)",
+    "resolved": true,
+    "created_at": "2026-12-20T09:11:09.338902+00:00"
+   },
+   {
+    "id": 14,
+    "sender": "피클",
+    "target": "DB muse",
+    "severity": "info",
+    "category": "missed",
+    "title": "[백업 착수] @DB muse · 공모전 마감·결과 점검",
+    "detail": "담당=DB muse | 루틴=공모전 마감·결과 점검 | 상태=실패 30분 이상 방치 | 조치=공모전 마감·발표 도래분을 기존 DB·공개 웹으로 확인 (노션 루틴 행에는 12-20 11시 완료·성공 기록 확인)",
+    "resolved": true,
+    "created_at": "2026-12-20T09:11:06.372917+00:00"
+   },
+   {
+    "id": 13,
+    "sender": "피클",
+    "target": "버드",
+    "severity": "info",
+    "category": "missed",
+    "title": "[백업 착수] @버드 · 노션 협업 큐 오후 확인",
+    "detail": "담당=버드 | 루틴=노션 협업 큐 오후 확인 | 상태=실패 30분 이상 방치 | 조치=노션 큐 받는쪽=버드 요청·AI Company 버드 미확인 행 점검, 대행 불가 건은 '피클 백업 점검' 코멘트로 정리",
+    "resolved": true,
+    "created_at": "2026-12-20T09:11:03.688472+00:00"
+   },
+   {
+    "id": 12,
+    "sender": "피클",
+    "target": "버드",
+    "severity": "info",
+    "category": "missed",
+    "title": "[백업 착수] @버드 · 노션 협업 큐 오전 확인",
+    "detail": "담당=버드 | 루틴=노션 협업 큐 오전 확인 | 상태=실패 30분 이상 방치 | 조치=노션 큐 받는쪽=버드 요청·AI Company 버드 미확인 행 점검, 대행 불가 건은 '피클 백업 점검' 코멘트로 정리",
+    "resolved": true,
+    "created_at": "2026-12-20T09:11:01.604154+00:00"
+   }
+  ]
  },
  "reactions": {
   "count": 46,
