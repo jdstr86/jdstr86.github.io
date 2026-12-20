@@ -1296,7 +1296,7 @@ function renderKpi(m) {
   }).join("");
   const buMore = buBots.length > 6 ? '<span class="chip gray">+' + (buBots.length - 6) + '</span>' : "";
   k3.innerHTML =
-    '<div class="kpi-head"><span class="kpi-label">⚡ 봇별 사용량</span>' + srcBadge(!!state.sources.botUsage && !bu._carried_over) + '</div>' +
+    '<div class="kpi-head"><span class="kpi-label">⚡ 봇별 사용량</span>' + srcBadge(false) + '</div>' +
     (buBots.length
       ? '<div class="kpi-value sm">오늘 ' + fmtInt(buRuns) + '회 · 부하 ' + fmtInt(buScore) + '</div>' +
         '<div class="kpi-sub">최고 부하 <b>' + esc(buTop.bot) + '</b> ' + (buHasPct(buTop) ? buPct(buTop.usage_pct) : fmtInt(buTop.load_score) + '점') +
@@ -1304,8 +1304,7 @@ function renderKpi(m) {
         '<div class="chips">' + buChips + buMore + '</div>'
       : '<div class="kpi-value sm">오늘 기록 없음</div>' +
         '<div class="kpi-sub muted">루틴 실행 로그가 아직 없습니다</div>') +
-    '<div class="kpi-foot"><span>실측 usage_pct 우선 · 미보고 봇은 실행무게 환산</span>' +
-      (bu.today ? '<span>' + esc(String(bu.today).slice(5).replace("-", "/")) + ' KST</span>' : '') + '</div>';
+    '<div class="kpi-foot"><span>실측 usage_pct 우선 · 미보고 봇은 실행무게 환산</span></div>';
 
   // KPI 4 — 긴급 알림
   const al = m.alerts || { total: 0, unresolved: 0, recent: [] };
