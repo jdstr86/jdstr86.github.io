@@ -1,0 +1,81 @@
+{
+  "mode": "demo",
+  "brand": "스튜디오 블룸",
+  "tagline": "꽃과 식물 스튜디오 · 광주",
+  "goal": {
+    "label": "이번 주 순수익 목표",
+    "amount": 2800000
+  },
+  "pinHash": "",
+  "sheet": {
+    "financeCsvUrl": "",
+    "todosCsvUrl": "",
+    "calendarCsvUrl": "",
+    "linksCsvUrl": ""
+  },
+  "supabase": {
+    "url": "",
+    "anonKey": "",
+    "table": "ops_kit"
+  },
+  "finance": {
+    "days": [
+      { "date": "2026-12-15", "revenue": 420000, "expense": 210000 },
+      { "date": "2026-12-16", "revenue": 510000, "expense": 265000 },
+      { "date": "2026-12-17", "revenue": 380000, "expense": 195000 },
+      { "date": "2026-12-18", "revenue": 640000, "expense": 310000 },
+      { "date": "2026-12-19", "revenue": 920000, "expense": 430000 },
+      { "date": "2026-12-20", "revenue": 1180000, "expense": 560000 },
+      { "date": "2026-12-21", "revenue": 760000, "expense": 380000 }
+    ]
+  },
+  "todos": [
+    { "id": "t1", "text": "거래처 세금계산서 2건 발행", "priority": "high", "due": "오늘", "done": false },
+    { "id": "t2", "text": "주말 워크숍 꽃다발 발주 확정", "priority": "high", "due": "오전 11시", "done": false },
+    { "id": "t3", "text": "인스타그램 신상품 예약 오픈 공지", "priority": "mid", "due": "오후 5시", "done": false },
+    { "id": "t4", "text": "카드 매출·비용 장부 정리", "priority": "mid", "due": "오늘", "done": true },
+    { "id": "t5", "text": "냉장고 온도 기록 점검", "priority": "low", "due": "마감 전", "done": false }
+  ],
+  "calendar": [
+    { "id": "c1", "title": "주간 발주 마감", "inDays": 0, "type": "발주" },
+    { "id": "c2", "title": "부가세 예정고지 납부", "inDays": 1, "type": "세무" },
+    { "id": "c3", "title": "크리스마스 픽업 예약 마감", "inDays": 4, "type": "예약" },
+    { "id": "c4", "title": "건강보험·국민연금 납부", "inDays": 10, "type": "세무" },
+    { "id": "c5", "title": "신년 시즌 상품 기획안 확정", "inDays": 14, "type": "기획" },
+    { "id": "c6", "title": "1월 정기 휴무 안내 발송", "inDays": 21, "type": "운영" }
+  ],
+  "links": [
+    {
+      "category": "세무·행정",
+      "items": [
+        { "label": "홈택스", "url": "https://www.hometax.go.kr", "icon": "🏛️" },
+        { "label": "4대보험 정보연계센터", "url": "https://www.4insure.or.kr", "icon": "🪪" }
+      ]
+    },
+    {
+      "category": "매장·고객",
+      "items": [
+        { "label": "네이버 스마트플레이스", "url": "https://smartplace.naver.com", "icon": "📍" },
+        { "label": "카카오톡 채널", "url": "https://center-pf.kakao.com", "icon": "💬" },
+        { "label": "인스타그램", "url": "https://www.instagram.com", "icon": "📸" },
+        { "label": "네이버 지도", "url": "https://map.naver.com", "icon": "🗺️" }
+      ]
+    },
+    {
+      "category": "업무 도구",
+      "items": [
+        { "label": "구글 시트", "url": "https://docs.google.com/spreadsheets/", "icon": "📊" },
+        { "label": "구글 드라이브", "url": "https://drive.google.com", "icon": "📁" }
+      ]
+    }
+  ],
+  "widgets": {
+    "inventory": [
+      { "name": "드라이플라워 리필", "qty": 2, "par": 5, "unit": "박스" },
+      { "name": "포장 박스 (중)", "qty": 18, "par": 20, "unit": "개" },
+      { "name": "리본·태그 세트", "qty": 24, "par": 15, "unit": "세트" },
+      { "name": "화분 받침 (소)", "qty": 4, "par": 6, "unit": "개" },
+      { "name": "케이터링 테이블 천", "qty": 9, "par": 6, "unit": "장" }
+    ]
+  }
+}
