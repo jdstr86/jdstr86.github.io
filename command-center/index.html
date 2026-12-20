@@ -283,6 +283,65 @@ table.tbl tr:last-child td{border-bottom:0}
 .kw-warn .a-sub{margin-top:4px}
 .pkb-more{margin:8px 0 0}
 
+.h2-sub{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+.wk-subline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:9px 12px;border:1px dashed var(--line2);
+  border-radius:var(--r-md);background:var(--card2);font-size:12.5px;font-weight:600;color:var(--fg);line-height:1.5}
+.wk-subline .wk-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-right:2px}
+.wk-subline b{font-variant-numeric:tabular-nums}
+.wk-subline b.neg{color:var(--red)}.wk-subline b.pos{color:var(--green)}
+
+/* ── 키워드 × 플랫폼 교차 매트릭스 ── */
+.mx-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 8px;font-size:11.5px;color:var(--muted);font-weight:600}
+.mx-legend .lg{display:inline-flex;align-items:center;gap:4px}
+.mx-legend .lg i{display:inline-block;width:11px;height:11px;border-radius:3px;font-style:normal}
+.mx-legend .lg.best i{background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 50%,var(--line))}
+.mx-legend .lg.cand i{background:var(--amber-soft);border:1px dashed color-mix(in srgb,var(--amber) 55%,var(--line2))}
+table.mx{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:660px}
+table.mx th,table.mx td{padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.mx thead th{font-size:11.5px;font-weight:800;color:var(--muted);text-align:center;white-space:nowrap;background:var(--card);border-bottom:1px solid var(--line2)}
+table.mx thead th.mx-kh{text-align:left;min-width:118px}
+table.mx td.mx-kw,table.mx thead th.mx-kh{position:sticky;left:0;background:var(--card);z-index:1}
+table.mx td.mx-kw{text-align:left;font-weight:800;line-height:1.35;min-width:118px;max-width:190px}
+table.mx td.mx-kw .kw-sub{display:block;font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px}
+table.mx td.mx-c{text-align:center;white-space:nowrap}
+table.mx tr:last-child td{border-bottom:0}
+.mx-cell{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:76px;padding:3px 6px;
+  border-radius:8px;line-height:1.3}
+.mx-cell b{font-size:12.5px;font-variant-numeric:tabular-nums}
+.mx-cell span{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mx-cell.plain{background:var(--card2);border:1px solid var(--line)}
+.mx-cell.best{background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 50%,var(--line));color:var(--green)}
+.mx-cell.best b{color:var(--green)}
+.mx-cell.best span{color:var(--green);opacity:.9}
+.mx-cell .mx-star{font-size:10px;font-weight:800;letter-spacing:.01em}
+.mx-cand{display:inline-block;font-size:10.5px;font-weight:800;color:var(--muted);border:1px dashed var(--line2);border-radius:6px;
+  padding:3px 6px;white-space:nowrap;background:transparent;line-height:1.5}
+.mx-cand.hot{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 50%,var(--line2));background:var(--amber-soft)}
+.mx-blank{margin-top:8px;padding:8px 10px;border:1px dashed var(--line2);border-radius:var(--r-sm);background:var(--card2);font-size:11.5px;color:var(--muted);line-height:1.5}
+.mx-blank b{color:var(--fg)}
+
+/* ── 바로 재촉 버튼·PIN 모달·토스트 ── */
+.mini-btn.nudge{border-color:color-mix(in srgb,var(--amber) 50%,var(--line2));color:var(--amber);background:var(--amber-soft)}
+.mini-btn.nudge:hover{border-color:var(--amber);background:color-mix(in srgb,var(--amber-soft) 70%,var(--card))}
+.mini-btn.nudge[disabled]{opacity:.6;cursor:progress}
+.mini-btn.nudge.sent{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(5,12,9,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.modal-card{width:100%;max-width:370px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow);padding:18px 18px 14px}
+.modal-card h4{margin:0 0 6px;font-size:15.5px;font-weight:850}
+.modal-card p{margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.modal-input{width:100%;height:46px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--card2);color:var(--fg);
+  padding:0 12px;font-size:22px;font-weight:800;letter-spacing:.4em;text-align:center;font-variant-numeric:tabular-nums}
+.modal-input:focus{outline:2px solid var(--pri);outline-offset:1px}
+.modal-err{min-height:18px;margin-top:6px;font-size:12px;font-weight:700;color:var(--red)}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.modal-actions .refresh-btn{height:36px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;max-width:calc(100vw - 24px);
+  background:var(--fg);color:var(--bg);font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:999px;
+  box-shadow:var(--shadow);text-align:center;line-height:1.45}
+
 footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0 30px;color:var(--muted);font-size:11.5px;line-height:1.7}
 footer b{color:var(--fg)}
 .skeleton{background:linear-gradient(90deg,var(--gray-soft) 25%,var(--card2) 50%,var(--gray-soft) 75%);
@@ -330,10 +389,10 @@ footer b{color:var(--fg)}
     <div class="biz-grid" id="bizGrid"></div>
   </section>
 
-  <!-- ── 섹션 2: 수익 & 비용 ── -->
+  <!-- ── 섹션 2: 누적 순수익 ── -->
   <section class="section" id="sec-money">
     <div class="sec-head">
-      <h2>💰 수익 &amp; 비용</h2>
+      <h2>💰 누적 순수익 <span class="h2-sub">(전체 수익 − 전체 비용)</span></h2>
       <div class="sec-meta" id="moneyMeta"></div>
     </div>
     <div class="card card-pad" id="moneyLeft"></div>
@@ -359,6 +418,20 @@ footer b{color:var(--fg)}
     <div class="card card-pad" id="warnCard" style="margin-top:12px"></div>
   </section>
 </main>
+
+<div id="nudgeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="nudgeModalTitle">
+  <div class="modal-card">
+    <h4 id="nudgeModalTitle">⚡ 바로 재촉 PIN</h4>
+    <p id="nudgeModalTarget"></p>
+    <input id="nudgePinInput" class="modal-input" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••" aria-label="지휘통제실 PIN">
+    <div id="nudgeModalErr" class="modal-err" role="alert"></div>
+    <div class="modal-actions">
+      <button type="button" class="toggle-btn" id="nudgeCancel">취소</button>
+      <button type="button" class="refresh-btn" id="nudgeSubmit">보내기</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <footer class="wrap" id="footer"></footer>
 
@@ -428,6 +501,71 @@ async function copyText(text) {
     document.body.removeChild(ta);
     return ok;
   } catch (e) { return false; }
+}
+
+/* ── 사이트 내 즉시 재촉 (Supabase Edge Function nudge-bot · PIN 검증 후 디스코드 웹훅) ── */
+const NUDGE_URL = SUPABASE_URL + "/functions/v1/nudge-bot";
+const CC_PIN_KEY = "cc-nudge-pin";
+let nudgePending = null;
+let toastTimer = null;
+function getSavedPin() { try { return localStorage.getItem(CC_PIN_KEY) || ""; } catch (e) { return ""; } }
+function setSavedPin(v) { try { if (v) localStorage.setItem(CC_PIN_KEY, v); else localStorage.removeItem(CC_PIN_KEY); } catch (e) {} }
+function showToast(msg, ms) {
+  const t = $("toast"); if (!t) return;
+  t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add("hidden"), ms || 2800);
+}
+function openNudgeModal(btn, errMsg) {
+  nudgePending = { bot: btn.dataset.bot || "", routine: btn.dataset.routine || "", status: btn.dataset.status || "", btn };
+  $("nudgeModalTarget").textContent = "@" + (nudgePending.bot || "(미지정)") + " [" + nudgePending.routine + "] " + nudgePending.status +
+    " — 디스코드 #🚨-긴급알림으로 \"확인 및 재실행 요청\"을 즉시 보냅니다. PIN은 한 번만 입력하면 이 브라우저에 저장됩니다.";
+  $("nudgeModalErr").textContent = errMsg || "";
+  $("nudgePinInput").value = "";
+  $("nudgeModal").classList.remove("hidden");
+  setTimeout(() => { try { $("nudgePinInput").focus(); } catch (e) {} }, 30);
+}
+function closeNudgeModal() { $("nudgeModal").classList.add("hidden"); nudgePending = null; }
+async function sendNudge(btn, pin) {
+  const bot = btn.dataset.bot || "", routine = btn.dataset.routine || "", status = btn.dataset.status || "";
+  const old = btn.dataset.label || btn.textContent;
+  btn.dataset.label = old;
+  btn.disabled = true; btn.textContent = "전송 중…";
+  try {
+    const res = await fetch(NUDGE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY },
+      body: JSON.stringify({ bot, routine, status, pin }),
+    });
+    let out = null; try { out = await res.json(); } catch (e) {}
+    if (res.ok && out && out.ok) {
+      btn.textContent = "전송됨 ✓"; btn.classList.add("sent");
+      showToast("⚡ 디스코드로 재촉을 보냈습니다 — @" + bot + " [" + routine + "]");
+      setTimeout(() => { if (btn.isConnected) { btn.textContent = old; btn.classList.remove("sent"); } }, 2200);
+      return { ok: true };
+    }
+    if (out && out.error === "invalid_pin") return { ok: false, error: "invalid_pin" };
+    if (res.status === 429 || (out && out.error === "too_many_attempts")) return { ok: false, error: "too_many" };
+    return { ok: false, error: (out && out.error) || ("HTTP " + res.status) };
+  } catch (e) {
+    return { ok: false, error: "network" };
+  } finally {
+    btn.disabled = false;
+    if (btn.textContent === "전송 중…") btn.textContent = old;
+  }
+}
+function submitNudgePin() {
+  const pin = ($("nudgePinInput").value || "").trim();
+  if (!/^\d{4,6}$/.test(pin)) { $("nudgeModalErr").textContent = "숫자 4~6자리 PIN을 입력해 주세요."; return; }
+  if (!nudgePending) return;
+  const btn = nudgePending.btn;
+  $("nudgeSubmit").disabled = true;
+  sendNudge(btn, pin).then((r) => {
+    $("nudgeSubmit").disabled = false;
+    if (r.ok) { setSavedPin(pin); closeNudgeModal(); }
+    else if (r.error === "invalid_pin") { $("nudgeModalErr").textContent = "PIN이 맞지 않습니다."; $("nudgePinInput").value = ""; try { $("nudgePinInput").focus(); } catch (e) {} }
+    else if (r.error === "too_many") { $("nudgeModalErr").textContent = "시도가 너무 많습니다. 5분 뒤에 다시 시도해 주세요."; }
+    else { $("nudgeModalErr").textContent = "전송 실패: " + r.error; }
+  });
 }
 
 /* ── Supabase 실시간 조회 ── */
@@ -778,34 +916,56 @@ function renderBusiness(m) {
   }).join("");
 }
 
-/* ── 섹션 2: 수익 & 비용 ── */
+/* ── 섹션 2: 누적 순수익 (전체 수익 − 전체 비용) ── */
 function renderMoney(m) {
+  const cum = m.cumulative || {};
   const week = m.week || {};
-  const rev = num(week.revenue_krw) || 0;
-  const cost = num(week.cost_krw) || 0;
-  const net = num(week.net_profit_krw);
+  const cumRev = num(cum.revenue_krw) || 0;
+  const cumCost = num(cum.cost_krw) || 0;
+  const cumNet = num(cum.net_krw);
+  const cumNetCls = cumNet === null ? "" : cumNet < 0 ? "neg" : cumNet > 0 ? "pos" : "";
+  const cumRatio = cumRev > 0 ? roundHalfUp(cumCost / cumRev * 1000) / 10 : null;
+  const cumCh = cum.by_channel || [];
+  let asOf = null;
+  cumCh.forEach((c) => { if (c.as_of && (!asOf || String(c.as_of) > asOf)) asOf = String(c.as_of); });
+  if (!asOf && m.todayRevenue && m.todayRevenue.date) asOf = String(m.todayRevenue.date);
   const revEntries = m.revenueEntries || [];
   const confirmedTotal = revEntries.reduce((s, e) => s + (num(e.amount_krw) || 0), 0);
   const costsDoc = m.costsDoc || { entries: [], total_krw: 0 };
   const costEntries = costsDoc.entries || [];
-  $("moneyMeta").innerHTML = '<span>주간 손익 ' + srcBadge(!!state.sources.week) + '</span>' +
+
+  $("moneyMeta").innerHTML = '<span>누적 손익 ' + srcBadge(false) + '</span>' +
+    '<span>주간 손익 ' + srcBadge(!!state.sources.week) + '</span>' +
     '<span>수익 ' + srcBadge(!!state.sources.revenue) + '</span>' +
     '<span>비용 ' + srcBadge(!!state.sources.costs) + '</span>';
 
-  const revBar = rev + cost === 0 ? 0 : rev / (rev + cost) * 100;
-  const costBar = rev + cost === 0 ? 0 : cost / (rev + cost) * 100;
-  const weekHtml =
-    '<div class="sub-block"><div class="sub-head"><span>📅 주간 손익 (' + (week.week_start ? String(week.week_start).slice(5).replace("-", "/") + " ~ " + String(week.week_end).slice(5).replace("-", "/") : "이번 주") + ')</span>' +
-      '<span class="sum">' + (week.cost_ratio_pct === null || week.cost_ratio_pct === undefined ? "" : "비용률 " + fmtPct(week.cost_ratio_pct)) + '</span></div>' +
+  const revBar = cumRev + cumCost === 0 ? 0 : cumRev / (cumRev + cumCost) * 100;
+  const costBar = cumRev + cumCost === 0 ? 0 : cumCost / (cumRev + cumCost) * 100;
+  const cumHtml =
+    '<div class="sub-block"><div class="sub-head"><span>🧮 누적 구성 (전체 기간 · 전체 수익 − 전체 비용)</span>' +
+      '<span class="sum">' + (cumRatio === null ? "" : "비용률 " + fmtPct(cumRatio)) + '</span></div>' +
       '<div class="week-strip">' +
-        '<div class="week-cell"><div class="w-label">수익</div><div class="w-val pos">' + fmtKRW(rev) + '</div></div>' +
-        '<div class="week-cell"><div class="w-label">비용</div><div class="w-val ' + (cost > 0 ? 'neg' : '') + '">' + fmtKRW(cost) + '</div></div>' +
-        '<div class="week-cell"><div class="w-label">순수익</div><div class="w-val ' + (net < 0 ? 'neg' : net > 0 ? 'pos' : '') + '">' + (net === null ? "—" : fmtKRW(net)) + '</div></div>' +
-        '<div class="week-cell"><div class="w-label">비용률 (비용÷수익)</div><div class="w-val">' + (week.cost_ratio_pct === null || week.cost_ratio_pct === undefined ? "—" : fmtPct(week.cost_ratio_pct)) + '</div></div>' +
+        '<div class="week-cell"><div class="w-label">전체 수익</div><div class="w-val pos">' + fmtKRW(cumRev) + '</div></div>' +
+        '<div class="week-cell"><div class="w-label">전체 비용</div><div class="w-val ' + (cumCost > 0 ? 'neg' : '') + '">' + fmtKRW(cumCost) + '</div></div>' +
+        '<div class="week-cell"><div class="w-label">누적 순수익</div><div class="w-val ' + cumNetCls + '">' + (cumNet === null ? "—" : fmtKRW(cumNet)) + '</div></div>' +
+        '<div class="week-cell"><div class="w-label">비율 (수익 대비 비용)</div><div class="w-val">' + (cumRatio === null ? "—" : fmtPct(cumRatio)) + '</div></div>' +
       '</div>' +
-      '<div class="week-bar" title="수익 대비 비용 비중"><div class="rev" style="width:' + revBar.toFixed(1) + '%"></div><div class="cost" style="width:' + costBar.toFixed(1) + '%"></div></div>' +
-      '<div class="tiny muted">수익 ' + revBar.toFixed(1) + '% · 비용 ' + costBar.toFixed(1) + '%' +
-      ((week.unconfirmed_channels || []).length ? ' · 미확인(금액 null, 합계 제외): ' + esc((week.unconfirmed_channels || []).join(", ")) : '') + '</div></div>';
+      '<div class="week-bar" title="전체 수익 대비 비용 비중"><div class="rev" style="width:' + revBar.toFixed(1) + '%"></div><div class="cost" style="width:' + costBar.toFixed(1) + '%"></div></div>' +
+      '<div class="tiny muted">수익 ' + revBar.toFixed(1) + '% · 비용 ' + costBar.toFixed(1) + '% · 누적 순수익 = 전체 수익(채널별 최신 누적) − 전체 비용(costs 합)' +
+      (asOf ? ' · 수익 기준일 ' + esc(asOf) : '') + '</div></div>';
+
+  // 이번 주(월~일) 손익 — 자세히 보기를 펼쳤을 때 보조 줄
+  const wRev = num(week.revenue_krw) || 0;
+  const wCost = num(week.cost_krw) || 0;
+  const wNet = num(week.net_profit_krw);
+  const wNetCls = wNet === null ? "" : wNet < 0 ? "neg" : wNet > 0 ? "pos" : "";
+  const wRange = week.week_start ? String(week.week_start).slice(5).replace("-", "/") + " ~ " + String(week.week_end).slice(5).replace("-", "/") : "이번 주";
+  const weekLine =
+    '<div class="wk-subline"><span class="wk-tag">📅 이번 주 손익 (월~일 · ' + esc(wRange) + ')</span>' +
+      '<span>수익 <b class="pos">' + fmtKRW(wRev) + '</b> − 비용 <b class="' + (wCost > 0 ? 'neg' : '') + '">' + fmtKRW(wCost) + '</b> = 순수익 <b class="' + wNetCls + '">' + (wNet === null ? "—" : fmtKRW(wNet)) + '</b></span>' +
+      (week.cost_ratio_pct === null || week.cost_ratio_pct === undefined ? '' : '<span class="muted tiny">· 비용률 ' + fmtPct(week.cost_ratio_pct) + '</span>') +
+      ((week.unconfirmed_channels || []).length ? '<span class="muted tiny">· 미확인(금액 null, 합계 제외): ' + esc((week.unconfirmed_channels || []).join(", ")) + '</span>' : '') +
+    '</div>';
 
   const revHtml =
     '<div class="sub-block"><div class="sub-head"><span>💵 채널별 수익 (누적 확인분)</span><span class="sum">확인분 합계 ' + fmtKRW(confirmedTotal) + '</span></div>' +
@@ -814,12 +974,12 @@ function renderMoney(m) {
         const ch = amt === null ? '<span class="chip gray">미확정</span>' : (amt > 0 ? '<span class="chip ok">확인</span>' : '<span class="chip gray">0원</span>');
         return '<div class="list-item"><div class="li-main"><div class="li-name">' + esc(e.name || e.id) + ' ' + ch +
           (e.status ? '<span class="chip info">' + esc(e.status) + '</span>' : '') + '</div>' +
-          '<div class="li-note">' + [e.period, e.checked_at ? "기준 " + esc(e.checked_at) : "", e.note].filter(Boolean).map(esc).join(" · ") + '</div></div>' +
+          '<div class="li-note">' + [e.period, e.checked_at ? "기준 " + e.checked_at : "", e.note].filter(Boolean).map(esc).join(" · ") + '</div></div>' +
           '<div class="li-amt ' + (amt === null ? 'null' : '') + '">' + (amt === null ? "미확정" : fmtKRW(amt)) + '</div></div>';
       }).join("") : '<div class="empty">수익 항목이 없습니다.</div>') + '</div></div>';
 
   const costHtml =
-    '<div class="sub-block"><div class="sub-head"><span>🧾 비용 내역 (costs)</span><span class="sum">합계 ' + fmtKRW(costsDoc.total_krw) +
+    '<div class="sub-block"><div class="sub-head"><span>🧾 비용 내역 (전체 누적 · costs)</span><span class="sum">합계 ' + fmtKRW(costsDoc.total_krw) +
       (costsDoc.usd_krw ? ' · 환율 ' + fmtInt(costsDoc.usd_krw) + '원/USD' : '') + '</span></div>' +
       '<div class="list">' + (costEntries.length ? costEntries.map((c) => {
         const amt = num(c.amount_krw);
@@ -833,16 +993,16 @@ function renderMoney(m) {
   const open = !!state.open.money;
   const summaryHtml =
     '<div class="money-summary">' +
-      '<div><div class="ms-main">주간 순수익 <span class="' + (net < 0 ? 'neg' : net > 0 ? 'pos' : '') + '">' + (net === null ? "—" : fmtKRW(net)) + '</span>' +
-        ' <span class="ms-sub">· 총수익 ' + fmtKRW(rev) + ' − 비용 ' + fmtKRW(cost) + '</span></div>' +
-        '<div class="ms-date">' + (week.week_start ? String(week.week_start).slice(5).replace("-", "/") + " ~ " + String(week.week_end).slice(5).replace("-", "/") : "이번 주") +
-        ' · 주간 순수익 = 수익(revenue 주간 신규분) − 비용(costs)' + ((week.unconfirmed_channels || []).length ? ' · 미확인 채널 ' + (week.unconfirmed_channels || []).length + '개' : '') + '</div></div>' +
+      '<div><div class="ms-main">누적 순수익 <span class="' + cumNetCls + '">' + (cumNet === null ? "—" : fmtKRW(cumNet)) + '</span>' +
+        ' <span class="ms-sub">· 전체 수익 ' + fmtKRW(cumRev) + ' − 전체 비용 ' + fmtKRW(cumCost) + '</span></div>' +
+        '<div class="ms-date">전체 수익 − 전체 비용 · 누적 순수익 = 전체 수익(채널별 최신 누적) − 전체 비용(costs 합)' +
+        (asOf ? ' · 수익 기준일 ' + esc(asOf) : '') + ' · 수익 채널 ' + fmtInt(cumCh.length) + '개 · 비용 ' + fmtInt(costEntries.length) + '건' +
+        (cumRatio === null ? '' : ' · 비용률 ' + fmtPct(cumRatio)) + '</div></div>' +
       '<button type="button" class="toggle-btn" data-toggle="money" aria-expanded="' + open + '">' + (open ? '접기 ▴' : '자세히 보기 ▾') + '</button>' +
     '</div>';
-  const detailHtml = '<div id="moneyDetail"' + (open ? '' : ' class="hidden"') + '>' + weekHtml + revHtml + costHtml + '</div>';
+  const detailHtml = '<div id="moneyDetail"' + (open ? '' : ' class="hidden"') + '>' + cumHtml + weekLine + revHtml + costHtml + '</div>';
 
   $("moneyLeft").innerHTML = summaryHtml + detailHtml;
-
 }
 
 /* ── 섹션 3: 퍼널 & 키워드 ROI ── */
@@ -879,6 +1039,61 @@ function platformClass(p) {
   return "p-misc";
 }
 function platBadge(p) { return '<span class="plat-badge ' + platformClass(p) + '">' + esc(p || "(미지정)") + '</span>'; }
+
+/* ── 키워드 × 플랫폼 교차 확장 매트릭스 ── */
+const MX_FAMILIES = [
+  { key: "인스타", re: /인스타/ },
+  { key: "스레드", re: /스레드|threads/i },
+  { key: "당근", re: /당근/ },
+  { key: "X", re: /^x$|트위터|twitter/i },
+  { key: "유튜브", re: /유튜브|youtube/i },
+];
+const MX_MAX_ROWS = 10;
+function mxFamily(platform) {
+  const s = String(platform || "").trim();
+  const hit = MX_FAMILIES.find((f) => f.re.test(s));
+  return hit ? hit.key : "기타";
+}
+function buildKeywordMatrix(pkb) {
+  const map = new Map();
+  const blank = { posts: 0, views: 0, reactions: 0, byFamily: {} };
+  (pkb || []).forEach((x) => {
+    const fam = mxFamily(x.platform);
+    const posts = num(x.posts) || 0, views = num(x.views) || 0, reactions = num(x.reactions) || 0, revenue = num(x.revenue_krw) || 0;
+    if (x.blank || !x.keyword || x.keyword === "(키워드 없음)") {
+      blank.posts += posts; blank.views += views; blank.reactions += reactions;
+      const b = blank.byFamily[fam] || (blank.byFamily[fam] = { posts: 0, views: 0, reactions: 0, platforms: [] });
+      b.posts += posts; b.views += views; b.reactions += reactions;
+      if (x.platform && !b.platforms.includes(x.platform)) b.platforms.push(x.platform);
+      return;
+    }
+    const key = String(x.matched_keyword || x.keyword || "").trim();
+    if (!key) return;
+    let r = map.get(key);
+    if (!r) { r = { keyword: key, raws: [], category: x.category || null, matched: false, posts: 0, views: 0, reactions: 0, revenue_krw: 0, cells: {}, best: null }; map.set(key, r); }
+    if (!r.raws.includes(x.keyword)) r.raws.push(x.keyword);
+    if (x.matched) r.matched = true;
+    if (!r.category && x.category) r.category = x.category;
+    r.posts += posts; r.views += views; r.reactions += reactions; r.revenue_krw += revenue;
+    const c = r.cells[fam] || (r.cells[fam] = { posts: 0, views: 0, reactions: 0, revenue_krw: 0, platforms: [] });
+    c.posts += posts; c.views += views; c.reactions += reactions; c.revenue_krw += revenue;
+    if (x.platform && !c.platforms.includes(x.platform)) c.platforms.push(x.platform);
+  });
+  const rows = [...map.values()].sort((a, b) =>
+    (b.views - a.views) || (b.reactions - a.reactions) || (b.posts - a.posts) || a.keyword.localeCompare(b.keyword, "ko"));
+  rows.forEach((r) => {
+    let best = null, bs = null;
+    Object.keys(r.cells).forEach((fam) => {
+      const c = r.cells[fam];
+      const sc = [c.views, c.reactions, c.posts];
+      if (!bs || sc[0] > bs[0] || (sc[0] === bs[0] && (sc[1] > bs[1] || (sc[1] === bs[1] && sc[2] > bs[2])))) { best = fam; bs = sc; }
+    });
+    r.best = best && (bs[0] > 0 || bs[1] > 0) ? best : null;
+  });
+  const hasOther = rows.some((r) => r.cells["기타"]) || Object.keys(blank.byFamily).includes("기타");
+  const cols = MX_FAMILIES.map((f) => f.key).concat(hasOther ? ["기타"] : []);
+  return { rows, cols, blank };
+}
 
 function renderFunnel(m) {
   const r = m.reactions || {};
@@ -956,45 +1171,43 @@ function renderFunnel(m) {
       '</div>'
     : '<div class="alert-box" style="border-color:var(--line);background:var(--card2)"><div class="a-title" style="color:var(--green)">✓ 키워드 누락·미매칭 없음</div></div>';
 
-  // 플랫폼 × 키워드 분해 — 플랫폼별 상위 1·2위만 표시(빈 키워드 제외), 나머지는 키워드 DB·data.json 보관
-  const pkbGroups = [];
-  const pkbIdx = {};
-  pkb.forEach((x) => {
-    const key = x.platform || "(미지정)";
-    let g = pkbIdx[key];
-    if (!g) { g = pkbIdx[key] = { platform: key, bot: x.bot, rows: [], posts: 0, views: 0, reactions: 0, revenue_krw: 0 }; pkbGroups.push(g); }
-    g.rows.push(x);
-    g.posts += num(x.posts) || 0; g.views += num(x.views) || 0; g.reactions += num(x.reactions) || 0; g.revenue_krw += num(x.revenue_krw) || 0;
-  });
-  const TOP_PER_PLATFORM = 2;
-  const pkbShownGroups = pkbGroups.map((g) => {
-    const valid = g.rows.map((x, i) => ({ x, i }))
-      .filter((o) => !o.x.blank && o.x.keyword && o.x.keyword !== "(키워드 없음)")
-      .sort((a, b) => (num(b.x.views) || 0) - (num(a.x.views) || 0) || (num(b.x.posts) || 0) - (num(a.x.posts) || 0) ||
-        (num(b.x.revenue_krw) || 0) - (num(a.x.revenue_krw) || 0) || (num(b.x.reactions) || 0) - (num(a.x.reactions) || 0) || a.i - b.i)
-      .map((o) => o.x);
-    return Object.assign({}, g, { shown: valid.slice(0, TOP_PER_PLATFORM) });
-  }).filter((g) => g.shown.length > 0);
-  const pkbShownCount = pkbShownGroups.reduce((s, g) => s + g.shown.length, 0);
-  const pkbBlankCount = pkb.filter((x) => x.blank || !x.keyword || x.keyword === "(키워드 없음)").length;
-  const pkbRest = Math.max(0, pkb.length - pkbShownCount);
-  const pkbHtml = pkb.length
-    ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>플랫폼 × 키워드</th><th>상태</th><th class="num">게시</th><th class="num">조회</th><th class="num">반응</th><th class="num">수익</th></tr></thead><tbody>' +
-      pkbShownGroups.map((g) =>
-        '<tr class="kw-group"><td colspan="6">' + platBadge(g.platform) +
-          (g.bot && g.bot !== "(미지정)" ? '<span class="g-meta">' + esc(g.bot) + '</span>' : '') +
-          '<span class="g-meta">게시 ' + fmtInt(g.posts) + ' · 조회 ' + fmtInt(g.views) + ' · 반응 ' + fmtInt(g.reactions) + ' · 수익 ' + fmtKRW(g.revenue_krw) + '</span></td></tr>' +
-        g.shown.map((x) => {
-          const st = x.blank ? '<span class="chip warn">키워드 누락</span>'
-            : x.matched ? '<span class="chip ok">매칭' + (x.category ? ' · ' + esc(x.category) : '') + '</span>'
-            : '<span class="chip warn">미매칭</span>';
-          return '<tr><td>' + platBadge(x.platform) + ' <span class="kw-dot ' + (x.matched ? '' : 'bad') + '"></span><b>' + esc(x.keyword) + '</b>' +
-            (x.matched && x.matched_keyword && x.matched_keyword !== x.keyword ? ' <span class="tiny muted">→ ' + esc(x.matched_keyword) + '</span>' : '') + '</td>' +
-            '<td>' + st + '</td><td class="num">' + fmtInt(x.posts) + '</td><td class="num">' + fmtInt(x.views) + '</td><td class="num">' + fmtInt(x.reactions) + '</td><td class="num">' + fmtKRW(x.revenue_krw) + '</td></tr>';
-        }).join("")
-      ).join("") + '</tbody></table></div>' +
-      '<p class="tiny muted pkb-more">나머지 ' + fmtInt(pkbRest) + '건은 키워드 DB 및 data.json에 보관됨' + (pkbBlankCount ? ' (빈 키워드 누락 ' + fmtInt(pkbBlankCount) + '건 포함)' : '') + '</p>'
-    : '<div class="empty small">플랫폼 × 키워드 분해 데이터가 없습니다.</div>';
+  // 키워드 × 플랫폼 교차 확장 매트릭스 — 상위 핵심 키워드만 표시, 나머지는 data.json·키워드 DB 보관
+  const mx = buildKeywordMatrix(pkb);
+  const mxRows = mx.rows.slice(0, MX_MAX_ROWS);
+  const mxRest = Math.max(0, mx.rows.length - mxRows.length);
+  const mxCell = (row, col) => {
+    const c = row.cells[col];
+    if (c && (c.posts || c.views || c.reactions)) {
+      const isBest = row.best === col;
+      return '<td class="mx-c"><span class="mx-cell ' + (isBest ? 'best' : 'plain') + '">' +
+        (isBest ? '<span class="mx-star">★ 최고</span>' : '') +
+        '<b>조회 ' + fmtInt(c.views) + '</b>' +
+        '<span>반응 ' + fmtInt(c.reactions) + ' · ' + fmtInt(c.posts) + '게시' + (c.revenue_krw ? ' · ' + fmtKRW(c.revenue_krw) : '') + '</span>' +
+        (c.platforms.length > 1 ? '<span>' + c.platforms.map(esc).join(" + ") + '</span>' : '') +
+        '</span></td>';
+    }
+    if (col === "기타") return '<td class="mx-c"><span class="tiny muted">—</span></td>';
+    return '<td class="mx-c"><span class="mx-cand' + (row.best ? ' hot' : '') + '">미게시 · 확장 후보</span></td>';
+  };
+  const mxBestN = mxRows.filter((r) => r.best).length;
+  const mxHtml = mxRows.length
+    ? '<div class="mx-legend"><span class="lg best"><i></i>★ 최고 = 이 키워드가 가장 잘 터진 플랫폼</span><span class="lg cand"><i></i>미게시 · 확장 후보 = 아직 안 올린 곳(복제 대상)</span>' +
+      (mxBestN ? '' : '<span class="lg">· 아직 조회·반응이 기록된 키워드 게시물이 없어 ★ 최고 하이라이트는 비어 있습니다</span>') + '</div>' +
+      '<div class="tbl-wrap"><table class="mx"><thead><tr><th class="mx-kh">키워드</th>' +
+      mx.cols.map((c) => '<th>' + esc(c) + '</th>').join("") + '</tr></thead><tbody>' +
+      mxRows.map((r) => '<tr><td class="mx-kw">' + esc(r.keyword) +
+        (r.best ? '<span class="kw-sub">' + esc(r.best) + '에서 반응 → 다른 칸은 복제 후보</span>' : (r.category ? '<span class="kw-sub">' + esc(r.category) + '</span>' : '')) +
+        '</td>' + mx.cols.map((c) => mxCell(r, c)).join("") + '</tr>').join("") +
+      '</tbody></table></div>' +
+      '<p class="tiny muted pkb-more">상위 ' + fmtInt(mxRows.length) + '개 키워드만 표시 · 나머지 ' + fmtInt(mxRest) + '개 키워드는 data.json·키워드 DB에 보관' +
+      ' · 인스타는 릴스+게시물 합산 · 행 정렬 = 조회 → 반응 → 게시 순</p>'
+    : '<div class="empty small">키워드 × 플랫폼 매트릭스 데이터가 없습니다.</div>';
+  const blankFams = Object.entries(mx.blank.byFamily || {});
+  const blankHtml = mx.blank.posts
+    ? '<div class="mx-blank">📝 <b>키워드 미기록 게시물 ' + fmtInt(mx.blank.posts) + '건 · 조회 ' + fmtInt(mx.blank.views) + '</b> — ' +
+      blankFams.map(([fam, b]) => esc(b.platforms.join("+") || fam) + ' ' + fmtInt(b.posts) + '게시·조회 ' + fmtInt(b.views)).join(' / ') +
+      ' — 키워드 칸이 비어 있어 이 매트릭스에 안 잡힙니다. 게시할 때 키워드를 적으면 바로 여기에서 플랫폼별 성과가 비교됩니다.</div>'
+    : '';
 
   // 키워드 → 플랫폼 매핑 (상위 키워드 표에 플랫폼 배지로 표시)
   const kwPlatformMap = {};
@@ -1024,7 +1237,7 @@ function renderFunnel(m) {
       '<div class="week-cell"><div class="w-label">반응</div><div class="w-val">' + fmtInt(kt.reactions) + '</div></div>' +
       '<div class="week-cell"><div class="w-label">수익</div><div class="w-val">' + fmtKRW(kt.revenue_krw) + '</div></div>' +
     '</div>' + warnHtml +
-    '<div class="sub-block"><div class="sub-head"><span>🧩 플랫폼 × 키워드</span><span class="sum">상위 1·2위 ' + fmtInt(pkbShownCount) + '건 표시 / 전체 ' + fmtInt(k.platform_keyword_count || pkb.length) + '개 조합 · ' + fmtInt(pkbShownGroups.length) + '개 플랫폼</span></div>' + pkbHtml + '</div>' +
+    '<div class="sub-block"><div class="sub-head"><span>🧩 키워드 × 플랫폼 확장 매트릭스</span><span class="sum">키워드 ' + fmtInt(mx.rows.length) + '개 중 상위 ' + fmtInt(mxRows.length) + '개 표시 · ' + mx.cols.length + '개 플랫폼</span></div>' + mxHtml + blankHtml + '</div>' +
     '<div class="sub-block"><div class="sub-head"><span>📂 카테고리별 ROI</span><span class="sum">' + cats.length + '개</span></div>' +
     '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>카테고리</th><th class="num">키워드</th><th class="num">게시 키워드</th><th class="num">게시</th><th class="num">조회</th><th class="num">반응</th><th class="num">수익</th><th class="num">게시당 수익</th></tr></thead><tbody>' +
     (catRows || '<tr><td colspan="8" class="muted">카테고리 데이터 없음</td></tr>') + '</tbody></table></div></div>' +
@@ -1071,16 +1284,18 @@ function renderRoutines(m) {
       '<span>⚠ 문제 있는 루틴 — 미실행·실패 <span class="tiny muted">' + fmtInt(problems.length) + '건 (미실행 ' + fmtInt(rt.warn_missed) + ' · 실패 ' + fmtInt(rt.warn_failed) + ')</span></span>' +
       (problems.length ? '<button type="button" class="toggle-btn" data-toggle="problems" aria-expanded="' + openP + '">' + (openP ? '접기 ▴' : '자세히 보기 ▾') + '</button>' : '') +
     '</h3>' +
-    (problems.length && !openP ? '<p class="tiny muted" style="margin:0 0 6px">' + esc(preview) + ' — 지시문 복사·디스코드 열기는 자세히 보기에서</p>' : '') +
+    (problems.length && !openP ? '<p class="tiny muted" style="margin:0 0 6px">' + esc(preview) + ' — 바로 재촉·지시문 복사·디스코드 열기는 자세히 보기에서</p>' : '') +
     (problems.length ? '<div class="warn-list' + (openP ? '' : ' hidden') + '">' + problems.map((x) => {
       const st = x.last_status || "미실행";
       const cls = st === "실패" ? "blk" : "warn";
       const instruction = "@" + (x.owner || "(미지정)") + " [" + (x.name || "") + "] " + st + " 원인 확인 및 즉시 재실행 후 routine_logs 보고 바랍니다.";
       return '<div class="warn-row"><div class="w-main"><div class="w-name">' + esc(x.name) + '</div><div class="w-meta">' + esc(x.owner || "—") + ' · ' + esc(x.cadence || "—") + (x.updated_at ? ' · ' + fmtDT(x.updated_at) : '') + '</div></div>' +
         '<div class="w-actions"><span class="chip ' + cls + '">' + esc(st) + '</span>' +
+        '<button type="button" class="mini-btn nudge" data-nudge="1" data-bot="' + esc(x.owner || "") + '" data-routine="' + esc(x.name || "") + '" data-status="' + esc(st) + '">⚡ 바로 재촉</button>' +
         '<button type="button" class="mini-btn copy" data-copy="' + esc(instruction) + '">지시문 복사</button>' +
         '<a class="mini-btn discord" href="' + DISCORD_CC_URL + '" target="_blank" rel="noopener noreferrer">디스코드 열기</a></div></div>';
     }).join("") + '</div>' : '<div class="empty small">문제 있는(미실행·실패) 활성 루틴이 없습니다.</div>') +
+    (problems.length ? '<p class="tiny muted" style="margin:8px 0 0">⚡ 바로 재촉 = PIN 1회 입력(이 브라우저에 저장) 후 디스코드 #🚨-긴급알림으로 <b>@봇 [루틴] 상태 확인 및 재실행 요청</b> 즉시 전송</p>' : '') +
     (noneN ? '<p class="tiny muted" style="margin:8px 0 0">기록없음 ' + fmtInt(noneN) + '건은 집계 지연일 수 있어 문제 목록에서 제외했습니다.</p>' : '');
 }
 
@@ -1166,6 +1381,24 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => { if (btn.isConnected) { btn.textContent = "지시문 복사"; btn.classList.remove("copied"); } }, 1600);
     });
   });
+  // 바로 재촉 — PIN 1회 입력 후 localStorage 저장, Supabase Edge Function(nudge-bot)으로 POST
+  document.addEventListener("click", (e) => {
+    const nb = e.target.closest("button[data-nudge]");
+    if (!nb) return;
+    const pin = getSavedPin();
+    if (!pin) { openNudgeModal(nb); return; }
+    sendNudge(nb, pin).then((r) => {
+      if (r.ok) return;
+      if (r.error === "invalid_pin") { setSavedPin(""); openNudgeModal(nb, "저장된 PIN이 맞지 않아 지웠습니다. 다시 입력해 주세요."); }
+      else if (r.error === "too_many") showToast("시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.");
+      else showToast("재촉 전송 실패: " + r.error);
+    });
+  });
+  $("nudgeCancel").addEventListener("click", closeNudgeModal);
+  $("nudgeModal").addEventListener("click", (e) => { if (e.target === $("nudgeModal")) closeNudgeModal(); });
+  $("nudgeSubmit").addEventListener("click", submitNudgePin);
+  $("nudgePinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitNudgePin(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("nudgeModal").classList.contains("hidden")) closeNudgeModal(); });
   loadAll();
   // 탭이 보일 때만 60초 자동 새로고침
   setInterval(() => { if (!document.hidden && !state.loading) loadAll(); }, 60000);
