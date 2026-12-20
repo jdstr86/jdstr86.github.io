@@ -469,6 +469,7 @@ function buildModel() {
   const d = state.data || {};
   const L = state.live;
   const business = pickArr(L.business, d.business_master || []);
+  if (business.live) business.value = business.value.map(normalizeBusinessRow);
   const routineLogs = pickArr(L.routineLogs, d.routine_logs || []);
   const alerts = pickArr(L.alerts, (d.urgent_alerts && d.urgent_alerts.recent) || [], { emptyValid: true });
   const routinesLive = pickArr(L.routines, [], {});
@@ -537,6 +538,10 @@ function buildModel() {
   return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, keywordRoi: d.keyword_roi || null };
 }
 
+function normalizeBusinessRow(r) {
+  const rules = r.stop_rules || [r.stop_rule_1, r.stop_rule_2, r.stop_rule_3].filter(Boolean);
+  return Object.assign({}, r, { stop_rules: rules });
+}
 function summarizeRoutines(rows) {
   const active = rows.filter((r) => r.active);
   const byStatus = {};
@@ -549,7 +554,7 @@ function summarizeRoutines(rows) {
     const st = r.last_status;
     if (st === "성공") x.success++; else if (["미실행", "실패", "미확인"].includes(st)) x.warn++; else if (st === "대기") x.waiting++; else x.none++;
   });
-  const warnings = active.filter((r) => r.last_status !== "성공" && r.last_status !== "대기")
+  const warnings = active.filter((r) => !["성공", "대기", "건너뜀"].includes(r.last_status))
     .map((r) => ({ name: r.name, owner: r.owner, cadence: r.cadence, last_status: r.last_status || "기록없음", updated_at: r.updated_at }));
   const success = byStatus["성공"] || 0;
   const judged = success + (byStatus["실패"] || 0) + (byStatus["미실행"] || 0) + (byStatus["건너뜀"] || 0) + (byStatus["미확인"] || 0);
@@ -777,7 +782,10 @@ function renderMoney(m) {
 
   // 시뮬레이터 프리셋 값 설정
   const cp = (m.business || []).find((b) => b.business_id === "coupang-consignment");
-  const preset = { sale: (cp && num(cp.price_krw)) || 39900, supply: (cp && num(cp.unit_cost_krw)) || 12000, rate: (cp && num(cp.fee_rate_pct)) || 10.6 };
+  const shipDefault = 3000;
+  let cpSupply = cp && num(cp.unit_cost_krw) !== null ? num(cp.unit_cost_krw) : 12000;
+  if (cp && /배송\s*3,?000/.test(String(cp.bep_note || ""))) cpSupply = Math.max(0, cpSupply - shipDefault);
+  const preset = { sale: (cp && num(cp.price_krw)) || 39900, supply: cpSupply, rate: (cp && num(cp.fee_rate_pct)) || 10.6 }; 
   $("simPreset").dataset.sale = preset.sale; $("simPreset").dataset.supply = preset.supply; $("simPreset").dataset.rate = preset.rate;
   $("simPreset").textContent = "소연골 프리셋 (" + fmtInt(preset.sale) + " / " + fmtInt(preset.supply) + ")";
   runSim();
@@ -856,7 +864,7 @@ function renderFunnel(m) {
   const warnHtml = (w.flagged_total || w.total_rows)
     ? '<div class="alert-box"><div class="a-title">⚠ 키워드 누락·미매칭 ' + fmtInt(w.flagged_total) + '건 <span class="tiny" style="font-weight:600">/ 최근 ' + fmtInt(w.window_days || 7) + '일 기록 ' + fmtInt(w.total_rows) + '건</span></div>' +
       '<div class="a-sub">공백 ' + fmtInt(w.blank_count) + ' · 미매칭 ' + fmtInt(w.unmatched_count) + ' · 일부 ' + fmtInt(w.partial_count) + ' · 신규 ' + fmtInt(w.new_count) + '</div>' +
-      ((w.by_platform || []).length ? '<div class="chips">' + w.by_platform.map((p) => '<span class="chip ' + (p.count ? 'warn' : 'gray') + '">' + esc(p.platform) + ' ' + fmtInt(p.count) + ' (' + esc(p.bot) + ')</span>').join("") + '</div>' : '') +
+      ((w.by_platform || []).length ? '<div class="chips">' + w.by_platform.map((p) => '<span class="chip ' + (p.count ? 'warn' : 'gray') + '">' + esc(p.platform) + ' ' + fmtInt(p.count) + (p.bot && p.bot !== p.platform && p.bot !== "(미지정)" ? ' (' + esc(p.bot) + ')' : '') + '</span>').join("") + '</div>' : '') +
       ((w.unmatched_tokens || []).length ? '<div class="a-sub" style="margin-top:6px"><b>미매칭 키워드</b> ' + w.unmatched_tokens.slice(0, 16).map((x) => '<span class="chip gray" style="margin:2px 3px 0 0">' + esc(x) + '</span>').join("") + '</div>' : '') +
       '</div>'
     : '<div class="alert-box" style="border-color:var(--line);background:var(--card2)"><div class="a-title" style="color:var(--green)">✓ 키워드 누락·미매칭 없음</div></div>';
@@ -886,13 +894,23 @@ function renderFunnel(m) {
 }
 
 /* ── 섹션 4: 루틴 로그 ── */
+function dedupeLogs(logs) {
+  const seen = new Set(), out = [];
+  for (const l of logs || []) {
+    const k = (l.bot_name || "") + "|" + (l.routine_name || "") + "|" + (l.scheduled_round || "");
+    if (seen.has(k)) continue;
+    seen.add(k); out.push(l);
+  }
+  return out;
+}
 function renderRoutines(m) {
-  const logs = m.routineLogs || [];
-  const today = todayLogs(logs);
-  $("routineMeta").innerHTML = srcBadge(!!state.sources.routineLogs) + '<span>routine_logs ' + logs.length + '건 · 오늘 ' + today.total + '건(중복 제거)</span>';
+  const rawLogs = m.routineLogs || [];
+  const logs = dedupeLogs(rawLogs);
+  const today = todayLogs(rawLogs);
+  $("routineMeta").innerHTML = srcBadge(!!state.sources.routineLogs) + '<span>routine_logs ' + rawLogs.length + '건 · 오늘 ' + today.total + '건(중복 제거)</span>';
 
   const logHtml =
-    '<h3 class="card-title">🧾 최신 루틴 실행 로그 <span class="tiny muted">성공률(오늘) ' + (today.total ? today.rate + '%' : '—') + ' · 원본 ' + today.raw + '행 → 중복 제거 ' + today.total + '건</span></h3>' +
+    '<h3 class="card-title">🧾 최신 루틴 실행 로그 <span class="tiny muted">성공률(오늘) ' + (today.total ? today.rate + '%' : '—') + ' · 원본 ' + rawLogs.length + '행 → 중복 제거 ' + logs.length + '건</span></h3>' +
     (logs.length ? '<div>' + logs.map((l) => {
       const ok = l.success;
       return '<div class="log-item">' +
