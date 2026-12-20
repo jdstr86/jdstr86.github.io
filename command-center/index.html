@@ -212,13 +212,13 @@ main.wrap{padding-bottom:36px}
 /* ── 퍼널·키워드 ── */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
 @media (max-width:960px){.two-col{grid-template-columns:1fr}}
-.funnel{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
-.fstep{flex:1 1 110px;min-width:110px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;position:relative}
-.fstep .f-label{font-size:11.5px;font-weight:750;color:var(--muted)}
-.fstep .f-val{font-size:22px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.25}
-.fstep .f-rate{font-size:11.5px;font-weight:700;color:var(--pri);margin-top:1px}
-.funnel .arrow{display:flex;align-items:center;color:var(--muted);font-weight:800;font-size:15px}
-@media (max-width:640px){.funnel .arrow{display:none}}
+.funnel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:stretch}
+.fstep{min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 9px;position:relative}
+.fstep + .fstep::before{content:"›";position:absolute;left:-7px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:800;font-size:13px;z-index:1;line-height:1}
+.fstep .f-label{font-size:11px;font-weight:750;color:var(--muted)}
+.fstep .f-val{font-size:19px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
+.fstep .f-rate{font-size:10.5px;font-weight:700;color:var(--pri);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){.funnel{grid-template-columns:repeat(3,minmax(0,1fr))}.fstep + .fstep::before{display:none}.fstep .f-val{font-size:17px}}
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px}
 table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
 table.tbl th{text-align:left;font-size:11.5px;font-weight:800;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card)}
@@ -836,13 +836,9 @@ function renderFunnel(m) {
     '<h3 class="card-title">🔻 반응 퍼널 <span class="tiny muted">조회 → 반응 → 클릭 → 수익</span></h3>' +
     '<div class="funnel">' +
       '<div class="fstep"><div class="f-label">게시물</div><div class="f-val">' + fmtInt(t.posts) + '</div><div class="f-rate">posts</div></div>' +
-      '<span class="arrow">→</span>' +
       '<div class="fstep"><div class="f-label">조회</div><div class="f-val">' + fmtInt(t.views) + '</div><div class="f-rate">views</div></div>' +
-      '<span class="arrow">→</span>' +
       '<div class="fstep"><div class="f-label">반응</div><div class="f-val">' + fmtInt(t.reactions) + '</div><div class="f-rate">반응률 ' + fmtPct(t.reaction_rate_pct, 2) + '</div></div>' +
-      '<span class="arrow">→</span>' +
       '<div class="fstep"><div class="f-label">클릭</div><div class="f-val">' + fmtInt(t.clicks) + '</div><div class="f-rate">CTR ' + fmtPct(t.ctr_pct, 2) + '</div></div>' +
-      '<span class="arrow">→</span>' +
       '<div class="fstep"><div class="f-label">수익</div><div class="f-val">' + fmtKRW(t.revenue_krw) + '</div><div class="f-rate">클릭당 ' + (t.click_revenue_krw === null || t.click_revenue_krw === undefined ? "—" : fmtKRW(t.click_revenue_krw)) + '</div></div>' +
     '</div>' +
     '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>플랫폼</th><th class="num">게시</th><th class="num">조회</th><th class="num">반응</th><th class="num">클릭</th><th class="num">CTR</th><th class="num">수익</th></tr></thead><tbody>' +
