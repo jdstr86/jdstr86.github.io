@@ -1382,6 +1382,7 @@ const state = {
   lastVals: {},
   liveTrends: null,
   liveSol: null,
+  liveSui: null,
 };
 
 /* ── 포맷 도구 ── */
@@ -1800,6 +1801,37 @@ async function fetchSolBalance(addr) {
   return { ok: false };
 }
 
+/* ── v22: 💧 Sui 메인넷 공개 GraphQL 실시간 조회 (SUI 잔액 + MMT 유동성 풀 포지션) ── */
+const SUI_GRAPHQL_URL = "https://graphql.mainnet.sui.io/graphql";
+const SUI_WALLET_ADDR = "0x25c2311ea1885d20c51926a7b48684702cf500f67a06976af31f281a3608493e";
+async function fetchSuiStatus(addr) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 4000);
+  try {
+    const q = `query($addr: SuiAddress!) { address(address: $addr) { balance(coinType: "0x2::sui::SUI") { totalBalance } balances(first: 30) { nodes { totalBalance } } objects(first: 40) { nodes { contents { type { repr } } } } } }`;
+    const res = await fetch(SUI_GRAPHQL_URL, {
+      method: "POST", cache: "no-store", signal: ctl.signal, headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: q, variables: { addr } }),
+    });
+    if (!res.ok) return { ok: false };
+    const j = await res.json();
+    const a = j && j.data && j.data.address;
+    if (!a) return { ok: false };
+    const suiMist = Number((a.balance && a.balance.totalBalance) || 0);
+    const sui = suiMist / 1e9;
+    const coinCount = ((a.balances && a.balances.nodes) || []).filter((n) => Number(n.totalBalance || 0) > 0).length;
+    const mmtPositions = ((a.objects && a.objects.nodes) || []).filter((n) => {
+      const t = (n && n.contents && n.contents.type && n.contents.type.repr) || "";
+      return t.includes("::position::Position");
+    }).length;
+    return { ok: true, sui, coinCount, mmtPositions };
+  } catch (e) {
+    return { ok: false };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /* ── 데이터 결합 (실시간 우선, 막히면 스냅샷) ── */
 function pickArr(live, fallback, { emptyValid = false } = {}) {
   if (live && Array.isArray(live.data) && live.ok && (live.data.length > 0 || emptyValid)) return { value: live.data, live: true };
@@ -1815,17 +1847,19 @@ async function loadAll() {
     // 실시간(anon SELECT 허용): business_master · routine_logs · urgent_alerts · costs 4개만 조회.
     // routines · reactions · revenue · weekly_net_profit 은 anon RLS 가 막으므로(401/빈응답) 암호화 스냅샷(data.enc.json) 전용.
     // v16: Solana 공개 RPC(GMGN SOL 잔액)를 병렬 조회하고, live-trends Edge Function 은 화면을 먼저 그린 뒤 비동기로 갱신한다.
-    const [data, business, routineLogs, alerts, costs, sol] = await Promise.all([
+    const [data, business, routineLogs, alerts, costs, sol, sui] = await Promise.all([
       fetchDataJson(),
       supa("business_master", "select=*&order=business_id.asc"),
       supa("routine_logs", "select=*&order=ran_at.desc,id.desc&limit=100"),
       supa("urgent_alerts", "select=*&order=created_at.desc,id.desc&limit=100"),
       supa("costs", "select=*&order=spent_on.desc,id.desc"),
       fetchSolBalance(GMGN_WALLET_ADDR),
+      fetchSuiStatus(SUI_WALLET_ADDR),
     ]);
     if (data) state.data = data;
     state.live = { business, routineLogs, alerts, costs };
     state.liveSol = (sol && sol.ok) ? { ok: true, sol: sol.sol, lamports: sol.lamports, at: new Date() } : null;
+    state.liveSui = (sui && sui.ok) ? { ok: true, sui: sui.sui, coinCount: sui.coinCount, mmtPositions: sui.mmtPositions, at: new Date() } : null;
     state.fetchedAt = new Date();
     state.error = (data || state.data) ? null : "암호화 스냅샷(data.enc.json)을 복호화하지 못했습니다. 잠금 해제 후 다시 시도해 주세요.";
     renderAll();
@@ -1916,7 +1950,7 @@ function buildModel() {
   };
   state.prevLive = business.live || routineLogs.live || alerts.live || costsLiveFlag;
 
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: (state.liveTrends && state.liveTrends.ok) ? state.liveTrends.data : (d.live_trends || null), liveTrendsIsLive: !!(state.liveTrends && state.liveTrends.ok), liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null };
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: (state.liveTrends && state.liveTrends.ok) ? state.liveTrends.data : (d.live_trends || null), liveTrendsIsLive: !!(state.liveTrends && state.liveTrends.ok), liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null };
 }
 
 function normalizeBusinessRow(r) {
@@ -3190,13 +3224,24 @@ function renderMoneyChart(m) {
         break;
       }
     }
+    let valText = pct || "대기";
+    if (ex.key === "mmt" && m.liveSui && m.liveSui.ok) {
+      const suiStr = m.liveSui.sui.toFixed(3) + " SUI";
+      if (!pct) {
+        valText = m.liveSui.mmtPositions > 0 ? ("예치 " + m.liveSui.mmtPositions + "건") : suiStr;
+        sub = suiStr + " · 코인 " + m.liveSui.coinCount + "종";
+      } else {
+        sub = sub + " · " + suiStr;
+      }
+    }
     const valNum = pct ? parseFloat(pct) : null;
-    const cls = valNum === null || isNaN(valNum) ? "" : (valNum < 0 ? "neg" : "pos");
+    const cls = valNum === null || isNaN(valNum) ? (ex.key === "mmt" && m.liveSui && m.liveSui.ok && m.liveSui.mmtPositions > 0 ? "pos" : "") : (valNum < 0 ? "neg" : "pos");
     return '<div class="gw-cell"><span class="gw-label">' + ex.icon + ' ' + ex.label + '</span>' +
-      '<span class="gw-val ' + cls + '" data-lv="ex-' + ex.key + '">' + esc(pct || "대기") + '</span>' +
+      '<span class="gw-val ' + cls + '" data-lv="ex-' + ex.key + '">' + esc(valText) + '</span>' +
       '<span class="gw-sub">' + esc(sub) + '</span></div>';
   });
-  const exBadge = latestTr ? '<span class="gw-live" title="Supabase routine_logs 실시간 조회"><i class="breath-dot"></i>실시간</span>' : '<span class="src-badge snap">보고 대기</span>';
+  const exLiveOk = !!(latestTr || (m.liveSui && m.liveSui.ok));
+  const exBadge = exLiveOk ? '<span class="gw-live" title="Supabase routine_logs + Sui 온체인 실시간 조회"><i class="breath-dot"></i>실시간</span>' : '<span class="src-badge snap">보고 대기</span>';
   const exAsOf = latestTr && latestTr.ran_at ? fmtDT(latestTr.ran_at) + " 기준" : "트레이딩 봇 연동";
   const exHtml = '<div class="gw-box" id="exchangeBox"><div class="gw-head"><span>📈 거래소 트레이딩 수익률 ' + exBadge + '</span><span class="gw-asof">' + esc(exAsOf) + '</span></div>' +
     '<div class="gw-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + exCells.join("") + '</div></div>';
