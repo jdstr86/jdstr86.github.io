@@ -713,6 +713,8 @@ create policy "ops_kit_read" on ops_kit
   }
 
   function resetTestState(mode) {
+    var donePanel = $('#done-panel');
+    if (donePanel) donePanel.hidden = true;
     if (mode === 'demo') {
       state.testPassed = true;
       state.testMessage = '데모 모드';
@@ -744,6 +746,8 @@ create policy "ops_kit_read" on ops_kit
     if (!el) return;
     el.addEventListener('input', function () {
       el.classList.remove('invalid');
+      var dp = $('#done-panel');
+      if (dp) dp.hidden = true;
       if (id === 'pin') {
         var isNum = /^[0-9]*$/.test(el.value);
         if (!isNum || (el.value.length > 0 && (el.value.length < 4 || el.value.length > 8))) el.classList.add('invalid');
