@@ -1811,7 +1811,7 @@ async function fetchSuiStatus(addr) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 5500);
   try {
-    const q = `query($addr: SuiAddress!) { address(address: $addr) { balance(coinType: "0x2::sui::SUI") { totalBalance } balances(first: 30) { nodes { totalBalance } } objects(first: 50) { nodes { contents { type { repr } json } } } } }`;
+    const q = `query($addr: SuiAddress!) { address(address: $addr) { balance(coinType: "0x2::sui::SUI") { totalBalance } balances(first: 30) { nodes { totalBalance } } objects(first: 20, filter: { type: "0x70285592c97965e811e0c6f98dccc3a9c2b4ad854b3594faab9597ada267b860::position::Position" }) { nodes { contents { type { repr } json } } } } }`;
     const res = await fetch(SUI_GRAPHQL_URL, {
       method: "POST", cache: "no-store", signal: ctl.signal, headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query: q, variables: { addr } }),
