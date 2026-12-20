@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T19:12:51+09:00",
- "generated_at_utc": "2026-12-20T10:12:51Z",
+ "generated_at": "2026-12-20T19:34:19+09:00",
+ "generated_at_utc": "2026-12-20T10:34:19Z",
  "timezone": "Asia/Seoul",
  "meta": {
   "title": "실시간 AI 지휘통제실 데이터 스냅샷",
@@ -14,10 +14,12 @@
    "data/revenue.json · data/costs.json",
    "data/keyword-roi.json (sync_keyword_roi.py)",
    "data/keyword-searchad.json · keyword-saturation.jsonl · keyword-trends.jsonl (뜨는 키워드 TOP 10 · 분류별)",
+   "notion:🔑 키워드 분석 DB 전체 행 + Search API 로 발견한 타 봇 키워드 DB(유튜브 키워드 분석 등) → trending_keywords 종합(출처 표기)",
    "data/routine-backup-map.json · urgent_alerts ([백업 착수/완료] 상태)",
    "notion:📊 계정별 인사이트 · [보관] 반응 기록 → channel_insights · data/newsletter-snapshot.json · data/channel-insights-history.jsonl",
    "notion:📨 지시·협업 큐((구분=결정 필요 또는 받는 쪽=사용자(대표)) & 상태≠완료 · 공지·규칙 제외) + 사업 마스터 → owner_decisions",
-   "사업 마스터 · 누적 손익 실측값 → milestones(🎯 다음 수익 마일스톤)"
+   "사업 마스터 · 누적 손익 실측값 → milestones(🎯 다음 수익 마일스톤)",
+   "data/revenue.json · Supabase revenue · 반응 기록 DB → funnel_channels(6채널 고정 실측 퍼널)"
   ]
  },
  "week": {
@@ -86,7 +88,7 @@
   ],
   "cost_ratio_pct": 3324.5,
   "margin_pct": -3224.5,
-  "computed_at": "2026-12-20T19:12:51+09:00",
+  "computed_at": "2026-12-20T19:34:19+09:00",
   "formula": "주간 순수익 = 수익(revenue 주간 신규분) − 비용(costs 합)"
  },
  "today_revenue": {
@@ -140,7 +142,7 @@
   ]
  },
  "milestones": {
-  "generated_at": "2026-12-20T19:12:51+09:00",
+  "generated_at": "2026-12-20T19:34:19+09:00",
   "today": "2026-12-20",
   "items": [
    {
@@ -166,6 +168,223 @@
    }
   ],
   "note": "사업 마스터 실측값(판매가·실매입·수수료율·진행 수치)과 누적 손익에서 계산한 다음 수익 마일스톤"
+ },
+ "funnel_channels": {
+  "generated_at": "2026-12-20T19:34:19+09:00",
+  "today": "2026-12-20",
+  "as_of": "2026-12-20",
+  "count": 6,
+  "totals": {
+   "revenue_krw": 143,
+   "impressions": 6,
+   "natural_inflow": 4,
+   "natural_goal": 1500,
+   "dau": 9,
+   "clicks": 11,
+   "purchases": 0,
+   "sales": 0,
+   "channels": 6
+  },
+  "rows": [
+   {
+    "key": "app_oneul_magam",
+    "name": "앱인토스 · 오늘마감 (공모주 경품 달력)",
+    "short": "오늘마감",
+    "icon": "📱",
+    "kind": "miniapp",
+    "exposure": 2,
+    "exposure_label": "광고 노출 2건",
+    "traffic": 1,
+    "traffic_goal": 500,
+    "traffic_label": "자연 유입 1/500",
+    "conversion": 6,
+    "conversion_label": "DAU 6명",
+    "conversion_kind": "dau",
+    "conversion_rate_pct": 0.2,
+    "conversion_rate_label": "0.20%",
+    "conversion_basis": "자연 유입 ÷ 목표 500",
+    "revenue_krw": 8,
+    "revenue_label": "8원",
+    "note": "12/26 마감 · D-6",
+    "deadline": "2026-12-26",
+    "dday": 6,
+    "as_of": "2026-12-20",
+    "cols": {
+     "게시/노출": "광고 노출 2건",
+     "유입/클릭": "자연 유입 1/500",
+     "전환/구매": "DAU 6명",
+     "전환율": "0.20%",
+     "수익": "8원",
+     "비고/마감": "12/26 마감 · D-6"
+    },
+    "dau_date": null
+   },
+   {
+    "key": "app_receipt_report",
+    "name": "앱인토스 · 흑역사 영수증 (소비 성적표 리포트)",
+    "short": "흑역사 영수증",
+    "icon": "🧾",
+    "kind": "miniapp",
+    "exposure": 2,
+    "exposure_label": "광고 노출 2건",
+    "traffic": 2,
+    "traffic_goal": 500,
+    "traffic_label": "자연 유입 2/500",
+    "conversion": 2,
+    "conversion_label": "DAU 2명",
+    "conversion_kind": "dau",
+    "conversion_rate_pct": 0.4,
+    "conversion_rate_label": "0.40%",
+    "conversion_basis": "자연 유입 ÷ 목표 500",
+    "revenue_krw": 79,
+    "revenue_label": "79원",
+    "note": "소비 성적표 리포트 변경 검토 중 · DAU 12/18 기준",
+    "deadline": null,
+    "dday": null,
+    "as_of": "2026-12-20",
+    "cols": {
+     "게시/노출": "광고 노출 2건",
+     "유입/클릭": "자연 유입 2/500",
+     "전환/구매": "DAU 2명",
+     "전환율": "0.40%",
+     "수익": "79원",
+     "비고/마감": "소비 성적표 리포트 변경 검토 중 · DAU 12/18 기준"
+    },
+    "dau_date": "12/18"
+   },
+   {
+    "key": "app_footprint_map",
+    "name": "앱인토스 · 발자취 지도 (내 여행 추억 지도)",
+    "short": "발자취 지도",
+    "icon": "🗺️",
+    "kind": "miniapp",
+    "exposure": 2,
+    "exposure_label": "광고 노출 2건",
+    "traffic": 1,
+    "traffic_goal": 500,
+    "traffic_label": "자연 유입 1/500",
+    "conversion": 1,
+    "conversion_label": "DAU 1명",
+    "conversion_kind": "dau",
+    "conversion_rate_pct": 0.2,
+    "conversion_rate_label": "0.20%",
+    "conversion_basis": "자연 유입 ÷ 목표 500",
+    "revenue_krw": 56,
+    "revenue_label": "56원",
+    "note": "DAU 12/17 기준",
+    "deadline": null,
+    "dday": null,
+    "as_of": "2026-12-20",
+    "cols": {
+     "게시/노출": "광고 노출 2건",
+     "유입/클릭": "자연 유입 1/500",
+     "전환/구매": "DAU 1명",
+     "전환율": "0.20%",
+     "수익": "56원",
+     "비고/마감": "DAU 12/17 기준"
+    },
+    "dau_date": "12/17"
+   },
+   {
+    "key": "coupang_partners",
+    "name": "쿠팡 파트너스",
+    "short": "쿠팡 파트너스",
+    "icon": "🛒",
+    "kind": "affiliate",
+    "exposure": null,
+    "exposure_label": "—",
+    "traffic": 11,
+    "traffic_goal": null,
+    "traffic_label": "클릭 11건",
+    "conversion": 0,
+    "conversion_label": "구매 0건",
+    "conversion_kind": "purchase",
+    "conversion_rate_pct": 0.0,
+    "conversion_rate_label": "0.00%",
+    "conversion_basis": "구매 ÷ 클릭",
+    "revenue_krw": 0,
+    "revenue_label": "0원",
+    "note": "12/01~12/19 기준 · 최근 업데이트 12/19",
+    "deadline": null,
+    "dday": null,
+    "as_of": "2026-12-20",
+    "cols": {
+     "게시/노출": "—",
+     "유입/클릭": "클릭 11건",
+     "전환/구매": "구매 0건",
+     "전환율": "0.00%",
+     "수익": "0원",
+     "비고/마감": "12/01~12/19 기준 · 최근 업데이트 12/19"
+    }
+   },
+   {
+    "key": "toss_sharelink",
+    "name": "토스 쉐어링크",
+    "short": "토스 쉐어링크",
+    "icon": "🔗",
+    "kind": "affiliate",
+    "exposure": null,
+    "exposure_label": "—",
+    "traffic": 0,
+    "traffic_goal": null,
+    "traffic_label": "클릭 0건",
+    "conversion": 0,
+    "conversion_label": "판매 0건",
+    "conversion_kind": "sale",
+    "conversion_rate_pct": 0.0,
+    "conversion_rate_label": "0.00%",
+    "conversion_basis": "판매 ÷ 클릭",
+    "revenue_krw": 0,
+    "revenue_label": "0원",
+    "note": "12/01~12/20 기준 · 정산 0건",
+    "deadline": null,
+    "dday": null,
+    "as_of": "2026-12-20",
+    "cols": {
+     "게시/노출": "—",
+     "유입/클릭": "클릭 0건",
+     "전환/구매": "판매 0건",
+     "전환율": "0.00%",
+     "수익": "0원",
+     "비고/마감": "12/01~12/20 기준 · 정산 0건"
+    }
+   },
+   {
+    "key": "tenping",
+    "name": "텐핑",
+    "short": "텐핑",
+    "icon": "📣",
+    "kind": "affiliate",
+    "exposure": 0,
+    "exposure_label": "게시 0건",
+    "traffic": 0,
+    "traffic_goal": null,
+    "traffic_label": "클릭 0건",
+    "conversion": 0,
+    "conversion_label": "구매 0건",
+    "conversion_kind": "purchase",
+    "conversion_rate_pct": 0.0,
+    "conversion_rate_label": "0.00%",
+    "conversion_basis": "구매 ÷ 클릭",
+    "revenue_krw": 0,
+    "revenue_label": "0원",
+    "note": "반응·수익 기록 실측 0건 · 현재 0원",
+    "deadline": null,
+    "dday": null,
+    "as_of": "2026-12-20",
+    "cols": {
+     "게시/노출": "게시 0건",
+     "유입/클릭": "클릭 0건",
+     "전환/구매": "구매 0건",
+     "전환율": "0.00%",
+     "수익": "0원",
+     "비고/마감": "반응·수익 기록 실측 0건 · 현재 0원"
+    },
+    "views": 0,
+    "reactions": 0
+   }
+  ],
+  "note": "6채널 고정 실측 — 앱인토스 3종(data/revenue.json 콘솔 확인 메모의 예상 수익·자연 유입 x/500·DAU·광고 노출) · 쿠팡 파트너스(클릭·구매·전환율·수익) · 토스 쉐어링크(클릭·판매·수익) · 텐핑(반응·수익 기록 DB 실측). 데이터가 0이어도 6행을 항상 표시"
  },
  "business_master": [
   {
@@ -270,9 +489,9 @@
   }
  ],
  "owner_decisions": {
-  "generated_at": "2026-12-20T19:12:51+09:00",
-  "count": 2,
-  "queue_count": 1,
+  "generated_at": "2026-12-20T19:34:19+09:00",
+  "count": 1,
+  "queue_count": 0,
   "business_count": 1,
   "queue_unavailable": false,
   "items": [
@@ -289,20 +508,6 @@
     "category": "",
     "decided": "",
     "at": "2026-12-20T06:59:47.988736+00:00"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "item_id": "43bf1d65-5448-819e-9962-ff121d015baa",
-    "title": "제안: '소비 성적표 리포트' 검토 끝나면 '영수증·가계부' 이름으로 리브랜딩",
-    "target": "사용자(대표)",
-    "priority": "보통",
-    "tag": "결정 필요",
-    "reason": "무엇: 앱인토스 미니앱 '소비 성적표 리포트'(구 흑역사 영수증)의 앱 정보 검토가 끝나면, 이름·부제·검색 키워드에 '영수증'·'가계부'를 넣는 이름 변경을…",
-    "status": "확인함",
-    "category": "결정 필요",
-    "decided": "",
-    "at": "2026-12-20T02:19:00.000Z"
    }
   ],
   "note": "노션 📨 지시·협업 큐의 (구분=결정 필요 또는 받는 쪽=사용자(대표)) & 상태≠완료(공지·규칙·위조 의심·반려 제외) + 사업 마스터 🔴 중단검토/⚪ 준비중 항목 · 노션 URL 미포함"
@@ -1044,16 +1249,16 @@
  },
  "trending_keywords": {
   "schema": 2,
-  "generated_at": "2026-12-20T19:12:49+09:00",
+  "generated_at": "2026-12-20T19:34:17+09:00",
   "public_url": "https://jdstr86.github.io/command-center/trending-keywords.json",
-  "audience": "콘텐츠 봇(버드 · X manager · 뮤즈 · DB muse · 그냥(피클)) + 지휘통제실",
+  "audience": "콘텐츠 봇(버드 · X manager · 뮤즈 · DB muse · 그냥(피클) · 클로드(맥)) + 지휘통제실",
   "as_of": {
    "searchad": "2026-12-20",
    "saturation": "2026-12-20",
    "trends": "2026-12-19"
   },
   "min_monthly": 100,
-  "formula": "황금지수 = round(월간 검색량 ÷ max(블로그 포화도, 1) × 100, 1) · 점수 = 황금지수 × (1 + clamp(모멘텀%, −50, 100) ÷ 200) · 모멘텀 = 최근 7일 평균 검색비율 ÷ 직전 7일 평균 − 1 (%)",
+  "formula": "황금지수 = round(월간 검색량 ÷ max(블로그 포화도, 1) × 100, 1) · 점수 = 황금지수 × (1 + clamp(모멘텀%, −50, 100) ÷ 200) · 모멘텀 = 최근 7일 평균 검색비율 ÷ 직전 7일 평균 − 1 (%) · 캐시에 없으면 노션 키워드 DB 의 월간 검색량·황금지수·점수 폴백",
   "category_order": [
    "건강·PB",
    "지원금·세금",
@@ -1068,6 +1273,9 @@
     "qualified_count": 5,
     "source_categories": [
      "건강·PB"
+    ],
+    "sources": [
+     "피클"
     ]
    },
    "지원금·세금": {
@@ -1077,6 +1285,9 @@
     "qualified_count": 5,
     "source_categories": [
      "지원금·시즈널"
+    ],
+    "sources": [
+     "피클"
     ]
    },
    "부업·AI": {
@@ -1086,19 +1297,52 @@
     "qualified_count": 5,
     "source_categories": [
      "부업·이벤트"
+    ],
+    "sources": [
+     "피클"
     ]
    },
    "SNS·숏폼·기타": {
     "icon": "📱",
     "desc": "광주 로컬·최저가·SNS·숏폼·기타",
-    "count": 3,
-    "qualified_count": 2,
+    "count": 5,
+    "qualified_count": 5,
     "source_categories": [
-     "기타"
+     "강아지",
+     "기타",
+     "다른 동물"
+    ],
+    "sources": [
+     "클로드 (맥)",
+     "피클"
     ]
    }
   },
-  "category_rule": "🔑 키워드 분석 DB 원본 카테고리 매핑(겹침·누락 없음): 건강·PB→건강·PB · 지원금·시즈널→지원금·세금 · 부업·이벤트→부업·AI · 기타→SNS·숏폼·기타",
+  "category_rule": "🔑 키워드 분석 DB + 타 봇 키워드 DB 행을 공백 무시 정규화로 병합·중복 제거 후 4분류 매핑(겹침·누락 없음): 건강·PB→건강·PB · 지원금·시즈널→지원금·세금 · 부업·이벤트→부업·AI · 기타/타 봇 분류(유튜브 동물 등)→SNS·숏폼·기타",
+  "sources": [
+   {
+    "source": "피클",
+    "db": "🔑 키워드 분석 DB (피클)",
+    "kind": "keyword_db",
+    "discovered_by": "core",
+    "rows": 69,
+    "candidates": 56
+   },
+   {
+    "source": "클로드 (맥)",
+    "db": "유튜브 키워드 분석 (클로드)",
+    "kind": "youtube",
+    "discovered_by": "search",
+    "rows": 20,
+    "candidates": 16
+   }
+  ],
+  "source_counts": {
+   "피클": 56,
+   "클로드 (맥)": 16
+  },
+  "external_keyword_rows": 20,
+  "notion_errors": [],
   "by_category": {
    "건강·PB": [
     {
@@ -1115,6 +1359,12 @@
      "score": 389.7,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
+     "db_rank": 1,
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1139,6 +1389,12 @@
      "score": 137.8,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
+     "db_rank": 3,
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1163,6 +1419,12 @@
      "score": 128.2,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
+     "db_rank": 5,
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1187,6 +1449,12 @@
      "score": 127.0,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
+     "db_rank": 2,
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1211,6 +1479,12 @@
      "score": 121.2,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
+     "db_rank": 4,
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1237,6 +1511,12 @@
      "score": 70.9,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
+     "db_rank": 10,
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1261,6 +1541,12 @@
      "score": 59.3,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
+     "db_rank": 7,
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1285,6 +1571,11 @@
      "score": 37.7,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1309,6 +1600,11 @@
      "score": 22.0,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1333,6 +1629,11 @@
      "score": 20.7,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1359,6 +1660,11 @@
      "score": 34.0,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1383,6 +1689,11 @@
      "score": 26.3,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1407,6 +1718,11 @@
      "score": 19.9,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1431,6 +1747,11 @@
      "score": 0.5,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1439,7 +1760,7 @@
      "usage_label": "미사용",
      "bots": [],
      "bot_names": [],
-     "overall_rank": 43
+     "overall_rank": 51
     },
     {
      "rank": 5,
@@ -1455,6 +1776,11 @@
      "score": 0.5,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1463,12 +1789,53 @@
      "usage_label": "미사용",
      "bots": [],
      "bot_names": [],
-     "overall_rank": 44
+     "overall_rank": 52
     }
    ],
    "SNS·숏폼·기타": [
     {
      "rank": 1,
+     "keyword": "시바견",
+     "category": "강아지",
+     "group": "SNS·숏폼·기타",
+     "note": "유튜브 쇼츠 · 19위 · 중앙 조회 17만 · +0.8% · 뚜쉬딱!",
+     "golden_index": 7.7,
+     "monthly_search": 19390,
+     "blog_saturation": 251398,
+     "momentum_pct": 9.6,
+     "trend": "상승",
+     "score": 8.1,
+     "qualified": true,
+     "below_min": false,
+     "source": "클로드 (맥)",
+     "sources": [
+      "클로드 (맥)"
+     ],
+     "data_source": "cache",
+     "youtube": {
+      "rank": 19,
+      "median_views": 170572,
+      "prev_median_views": 169177,
+      "change_pct": 0.8,
+      "top_views": 3381711,
+      "small_channel_ratio": 0.9,
+      "channel": "뚜쉬딱!",
+      "example_title": "마성의 시바 뱃살🐕",
+      "sample_n": 20,
+      "collected_on": "2026-12-20"
+     },
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "used": false,
+     "usage_label": "미사용",
+     "bots": [],
+     "bot_names": [],
+     "overall_rank": 29
+    },
+    {
+     "rank": 2,
      "keyword": "광주 양동시장 맛집",
      "category": "기타",
      "group": "SNS·숏폼·기타",
@@ -1481,6 +1848,11 @@
      "score": 6.0,
      "qualified": true,
      "below_min": false,
+     "source": "피클",
+     "sources": [
+      "피클"
+     ],
+     "data_source": "cache",
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1489,46 +1861,39 @@
      "usage_label": "미사용",
      "bots": [],
      "bot_names": [],
-     "overall_rank": 30
-    },
-    {
-     "rank": 2,
-     "keyword": "광주 맛집",
-     "category": "기타",
-     "group": "SNS·숏폼·기타",
-     "note": "광주 로컬",
-     "golden_index": 1.1,
-     "monthly_search": 54960,
-     "blog_saturation": 4812081,
-     "momentum_pct": 1.9,
-     "trend": "유지",
-     "score": 1.1,
-     "qualified": true,
-     "below_min": false,
-     "posts": 0,
-     "views": 0,
-     "reactions": 0,
-     "revenue_krw": 0,
-     "used": false,
-     "usage_label": "미사용",
-     "bots": [],
-     "bot_names": [],
-     "overall_rank": 38
+     "overall_rank": 31
     },
     {
      "rank": 3,
-     "keyword": "광주 소상공인",
-     "category": "기타",
+     "keyword": "치와와",
+     "category": "강아지",
      "group": "SNS·숏폼·기타",
-     "note": "광주 소상공인",
-     "golden_index": 0.0,
-     "monthly_search": 50,
-     "blog_saturation": 184345,
-     "momentum_pct": null,
-     "trend": "데이터 없음",
-     "score": 0.0,
-     "qualified": false,
-     "below_min": true,
+     "note": "유튜브 쇼츠 · 1위 · 중앙 조회 826만 · -6.3% · KARTHIK._.999",
+     "golden_index": 4.9,
+     "monthly_search": 19810,
+     "blog_saturation": 404850,
+     "momentum_pct": -5.8,
+     "trend": "하락",
+     "score": 4.8,
+     "qualified": true,
+     "below_min": false,
+     "source": "클로드 (맥)",
+     "sources": [
+      "클로드 (맥)"
+     ],
+     "data_source": "cache",
+     "youtube": {
+      "rank": 1,
+      "median_views": 8264089,
+      "prev_median_views": 8817562,
+      "change_pct": -6.3,
+      "top_views": 114930069,
+      "small_channel_ratio": 0.8,
+      "channel": "KARTHIK._.999",
+      "example_title": "Funny dog videos 😂😂 #funnydog #chihuahua #funnyanimals",
+      "sample_n": 20,
+      "collected_on": "2026-12-20"
+     },
      "posts": 0,
      "views": 0,
      "reactions": 0,
@@ -1537,11 +1902,93 @@
      "usage_label": "미사용",
      "bots": [],
      "bot_names": [],
-     "overall_rank": null
+     "overall_rank": 33
+    },
+    {
+     "rank": 4,
+     "keyword": "수달",
+     "category": "다른 동물",
+     "group": "SNS·숏폼·기타",
+     "note": "유튜브 쇼츠 · 18위 · 중앙 조회 24만 · +0.4% · 수달랑",
+     "golden_index": 4.0,
+     "monthly_search": 21950,
+     "blog_saturation": 551431,
+     "momentum_pct": 18.0,
+     "trend": "상승",
+     "score": 4.4,
+     "qualified": true,
+     "below_min": false,
+     "source": "클로드 (맥)",
+     "sources": [
+      "클로드 (맥)"
+     ],
+     "data_source": "cache",
+     "youtube": {
+      "rank": 18,
+      "median_views": 240206,
+      "prev_median_views": 239366,
+      "change_pct": 0.4,
+      "top_views": 3376432,
+      "small_channel_ratio": 0.7,
+      "channel": "수달랑",
+      "example_title": "손 잡고 떠 있던 해달이 딱 한 번 손 놓았더니?!",
+      "sample_n": 20,
+      "collected_on": "2026-12-20"
+     },
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "used": false,
+     "usage_label": "미사용",
+     "bots": [],
+     "bot_names": [],
+     "overall_rank": 36
+    },
+    {
+     "rank": 5,
+     "keyword": "햄스터",
+     "category": "다른 동물",
+     "group": "SNS·숏폼·기타",
+     "note": "유튜브 쇼츠 · 3위 · 중앙 조회 572만 · -5.4% · AnimalRankiing",
+     "golden_index": 4.0,
+     "monthly_search": 22320,
+     "blog_saturation": 563074,
+     "momentum_pct": -10.0,
+     "trend": "하락",
+     "score": 3.8,
+     "qualified": true,
+     "below_min": false,
+     "source": "클로드 (맥)",
+     "sources": [
+      "클로드 (맥)"
+     ],
+     "data_source": "cache",
+     "youtube": {
+      "rank": 3,
+      "median_views": 5719535,
+      "prev_median_views": 6046437,
+      "change_pct": -5.4,
+      "top_views": 46324841,
+      "small_channel_ratio": 0.4,
+      "channel": "AnimalRankiing",
+      "example_title": "Ranking Best Hamster Moments",
+      "sample_n": 20,
+      "collected_on": "2026-12-20"
+     },
+     "posts": 0,
+     "views": 0,
+     "reactions": 0,
+     "revenue_krw": 0,
+     "used": false,
+     "usage_label": "미사용",
+     "bots": [],
+     "bot_names": [],
+     "overall_rank": 37
     }
    ]
   },
-  "how_to_use": "콘텐츠 봇은 제목·캡션 작성 전 자기 채널·분야에 맞는 by_category[분류]의 keyword 를 메인 키워드로 고르고(예: 건강·PB=버드·뮤즈, 지원금·세금=그냥(피클)·X manager, 부업·AI=뮤즈·그냥(피클)), 게시 직후 반응 기록 DB에 핵심 키워드(단어)와 게시 링크를 남긴다. 전체 위계는 top10, 분류별 위계는 by_category 의 rank 를 본다. 게시 후 반응 수치는 이 JSON의 posts·views·reactions 로 되돌아온다. 노션 🔑 키워드 분석 DB 의 뜨는 순위 속성도 같은 순위를 가리킨다.",
+  "how_to_use": "콘텐츠 봇은 제목·캡션 작성 전 자기 채널·분야에 맞는 by_category[분류]의 keyword 를 메인 키워드로 고르고(예: 건강·PB=버드·뮤즈, 지원금·세금=그냥(피클)·X manager, 부업·AI=뮤즈·그냥(피클)), 게시 직후 반응 기록 DB에 핵심 키워드(단어)와 게시 링크를 남긴다. 전체 위계는 top10, 분류별 위계는 by_category 의 rank 를 본다. 각 키워드의 source/sources 는 조사 출처(피클·클로드 (맥)·DB muse 등)이고, 게시 후 반응 수치는 이 JSON의 posts·views·reactions 로 되돌아온다. 노션 🔑 키워드 분석 DB 의 뜨는 순위 속성도 같은 순위를 가리킨다.",
   "count": 10,
   "top10": [
    {
@@ -1558,6 +2005,12 @@
     "score": 389.7,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 1,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -1582,6 +2035,12 @@
     "score": 137.8,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 3,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -1606,6 +2065,12 @@
     "score": 128.2,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 5,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -1630,6 +2095,12 @@
     "score": 127.0,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 2,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -1654,6 +2125,12 @@
     "score": 121.2,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 4,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -1678,6 +2155,12 @@
     "score": 70.9,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 10,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -1702,6 +2185,12 @@
     "score": 65.6,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 6,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -1726,6 +2215,12 @@
     "score": 59.3,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 7,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -1750,6 +2245,12 @@
     "score": 58.7,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 8,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -1774,6 +2275,12 @@
     "score": 42.9,
     "qualified": true,
     "below_min": false,
+    "source": "피클",
+    "sources": [
+     "피클"
+    ],
+    "data_source": "cache",
+    "db_rank": 9,
     "posts": 0,
     "views": 0,
     "reactions": 0,
@@ -1787,7 +2294,7 @@
   ]
  },
  "channel_insights": {
-  "generated_at": "2026-12-20T19:12:49+09:00",
+  "generated_at": "2026-12-20T19:34:18+09:00",
   "today": "2026-12-20",
   "sources": [
    "notion:📊 계정별 인사이트 (27행)",
@@ -2652,6 +3159,16 @@
  },
  "routine_logs": [
   {
+   "id": 11,
+   "bot_name": "피클",
+   "routine_name": "AI 숏폼 페스타 기획안 준비 (저녁)",
+   "scheduled_round": "12-20 19시",
+   "success": true,
+   "metric": "요강 재확인 완료(QR·공고문·예시), 초안 양식 구조 반영, 미확인 저작권·notice.pdf 404",
+   "ran_at": "2026-12-20T10:21:05.988477+00:00",
+   "auth_verified": false
+  },
+  {
    "id": 10,
    "bot_name": "피클",
    "routine_name": "포스타입 글 훅·연속성 검수 (저녁)",
@@ -2713,9 +3230,20 @@
   }
  ],
  "urgent_alerts": {
-  "total": 14,
+  "total": 15,
   "unresolved": 0,
   "recent": [
+   {
+    "id": 26,
+    "sender": "지휘통제실",
+    "target": "피클",
+    "severity": "info",
+    "category": "decision",
+    "title": "[대표 결정: 승인] 제안: '소비 성적표 리포트' 검토 끝나면 '영수증·가계부' 이름으로 리브랜딩",
+    "detail": "decision=approve · item_id=[MASKED] · 지휘통제실 결재 버튼",
+    "resolved": true,
+    "created_at": "2026-12-20T10:21:33.839307+00:00"
+   },
    {
     "id": 25,
     "sender": "지휘통제실",
