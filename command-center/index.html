@@ -1801,14 +1801,17 @@ async function fetchSolBalance(addr) {
   return { ok: false };
 }
 
-/* ── v22: 💧 Sui 메인넷 공개 GraphQL 실시간 조회 (SUI 잔액 + MMT 유동성 풀 포지션) ── */
+/* ── v22+: 💧 Sui 메인넷 공개 GraphQL + DexScreener 실시간 조회 (MMT 유동성 풀 수량·평가액) ── */
 const SUI_GRAPHQL_URL = "https://graphql.mainnet.sui.io/graphql";
 const SUI_WALLET_ADDR = "0x25c2311ea1885d20c51926a7b48684702cf500f67a06976af31f281a3608493e";
+const SUI_COIN_TYPE = "0x0000000000000000000000000000000000000000000000000000000000000002::sui::SUI";
+const MMT_COIN_TYPE = "0x35169bc93e1fddfcf3a82a9eae726d349689ed59e4b065369af8789fe59f8608::mmt::MMT";
+function s32(bits) { const n = Number(bits || 0); return n > 0x7fffffff ? n - 0x100000000 : n; }
 async function fetchSuiStatus(addr) {
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 4000);
+  const timer = setTimeout(() => ctl.abort(), 5500);
   try {
-    const q = `query($addr: SuiAddress!) { address(address: $addr) { balance(coinType: "0x2::sui::SUI") { totalBalance } balances(first: 30) { nodes { totalBalance } } objects(first: 40) { nodes { contents { type { repr } } } } } }`;
+    const q = `query($addr: SuiAddress!) { address(address: $addr) { balance(coinType: "0x2::sui::SUI") { totalBalance } balances(first: 30) { nodes { totalBalance } } objects(first: 50) { nodes { contents { type { repr } json } } } } }`;
     const res = await fetch(SUI_GRAPHQL_URL, {
       method: "POST", cache: "no-store", signal: ctl.signal, headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query: q, variables: { addr } }),
@@ -1817,14 +1820,54 @@ async function fetchSuiStatus(addr) {
     const j = await res.json();
     const a = j && j.data && j.data.address;
     if (!a) return { ok: false };
-    const suiMist = Number((a.balance && a.balance.totalBalance) || 0);
-    const sui = suiMist / 1e9;
+    const sui = Number((a.balance && a.balance.totalBalance) || 0) / 1e9;
     const coinCount = ((a.balances && a.balances.nodes) || []).filter((n) => Number(n.totalBalance || 0) > 0).length;
-    const mmtPositions = ((a.objects && a.objects.nodes) || []).filter((n) => {
+    const posNodes = ((a.objects && a.objects.nodes) || []).filter((n) => {
       const t = (n && n.contents && n.contents.type && n.contents.type.repr) || "";
-      return t.includes("::position::Position");
-    }).length;
-    return { ok: true, sui, coinCount, mmtPositions };
+      return t.includes("::position::Position") && n.contents && n.contents.json;
+    });
+    const mmtPositions = posNodes.length;
+    if (!mmtPositions) return { ok: true, sui, coinCount, mmtPositions: 0, suiAmt: 0, mmtAmt: 0, totalUsd: 0, inRange: false };
+
+    const pos = posNodes[0].contents.json;
+    const poolId = pos.pool_id;
+    const qPool = `query($pool: SuiAddress!) { object(address: $pool) { asMoveObject { contents { json } } } }`;
+    const [poolRes, dsMmtRes, dsSuiRes] = await Promise.all([
+      fetch(SUI_GRAPHQL_URL, { method: "POST", cache: "no-store", signal: ctl.signal, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: qPool, variables: { pool: poolId } }) }),
+      fetch("https://api.dexscreener.com/latest/dex/tokens/" + encodeURIComponent(MMT_COIN_TYPE), { cache: "no-store", signal: ctl.signal }),
+      fetch("https://api.dexscreener.com/latest/dex/tokens/" + encodeURIComponent(SUI_COIN_TYPE), { cache: "no-store", signal: ctl.signal }),
+    ]);
+    const poolJson = poolRes.ok ? await poolRes.json() : null;
+    const pool = poolJson && poolJson.data && poolJson.data.object && poolJson.data.object.asMoveObject && poolJson.data.object.asMoveObject.contents && poolJson.data.object.asMoveObject.contents.json;
+    let suiAmt = 0, mmtAmt = 0, inRange = false;
+    if (pool && pool.sqrt_price) {
+      const L = Number(pos.liquidity || 0);
+      const sqrtP = Number(pool.sqrt_price) / Math.pow(2, 64);
+      const tLow = s32(pos.tick_lower_index && pos.tick_lower_index.bits);
+      const tHigh = s32(pos.tick_upper_index && pos.tick_upper_index.bits);
+      const tCur = s32(pool.tick_index && pool.tick_index.bits);
+      const sqrtPa = Math.sqrt(Math.pow(1.0001, tLow));
+      const sqrtPb = Math.sqrt(Math.pow(1.0001, tHigh));
+      inRange = (tCur >= tLow && tCur < tHigh);
+      let rawX = 0, rawY = 0;
+      if (sqrtP <= sqrtPa) {
+        rawX = L * (sqrtPb - sqrtPa) / (sqrtPa * sqrtPb);
+      } else if (sqrtP < sqrtPb) {
+        rawX = L * (sqrtPb - sqrtP) / (sqrtP * sqrtPb);
+        rawY = L * (sqrtP - sqrtPa);
+      } else {
+        rawY = L * (sqrtPb - sqrtPa);
+      }
+      suiAmt = (rawX + Number(pos.owed_coin_x || 0)) / 1e9;
+      mmtAmt = (rawY + Number(pos.owed_coin_y || 0)) / 1e9;
+    }
+    const dsMmt = dsMmtRes.ok ? await dsMmtRes.json() : null;
+    const dsSui = dsSuiRes.ok ? await dsSuiRes.json() : null;
+    const mmtUsd = Number((dsMmt && dsMmt.pairs && dsMmt.pairs[0] && dsMmt.pairs[0].priceUsd) || 0);
+    const suiPairs = ((dsSui && dsSui.pairs) || []).filter((p) => p && p.baseToken && p.baseToken.symbol === "SUI");
+    const suiUsd = Number((suiPairs[0] && suiPairs[0].priceUsd) || 0);
+    const totalUsd = (suiUsd && mmtUsd) ? (suiAmt * suiUsd + mmtAmt * mmtUsd) : 0;
+    return { ok: true, sui, coinCount, mmtPositions, suiAmt, mmtAmt, totalUsd, inRange };
   } catch (e) {
     return { ok: false };
   } finally {
@@ -1859,7 +1902,7 @@ async function loadAll() {
     if (data) state.data = data;
     state.live = { business, routineLogs, alerts, costs };
     state.liveSol = (sol && sol.ok) ? { ok: true, sol: sol.sol, lamports: sol.lamports, at: new Date() } : null;
-    state.liveSui = (sui && sui.ok) ? { ok: true, sui: sui.sui, coinCount: sui.coinCount, mmtPositions: sui.mmtPositions, at: new Date() } : null;
+    state.liveSui = (sui && sui.ok) ? Object.assign({}, sui, { at: new Date() }) : null;
     state.fetchedAt = new Date();
     state.error = (data || state.data) ? null : "암호화 스냅샷(data.enc.json)을 복호화하지 못했습니다. 잠금 해제 후 다시 시도해 주세요.";
     renderAll();
@@ -3226,12 +3269,17 @@ function renderMoneyChart(m) {
     }
     let valText = pct || "대기";
     if (ex.key === "mmt" && m.liveSui && m.liveSui.ok) {
-      const suiStr = m.liveSui.sui.toFixed(3) + " SUI";
+      const ls = m.liveSui;
+      const qtyStr = ls.mmtPositions > 0
+        ? (Math.round(ls.suiAmt).toLocaleString("ko-KR") + " SUI · " + Math.round(ls.mmtAmt).toLocaleString("ko-KR") + " MMT" + (ls.inRange ? " · In-Range" : " · 범위이탈"))
+        : (ls.sui.toFixed(3) + " SUI · 코인 " + ls.coinCount + "종");
+      const usdStr = ls.totalUsd > 0 ? ("$" + ls.totalUsd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })) : ("예치 " + ls.mmtPositions + "건");
       if (!pct) {
-        valText = m.liveSui.mmtPositions > 0 ? ("예치 " + m.liveSui.mmtPositions + "건") : suiStr;
-        sub = suiStr + " · 코인 " + m.liveSui.coinCount + "종";
+        valText = usdStr;
+        sub = qtyStr;
       } else {
-        sub = sub + " · " + suiStr;
+        valText = pct + " · " + usdStr;
+        sub = qtyStr;
       }
     }
     const valNum = pct ? parseFloat(pct) : null;
