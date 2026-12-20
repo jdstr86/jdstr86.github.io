@@ -119,6 +119,26 @@ legend{padding:0}
 .mode-rec.alt{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
 .mode-card p{margin:0;font-size:.76rem;color:var(--muted);line-height:1.55}
 
+/* ② 디자인 프리셋 카드 */
+.preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.preset-card{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface-2);cursor:pointer;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+.preset-card:hover{border-color:var(--line-strong)}
+.preset-card input{position:absolute;opacity:0;width:1px;height:1px}
+.preset-card.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent)}
+.preset-card:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.preset-card p{margin:0;font-size:.74rem;color:var(--muted);line-height:1.55}
+.preset-swatch{display:flex;align-items:center;gap:4px;width:max-content;padding:4px 6px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.preset-swatch i{display:block;width:14px;height:14px;border-radius:50%}
+.sw-clean i:nth-child(1){background:#f5f6f8;border:1px solid #d5dbe5}
+.sw-clean i:nth-child(2){background:#3182f6}
+.sw-clean i:nth-child(3){background:#eaf2ff;border:1px solid #cfe1ff}
+.sw-warm i:nth-child(1){background:#faf6f0;border:1px solid #dfcbb6}
+.sw-warm i:nth-child(2){background:#d97706}
+.sw-warm i:nth-child(3){background:#c2410c}
+.sw-pro i:nth-child(1){background:#090d16;border:1px solid #2a4268}
+.sw-pro i:nth-child(2){background:#10b981}
+.sw-pro i:nth-child(3){background:#06b6d4}
+
 /* ② 입력 폼 */
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -201,6 +221,7 @@ details.preview pre{margin:10px 0 0;padding:12px 14px;border-radius:12px;backgro
   .wrap{padding:22px 16px 56px}
   .step{padding:18px 16px;border-radius:20px}
   .mode-grid{grid-template-columns:1fr}
+  .preset-grid{grid-template-columns:1fr}
   .form-grid{grid-template-columns:1fr}
   .hero h1{font-size:1.35rem}
   .brand-tag{display:none}
@@ -306,6 +327,35 @@ details.preview pre{margin:10px 0 0;padding:12px 14px;border-radius:12px;backgro
         <label for="goal-amount">목표 금액 (원, 선택)</label>
         <input class="input num" id="goal-amount" type="number" min="0" step="10000" inputmode="numeric" placeholder="예: 2800000">
       </div>
+    </div>
+
+    <!-- 디자인 프리셋 -->
+    <div class="sub-block" id="preset-block">
+      <p class="sub-title">🎨 디자인 프리셋 (대시보드 분위기)</p>
+      <fieldset>
+        <legend style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">디자인 프리셋 선택</legend>
+        <div class="preset-grid" id="preset-grid">
+          <label class="preset-card selected" data-preset-card="clean">
+            <input type="radio" name="themePreset" value="clean" checked>
+            <span class="preset-swatch sw-clean" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mode-top"><strong>클린</strong><span class="mode-rec">기본 · SaaS</span></span>
+            <p>화이트·블루의 토스·리니어 스타일. 라이트/다크 모두 깔끔해요.</p>
+          </label>
+          <label class="preset-card" data-preset-card="warm">
+            <input type="radio" name="themePreset" value="warm">
+            <span class="preset-swatch sw-warm" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mode-top"><strong>웜</strong><span class="mode-rec alt">카페 · 꽃집 · 공방</span></span>
+            <p>크림 배경에 테라코타·앰버 포인트, 둥근 카드와 세리프 감성.</p>
+          </label>
+          <label class="preset-card" data-preset-card="pro">
+            <input type="radio" name="themePreset" value="pro">
+            <span class="preset-swatch sw-pro" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mode-top"><strong>프로</strong><span class="mode-rec alt">데이터 · 트레이딩 · AI</span></span>
+            <p>딥 슬레이트에 에메랄드·시안 네온. 콤팩트한 고대비 밀도.</p>
+          </label>
+        </div>
+      </fieldset>
+      <p class="hint" style="margin:8px 0 0;font-size:.72rem;color:var(--muted)">대시보드 상단 바에서 언제든 즉시 바꿀 수 있어요. 여기서 고른 값은 config.json의 <code>themePreset</code>으로 저장됩니다.</p>
     </div>
 
     <!-- 구글 시트 -->
@@ -571,11 +621,33 @@ create policy "ops_kit_read" on ops_kit
     var checked = $('input[name="mode"]:checked');
     return checked ? checked.value : 'sheet';
   }
+  function currentPresetChoice() {
+    var checked = $('input[name="themePreset"]:checked');
+    var v = checked ? checked.value : 'clean';
+    return ['clean', 'warm', 'pro'].indexOf(v) === -1 ? 'clean' : v;
+  }
+  function applyPresetChoice(value) {
+    if (['clean', 'warm', 'pro'].indexOf(value) === -1) value = 'clean';
+    $$('.preset-card').forEach(function (card) {
+      var on = card.getAttribute('data-preset-card') === value;
+      card.classList.toggle('selected', on);
+      var radio = card.querySelector('input[type="radio"]');
+      if (radio) radio.checked = on;
+    });
+  }
+  $$('input[name="themePreset"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      if (!radio.checked) return;
+      applyPresetChoice(radio.value);
+      updatePreview();
+    });
+  });
   function fieldVal(id) { var el = $('#' + id); return el ? el.value.trim() : ''; }
 
   function readForm() {
     return {
       mode: currentMode(),
+      themePreset: currentPresetChoice(),
       brand: fieldVal('brand'),
       tagline: fieldVal('tagline'),
       goalLabel: fieldVal('goal-label'),
@@ -656,6 +728,7 @@ create policy "ops_kit_read" on ops_kit
     var isDemo = f.mode === 'demo';
     var cfg = {
       mode: f.mode,
+      themePreset: f.themePreset,
       brand: f.brand || DEMO_NAME_FALLBACK,
       tagline: f.tagline || '',
       goal: {
@@ -999,6 +1072,7 @@ create policy "ops_kit_read" on ops_kit
 
   /* ---------- 초기화 ---------- */
   applyMode(currentMode(), true);
+  applyPresetChoice(currentPresetChoice());
   refreshDownloadHint();
   updatePreview();
 })();
