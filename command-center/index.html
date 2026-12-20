@@ -460,6 +460,34 @@ table.mx tr:last-child td{border-bottom:0}
 .od-reason{font-size:11.5px;color:var(--muted);line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .od-foot{margin-top:7px;font-size:11px;color:var(--muted);font-weight:600}
 
+/* ── v7: 대표 결정 [✅ 승인] · [⏸ 보류] 버튼 ── */
+.od-actions{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap;align-items:center}
+.od-btn{font-size:11px;font-weight:850;border-radius:7px;padding:2px 9px;border:1px solid var(--line2);background:var(--card);color:var(--fg);cursor:pointer;line-height:1.7;white-space:nowrap}
+.od-btn.approve{border-color:color-mix(in srgb,var(--green) 45%,var(--line2));color:var(--green);background:var(--green-soft)}
+.od-btn.hold{border-color:color-mix(in srgb,var(--amber) 45%,var(--line2));color:var(--amber);background:var(--amber-soft)}
+.od-btn:hover{filter:brightness(.97)}
+.od-btn[disabled]{opacity:.6;cursor:progress}
+.od-decided{display:inline-flex;align-items:center;font-size:10.5px;font-weight:850;color:var(--green);background:var(--green-soft);border-radius:999px;padding:1px 8px;line-height:1.7;white-space:nowrap}
+.od-decided.hold{color:var(--amber);background:var(--amber-soft)}
+
+/* ── v7: 채널 인사이트 증감 문구 · 게시당 평균 조회 · 참여율 ── */
+.ci-grow{display:flex;flex-wrap:wrap;align-items:center;gap:1px 5px;font-size:10.5px;font-weight:750;color:var(--muted);line-height:1.45;min-width:0}
+.ci-grow-name{font-weight:850;color:var(--fg)}
+.ci-grow .ci-delta{font-size:10.5px;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ci-grow .ci-delta.up{color:var(--green)}
+.ci-grow .ci-delta.down{color:var(--red)}
+.ci-grow .ci-delta.flat{color:var(--muted)}
+.ci-metrics{display:flex;flex-wrap:wrap;gap:1px 8px;font-size:10.5px;font-weight:650;color:var(--muted);line-height:1.45;min-width:0}
+.ci-metrics b{color:var(--fg);font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ── v7: 🎯 다음 수익 마일스톤 (돈 흐름 차트 아래 남은 공간) ── */
+.ms-box{margin-top:auto;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.ms-head{font-size:11.5px;font-weight:850;color:var(--muted);display:flex;align-items:center;gap:5px}
+.ms-list{display:flex;flex-direction:column;gap:4px}
+.ms-item{padding:5px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card2);min-width:0}
+.ms-title{font-size:11.5px;font-weight:800;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.ms-sub{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+
 /* ── v6: 사업 마스터 접힌 요약 바 ── */
 .biz-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 11px;box-shadow:var(--shadow)}
 .biz-summary .bs-chips{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
@@ -635,7 +663,6 @@ const state = {
   error: null,
   loading: false,
   bizFilter: "todo",
-  trendTab: "cat",
   open: { money: false, problems: false, kwWarn: false, business: false, decisions: false },
 };
 
@@ -702,22 +729,53 @@ function applyBackupStates(routines, states) {
   routines.backup = Object.assign({}, routines.backup || {}, cnt, { pickle_problems: cnt.running + cnt.waiting + cnt.done, manual_problems: cnt.manual });
 }
 
-/* ── 사이트 내 즉시 재촉 (Supabase Edge Function nudge-bot · PIN 검증 후 디스코드 웹훅) ── */
+/* ── 사이트 내 즉시 재촉 · 대표 결정 승인/보류 (Supabase Edge Function nudge-bot · PIN 검증 후 디스코드 웹훅) ── */
 const NUDGE_URL = SUPABASE_URL + "/functions/v1/nudge-bot";
 const CC_PIN_KEY = "cc-nudge-pin";
+const CC_DECIDED_KEY = "cc-decided-v1";
 let nudgePending = null;
 let toastTimer = null;
 function getSavedPin() { try { return localStorage.getItem(CC_PIN_KEY) || ""; } catch (e) { return ""; } }
 function setSavedPin(v) { try { if (v) localStorage.setItem(CC_PIN_KEY, v); else localStorage.removeItem(CC_PIN_KEY); } catch (e) {} }
+function getDecidedMap() { try { return JSON.parse(localStorage.getItem(CC_DECIDED_KEY) || "{}") || {}; } catch (e) { return {}; } }
+function setDecidedMap(m) { try { localStorage.setItem(CC_DECIDED_KEY, JSON.stringify(m)); } catch (e) {} }
 function showToast(msg, ms) {
   const t = $("toast"); if (!t) return;
   t.textContent = msg; t.classList.remove("hidden");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add("hidden"), ms || 2800);
 }
+async function postNudge(payload) {
+  try {
+    const res = await fetch(NUDGE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY },
+      body: JSON.stringify(payload),
+    });
+    let out = null; try { out = await res.json(); } catch (e) {}
+    if (res.ok && out && out.ok) return { ok: true, out };
+    if (out && out.error === "invalid_pin") return { ok: false, error: "invalid_pin" };
+    if (res.status === 429 || (out && out.error === "too_many_attempts")) return { ok: false, error: "too_many" };
+    return { ok: false, error: (out && out.error) || ("HTTP " + res.status) };
+  } catch (e) {
+    return { ok: false, error: "network" };
+  }
+}
 function openNudgeModal(btn, errMsg) {
-  nudgePending = { bot: btn.dataset.bot || "", routine: btn.dataset.routine || "", status: btn.dataset.status || "", btn };
+  nudgePending = { kind: "nudge", bot: btn.dataset.bot || "", routine: btn.dataset.routine || "", status: btn.dataset.status || "", btn };
+  $("nudgeModalTitle").textContent = "⚡ 바로 재촉 PIN";
   $("nudgeModalTarget").textContent = "@" + (nudgePending.bot || "(미지정)") + " [" + nudgePending.routine + "] " + nudgePending.status +
     " — 디스코드 #🚨-긴급알림으로 \"확인 및 재실행 요청\"을 즉시 보냅니다. PIN은 한 번만 입력하면 이 브라우저에 저장됩니다.";
+  $("nudgeModalErr").textContent = errMsg || "";
+  $("nudgePinInput").value = "";
+  $("nudgeModal").classList.remove("hidden");
+  setTimeout(() => { try { $("nudgePinInput").focus(); } catch (e) {} }, 30);
+}
+function openDecideModal(btn, errMsg) {
+  const decision = btn.dataset.decide === "hold" ? "hold" : "approve";
+  nudgePending = { kind: "decide", decision, itemId: btn.dataset.itemId || "", title: btn.dataset.itemTitle || "", source: btn.dataset.itemSource || "", btn };
+  $("nudgeModalTitle").textContent = (decision === "approve" ? "✅ 승인" : "⏸ 보류") + " — 대표 결정 PIN";
+  $("nudgeModalTarget").textContent = "[" + (nudgePending.title || "(제목 없음)") + "] — " + (decision === "approve" ? "승인" : "보류") +
+    "로 디스코드 #🚨-긴급알림에 \"[대표 결정: " + (decision === "approve" ? "승인" : "보류") + "] 제목\"을 즉시 보냅니다. (15분 감시기가 노션 기록을 이어받습니다) PIN은 한 번만 입력하면 이 브라우저에 저장됩니다.";
   $("nudgeModalErr").textContent = errMsg || "";
   $("nudgePinInput").value = "";
   $("nudgeModal").classList.remove("hidden");
@@ -729,36 +787,44 @@ async function sendNudge(btn, pin) {
   const old = btn.dataset.label || btn.textContent;
   btn.dataset.label = old;
   btn.disabled = true; btn.textContent = "전송 중…";
-  try {
-    const res = await fetch(NUDGE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY },
-      body: JSON.stringify({ bot, routine, status, pin }),
-    });
-    let out = null; try { out = await res.json(); } catch (e) {}
-    if (res.ok && out && out.ok) {
-      btn.textContent = "전송됨 ✓"; btn.classList.add("sent");
-      showToast("⚡ 디스코드로 재촉을 보냈습니다 — @" + bot + " [" + routine + "]");
-      setTimeout(() => { if (btn.isConnected) { btn.textContent = old; btn.classList.remove("sent"); } }, 2200);
-      return { ok: true };
-    }
-    if (out && out.error === "invalid_pin") return { ok: false, error: "invalid_pin" };
-    if (res.status === 429 || (out && out.error === "too_many_attempts")) return { ok: false, error: "too_many" };
-    return { ok: false, error: (out && out.error) || ("HTTP " + res.status) };
-  } catch (e) {
-    return { ok: false, error: "network" };
-  } finally {
-    btn.disabled = false;
-    if (btn.textContent === "전송 중…") btn.textContent = old;
+  const r = await postNudge({ bot, routine, status, pin });
+  btn.disabled = false;
+  if (r.ok) {
+    btn.textContent = "전송됨 ✓"; btn.classList.add("sent");
+    showToast("⚡ 디스코드로 재촉을 보냈습니다 — @" + bot + " [" + routine + "]");
+    setTimeout(() => { if (btn.isConnected) { btn.textContent = old; btn.classList.remove("sent"); } }, 2200);
+    return { ok: true };
   }
+  if (btn.textContent === "전송 중…") btn.textContent = old;
+  return r;
+}
+async function sendDecision(btn, pin) {
+  const decision = btn.dataset.decide === "hold" ? "hold" : "approve";
+  const itemId = btn.dataset.itemId || "", title = btn.dataset.itemTitle || "";
+  const old = btn.dataset.label || btn.textContent;
+  btn.dataset.label = old;
+  btn.disabled = true; btn.textContent = "전송 중…";
+  const r = await postNudge({ action: "decide", decision, item_id: itemId, title, pin });
+  btn.disabled = false;
+  if (r.ok) {
+    const map = getDecidedMap();
+    map[itemId] = { decision, at: new Date().toISOString() };
+    setDecidedMap(map);
+    showToast((decision === "approve" ? "✅ 승인" : "⏸ 보류") + " → 디스코드 #🚨-긴급알림으로 전송했습니다");
+    renderOwnerDecisions(buildModel());
+    return { ok: true };
+  }
+  if (btn.isConnected && btn.textContent === "전송 중…") btn.textContent = old;
+  return r;
 }
 function submitNudgePin() {
   const pin = ($("nudgePinInput").value || "").trim();
   if (!/^\d{4,6}$/.test(pin)) { $("nudgeModalErr").textContent = "숫자 4~6자리 PIN을 입력해 주세요."; return; }
   if (!nudgePending) return;
-  const btn = nudgePending.btn;
+  const pending = nudgePending;
   $("nudgeSubmit").disabled = true;
-  sendNudge(btn, pin).then((r) => {
+  const job = pending.kind === "decide" ? sendDecision(pending.btn, pin) : sendNudge(pending.btn, pin);
+  Promise.resolve(job).then((r) => {
     $("nudgeSubmit").disabled = false;
     if (r.ok) { setSavedPin(pin); closeNudgeModal(); }
     else if (r.error === "invalid_pin") { $("nudgeModalErr").textContent = "PIN이 맞지 않습니다."; $("nudgePinInput").value = ""; try { $("nudgePinInput").focus(); } catch (e) {} }
@@ -947,7 +1013,7 @@ function srcBadge(isLive) {
   return isLive ? '<span class="src-badge live">실시간</span>' : '<span class="src-badge snap">스냅샷</span>';
 }
 
-/* ── v6: 맨 위 🙋 대표님 결정 필요 박스 ── */
+/* ── v7: 맨 위 🙋 대표님 결정 필요 박스 + [✅ 승인] · [⏸ 보류] 버튼 ── */
 function renderOwnerDecisions(m) {
   const box = $("ownerDecisions"); if (!box) return;
   const od = m.ownerDecisions || null;
@@ -963,6 +1029,7 @@ function renderOwnerDecisions(m) {
   const rest = items.length - shown.length;
   const srcCls = (s) => s === "business" ? "business" : "queue";
   const srcLabel = (it) => it.source === "business" ? "🏢 사업" : "📨 큐";
+  const decidedMap = getDecidedMap();
   const rows = shown.map((it) => {
     const line = '<div class="od-line1">' +
       '<span class="od-src ' + srcCls(it.source) + '">' + srcLabel(it) + '</span>' +
@@ -970,7 +1037,23 @@ function renderOwnerDecisions(m) {
       '<span class="od-name" title="' + esc(it.title || "") + '">' + esc(it.title || "(제목 없음)") + '</span>' +
       '<span class="od-meta">→ ' + esc(it.target || "—") + ' · ' + esc(it.priority || "보통") + '</span></div>';
     const reason = it.reason ? '<div class="od-reason" title="' + esc(it.reason) + '">' + esc(it.reason) + '</div>' : "";
-    return '<li class="od-item">' + line + reason + '</li>';
+    const itemId = String(it.item_id || "");
+    const sent = itemId ? decidedMap[itemId] : null;
+    let actions = "";
+    if (itemId) {
+      if (sent) {
+        const isHold = sent.decision === "hold";
+        actions = '<div class="od-actions"><span class="od-decided' + (isHold ? ' hold' : '') + '">' +
+          (isHold ? '⏸ 보류 전송됨' : '✅ 승인 전송됨') + (sent.at ? ' · ' + fmtDT(sent.at) : '') + '</span>' +
+          '<span class="tiny muted">15분 감시기가 노션 기록을 이어받아 처리합니다</span></div>';
+      } else {
+        actions = '<div class="od-actions">' +
+          '<button type="button" class="od-btn approve" data-decide="approve" data-item-id="' + esc(itemId) + '" data-item-title="' + esc(it.title || "") + '" data-item-source="' + esc(it.source || "") + '">✅ 승인</button>' +
+          '<button type="button" class="od-btn hold" data-decide="hold" data-item-id="' + esc(itemId) + '" data-item-title="' + esc(it.title || "") + '" data-item-source="' + esc(it.source || "") + '">⏸ 보류</button>' +
+          '</div>';
+      }
+    }
+    return '<li class="od-item">' + line + reason + actions + '</li>';
   }).join("");
   box.innerHTML =
     '<div class="od-head"><div class="od-title">🙋 대표님 결정 필요 <span class="od-count">' + fmtInt(items.length) + '건</span>' +
@@ -979,7 +1062,7 @@ function renderOwnerDecisions(m) {
     '</div>' +
     '<ul class="od-list">' + rows + '</ul>' +
     (!open && rest > 0 ? '<div class="od-foot">… 외 ' + fmtInt(rest) + '건 — 「전체 보기」로 펼침</div>' : '') +
-    '<div class="od-foot">노션 📨 지시·협업 큐(검증=대표 확인 · 상태≠완료) + 사업 마스터 🔴 중단검토 / ⚪ 준비중 — 처리 후 새로고침하면 자동 반영</div>';
+    '<div class="od-foot"><b>[✅ 승인] · [⏸ 보류]</b> = PIN 1회 입력(이 브라우저에 저장) → 디스코드 #🚨-긴급알림에 <b>[대표 결정: 승인/보류] 제목</b> 즉시 전송 + 15분 감시기가 노션 기록·후속 처리 — 처리 후 새로고침하면 자동 반영</div>';
 }
 
 /* ── KPI 렌더 ── */
@@ -1582,12 +1665,22 @@ function renderMoneyChart(m) {
   const chart = groups.length
     ? '<div class="vm-chart">' + groups.join('<div class="vm-sep"></div>') + '</div>'
     : '<div class="vm-empty">0원이 아닌 금액 항목이 없습니다.</div>';
+  // v7: 차트 아래 남은 공간 — 🎯 다음 수익 마일스톤 (data.json.milestones 실측값)
+  const ml = (m.d && m.d.milestones) || null;
+  const msItems = (ml && Array.isArray(ml.items)) ? ml.items : [];
+  const msHtml = msItems.length
+    ? '<div class="ms-box"><div class="ms-head">🎯 다음 수익 마일스톤</div><div class="ms-list">' +
+        msItems.map((it) => '<div class="ms-item"><div class="ms-title">' + esc(it.icon || "") + ' ' + esc(it.title || "") + '</div>' +
+          (it.sub ? '<div class="ms-sub">' + esc(it.sub) + '</div>' : '') + '</div>').join("") +
+        '</div></div>'
+    : "";
+  const moneyTip = msItems.length ? '<div class="chart-foot" style="border-top:0;padding-top:0">사업 마스터·누적 손익 실측값에서 자동 계산(매 빌드)</div>' : "";
   $("chartMoney").innerHTML =
     '<div class="chart-head"><h3>💰 돈 흐름 <span class="ch-sub">발생 항목만 · 세로 막대</span></h3></div>' +
     '<div class="vm-legend"><span><i class="rev"></i>채널별 수익 ' + fmtInt(chItems.length) + '개</span>' +
       '<span><i class="cost"></i>비용 항목 ' + fmtInt(costItems.length) + '개</span>' +
       '<span>막대 높이 = 금액 비례' + (zeroN ? ' · 0원 ' + fmtInt(zeroN) + '개 제외' : '') + '</span></div>' +
-    chart;
+    chart + msHtml + moneyTip;
 }
 
 /* ── 차트 B: 시스템 건강도 (봇별 정상 진행률 가로 막대 + 백업 상태 · 사업 신호등 도넛 제거) ── */
@@ -1624,7 +1717,7 @@ function renderHealthChart(m) {
     '<div class="chart-foot">백업 상태: 🔄 진행중 ' + fmtInt(bk.running || 0) + ' · ⏳ 대기 ' + fmtInt(bk.waiting || 0) + ' · ✅ 완료 ' + fmtInt(bk.done || 0) + ' · 👤 본인 전용(수동) ' + fmtInt(bk.manual || 0) + ' · 30분 이상 방치 기준</div>';
 }
 
-/* ── 차트 C: 채널 인사이트 종합 (총 누적 조회수 · 구독/팔로워 + 플랫폼별 미니 막대 + 전일 대비 증감 ▲/▼) ── */
+/* ── 차트 C: 채널 인사이트 종합 (총 누적 조회수 · 구독/팔로워 + 플랫폼별 미니 막대 + 전일 대비 증감 + 게시당 조회·참여율) ── */
 function ciDeltaSpan(n, basisDate) {
   if (n === null || n === undefined || isNaN(Number(n))) return "";
   const v = Math.round(Number(n));
@@ -1632,6 +1725,18 @@ function ciDeltaSpan(n, basisDate) {
   if (v > 0) return '<span class="ci-delta up" title="' + esc(tip) + '">▲ +' + fmtInt(v) + '</span>';
   if (v < 0) return '<span class="ci-delta down" title="' + esc(tip) + '">▼ -' + fmtInt(Math.abs(v)) + '</span>';
   return '<span class="ci-delta flat" title="' + esc(tip) + '">– 0</span>';
+}
+function ciDeltaNum(n) {
+  const v = Math.round(Number(n));
+  if (v > 0) return "+" + fmtInt(v);
+  if (v < 0) return "-" + fmtInt(Math.abs(v));
+  return "0";
+}
+function ciDeltaCls(n) { const v = Math.round(Number(n)); return v > 0 ? "up" : v < 0 ? "down" : "flat"; }
+function fmtAvgViews(n) {
+  const v = num(n);
+  if (v === null) return "—";
+  return v >= 100 ? fmtInt(v) : (Math.round(v * 10) / 10).toLocaleString("ko-KR");
 }
 function renderChannelChart(m) {
   const box = $("chartChannel"); if (!box) return;
@@ -1665,15 +1770,33 @@ function renderChannelChart(m) {
     const bdate = (p.delta_basis && p.delta_basis.date) ? String(p.delta_basis.date).slice(5).replace("-", "/") : null;
     const basisTxt = p.delta_label || (p.as_of ? "기준일 " + String(p.as_of).slice(5).replace("-", "/") : "");
     const hasDelta = dv !== null || df !== null;
+    const av = (p.avg_views_per_post === null || p.avg_views_per_post === undefined) ? null : Number(p.avg_views_per_post);
+    const er = (p.engagement_rate_pct === null || p.engagement_rate_pct === undefined) ? null : Number(p.engagement_rate_pct);
+    const partial = !!p.reactions_partial;
     const tip = p.platform + (p.accounts ? ' · 계정 ' + p.accounts + '개' : '') + (p.posts_source ? ' · 게시 ' + p.posts_source : '') + (p.as_of ? ' · ' + p.as_of : '') + (hasDelta && bdate ? ' · 직전 ' + bdate + ' 대비' : '');
+    // v7: 플랫폼별 증감 문구 — `인스타 · 조회 +N · 팔로워 +N` (기준선만 있는 첫날엔 `인스타 · 기준일 12/20`)
+    let grow;
+    if (hasDelta) {
+      const bits = [];
+      if (dv !== null) bits.push('<span class="ci-delta ' + ciDeltaCls(dv) + '" title="' + esc(bdate ? '직전 기록(' + bdate + ') 대비' : '직전 기록 대비') + '">조회 ' + ciDeltaNum(dv) + '</span>');
+      if (df !== null) bits.push('<span class="ci-delta ' + ciDeltaCls(df) + '" title="' + esc(bdate ? '직전 기록(' + bdate + ') 대비' : '직전 기록 대비') + '">' + esc(fl) + ' ' + ciDeltaNum(df) + '</span>');
+      grow = '<div class="ci-grow"><span class="ci-grow-name">' + esc(p.platform) + '</span> · ' + bits.join(' · ') + '</div>';
+    } else {
+      grow = '<div class="ci-grow"><span class="ci-grow-name">' + esc(p.platform) + '</span> · <span class="ci-basis">' + esc(basisTxt || "기준일") + '</span></div>';
+    }
+    // v7: 게시당 평균 조회수(조회÷게시) · 참여율(반응÷조회×100%) — 게시 0·반응 0·미집계는 —
+    const erTip = '반응 ' + fmtInt(p.reactions || 0) + ' ÷ 조회 ' + (v === null ? '—' : fmtInt(v)) + ' × 100%' + (partial ? ' · 일부 계정 반응 미기재(' + fmtInt(p.reaction_accounts || 0) + '/' + fmtInt(p.accounts || 0) + ')' : '');
+    const metrics = '<div class="ci-metrics">' +
+      '<span>게시당 평균 조회 <b>' + fmtAvgViews(av) + '</b></span>' +
+      '<span title="' + esc(erTip) + '">참여율 <b>' + (er === null ? "—" : fmtPct(er, 2) + (partial ? '*' : '')) + '</b></span>' +
+      '</div>';
     return '<div class="ci-row" title="' + esc(tip) + '">' +
       '<div class="ci-top"><span class="ci-name">' + esc(p.icon || "") + ' ' + esc(p.platform) + '</span>' +
       '<span class="ci-meta">' +
-        '<span class="ci-stat">조회 <b>' + (v === null ? "—" : fmtInt(v)) + '</b> ' + ciDeltaSpan(dv, bdate) + '</span>' +
-        '<span class="ci-stat">' + esc(fl) + ' <b>' + (fv === null ? "—" : fmtInt(fv)) + '</b> ' + ciDeltaSpan(df, bdate) + '</span>' +
+        '<span class="ci-stat">조회 <b>' + (v === null ? "—" : fmtInt(v)) + '</b></span>' +
+        '<span class="ci-stat">' + esc(fl) + ' <b>' + (fv === null ? "—" : fmtInt(fv)) + '</b></span>' +
         '<span class="ci-stat">게시 <b>' + (pv === null ? "—" : fmtInt(pv)) + '</b></span>' +
-        (!hasDelta && basisTxt ? '<span class="ci-basis">' + esc(basisTxt) + '</span>' : '') +
-      '</span></div>' +
+      '</span></div>' + grow + metrics +
       '<span class="ci-track"><i class="ci-fill ' + platformCls(p.platform) + '" style="width:' + w.toFixed(1) + '%"></i></span></div>';
   }).join("");
   const asTxt = ci.as_of ? String(ci.as_of).slice(5).replace("-", "/") + " 기준" : "";
@@ -1682,17 +1805,21 @@ function renderChannelChart(m) {
   const tf = (totals.followers_delta === null || totals.followers_delta === undefined) ? null : Number(totals.followers_delta);
   const tb = (totals.delta_basis && totals.delta_basis.date) ? String(totals.delta_basis.date).slice(5).replace("-", "/") : null;
   const totBasis = ci.as_of ? "기준일 " + String(ci.as_of).slice(5).replace("-", "/") : "";
+  const totEr = (totals.engagement_rate_pct === null || totals.engagement_rate_pct === undefined) ? null : Number(totals.engagement_rate_pct);
   box.innerHTML =
-    '<div class="chart-head"><h3>📣 채널 인사이트 종합 <span class="ch-sub">총 누적 조회수 · 구독/팔로워 · 플랫폼별 · 전일 대비 ▲/▼</span></h3>' +
+    '<div class="chart-head"><h3>📣 채널 인사이트 종합 <span class="ch-sub">총 누적 조회수 · 구독/팔로워 · 플랫폼별 · 전일 대비 + 게시당 조회 · 참여율</span></h3>' +
       '<div class="ch-stats">' +
-        '<span class="ch-stat">누적 조회수 <b>' + fmtInt(totals.views) + '</b> ' + ciDeltaSpan(tv, tb) + '</span>' +
-        '<span class="ch-stat pos">구독·팔로워 <b>' + fmtInt(totals.followers) + '</b> ' + ciDeltaSpan(tf, tb) + '</span>' +
+        '<span class="ch-stat">누적 조회수 <b>' + fmtInt(totals.views) + '</b>' + (tv !== null ? ' ' + ciDeltaSpan(tv, tb) : '') + '</span>' +
+        '<span class="ch-stat pos">구독·팔로워 <b>' + fmtInt(totals.followers) + '</b>' + (tf !== null ? ' ' + ciDeltaSpan(tf, tb) : '') + '</span>' +
+        '<span class="ch-stat">게시 <b>' + fmtInt(totals.posts) + '</b></span>' +
+        '<span class="ch-stat" title="반응 ' + fmtInt(totals.reactions || 0) + ' ÷ 조회 ' + fmtInt(totals.views) + ' × 100%">참여율 <b>' + (totEr === null ? "—" : fmtPct(totEr, 2) + (totals.reactions_partial ? '*' : '')) + '</b></span>' +
         ((tv === null && tf === null) ? '<span class="ci-basis">' + esc(totBasis || "기준일") + '</span>' : '') +
       '</div></div>' +
     '<div class="ci-rows">' + rowsHtml + '</div>' +
     '<div class="chart-foot">계정 ' + fmtInt(totals.accounts) + '개 최신 집계 합(기간 계정마다 상이)' + (asTxt ? ' · ' + esc(asTxt) : '') +
       ' · 게시 ' + fmtInt(totals.posts) + '건(인사이트 메모·반응 기록 DB 기준)' + (othersN ? ' · 그 외 ' + fmtInt(othersN) + '개 채널은 스냅샷 others' : '') +
-      ' · ▲/▼는 일별 히스토리(channel-insights-history.jsonl) 직전 기록 대비 · 뉴스레터 구독자는 수동 확인값</div>';
+      ' · <b>게시당 평균 조회</b> = 조회÷게시 · <b>참여율</b> = 반응(좋아요+댓글+공유+저장)÷조회×100% · 게시 0·반응 0·미집계는 — · <b>*</b> 일부 계정 반응 미기재' +
+      ' · 증감은 일별 히스토리(channel-insights-history.jsonl) 직전 기록 대비 · 뉴스레터 구독자는 수동 확인값</div>';
 }
 
 /* ── 뜨는 키워드 TOP 10 · 분류별 (콘텐츠 봇 연동) ── */
@@ -1712,31 +1839,12 @@ function kwUsageBadge(x) {
   return '<span class="kw-use unused">미사용</span>';
 }
 function renderTrending(m) {
+  // v7: `🏆 전체 TOP 10` 탭 제거 — 4분류 카드(건강·PB / 지원금·세금 / 부업·AI / SNS·숏폼)만 표시
   const box = $("trendingCard"); if (!box) return;
   const t = m.trending;
-  if (!t || !(t.top10 || []).length) { box.innerHTML = '<h3 class="card-title">🔥 지금 뜨는 키워드</h3><div class="empty small">trending-keywords.json 스냅샷이 없습니다.</div>'; return; }
+  const order = t ? (t.category_order || Object.keys(t.by_category || {})) : [];
+  if (!t || !order.length) { box.innerHTML = '<h3 class="card-title">🔥 지금 뜨는 키워드</h3><div class="empty small">trending-keywords.json 스냅샷이 없습니다.</div>'; return; }
   const asOf = t.as_of || {};
-  const hasCat = Object.keys(t.by_category || {}).length > 0;
-  const tab = hasCat && state.trendTab !== "top10" ? "cat" : "top10";
-  const rows = t.top10.map((x) => {
-    const tb = trendBadgeClass(x.trend);
-    const mom = x.momentum_pct === null || x.momentum_pct === undefined ? "—" : (x.momentum_pct > 0 ? "+" : "") + x.momentum_pct + "%";
-    const gi = x.golden_index === null || x.golden_index === undefined ? "—" : Number(x.golden_index).toLocaleString("ko-KR");
-    const sc = x.score === null || x.score === undefined ? "—" : Number(x.score).toLocaleString("ko-KR");
-    return '<tr><td><span class="trend-rank' + (x.rank <= 3 ? ' top3' : '') + '">' + fmtInt(x.rank) + '</span></td>' +
-      '<td><b>' + esc(x.keyword) + '</b> ' + kwUsageBadge(x) + (x.note ? '<div class="tiny muted">' + esc(x.note) + '</div>' : '') + '</td>' +
-      '<td>' + esc(x.group || x.category || "—") + '</td>' +
-      '<td class="num"><b>' + gi + '</b></td>' +
-      '<td class="num">' + fmtInt(x.monthly_search) + '</td>' +
-      '<td class="num">' + mom + '</td>' +
-      '<td><span class="trend-badge ' + tb + '">' + esc(x.trend || "—") + '</span></td>' +
-      '<td class="num"><b>' + sc + '</b></td>' +
-      '<td class="num">' + fmtInt(x.posts) + '</td><td class="num">' + fmtInt(x.views) + '</td></tr>';
-  }).join("");
-  const topTable =
-    '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>순위</th><th>키워드</th><th>분류</th><th class="num">황금지수</th><th class="num">월 검색량</th><th class="num">모멘텀</th><th>추세</th><th class="num">점수</th><th class="num">게시</th><th class="num">조회</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<p class="tiny muted" style="margin:8px 0 0">전체 위계 TOP 10 (월 검색량 100 이상) · 점수 = 황금지수 × (1 + 모멘텀 가중) · 노션 🔑 키워드 분석 DB 「뜨는 순위」에도 같은 순위가 반영됩니다 · 게시·조회는 반응 기록 DB의 키워드별 누적 성과(되돌아온 값) · <b>사용 여부 배지</b> = keyword-roi.json 대조(게시 N건 + 봇 / 미사용)</p>';
-  const order = t.category_order || Object.keys(t.by_category || {});
   const meta = t.category_meta || {};
   const catCards = order.map((g) => {
     const items = (t.by_category || {})[g] || [];
@@ -1764,21 +1872,15 @@ function renderTrending(m) {
   }).join("");
   const pub = t.public_url || "https://jdstr86.github.io/command-center/trending-keywords.json";
   box.innerHTML =
-    '<h3 class="card-title">🔥 지금 뜨는 키워드 <span class="tiny muted">분류별 · 황금지수·검색량·모멘텀 기준 · 생성 ' + fmtDT(t.generated_at) + ' · 콘텐츠 봇(버드·X manager·뮤즈·DB muse·그냥(피클)) 작성 전 참조</span></h3>' +
+    '<h3 class="card-title">🔥 지금 뜨는 키워드 <span class="tiny muted">4분류 · 황금지수·검색량·모멘텀 기준 · 생성 ' + fmtDT(t.generated_at) + ' · 콘텐츠 봇(버드·X manager·뮤즈·DB muse·그냥(피클)) 작성 전 참조</span></h3>' +
     '<div class="chips" style="margin-bottom:8px">' +
       '<span class="chip info">월 검색량 ' + esc(asOf.searchad || "—") + ' 기준</span>' +
       '<span class="chip info">포화도 ' + esc(asOf.saturation || "—") + ' 기준</span>' +
       '<span class="chip info">추세 ' + esc(asOf.trends || "—") + ' 기준</span>' +
       '<a class="trend-link" href="' + esc(pub) + '" target="_blank" rel="noopener noreferrer">' + esc(pub) + '</a>' +
     '</div>' +
-    (hasCat ? '<div class="trend-tabs" role="tablist" aria-label="뜨는 키워드 보기">' +
-      '<button type="button" class="fchip' + (tab === "cat" ? " on" : "") + '" data-trendtab="cat" aria-pressed="' + (tab === "cat") + '">📂 분류별</button>' +
-      '<button type="button" class="fchip' + (tab === "top10" ? " on" : "") + '" data-trendtab="top10" aria-pressed="' + (tab === "top10") + '">🏆 전체 TOP 10</button>' +
-      '</div>' : '') +
-    (tab === "cat" && hasCat
-      ? '<div class="kw-cat-grid">' + catCards + '</div>' +
-        '<p class="tiny muted" style="margin:9px 0 0">' + esc(t.category_rule || "분류별 상위 3~5개") + ' · 각 봇은 자기 분야 카드의 keyword를 메인 키워드로 고르고 게시 직후 반응 기록 DB에 키워드(단어)·게시 링크를 남깁니다. · <b>사용 여부 배지</b> = keyword-roi.json 대조(게시 N건 + 봇 / 미사용)</p>'
-      : topTable);
+    '<div class="kw-cat-grid">' + catCards + '</div>' +
+    '<p class="tiny muted" style="margin:9px 0 0">' + esc(t.category_rule || "분류별 상위 3~5개") + ' · 각 봇은 자기 분야 카드의 keyword를 메인 키워드로 고르고 게시 직후 반응 기록 DB에 키워드(단어)·게시 링크를 남깁니다. · <b>사용 여부 배지</b> = keyword-roi.json 대조(게시 N건 + 봇 / 미사용)</p>';
 }
 
 /* ── 헤더·푸터 ── */
@@ -1799,7 +1901,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
-    '<div><b>스냅샷(data.json)</b> — anon RLS로 막혀 브라우저에서 직접 읽지 않는 routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending-keywords.json(분류별 TOP·전체 TOP 10·사용 여부) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감) · owner_decisions(대표님 결정 필요) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>스냅샷(data.json)</b> — anon RLS로 막혀 브라우저에서 직접 읽지 않는 routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending-keywords.json(4분류 카드·사용 여부) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼.</div>';
 }
 
@@ -1853,24 +1955,30 @@ document.addEventListener("DOMContentLoaded", () => {
     state.open[key] = !state.open[key];
     renderAll();
   });
-  // 뜨는 키워드 보기 탭 (분류별 ↔ 전체 TOP 10)
-  document.addEventListener("click", (e) => {
-    const tt = e.target.closest("[data-trendtab]");
-    if (!tt) return;
-    state.trendTab = tt.dataset.trendtab === "top10" ? "top10" : "cat";
-    renderTrending(buildModel());
-  });
   // 바로 재촉 — PIN 1회 입력 후 localStorage 저장, Supabase Edge Function(nudge-bot)으로 POST
   document.addEventListener("click", (e) => {
     const nb = e.target.closest("button[data-nudge]");
-    if (!nb) return;
+    if (nb) {
+      const pin = getSavedPin();
+      if (!pin) { openNudgeModal(nb); return; }
+      sendNudge(nb, pin).then((r) => {
+        if (r.ok) return;
+        if (r.error === "invalid_pin") { setSavedPin(""); openNudgeModal(nb, "저장된 PIN이 맞지 않아 지웠습니다. 다시 입력해 주세요."); }
+        else if (r.error === "too_many") showToast("시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.");
+        else showToast("재촉 전송 실패: " + r.error);
+      });
+      return;
+    }
+    // v7: 대표 결정 [✅ 승인] · [⏸ 보류] — 같은 PIN 으로 Edge Function decide 액션 호출
+    const db = e.target.closest("button[data-decide]");
+    if (!db) return;
     const pin = getSavedPin();
-    if (!pin) { openNudgeModal(nb); return; }
-    sendNudge(nb, pin).then((r) => {
+    if (!pin) { openDecideModal(db); return; }
+    sendDecision(db, pin).then((r) => {
       if (r.ok) return;
-      if (r.error === "invalid_pin") { setSavedPin(""); openNudgeModal(nb, "저장된 PIN이 맞지 않아 지웠습니다. 다시 입력해 주세요."); }
+      if (r.error === "invalid_pin") { setSavedPin(""); openDecideModal(db, "저장된 PIN이 맞지 않아 지웠습니다. 다시 입력해 주세요."); }
       else if (r.error === "too_many") showToast("시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.");
-      else showToast("재촉 전송 실패: " + r.error);
+      else showToast("결재 전송 실패: " + r.error);
     });
   });
   $("nudgeCancel").addEventListener("click", closeNudgeModal);
