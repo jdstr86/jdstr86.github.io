@@ -150,10 +150,10 @@ main.wrap{padding-bottom:36px}
 .metric-box .m-label{font-size:11.5px;color:var(--muted);font-weight:700}
 .metric-box .m-val{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.3}
 .m-val.pos{color:var(--green)}.m-val.neg{color:var(--red)}.m-val.zero{color:var(--muted)}
-.bar{height:9px;border-radius:999px;background:var(--gray-soft);overflow:hidden;margin-top:6px}
-.bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pri),var(--green));transition:width .5s ease}
-.bar.warn>i{background:linear-gradient(90deg,#d98b1f,var(--amber))}
-.bar.neg>i{background:var(--red)}
+.goal-bar{height:9px;border-radius:999px;background:var(--gray-soft);overflow:hidden;margin-top:6px}
+.goal-bar>i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pri),var(--green));transition:width .5s ease}
+.goal-bar.warn>i{background:linear-gradient(90deg,#d98b1f,var(--amber))}
+.goal-bar.neg>i{background:var(--red)}
 .bar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--muted)}
 .biz-note{font-size:12.5px;color:var(--muted);line-height:1.5;background:var(--card2);border:1px dashed var(--line);border-radius:var(--r-sm);padding:8px 10px}
 .biz-block .b-label{font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:4px;letter-spacing:.01em}
@@ -268,9 +268,6 @@ table.tbl tr:last-child td{border-bottom:0}
 .mini-btn{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:var(--r-sm);
   border:1px solid var(--line2);background:var(--card);color:var(--fg);white-space:nowrap;text-decoration:none;line-height:1.3;transition:border-color .12s,background .12s}
 .mini-btn:hover{border-color:var(--pri);background:var(--card2)}
-.mini-btn.copy{border-color:color-mix(in srgb,var(--pri) 45%,var(--line2));color:var(--pri)}
-.mini-btn.copy.copied{background:var(--green-soft);border-color:var(--green);color:var(--green)}
-.mini-btn.discord{border-color:color-mix(in srgb,var(--blue) 40%,var(--line2));color:var(--blue)}
 .money-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .money-summary .ms-main{font-size:16.5px;font-weight:850;letter-spacing:-.01em;line-height:1.4}
 .money-summary .ms-main .neg{color:var(--red)}.money-summary .ms-main .pos{color:var(--green)}
@@ -326,6 +323,68 @@ table.mx tr:last-child td{border-bottom:0}
 .mini-btn.nudge:hover{border-color:var(--amber);background:color-mix(in srgb,var(--amber-soft) 70%,var(--card))}
 .mini-btn.nudge[disabled]{opacity:.6;cursor:progress}
 .mini-btn.nudge.sent{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+
+/* ── 상단 요약 차트 2종 (순수 SVG/CSS) ── */
+.chart-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:12px;margin-top:14px;align-items:stretch}
+@media (max-width:960px){.chart-grid{grid-template-columns:1fr}}
+.chart-card{padding:14px 16px 13px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chart-head h3{margin:0;font-size:14.5px;font-weight:850;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chart-head .ch-sub{font-size:11.5px;color:var(--muted);font-weight:600}
+.ch-stats{display:flex;gap:6px;flex-wrap:wrap}
+.ch-stat{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-sm);padding:5px 9px;font-size:11.5px;font-weight:700;color:var(--muted);display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.ch-stat b{font-size:14px;font-weight:850;color:var(--fg);font-variant-numeric:tabular-nums}
+.ch-stat.pos b{color:var(--green)}.ch-stat.neg b{color:var(--red)}
+.cmp-rows{display:flex;flex-direction:column;gap:7px}
+.cmp-row{display:grid;grid-template-columns:78px 1fr 82px;align-items:center;gap:8px;font-size:12px}
+.cmp-row .c-label{font-weight:750;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-row .c-track{height:14px;border-radius:999px;background:var(--gray-soft);overflow:hidden}
+.cmp-row .c-fill{display:block;height:100%;border-radius:999px;transition:width .5s ease;min-width:2px}
+.cmp-row .c-fill.rev{background:linear-gradient(90deg,var(--pri),var(--green))}
+.cmp-row .c-fill.cost{background:linear-gradient(90deg,#c8473b,var(--red))}
+.cmp-row .c-amt{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp-row .c-amt.neg{color:var(--red)}.cmp-row .c-amt.pos{color:var(--green)}
+.chart-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:620px){.chart-cols{grid-template-columns:1fr}}
+.mini-title{font-size:11.5px;font-weight:800;color:var(--muted);margin:0 0 6px}
+.mini-bars{display:flex;flex-direction:column;gap:6px}
+.mini-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;font-size:11.5px}
+.mini-bar .mb-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-bar .mb-val{color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini-bar .mb-track{grid-column:1 / -1;height:7px;border-radius:999px;background:var(--gray-soft);overflow:hidden}
+.mini-bar .mb-fill{display:block;height:100%;border-radius:999px;background:var(--green)}
+.mini-bar .mb-fill.cost{background:var(--red)}
+.chart-foot{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.5;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.health-cols{display:grid;grid-template-columns:1.18fr .82fr;gap:14px;align-items:center}
+@media (max-width:620px){.health-cols{grid-template-columns:1fr}}
+.hbar-list{display:flex;flex-direction:column;gap:5px}
+.hbar{display:grid;grid-template-columns:104px 1fr 46px;align-items:center;gap:7px;font-size:11.5px}
+.hbar .hb-name{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar .hb-track{height:10px;border-radius:999px;background:var(--gray-soft);overflow:hidden}
+.hbar .hb-fill{display:block;height:100%;border-radius:999px;background:var(--green)}
+.hbar .hb-fill.warn{background:var(--amber)}.hbar .hb-fill.neg{background:var(--red)}.hbar .hb-fill.na{background:var(--line2)}
+.hbar .hb-rate{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.hbar .hb-rate.ok{color:var(--green)}.hbar .hb-rate.warn{color:var(--amber)}.hbar .hb-rate.neg{color:var(--red)}.hbar .hb-rate.na{color:var(--muted);font-weight:600}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.donut{width:128px;height:128px;display:block}
+.donut-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.donut-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+/* ── 미진행 루틴 백업 상태 배지 ── */
+.bk-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;line-height:1.45;border:1px solid transparent}
+.bk-badge.bk-running{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,transparent)}
+.bk-badge.bk-done{background:var(--green-soft);color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,transparent)}
+.bk-badge.bk-waiting{background:var(--blue-soft);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 30%,transparent)}
+.bk-badge.bk-manual{background:var(--gray-soft);color:var(--muted);border-color:var(--line2)}
+.owner-card .o-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+/* ── 뜨는 키워드 TOP 10 ── */
+.trend-link{font-size:11.5px;font-weight:700;color:var(--pri);text-decoration:none;word-break:break-all}
+.trend-link:hover{text-decoration:underline}
+.trend-rank{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--gray-soft);font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;margin-right:6px}
+.trend-rank.top3{background:var(--pri-soft);color:var(--pri)}
+.trend-badge{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--gray-soft);color:var(--muted);white-space:nowrap}
+.trend-badge.hot{background:var(--amber-soft);color:var(--amber)}
+.trend-badge.up{background:var(--green-soft);color:var(--green)}
+.trend-badge.down{background:var(--red-soft);color:var(--red)}
 .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;
   background:rgba(5,12,9,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .modal-card{width:100%;max-width:370px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
@@ -378,6 +437,12 @@ footer b{color:var(--fg)}
     <article class="kpi" id="kpiAlerts"><div class="kpi-label">🚨 긴급 알림</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
   </section>
 
+  <!-- ── 상단 한눈에 보는 요약 차트 2종 (KPI 바로 아래 · 섹션 1 위) ── -->
+  <section class="chart-grid" id="sec-charts" aria-label="한눈에 보는 요약 차트">
+    <article class="card chart-card" id="chartMoney"></article>
+    <article class="card chart-card" id="chartHealth"></article>
+  </section>
+
   <!-- ── 섹션 1: 사업 마스터 ── -->
   <section class="section" id="sec-business">
     <div class="sec-head">
@@ -406,6 +471,7 @@ footer b{color:var(--fg)}
     </div>
     <div class="card card-pad" id="funnelCard"></div>
     <div class="card card-pad" id="keywordCard" style="margin-top:12px"></div>
+    <div class="card card-pad" id="trendingCard" style="margin-top:12px"></div>
   </section>
 
   <!-- ── 섹션 4: 루틴 진행 현황 ── -->
@@ -460,7 +526,6 @@ const state = {
   bizFilter: "todo",
   open: { money: false, problems: false, kwWarn: false },
 };
-const DISCORD_CC_URL = "https://discord.com/channels/1582951851429728388/1582951852335440017";
 
 /* ── 포맷 도구 ── */
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -488,19 +553,41 @@ function fmtDate(iso) { if (!iso) return "—"; return String(iso).slice(0, 10).
 function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
 function roundHalfUp(x) { return Math.sign(x) * Math.floor(Math.abs(x) + 0.5); }
 function safeURL(url) { return /^https?:\/\//i.test(String(url || "")) ? url : null; }
-async function copyText(text) {
-  try {
-    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
-  } catch (e) {}
-  try {
-    const ta = document.createElement("textarea");
-    ta.value = text; ta.setAttribute("readonly", "");
-    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select();
-    const ok = document.execCommand("copy");
-    document.body.removeChild(ta);
-    return ok;
-  } catch (e) { return false; }
+
+/* ── 미진행 루틴 백업 상태 (data/routine-backup-map.json · urgent_alerts [백업 착수/완료]) ── */
+const BK_BADGE = { running: "🔄 백업 진행중", done: "✅ 백업 완료", waiting: "⏳ 백업 대기", manual: "👤 본인 전용(수동)" };
+const BK_ORDER = ["running", "waiting", "done", "manual"];
+function bkKey(owner, routine) { return String(owner || "").replace(/\s+/g, "").toLowerCase() + "|" + String(routine || "").replace(/\s+/g, "").toLowerCase(); }
+function parseBackupAlerts(rows) {
+  const latest = {};
+  (rows || []).forEach((r) => {
+    const m = /^\[백업\s*(착수|완료)\]\s*@?(.+?)\s*[·ㆍ|\/]\s*(.+?)\s*$/.exec(String((r && r.title) || "").trim());
+    if (!m) return;
+    const key = bkKey(m[2], m[3]);
+    const ts = String((r && r.created_at) || ""); const id = num(r && r.id) || 0;
+    const cur = latest[key];
+    if (!cur || ts > cur.ts || (ts === cur.ts && id >= cur.id)) latest[key] = { state: m[1] === "착수" ? "running" : "done", ts, id, updated_at: r.created_at };
+  });
+  return latest;
+}
+function applyBackupStates(routines, states) {
+  if (!routines || !Array.isArray(routines.problems)) return;
+  routines.problems.forEach((p) => {
+    if (p.backup_mode === "manual") { p.backup_state = "manual"; p.backup_badge = BK_BADGE.manual; return; }
+    const st = states && states[bkKey(p.owner, p.name)];
+    if (st) { p.backup_state = st.state; p.backup_badge = BK_BADGE[st.state] || p.backup_badge; p.backup_updated_at = st.updated_at; }
+    else if (!p.backup_state) { p.backup_state = "waiting"; p.backup_badge = BK_BADGE.waiting; }
+  });
+  const cnt = { running: 0, waiting: 0, done: 0, manual: 0 };
+  routines.problems.forEach((p) => { const k = p.backup_state || "waiting"; cnt[k] = (cnt[k] || 0) + 1; });
+  (routines.by_owner || []).forEach((o) => {
+    const sts = routines.problems.filter((p) => p.owner === o.owner).map((p) => p.backup_state || "waiting");
+    o.manual_warn = sts.filter((x) => x === "manual").length;
+    o.backup_warn = sts.filter((x) => x !== "manual").length;
+    const pick = sts.length ? (BK_ORDER.find((k) => sts.includes(k)) || null) : null;
+    o.backup_state = pick; o.backup_badge = pick ? BK_BADGE[pick] : null;
+  });
+  routines.backup = Object.assign({}, routines.backup || {}, cnt, { pickle_problems: cnt.running + cnt.waiting + cnt.done, manual_problems: cnt.manual });
 }
 
 /* ── 사이트 내 즉시 재촉 (Supabase Edge Function nudge-bot · PIN 검증 후 디스코드 웹훅) ── */
@@ -681,12 +768,13 @@ function buildModel() {
     alertsSummary = {
       total: rows.length,
       unresolved: rows.filter((r) => !r.resolved).length,
-      recent: rows.slice(0, 12).map((r) => ({
+      recent: rows.slice(0, 30).map((r) => ({
         id: r.id, sender: r.sender, target: r.target, severity: r.severity, category: r.category,
         title: r.title, detail: r.detail, resolved: !!r.resolved, created_at: r.created_at,
       })),
     };
   } else alertsSummary = d.urgent_alerts || { total: 0, unresolved: 0, recent: [] };
+  applyBackupStates(routines, parseBackupAlerts(alertsSummary.recent));
 
   let todayRevenue = d.today_revenue || null;
   let cumulative = d.cumulative || null;
@@ -702,7 +790,7 @@ function buildModel() {
   };
   state.prevLive = business.live || routineLogs.live || alerts.live || costsLiveFlag;
 
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null };
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null };
 }
 
 function normalizeBusinessRow(r) {
@@ -880,16 +968,16 @@ function renderBusiness(m) {
     const meta = STATUS_META[b.status === "stopped" ? "stopped" : b.status] || STATUS_META.preparing;
     const goal = num(b.goal_bep_krw);
     const cum = num(b.cumulative_net_krw) || 0;
-    let pct = 0, barCls = "", pctLabel = "";
-    if (goal && goal > 0) {
-      pct = clamp(cum / goal * 100, 0, 100);
+    // 0원·1원 같은 자리표시 목표는 달성률 바로 그리지 않는다 — 실제 의미 있는 BEP 목표(100원 이상)만 보조 표시
+    const hasGoal = goal !== null && goal >= 100;
+    let goalHtml = "";
+    if (hasGoal) {
+      const pct = clamp(cum / goal * 100, 0, 100);
+      let barCls = "";
       if (cum < 0) barCls = "neg"; else if (pct < 100) barCls = "warn";
-      pctLabel = "목표 달성률 " + (cum < 0 ? "0%" : pct.toFixed(1) + "%");
-      if (cum < 0) pctLabel = "적자 (0%)";
-    } else {
-      pct = cum > 0 ? 100 : 0;
-      barCls = cum > 0 ? "" : (cum < 0 ? "neg" : "warn");
-      pctLabel = cum > 0 ? "BEP 0원 · 첫 수익 달성" : (cum < 0 ? "BEP 0원 · 비용 발생 중" : "BEP 0원 · 첫 수익 시 달성");
+      const pctText = cum < 0 ? "0%" : pct.toFixed(1) + "%";
+      goalHtml = '<div><div class="bar-row"><span>BEP 목표 달성률 · 목표 ' + fmtKRW(goal) + (cum < 0 ? ' · 적자' : '') + '</span><span><b>' + pctText + '</b></span></div>' +
+        '<div class="goal-bar ' + barCls + '"><i style="width:' + (cum < 0 ? 0 : pct).toFixed(1) + '%"></i></div></div>';
     }
     const kw = String(b.core_keywords || "").split(/[,，]/).map((s) => s.trim()).filter(Boolean);
     const stops = b.stop_rules || [];
@@ -900,11 +988,10 @@ function renderBusiness(m) {
         '<span class="st-pill ' + meta.cls + '">' + meta.icon + ' ' + meta.label + '</span></div>' +
       (kw.length ? '<div class="chips">' + kw.map((k) => '<span class="chip info">#' + esc(k) + '</span>').join("") + '</div>' : '') +
       '<div class="biz-metrics">' +
-        '<div class="metric-box"><div class="m-label">목표 · BEP</div><div class="m-val">' + (goal === null ? "—" : fmtKRW(goal)) + '</div></div>' +
-        '<div class="metric-box"><div class="m-label">누적 순수익</div><div class="m-val ' + cumCls + '">' + fmtKRW(cum) + '</div></div>' +
+        '<div class="metric-box"><div class="m-label">누적 순수익</div><div class="m-val ' + cumCls + '">' + (cum > 0 ? '+' : '') + fmtKRW(cum) + '</div></div>' +
+        '<div class="metric-box"><div class="m-label">신호등 상태</div><div class="m-val" style="font-size:16px;line-height:1.5">' + meta.icon + ' ' + meta.label + '</div></div>' +
       '</div>' +
-      '<div><div class="bar-row"><span>' + pctLabel + '</span><span><b>' + pct.toFixed(0) + '%</b></span></div>' +
-        '<div class="bar ' + barCls + '"><i style="width:' + pct.toFixed(1) + '%"></i></div></div>' +
+      goalHtml +
       (b.bep_note ? '<div class="biz-note">' + esc(b.bep_note) + '</div>' : '') +
       (stops.length ? '<div class="biz-block"><div class="b-label">멈출 기준</div><ol class="stop-list">' +
         stops.map((s, i) => '<li><span class="num">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>').join("") + '</ol></div>' : '') +
@@ -1272,6 +1359,7 @@ function renderRoutines(m) {
       const cls = rateClass(or);
       const hasWarn = (o.warn || 0) > 0;
       return '<div class="owner-card' + (hasWarn ? ' has-warn' : '') + '"><div class="o-top"><div class="o-name">' + esc(o.owner) + '</div><div class="o-active">활성 ' + fmtInt(o.active) + '</div></div>' +
+        (o.backup_state ? '<div class="o-badges"><span class="bk-badge bk-' + esc(o.backup_state) + '" title="' + esc(o.backup_state === 'manual' ? '본인 전용(수동) — 피클이 대신 실행할 수 없음' : '30분 이상 방치된 루틴을 피클이 백업 처리') + '">' + esc(o.backup_badge || BK_BADGE[o.backup_state] || '') + '</span></div>' : '') +
         '<div class="o-rate ' + cls + '">' + (or === null ? '판정 대기' : fmtPct(or)) + '</div>' +
         '<div class="o-bar ' + cls + '"><i style="width:' + (or === null ? 0 : clamp(or, 0, 100)).toFixed(1) + '%"></i></div>' +
         '<div class="o-nums">성공 <b>' + fmtInt(o.success) + '</b> · 경고 <span class="' + (hasWarn ? 'w' : '') + '">' + fmtInt(o.warn) + '</span> · 대기 ' + fmtInt(o.waiting) + ' · 기록없음 ' + fmtInt(o.none) + '</div></div>';
@@ -1284,21 +1372,160 @@ function renderRoutines(m) {
       '<span>⚠ 문제 있는 루틴 — 미실행·실패 <span class="tiny muted">' + fmtInt(problems.length) + '건 (미실행 ' + fmtInt(rt.warn_missed) + ' · 실패 ' + fmtInt(rt.warn_failed) + ')</span></span>' +
       (problems.length ? '<button type="button" class="toggle-btn" data-toggle="problems" aria-expanded="' + openP + '">' + (openP ? '접기 ▴' : '자세히 보기 ▾') + '</button>' : '') +
     '</h3>' +
-    (problems.length && !openP ? '<p class="tiny muted" style="margin:0 0 6px">' + esc(preview) + ' — 바로 재촉·지시문 복사·디스코드 열기는 자세히 보기에서</p>' : '') +
+    (problems.length && !openP ? '<p class="tiny muted" style="margin:0 0 6px">' + esc(preview) + ' — ⚡ 바로 재촉 버튼은 자세히 보기에서</p>' : '') +
     (problems.length ? '<div class="warn-list' + (openP ? '' : ' hidden') + '">' + problems.map((x) => {
       const st = x.last_status || "미실행";
       const cls = st === "실패" ? "blk" : "warn";
-      const instruction = "@" + (x.owner || "(미지정)") + " [" + (x.name || "") + "] " + st + " 원인 확인 및 즉시 재실행 후 routine_logs 보고 바랍니다.";
+      const bk = x.backup_state || (x.backup_mode === "manual" ? "manual" : "waiting");
+      const bkBadge = x.backup_badge || BK_BADGE[bk] || BK_BADGE.waiting;
       return '<div class="warn-row"><div class="w-main"><div class="w-name">' + esc(x.name) + '</div><div class="w-meta">' + esc(x.owner || "—") + ' · ' + esc(x.cadence || "—") + (x.updated_at ? ' · ' + fmtDT(x.updated_at) : '') + '</div></div>' +
         '<div class="w-actions"><span class="chip ' + cls + '">' + esc(st) + '</span>' +
-        '<button type="button" class="mini-btn nudge" data-nudge="1" data-bot="' + esc(x.owner || "") + '" data-routine="' + esc(x.name || "") + '" data-status="' + esc(st) + '">⚡ 바로 재촉</button>' +
-        '<button type="button" class="mini-btn copy" data-copy="' + esc(instruction) + '">지시문 복사</button>' +
-        '<a class="mini-btn discord" href="' + DISCORD_CC_URL + '" target="_blank" rel="noopener noreferrer">디스코드 열기</a></div></div>';
+        '<span class="bk-badge bk-' + esc(bk) + '" title="' + esc(x.backup_reason || (bk === "manual" ? "본인 전용(수동) — 피클이 대신할 수 없음" : "피클 백업 상태")) + '">' + esc(bkBadge) + '</span>' +
+        '<button type="button" class="mini-btn nudge" data-nudge="1" data-bot="' + esc(x.owner || "") + '" data-routine="' + esc(x.name || "") + '" data-status="' + esc(st) + '">⚡ 바로 재촉</button></div></div>';
     }).join("") + '</div>' : '<div class="empty small">문제 있는(미실행·실패) 활성 루틴이 없습니다.</div>') +
     (problems.length ? '<p class="tiny muted" style="margin:8px 0 0">⚡ 바로 재촉 = PIN 1회 입력(이 브라우저에 저장) 후 디스코드 #🚨-긴급알림으로 <b>@봇 [루틴] 상태 확인 및 재실행 요청</b> 즉시 전송</p>' : '') +
+    (problems.length ? '<p class="tiny muted" style="margin:6px 0 0">🔄 <b>백업 진행중</b> / ✅ <b>백업 완료</b> = 30분 이상 방치된 루틴을 피클이 대신 처리(urgent_alerts <b>[백업 착수]·[백업 완료]</b> 기록) · ⏳ <b>백업 대기</b> = 아직 착수 전 · 👤 <b>본인 전용(수동)</b> = 로컬 PC·대행 불가 루틴</p>' : '') +
     (noneN ? '<p class="tiny muted" style="margin:8px 0 0">기록없음 ' + fmtInt(noneN) + '건은 집계 지연일 수 있어 문제 목록에서 제외했습니다.</p>' : '');
 }
 
+
+/* ── 상단 요약 차트 2종 (순수 SVG/CSS · 외부 라이브러리 없음) ── */
+function miniBars(items, { cls } = {}) {
+  if (!items.length) return '<div class="muted tiny">데이터 없음</div>';
+  const cmax = Math.max(1, ...items.map((x) => num(x.value) || 0));
+  return '<div class="mini-bars">' + items.map((x) => {
+    const v = num(x.value) || 0;
+    const w = clamp(v / cmax * 100, 0, 100);
+    return '<div class="mini-bar"><span class="mb-name" title="' + esc(x.label) + '">' + esc(x.label) + '</span><span class="mb-val">' + esc(x.text) + '</span>' +
+      '<span class="mb-track"><i class="mb-fill ' + (cls || '') + '" style="width:' + w.toFixed(1) + '%"></i></span></div>';
+  }).join("") + '</div>';
+}
+function renderCharts(m) {
+  // ── 차트 A: 돈 흐름 (누적 수익 vs 비용 + 채널·비용 항목 비교) ──
+  const cum = m.cumulative || {};
+  const cumRev = num(cum.revenue_krw) || 0;
+  const cumCost = num(cum.cost_krw) || 0;
+  const cumNet = num(cum.net_krw);
+  const maxAll = Math.max(cumRev, cumCost, 1);
+  const revW = clamp(cumRev / maxAll * 100, 0, 100);
+  const costW = clamp(cumCost / maxAll * 100, 0, 100);
+  const netCls = cumNet === null ? "" : cumNet < 0 ? "neg" : cumNet > 0 ? "pos" : "";
+  const tr = m.todayRevenue || {};
+  const week = m.week || {};
+  const chItems = (cum.by_channel || []).slice().sort((a, b) => (num(b.amount_krw) || 0) - (num(a.amount_krw) || 0))
+    .map((c) => ({ label: c.channel || "(채널)", value: num(c.amount_krw) || 0, text: fmtKRW(num(c.amount_krw) || 0) }));
+  const costItems = ((m.costsDoc || {}).entries || []).slice().sort((a, b) => (num(b.amount_krw) || 0) - (num(a.amount_krw) || 0))
+    .map((c) => ({ label: c.item || c.id || "(비용)", value: num(c.amount_krw) || 0, text: fmtKRW(num(c.amount_krw) || 0) }));
+  $("chartMoney").innerHTML =
+    '<div class="chart-head"><h3>💰 돈 흐름 <span class="ch-sub">누적 수익 vs 비용 · 채널별</span></h3>' +
+      '<div class="ch-stats">' +
+        '<span class="ch-stat pos">수익 <b>' + fmtKRW(cumRev) + '</b></span>' +
+        '<span class="ch-stat neg">비용 <b>' + fmtKRW(cumCost) + '</b></span>' +
+        '<span class="ch-stat ' + netCls + '">순수익 <b>' + (cumNet === null ? "—" : fmtKRW(cumNet)) + '</b></span>' +
+      '</div></div>' +
+    '<div class="cmp-rows">' +
+      '<div class="cmp-row"><span class="c-label">누적 수익</span><span class="c-track"><i class="c-fill rev" style="width:' + revW.toFixed(1) + '%"></i></span><span class="c-amt pos">' + fmtKRW(cumRev) + '</span></div>' +
+      '<div class="cmp-row"><span class="c-label">누적 비용</span><span class="c-track"><i class="c-fill cost" style="width:' + costW.toFixed(1) + '%"></i></span><span class="c-amt neg">' + fmtKRW(cumCost) + '</span></div>' +
+    '</div>' +
+    '<div class="chart-cols">' +
+      '<div><div class="mini-title">채널별 누적 수익</div>' + miniBars(chItems, { cls: "" }) + '</div>' +
+      '<div><div class="mini-title">비용 항목별</div>' + miniBars(costItems, { cls: "cost" }) + '</div>' +
+    '</div>' +
+    '<div class="chart-foot">' +
+      (tr.date ? '최근 일일 신규 <b>' + fmtKRW(tr.amount_krw || 0) + '</b> (' + esc(String(tr.date).slice(5).replace("-", "/")) + ') · ' : '') +
+      (week.week_start ? '이번 주 수익 ' + fmtKRW(week.revenue_krw || 0) + ' − 비용 ' + fmtKRW(week.cost_krw || 0) + ' = <b>' + fmtKRW(week.net_profit_krw || 0) + '</b> · ' : '') +
+      (cumRev >= cumCost ? '손익분기 이미 통과 ✓' : '손익분기까지 ' + fmtKRW(cumCost - cumRev) + ' 더 필요') +
+    '</div>';
+
+  // ── 차트 B: 시스템 건강도 (봇별 정상 진행률 가로 막대 + 사업 마스터 신호등 도넛) ──
+  const rt = m.routines || {};
+  const owners = (rt.by_owner || []).slice().sort((a, b) => {
+    const ra = num(a.rate_pct), rb2 = num(b.rate_pct);
+    if (ra === null && rb2 === null) return (num(b.active) || 0) - (num(a.active) || 0);
+    if (ra === null) return 1;
+    if (rb2 === null) return -1;
+    return rb2 - ra || (num(b.active) || 0) - (num(a.active) || 0);
+  });
+  const okN = owners.reduce((s, o) => s + (num(o.success) || 0), 0);
+  const warnN = owners.reduce((s, o) => s + (num(o.warn) || 0), 0);
+  const judgedN = okN + warnN;
+  const rate = judgedN ? roundHalfUp(okN / judgedN * 1000) / 10 : null;
+  const hbarHtml = owners.length ? '<div class="hbar-list">' + owners.map((o) => {
+    const r = o.rate_pct !== undefined ? num(o.rate_pct) : ((num(o.success) || 0) + (num(o.warn) || 0) ? roundHalfUp((num(o.success) || 0) / ((num(o.success) || 0) + (num(o.warn) || 0)) * 1000) / 10 : null);
+    const cls = rateClass(r);
+    const ico = o.backup_state === "running" ? " 🔄" : o.backup_state === "waiting" ? " ⏳" : o.backup_state === "done" ? " ✅" : o.backup_state === "manual" ? " 👤" : "";
+    return '<div class="hbar"><span class="hb-name" title="' + esc(o.owner) + (o.backup_badge ? ' · ' + esc(o.backup_badge) : '') + '">' + esc(o.owner) + ico + '</span>' +
+      '<span class="hb-track"><i class="hb-fill ' + cls + '" style="width:' + (r === null ? 0 : clamp(r, 0, 100)).toFixed(1) + '%"></i></span>' +
+      '<span class="hb-rate ' + cls + '">' + (r === null ? "대기" : fmtPct(r, 0)) + '</span></div>';
+  }).join("") + '</div>' : '<div class="muted tiny">봇별 진행률 데이터 없음</div>';
+
+  const st = { active: 0, watch: 0, review: 0, preparing: 0 };
+  (m.business || []).forEach((b) => { const k = b.status === "stopped" ? "review" : b.status; if (k in st) st[k]++; else st.preparing++; });
+  const total = m.business ? m.business.length : 0;
+  const segs = [
+    { key: "active", color: "var(--green)", label: "🟢 정상" },
+    { key: "watch", color: "var(--amber)", label: "🟡 주의" },
+    { key: "review", color: "var(--red)", label: "🔴 중단검토" },
+    { key: "preparing", color: "#8796a0", label: "⚪ 준비중" },
+  ];
+  const R = 44, C = 2 * Math.PI * R;
+  let acc = 0;
+  const arcs = total ? segs.filter((s) => st[s.key] > 0).map((s) => {
+    const len = C * st[s.key] / total;
+    const el = '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="' + s.color + '" stroke-width="16" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 60 60)"><title>' + esc(s.label) + ' ' + st[s.key] + '개</title></circle>';
+    acc += len;
+    return el;
+  }).join("") : '';
+  const donutHtml = '<div class="donut-wrap"><svg class="donut" viewBox="0 0 120 120" role="img" aria-label="사업 마스터 신호등">' +
+      '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="var(--gray-soft)" stroke-width="16"/>' + arcs +
+      '<text x="60" y="57" text-anchor="middle" font-size="24" font-weight="800" fill="var(--fg)">' + fmtInt(total) + '</text>' +
+      '<text x="60" y="73" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">사업</text></svg>' +
+    '<div class="donut-legend">' + segs.map((s) => '<span><i style="background:' + s.color + '"></i>' + esc(s.label) + ' ' + fmtInt(st[s.key]) + '</span>').join("") + '</div></div>';
+
+  const bk = rt.backup || {};
+  $("chartHealth").innerHTML =
+    '<div class="chart-head"><h3>🩺 시스템 건강도 <span class="ch-sub">봇별 루틴 정상 진행률 · 사업 마스터 신호등</span></h3>' +
+      '<div class="ch-stats">' +
+        '<span class="ch-stat">정상 진행률 <b>' + (rate === null ? "—" : fmtPct(rate)) + '</b></span>' +
+        '<span class="ch-stat neg">문제 루틴 <b>' + fmtInt(rt.problems_count || 0) + '</b></span>' +
+      '</div></div>' +
+    '<div class="health-cols"><div>' + hbarHtml + '</div>' + donutHtml + '</div>' +
+    '<div class="chart-foot">백업 상태: 🔄 진행중 ' + fmtInt(bk.running || 0) + ' · ⏳ 대기 ' + fmtInt(bk.waiting || 0) + ' · ✅ 완료 ' + fmtInt(bk.done || 0) + ' · 👤 본인 전용(수동) ' + fmtInt(bk.manual || 0) + ' · 30분 이상 방치 기준</div>';
+}
+
+/* ── 뜨는 키워드 TOP 10 (콘텐츠 봇 연동) ── */
+function renderTrending(m) {
+  const box = $("trendingCard"); if (!box) return;
+  const t = m.trending;
+  if (!t || !(t.top10 || []).length) { box.innerHTML = '<h3 class="card-title">🔥 지금 뜨는 키워드 TOP 10</h3><div class="empty small">trending-keywords.json 스냅샷이 없습니다.</div>'; return; }
+  const asOf = t.as_of || {};
+  const rows = t.top10.map((x) => {
+    const tb = x.trend === "🔥 급상승" ? "hot" : x.trend === "상승" ? "up" : x.trend === "하락" ? "down" : "";
+    const mom = x.momentum_pct === null || x.momentum_pct === undefined ? "—" : (x.momentum_pct > 0 ? "+" : "") + x.momentum_pct + "%";
+    const gi = x.golden_index === null || x.golden_index === undefined ? "—" : Number(x.golden_index).toLocaleString("ko-KR");
+    const sc = x.score === null || x.score === undefined ? "—" : Number(x.score).toLocaleString("ko-KR");
+    return '<tr><td><span class="trend-rank' + (x.rank <= 3 ? ' top3' : '') + '">' + fmtInt(x.rank) + '</span></td>' +
+      '<td><b>' + esc(x.keyword) + '</b>' + (x.note ? '<div class="tiny muted">' + esc(x.note) + '</div>' : '') + '</td>' +
+      '<td>' + esc(x.category || "—") + '</td>' +
+      '<td class="num"><b>' + gi + '</b></td>' +
+      '<td class="num">' + fmtInt(x.monthly_search) + '</td>' +
+      '<td class="num">' + mom + '</td>' +
+      '<td><span class="trend-badge ' + tb + '">' + esc(x.trend || "—") + '</span></td>' +
+      '<td class="num"><b>' + sc + '</b></td>' +
+      '<td class="num">' + fmtInt(x.posts) + '</td><td class="num">' + fmtInt(x.views) + '</td></tr>';
+  }).join("");
+  const pub = t.public_url || "https://jdstr86.github.io/command-center/trending-keywords.json";
+  box.innerHTML =
+    '<h3 class="card-title">🔥 지금 뜨는 키워드 TOP 10 <span class="tiny muted">황금지수·검색량·모멘텀 기준 · 생성 ' + fmtDT(t.generated_at) + ' · 콘텐츠 봇(버드·X manager·뮤즈·그냥(피클)) 작성 전 참조</span></h3>' +
+    '<div class="chips" style="margin-bottom:8px">' +
+      '<span class="chip info">월 검색량 ' + esc(asOf.searchad || "—") + ' 기준</span>' +
+      '<span class="chip info">포화도 ' + esc(asOf.saturation || "—") + ' 기준</span>' +
+      '<span class="chip info">추세 ' + esc(asOf.trends || "—") + ' 기준</span>' +
+      '<a class="trend-link" href="' + esc(pub) + '" target="_blank" rel="noopener noreferrer">' + esc(pub) + '</a>' +
+    '</div>' +
+    '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>순위</th><th>키워드</th><th>분류</th><th class="num">황금지수</th><th class="num">월 검색량</th><th class="num">모멘텀</th><th>추세</th><th class="num">점수</th><th class="num">게시</th><th class="num">조회</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p class="tiny muted" style="margin:8px 0 0">점수 = 황금지수 × (1 + 모멘텀 가중) · 노션 🔑 키워드 분석 DB 「뜨는 순위」에도 같은 순위가 반영됩니다 · 게시·조회는 반응 기록 DB의 키워드별 누적 성과(되돌아온 값)</p>';
+}
 
 /* ── 헤더·푸터 ── */
 function renderChrome(m) {
@@ -1318,7 +1545,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · urgent_alerts · costs</div>' +
-    '<div><b>스냅샷(data.json)</b> — anon RLS로 막힌 revenue · reactions · routines · weekly_net_profit · keyword-roi.json 요약 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>스냅샷(data.json)</b> — anon RLS로 막힌 revenue · reactions · routines · weekly_net_profit · keyword-roi.json 요약 · trending-keywords.json TOP 10 · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼.</div>';
 }
 
@@ -1326,9 +1553,11 @@ function renderAll() {
   const m = buildModel();
   renderChrome(m);
   renderKpi(m);
+  renderCharts(m);
   renderBusiness(m);
   renderMoney(m);
   renderFunnel(m);
+  renderTrending(m);
   renderRoutines(m);
   applyThemeIcon();
 }
@@ -1368,18 +1597,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!(key in state.open)) return;
     state.open[key] = !state.open[key];
     renderAll();
-  });
-  // 원클릭 지시문 복사
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-copy]");
-    if (!btn) return;
-    const text = btn.getAttribute("data-copy") || "";
-    copyText(text).then((ok) => {
-      if (!ok) { btn.textContent = "복사 실패"; return; }
-      btn.textContent = "복사됨 ✓";
-      btn.classList.add("copied");
-      setTimeout(() => { if (btn.isConnected) { btn.textContent = "지시문 복사"; btn.classList.remove("copied"); } }, 1600);
-    });
   });
   // 바로 재촉 — PIN 1회 입력 후 localStorage 저장, Supabase Edge Function(nudge-bot)으로 POST
   document.addEventListener("click", (e) => {
