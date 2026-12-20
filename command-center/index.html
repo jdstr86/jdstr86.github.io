@@ -42,7 +42,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.55;
   word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
 button,input{font:inherit}
@@ -701,21 +701,26 @@ footer b{color:var(--fg)}
   background-size:200% 100%;animation:sk 1.2s infinite;border-radius:6px;height:14px}
 @keyframes sk{to{background-position:-200% 0}}
 /* ── v16: 은은한 모션 (숨쉬기 점 · 펄스 점 · NEW 반짝임 · 값 갱신 페이드) ── */
+/* v18: 숨쉬기 점 → 1.8s 이중 링 파동(바깥 0→8~10px 확산) + 펄스 글로우 0→9px · 불투명도 .42→0 · NEW 빛 스윕·글로우 */
 @keyframes breathe{0%,100%{opacity:.35;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
-@keyframes softPulseRed{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.26)}50%{box-shadow:0 0 0 5px rgba(179,38,30,0)}}
-@keyframes softPulseAmber{0%,100%{box-shadow:0 0 0 0 rgba(168,91,0,.24)}50%{box-shadow:0 0 0 5px rgba(168,91,0,0)}}
-@keyframes newShimmer{0%,100%{filter:brightness(1);opacity:.82}50%{filter:brightness(1.35);opacity:1}}
+@keyframes ringWave{0%{transform:scale(.88);opacity:.92}55%{transform:scale(2.2);opacity:.42}100%{transform:scale(3);opacity:0}}
+@keyframes softPulseRed{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.42)}50%{box-shadow:0 0 0 9px rgba(179,38,30,0)}}
+@keyframes softPulseAmber{0%,100%{box-shadow:0 0 0 0 rgba(168,91,0,.42)}50%{box-shadow:0 0 0 9px rgba(168,91,0,0)}}
+@keyframes newShimmer{0%{background-position:130% 0;filter:brightness(1);opacity:.86;box-shadow:0 0 0 0 rgba(179,38,30,0)}50%{background-position:-30% 0;filter:brightness(1.22);opacity:1;box-shadow:0 0 7px rgba(179,38,30,.38)}100%{background-position:-170% 0;filter:brightness(1);opacity:.86;box-shadow:0 0 0 0 rgba(179,38,30,0)}}
 @keyframes valFlash{0%{opacity:.3}100%{opacity:1}}
-.breath-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;animation:breathe 3s ease-in-out infinite;flex:none}
+.breath-dot{position:relative;display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 2px color-mix(in srgb,currentColor 24%,transparent);animation:breathe 1.8s ease-in-out infinite;flex:none}
+.breath-dot::before,.breath-dot::after,.conn.live .dot::before,.conn.live .dot::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid currentColor;opacity:0;pointer-events:none;animation:ringWave 1.8s ease-out infinite}
+.breath-dot::after,.conn.live .dot::after{animation-delay:.9s}
 .src-badge.live{display:inline-flex;align-items:center;gap:3px}
 .src-badge .breath-dot{width:6px;height:6px}
-.conn.live .dot{animation:breathe 3s ease-in-out infinite}
+.conn .dot{position:relative}
+.conn.live .dot{animation:breathe 1.8s ease-in-out infinite}
 .pulse-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);animation:softPulseRed 2.2s ease-out infinite;flex:none;margin-left:2px}
 .pulse-dot.amber{background:var(--amber);animation:softPulseAmber 2.2s ease-out infinite}
 .kpi.k-pulse{border-color:color-mix(in srgb,var(--red) 45%,var(--line));animation:softPulseRed 2.6s ease-out infinite}
 .kpi.k-pulse-amber{border-color:color-mix(in srgb,var(--amber) 45%,var(--line));animation:softPulseAmber 2.6s ease-out infinite}
 .owner-decisions.od-pulse{border-color:color-mix(in srgb,var(--amber) 45%,var(--line));animation:softPulseAmber 2.6s ease-out infinite}
-.new-badge{display:inline-flex;align-items:center;font-size:9.5px;font-weight:900;letter-spacing:.04em;padding:0 5px;border-radius:999px;background:var(--red-soft);color:var(--red);line-height:1.7;animation:newShimmer 2.4s ease-in-out infinite;white-space:nowrap;flex:none}
+.new-badge{display:inline-flex;align-items:center;font-size:9.5px;font-weight:900;letter-spacing:.04em;padding:0 5px;border-radius:999px;background-color:var(--red-soft);background-image:linear-gradient(100deg,var(--red-soft) 30%,color-mix(in srgb,currentColor 32%,var(--red-soft)) 50%,var(--red-soft) 70%);background-size:220% 100%;background-repeat:no-repeat;background-position:130% 0;color:var(--red);line-height:1.7;animation:newShimmer 2.4s ease-in-out infinite;white-space:nowrap;flex:none}
 .val-flash{animation:valFlash .8s ease}
 
 /* ── v16: 📢 오늘의 핵심 공고·마감 속보 (B안 — 캘린더 왼쪽 달력 아래) ── */
@@ -781,8 +786,9 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
 .wing{display:none}
 .locked .wing{display:none !important}
 @media (min-width:1600px){
-  .wing{display:flex;flex-direction:column;position:fixed;top:82px;z-index:20;gap:10px;padding:12px 11px;
-    width:clamp(190px, calc((100vw - 1180px)/2 - 24px), 232px);max-height:calc(100vh - 100px);overflow:auto;
+  .wing{display:flex;flex-direction:column;position:fixed;top:82px;z-index:20;gap:10px;padding:11px 10px;
+    width:clamp(190px, calc((100vw - 1180px)/2 - 24px), 232px);max-height:calc(100vh - 90px);overflow-y:auto;overflow-x:hidden;
+    overscroll-behavior:contain;
     background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);scrollbar-width:thin}
   .wing-left{left:max(10px, calc((100vw - 1180px)/2 - 250px))}
   .wing-right{right:max(10px, calc((100vw - 1180px)/2 - 250px))}
@@ -795,9 +801,20 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
 .wing-nav button{display:flex;align-items:center;gap:5px;width:100%;text-align:left;border:1px solid transparent;background:transparent;color:var(--fg);font-size:11.5px;font-weight:750;padding:5px 7px;border-radius:8px;line-height:1.35;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
 .wing-nav button:hover{background:var(--card2);border-color:var(--line)}
 .wing-nav button.active{background:var(--pri-soft);color:var(--pri);border-color:color-mix(in srgb,var(--pri) 40%,var(--line));font-weight:850}
-.wing-links{display:flex;flex-direction:column;gap:4px}
-.wing-link{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:750;color:var(--fg);text-decoration:none;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:var(--card2);line-height:1.35}
-.wing-link:hover{border-color:var(--pri);color:var(--pri)}
+.wing-links{display:flex;flex-direction:column;gap:3px;min-width:0}
+.wing-link{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:750;color:var(--fg);text-decoration:none;padding:3px 6px;border:1px solid var(--line);border-radius:7px;background:var(--card);line-height:1.35;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wing-link:hover{border-color:var(--pri);color:var(--pri);background:var(--card2)}
+/* v18: 바로가기 4개 분류 — 컴팩트 접이식 그룹 */
+.wing-group{border:1px solid var(--line);border-radius:9px;background:var(--card2);min-width:0}
+.wing-group + .wing-group{margin-top:4px}
+.wing-group > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:850;color:var(--fg);padding:4px 7px;line-height:1.35;border-radius:9px;user-select:none}
+.wing-group > summary::-webkit-details-marker{display:none}
+.wing-group > summary:hover{color:var(--pri)}
+.wing-group > summary::after{content:"▸";font-size:8.5px;color:var(--muted);margin-left:2px;transition:transform .12s ease}
+.wing-group[open] > summary::after{transform:rotate(90deg)}
+.wing-group > summary .wg-cnt{margin-left:auto;font-size:9px;font-weight:800;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 5px;line-height:1.5;font-variant-numeric:tabular-nums}
+.wing-group > .wing-links{padding:0 5px 5px}
+.wing-nav .wing-top-btn{border-top:1px dashed var(--line);margin-top:2px;padding-top:5px}
 .wing-feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .wing-feed li{padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:var(--card2);min-width:0}
 .wing-feed .wf-top{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:750;color:var(--muted);min-width:0}
@@ -811,7 +828,7 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
 .wing-trend .wt-chip{font-size:10.5px;font-weight:750;padding:1px 6px;border-radius:999px;background:var(--card2);border:1px solid var(--line);line-height:1.5;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .wing-empty{font-size:10.5px;color:var(--muted)}
 .wing-foot{font-size:10px;color:var(--muted);font-weight:600;line-height:1.45}
-#sec-kpi,#sec-calendar,#externalNews,#chartChannel,#funnelCard,#keywordCard,#gmgnBox,#sec-routines,#trendingCard{scroll-margin-top:84px}
+#sec-kpi,#sec-calendar,#externalNews,#sec-business,#chartChannel,#funnelCard,#keywordCard,#gmgnBox,#sec-routines,#trendingCard{scroll-margin-top:84px}
 
 /* ── v11: 🔒 열람 PIN 잠금 화면 (PBKDF2 + AES-256-GCM · Web Crypto) ── */
 .lock-screen{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;
@@ -868,26 +885,70 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
   <div class="wing-sec">
     <div class="wing-title">🧭 빠른 이동</div>
     <nav class="wing-nav" id="wingNav" aria-label="섹션 바로가기">
-      <button type="button" data-wing-target="sec-kpi">⚡ KPI</button>
       <button type="button" data-wing-target="sec-calendar">📅 캘린더</button>
       <button type="button" data-wing-target="externalNews">📢 속보</button>
-      <button type="button" data-wing-target="chartChannel">📣 채널 인사이트</button>
       <button type="button" data-wing-target="funnelCard">🔻 전환 퍼널</button>
       <button type="button" data-wing-target="keywordCard">🔑 키워드 ROI</button>
-      <button type="button" data-wing-target="gmgnBox" data-wing-fallback="chartMoney">🪙 GMGN</button>
       <button type="button" data-wing-target="sec-routines">⏱ 루틴</button>
+      <button type="button" data-wing-target="sec-business">🚀 사업 마스터</button>
+      <button type="button" class="wing-top-btn" data-wing-target="top" data-wing-top="1">⬆️ 맨 위로</button>
     </nav>
   </div>
   <div class="wing-sec">
     <div class="wing-title">🔗 바로가기</div>
-    <div class="wing-links">
-      <a class="wing-link" href="https://jdstr86.github.io/" target="_blank" rel="noopener noreferrer">🌐 링크 허브</a>
-      <a class="wing-link" href="https://jdstr86.github.io/oneul-magam/" target="_blank" rel="noopener noreferrer">🎁 오늘마감</a>
-      <a class="wing-link" href="https://apps-in-toss.toss.im/workspace/112425/mini-app" target="_blank" rel="noopener noreferrer">📱 앱인토스 콘솔</a>
-      <a class="wing-link" href="https://partners.coupang.com/" target="_blank" rel="noopener noreferrer">🛒 쿠팡 파트너스</a>
-      <a class="wing-link" href="https://discord.com/channels/@me" target="_blank" rel="noopener noreferrer">💬 디스코드</a>
-      <a class="wing-link" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener noreferrer">📅 구글 캘린더</a>
-    </div>
+    <details class="wing-group" open>
+      <summary><span>🌐 우리 웹</span><span class="wg-cnt">12</span></summary>
+      <div class="wing-links">
+        <a class="wing-link" href="https://jdstr86.github.io/" target="_blank" rel="noopener noreferrer" title="링크 허브 · jdstr86.github.io">🌐 링크 허브</a>
+        <a class="wing-link" href="https://jdstr86.github.io/oneul-magam/" target="_blank" rel="noopener noreferrer" title="오늘마감 — 오늘 끝나는 무로그인 경품·공모주 청약">🎁 오늘마감</a>
+        <a class="wing-link" href="https://jdstr86.github.io/nemodong-kitchen/toss-pick/" target="_blank" rel="noopener noreferrer" title="짤랑이머니 · 오늘의 토스 픽">🪙 토스픽</a>
+        <a class="wing-link" href="https://jdstr86.github.io/gwangju-grant-guide/" target="_blank" rel="noopener noreferrer" title="광주 사장님 지원금 길잡이">💸 광주 지원금</a>
+        <a class="wing-link" href="https://jdstr86.github.io/gwangju/" target="_blank" rel="noopener noreferrer" title="광주 오늘판 — 지원금·동네 소식">📰 광주 오늘판</a>
+        <a class="wing-link" href="https://jdstr86.github.io/seollal-budget/" target="_blank" rel="noopener noreferrer" title="2027 설 명절 예산·선물 계산기">🧧 설 예산 계산기</a>
+        <a class="wing-link" href="https://jdstr86.github.io/yearend-tax/" target="_blank" rel="noopener noreferrer" title="2027 연말정산 공제 3초 체크">🧾 연말정산 체크</a>
+        <a class="wing-link" href="https://jdstr86.github.io/newyear-benefits/" target="_blank" rel="noopener noreferrer" title="2027 새해 지원금·달라지는 제도 3초 체크">🎊 새해 혜택·제도</a>
+        <a class="wing-link" href="https://jdstr86.github.io/ai/" target="_blank" rel="noopener noreferrer" title="AI 실전노트 오늘판">🤖 AI 실전노트</a>
+        <a class="wing-link" href="https://jdstr86.github.io/kitchen/" target="_blank" rel="noopener noreferrer" title="부엌 오늘판 — 요리 계산기와 소비 가이드">🍳 부엌 계산기</a>
+        <a class="wing-link" href="https://jdstr86.github.io/used-price/" target="_blank" rel="noopener noreferrer" title="중고 적정가 판독기">🏷️ 중고 적정가</a>
+        <a class="wing-link" href="https://jdstr86.github.io/nemodong-kitchen/health-check/" target="_blank" rel="noopener noreferrer" title="건강식품 호구방지 판독기 — 1일분 실제 원가·당류 계산기">🥗 건강식품 판독기</a>
+      </div>
+    </details>
+    <details class="wing-group" open>
+      <summary><span>💰 수익 · 콘솔</span><span class="wg-cnt">9</span></summary>
+      <div class="wing-links">
+        <a class="wing-link" href="https://apps-in-toss.toss.im/workspace/112425/mini-app" target="_blank" rel="noopener noreferrer" title="앱인토스 콘솔 — 미니앱 워크스페이스">📱 앱인토스 콘솔</a>
+        <a class="wing-link" href="https://partners.coupang.com/" target="_blank" rel="noopener noreferrer" title="쿠팡 파트너스">🛒 쿠팡 파트너스</a>
+        <a class="wing-link" href="https://wing.coupang.com/" target="_blank" rel="noopener noreferrer" title="쿠팡 윙 — 판매자 센터">🟠 쿠팡 윙</a>
+        <a class="wing-link" href="https://gonyb2b.com/" target="_blank" rel="noopener noreferrer" title="건온연 B2B 도매몰 — gonyb2b.com">📦 건온연 B2B</a>
+        <a class="wing-link" href="https://www.google.com/adsense/" target="_blank" rel="noopener noreferrer" title="Google 애드센스">📊 애드센스</a>
+        <a class="wing-link" href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer" title="Google Analytics 4">📈 GA4</a>
+        <a class="wing-link" href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer" title="Google Search Console">🔍 서치콘솔</a>
+        <a class="wing-link" href="https://www.mangomarket.ai.kr/" target="_blank" rel="noopener noreferrer" title="검은망고 — mangomarket.ai.kr">🥭 검은망고</a>
+        <a class="wing-link" href="https://gmgn.ai/sol/address/7skifHWKg8Z8jMqXD2T6V9wBw7YfnC3gXoUWMQkSSCFe" target="_blank" rel="noopener noreferrer" title="GMGN 솔라나 지갑">🪙 GMGN 지갑</a>
+      </div>
+    </details>
+    <details class="wing-group" open>
+      <summary><span>📣 SNS · 콘텐츠</span><span class="wg-cnt">8</span></summary>
+      <div class="wing-links">
+        <a class="wing-link" href="https://x.com/jjust_doit" target="_blank" rel="noopener noreferrer" title="X @jjust_doit">𝕏 X @jjust_doit</a>
+        <a class="wing-link" href="https://www.threads.com/@jjallangi.money" target="_blank" rel="noopener noreferrer" title="스레드 @jjallangi.money">🧵 스레드 @jjallangi.money</a>
+        <a class="wing-link" href="https://www.instagram.com/jjallangi.money/" target="_blank" rel="noopener noreferrer" title="인스타그램 @jjallangi.money">📸 인스타 @jjallangi.money</a>
+        <a class="wing-link" href="https://geunyang-ai.beehiiv.com" target="_blank" rel="noopener noreferrer" title="AI 실전노트 beehiiv 뉴스레터">📮 beehiiv 뉴스레터</a>
+        <a class="wing-link" href="https://www.postype.com/@tti-star" target="_blank" rel="noopener noreferrer" title="포스타입 @tti-star">📝 포스타입 @tti-star</a>
+        <a class="wing-link" href="https://www.postype.com/@moonlight-drawer" target="_blank" rel="noopener noreferrer" title="포스타입 @moonlight-drawer (달빛서랍)">📝 포스타입 달빛서랍</a>
+        <a class="wing-link" href="https://cafe.daangn.com/ai-jadonghwa-ke" target="_blank" rel="noopener noreferrer" title="당근 카페 AI 자동화 클로드 피클 뮤즈">🥕 당근 AI 카페</a>
+        <a class="wing-link" href="https://cafe.daangn.com/gwangju-ilji" target="_blank" rel="noopener noreferrer" title="당근 카페 광주 일지">🥕 당근 광주 일지</a>
+      </div>
+    </details>
+    <details class="wing-group" open>
+      <summary><span>⚙️ 협업 · 인프라</span><span class="wg-cnt">4</span></summary>
+      <div class="wing-links">
+        <a class="wing-link" href="https://discord.com/channels/1582951851429728388/1582951852335440017" target="_blank" rel="noopener noreferrer" title="디스코드 📢-지휘통제실 채널">💬 디스코드 지휘통제실</a>
+        <a class="wing-link" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener noreferrer" title="구글 캘린더">📅 구글 캘린더</a>
+        <a class="wing-link" href="https://supabase.com/dashboard/project/wbfnqtwwnxnyxtlaeadj" target="_blank" rel="noopener noreferrer" title="Supabase 대시보드 — flatnpure-ops">🗄️ Supabase 대시보드</a>
+        <a class="wing-link" href="https://github.com/jdstr86/jdstr86.github.io" target="_blank" rel="noopener noreferrer" title="GitHub 저장소 jdstr86/jdstr86.github.io">💻 GitHub 저장소</a>
+      </div>
+    </details>
   </div>
 </aside>
 <aside class="wing wing-right" id="wingRight" aria-label="실시간 사이드 피드">
@@ -3218,19 +3279,28 @@ function markLiveFlash() {
 }
 
 /* ── v16: 왼쪽 날개 — 빠른 이동 클릭 + 현재 위치 강조 ── */
+/* ── v18: 상단(KPI·채널 인사이트·GMGN) 항목 제거 → 스크롤해야 나오는 하단 섹션 + ⬆️ 맨 위로 중심 ── */
 function initWingNav() {
   const nav = $("wingNav"); if (!nav) return;
-  // DOM 순서대로 — 같은 높이의 차트 3열은 채널 인사이트 → GMGN 순으로 특정 요소를 우선한다.
-  const pairs = [["sec-kpi", "sec-kpi"], ["chartChannel", "chartChannel"], ["sec-charts", "chartChannel"],
-    ["chartMoney", "gmgnBox"], ["sec-calendar", "sec-calendar"], ["externalNews", "externalNews"],
-    ["funnelCard", "funnelCard"], ["keywordCard", "keywordCard"], ["sec-routines", "sec-routines"]];
+  // 화면 순서대로 — 캘린더 안의 속보(externalNews)는 캘린더보다 좁은 영역이라 겹치면 속보를 우선한다.
+  const pairs = [["sec-calendar", "sec-calendar"], ["externalNews", "externalNews"],
+    ["sec-business", "sec-business"], ["funnelCard", "funnelCard"],
+    ["keywordCard", "keywordCard"], ["sec-routines", "sec-routines"]];
   const setActive = (navId) => nav.querySelectorAll("button[data-wing-target]").forEach((b) => b.classList.toggle("active", b.dataset.wingTarget === navId));
   nav.addEventListener("click", (ev) => {
     const b = ev.target.closest("button[data-wing-target]"); if (!b) return;
-    const id = b.dataset.wingTarget, fb = b.dataset.wingFallback;
+    const id = b.dataset.wingTarget;
+    if (b.dataset.wingTop === "1") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setActive("top");
+      return;
+    }
+    const fb = b.dataset.wingFallback;
     const el = document.getElementById(id) || (fb ? document.getElementById(fb) : null);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    setActive(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActive(id);
+    }
   });
   let raf = null;
   const update = () => {
@@ -3245,8 +3315,11 @@ function initWingNav() {
       if (r.top <= line && r.bottom > line) inView.push({ navId, h: r.height, order });
       else if (r.top <= line) above.push({ navId, top: r.top });
     });
-    let act = "sec-kpi";
-    if (inView.length) { inView.sort((a, b) => (a.h - b.h) || (a.order - b.order)); act = inView[0].navId; }
+    let act = "top";
+    const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2);
+    if (window.scrollY <= 40) act = "top";
+    else if (atBottom) act = "sec-routines";  // 마지막 섹션은 페이지 바닥 때문에 line 140 에 못 닿는다
+    else if (inView.length) { inView.sort((a, b) => (a.h - b.h) || (a.order - b.order)); act = inView[0].navId; }
     else if (above.length) { above.sort((a, b) => b.top - a.top); act = above[0].navId; }
     setActive(act);
   };
