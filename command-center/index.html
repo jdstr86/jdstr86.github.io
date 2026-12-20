@@ -494,7 +494,7 @@ table.mx tr:last-child td{border-bottom:0}
 .ms-sub{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
 
 /* ── v9: ⏳ 승인·심사 대기 (돈 흐름 카드 · 마일스톤 아래) ── */
-.pa-box{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.pa-box{margin-top:0;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:5px;min-width:0}
 .pa-head{font-size:11.5px;font-weight:850;color:var(--muted);display:flex;align-items:center;gap:5px}
 .pa-count{display:inline-flex;align-items:center;font-size:10px;font-weight:850;padding:0 6px;border-radius:999px;background:var(--amber-soft);color:var(--amber);line-height:1.6}
 .pa-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
@@ -507,16 +507,30 @@ table.mx tr:last-child td{border-bottom:0}
 .pa-badge.expired{background:var(--red-soft);color:var(--red)}
 
 /* ── v9: 🗄️ AI 팀 데이터 자산 적재량 (시스템 건강도 카드 가운데) ── */
-.da-box{margin-top:auto;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.da-box{flex:1 1 auto;margin-top:0;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .da-head{font-size:11.5px;font-weight:850;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .da-head .da-note{font-size:9.5px;font-weight:700;color:var(--muted);opacity:.85}
-.da-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.da-cell{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 8px;min-width:0;display:flex;flex-direction:column;gap:1px}
+.da-grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:6px}
+.da-cell{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 8px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px}
 .da-label{font-size:10px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .da-val{font-size:16px;font-weight:850;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .da-val small{font-size:10px;font-weight:800;color:var(--muted);margin-left:2px}
 .da-sub{font-size:9.5px;font-weight:700;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:380px){.da-grid{grid-template-columns:1fr}}
+
+/* ── v10: 🪙 GMGN 실시간 지갑 현황 (돈 흐름 카드 · 세로 막대와 마일스톤 사이) ── */
+.gw-box{flex:1 1 auto;margin-top:0;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.gw-head{font-size:11.5px;font-weight:850;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.gw-head .gw-asof{font-size:9.5px;font-weight:700;color:var(--muted);opacity:.85;white-space:nowrap}
+.gw-grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:6px;min-width:0}
+.gw-cell{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 8px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.gw-label{font-size:10px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gw-val{font-size:17px;font-weight:850;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.gw-val small{font-size:10px;font-weight:800;color:var(--muted);margin-left:2px}
+.gw-val.pos{color:var(--green)}.gw-val.neg{color:var(--red)}.gw-val.warn{color:var(--amber)}
+.gw-sub{font-size:9.5px;font-weight:700;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gw-empty{padding:10px 8px;border:1px dashed var(--line2);border-radius:var(--r-sm);background:var(--card2);font-size:11px;color:var(--muted);text-align:center}
+@media (max-width:380px){.gw-grid{grid-template-columns:1fr}}
 
 /* ── v6: 사업 마스터 접힌 요약 바 ── */
 .biz-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 11px;box-shadow:var(--shadow)}
@@ -1766,13 +1780,59 @@ function renderMoneyChart(m) {
         }).join("") +
         '</div></div>'
     : "";
-  const moneyTip = (msItems.length || paItems.length) ? '<div class="chart-foot" style="border-top:0;padding-top:0;margin-top:8px">사업 마스터·누적 손익·revenue/costs 실측값에서 자동 계산(매 빌드)</div>' : "";
+  // v10: 🪙 GMGN 실시간 지갑 현황 (data.json.gmgn_wallet 실측 — 매 빌드 동적 집계, 세로 막대와 마일스톤 사이 여백 채움)
+  const gw = (m.d && m.d.gmgn_wallet) || null;
+  const gwCells = (function () {
+    if (!gw) return [];
+    const gnum = (v) => (v === null || v === undefined || v === "" || isNaN(Number(v))) ? null : Number(v);
+    const sol = gnum(gw.sol_balance), solUsd = gnum(gw.sol_balance_usd);
+    const wr = gnum(gw.win_rate_7d), holN = gnum(gw.holding_count), holUsd = gnum(gw.holding_usd);
+    const pnl = gnum(gw.copy_pnl_usd), pnlKrw = gnum(gw.copy_pnl_krw);
+    const realized = gnum(gw.realized_7d_usd), unreal = gnum(gw.unrealized_usd);
+    const f2 = (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const signedUsd = (v) => (v === null ? "—" : (v < 0 ? "-$" : "+$") + f2(Math.abs(v)));
+    const cells = [];
+    if (sol !== null || gw.sol_balance_text) {
+      cells.push({ icon: "💰", label: "SOL 잔액", val: gw.sol_balance_text || (sol + " SOL"), cls: "",
+        sub: (solUsd !== null ? "$" + f2(solUsd) + " · " : "") + "현금",
+        title: "카피 지갑 현금 " + (gw.sol_balance_text || "—") + (solUsd !== null ? " ($" + f2(solUsd) + ")" : "") +
+          (gw.wallet_address_short ? " · 지갑 " + gw.wallet_address_short : "") + (gw.pool_wallets != null ? " · 지갑 풀 활성 " + gw.pool_active + "/" + gw.pool_wallets : "") });
+    }
+    if (wr !== null || gw.win_rate_text) {
+      cells.push({ icon: "🏆", label: "7D 승률", val: gw.win_rate_text || (wr + "%"), cls: wr === null ? "" : (wr >= 50 ? "pos" : "neg"),
+        sub: [gw.win_rate_sub ? gw.win_rate_sub + " 거래" : "", realized !== null ? "실현 " + signedUsd(realized) : ""].filter(Boolean).join(" · "),
+        title: "7D 승률 " + (gw.win_rate_text || "—") + (gw.win_rate_sub ? " (" + gw.win_rate_sub + ")" : "") + (realized !== null ? " · 7D 실현 " + signedUsd(realized) : "") });
+    }
+    if (holN !== null || holUsd !== null) {
+      cells.push({ icon: "📦", label: "카피 보유", val: (holN !== null ? holN : "—") + "종목", cls: "",
+        sub: [holUsd !== null ? "$" + f2(holUsd) : "", unreal !== null ? "미실현 " + signedUsd(unreal) : ""].filter(Boolean).join(" · "),
+        title: "카피 보유 " + (gw.holding_text || "—") + ((gw.holdings || []).length ? " · " + gw.holdings.map((h) => h.symbol + " $" + h.usd).join(" · ") : "") });
+    }
+    if (pnl !== null || gw.copy_pnl_text) {
+      cells.push({ icon: "📉", label: "카피 손익", val: gw.copy_pnl_text || signedUsd(pnl), cls: pnl === null ? "" : (pnl < 0 ? "neg" : "pos"),
+        sub: [gw.copy_pnl_krw_text || (pnlKrw !== null ? "약 " + Math.round(pnlKrw).toLocaleString("ko-KR") + "원" : ""), gw.excluded_symbol ? gw.excluded_symbol + " 제외" : ""].filter(Boolean).join(" · "),
+        title: "카피트레이딩 전용 손익(실현+미실현) " + (gw.copy_pnl_text || "—") + (gw.copy_pnl_krw_text ? " (" + gw.copy_pnl_krw_text + ")" : "") +
+          (gw.fx_krw_usd ? " · 환율 " + Number(gw.fx_krw_usd).toLocaleString("ko-KR") + "원/USD" : "") + (gw.excluded_symbol ? " · 장기보유 " + gw.excluded_symbol + " 제외" : "") });
+    }
+    return cells;
+  })();
+  const gwHtml = gwCells.length
+    ? '<div class="gw-box"><div class="gw-head"><span>🪙 GMGN 실시간 지갑 현황</span><span class="gw-asof">' +
+        [(gw.total_value_usd != null ? "총 $" + Number(gw.total_value_usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ""),
+         (gw.checked_at ? String(gw.checked_at).slice(5).replace("-", "/") + " 기준" : "")].filter(Boolean).join(" · ") +
+        '</span></div><div class="gw-grid">' +
+        gwCells.map((c) => '<div class="gw-cell" title="' + esc(c.title) + '"><span class="gw-label">' + esc(c.icon + " " + c.label) + '</span>' +
+          '<span class="gw-val ' + c.cls + '">' + esc(String(c.val)) + '</span>' +
+          '<span class="gw-sub">' + esc(c.sub || "—") + '</span></div>').join("") +
+        '</div></div>'
+    : "";
+  const moneyTip = (msItems.length || paItems.length || gwCells.length) ? '<div class="chart-foot" style="border-top:0;padding-top:0">사업 마스터·누적 손익·revenue/costs·GMGN 지갑 실측값에서 자동 계산(매 빌드)</div>' : "";
   $("chartMoney").innerHTML =
     '<div class="chart-head"><h3>💰 돈 흐름 <span class="ch-sub">발생 항목만 · 세로 막대</span></h3></div>' +
     '<div class="vm-legend"><span><i class="rev"></i>채널별 수익 ' + fmtInt(chItems.length) + '개</span>' +
       '<span><i class="cost"></i>비용 항목 ' + fmtInt(costItems.length) + '개</span>' +
       '<span>막대 높이 = 금액 비례' + (zeroN ? ' · 0원 ' + fmtInt(zeroN) + '개 제외' : '') + '</span></div>' +
-    chart + msHtml + paHtml + moneyTip;
+    chart + gwHtml + msHtml + paHtml + moneyTip;
 }
 
 /* ── 차트 B: 시스템 건강도 (봇별 정상 진행률 가로 막대 + 백업 상태 · 사업 신호등 도넛 제거) ── */
@@ -1804,7 +1864,7 @@ function renderHealthChart(m) {
   const daItems = (da && Array.isArray(da.items)) ? da.items : [];
   const daHtml = daItems.length
     ? '<div class="da-box"><div class="da-head"><span>🗄️ AI 팀 데이터 자산 적재량</span><span class="da-note">매 빌드 실측</span></div><div class="da-grid">' +
-        daItems.map((it) => '<div class="da-cell" title="' + esc((it.label || "") + (it.sub ? " · " + it.sub : "")) + '">' +
+        daItems.map((it) => '<div class="da-cell" title="' + esc(it.title || ((it.label || "") + (it.sub ? " · " + it.sub : ""))) + '">' +
           '<span class="da-label">' + esc(it.icon || "") + ' ' + esc(it.label || "") + '</span>' +
           '<span class="da-val">' + fmtInt(it.value || 0) + '<small>' + esc(it.unit || "") + '</small></span>' +
           '<span class="da-sub">' + esc(it.sub || "") + '</span></div>').join("") +
@@ -2036,7 +2096,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
-    '<div><b>스냅샷(data.json)</b> — anon RLS로 막혀 브라우저에서 직접 읽지 않는 routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending-keywords.json(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(6채널 고정 실측 퍼널) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · data_assets(🗄️ AI 팀 데이터 자산 적재량) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>스냅샷(data.json)</b> — anon RLS로 막혀 브라우저에서 직접 읽지 않는 routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending-keywords.json(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(6채널 고정 실측 퍼널) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼.</div>';
 }
 
