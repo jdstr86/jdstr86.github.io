@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T19:50:34+09:00",
- "generated_at_utc": "2026-12-20T10:50:34Z",
+ "generated_at": "2026-12-20T20:00:55+09:00",
+ "generated_at_utc": "2026-12-20T11:00:55Z",
  "timezone": "Asia/Seoul",
  "meta": {
   "title": "실시간 AI 지휘통제실 데이터 스냅샷",
@@ -21,7 +21,8 @@
    "사업 마스터 · 누적 손익 실측값 → milestones(🎯 다음 수익 마일스톤)",
    "data/revenue.json · Supabase revenue · 반응 기록 DB → funnel_channels(6채널 고정 실측 퍼널)",
    "data/revenue.json · data/costs.json · scheduled-actions → pending_approvals(⏳ 승인·심사 대기)",
-   "data/keyword-searchad.json · data/trending-keywords.json · data/keyword-roi.json · Supabase reactions · data/foodsafety-db.jsonl · data/biz-grants.jsonl · data/products-verified.jsonl · notes/gmgn-wallet-pool.json → data_assets(🗄️ AI 팀 데이터 자산 적재량)"
+   "data/keyword-searchad.json · data/trending-keywords.json · data/keyword-roi.json · Supabase reactions · data/foodsafety-db.jsonl · data/biz-grants.jsonl · data/products-verified.jsonl · notes/gmgn-wallet-pool.json · Supabase bot_tokens · routine_logs+routine-runs.jsonl → data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3)",
+   "data/revenue.json(gmgn_copy 최신 실측 메모) · notes/gmgn-wallet.json · notes/gmgn-wallet-pool.json → gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익)"
   ]
  },
  "week": {
@@ -90,7 +91,7 @@
   ],
   "cost_ratio_pct": 3324.5,
   "margin_pct": -3224.5,
-  "computed_at": "2026-12-20T19:50:35+09:00",
+  "computed_at": "2026-12-20T20:00:56+09:00",
   "formula": "주간 순수익 = 수익(revenue 주간 신규분) − 비용(costs 합)"
  },
  "today_revenue": {
@@ -144,7 +145,7 @@
   ]
  },
  "milestones": {
-  "generated_at": "2026-12-20T19:50:35+09:00",
+  "generated_at": "2026-12-20T20:00:56+09:00",
   "today": "2026-12-20",
   "items": [
    {
@@ -172,7 +173,7 @@
   "note": "사업 마스터 실측값(판매가·실매입·수수료율·진행 수치)과 누적 손익에서 계산한 다음 수익 마일스톤"
  },
  "pending_approvals": {
-  "generated_at": "2026-12-20T19:50:34+09:00",
+  "generated_at": "2026-12-20T20:00:55+09:00",
   "today": "2026-12-20",
   "count": 4,
   "items": [
@@ -219,10 +220,69 @@
   ],
   "note": "data/revenue.json(status·note) · data/costs.json(무료체험 기간) · scheduled-actions(점검 예정일) 실측에서 매 빌드마다 동적으로 추출 · 노션 URL 미포함"
  },
+ "gmgn_wallet": {
+  "generated_at": "2026-12-20T20:00:55+09:00",
+  "checked_at": "2026-12-20 12:15",
+  "checked_date": "2026-12-20",
+  "checked_time": "12:15",
+  "status": "운영중",
+  "sol_balance": 0.352,
+  "sol_balance_usd": 20.81,
+  "sol_balance_text": "0.352 SOL",
+  "win_rate_7d": 62.86,
+  "win_rate_text": "62.86%",
+  "win_trades": 40,
+  "total_trades": 64,
+  "win_rate_sub": "40/64",
+  "holding_count": 5,
+  "holding_usd": 32.39,
+  "holding_text": "5종목 · $32.39",
+  "holdings": [
+   {
+    "symbol": "FOLIO",
+    "usd": 1.96
+   },
+   {
+    "symbol": "TENEO",
+    "usd": 7.1
+   },
+   {
+    "symbol": "XPAY",
+    "usd": 7.39
+   },
+   {
+    "symbol": "CSM",
+    "usd": 8.17
+   },
+   {
+    "symbol": "VAR",
+    "usd": 7.77
+   }
+  ],
+  "realized_7d_usd": -8.22,
+  "unrealized_usd": 6.78,
+  "copy_pnl_usd": -1.44,
+  "copy_pnl_krw": -1934,
+  "copy_pnl_text": "-$1.44",
+  "copy_pnl_krw_text": "약 -1,934원",
+  "fx_krw_usd": 1342.84,
+  "total_value_usd": 53.2,
+  "excluded_symbol": "PIDOG",
+  "wallet_address_short": "7skifH…SCFe",
+  "wallet_chain": "sol",
+  "pool_wallets": 5,
+  "pool_active": 2,
+  "pool_updated_at": "2026-12-20T09:48:00+09:00",
+  "sources": [
+   "data/revenue.json(gmgn_copy)",
+   "notes/gmgn-wallet.json",
+   "notes/gmgn-wallet-pool.json"
+  ]
+ },
  "data_assets": {
-  "generated_at": "2026-12-20T19:50:34+09:00",
+  "generated_at": "2026-12-20T20:00:55+09:00",
   "today": "2026-12-20",
-  "total": 6620,
+  "total": 6638,
   "items": [
    {
     "key": "keywords",
@@ -281,6 +341,50 @@
      "active": 2,
      "reserve": 3
     }
+   },
+   {
+    "key": "bot_keys",
+    "icon": "🔐",
+    "label": "봇 키 인증",
+    "value": 7,
+    "unit": "/8 봇",
+    "sub": "피클 · 뮤즈 · DB muse 외 4",
+    "title": "활성 7/8 봇 · 피클 · 뮤즈 · DB muse · 클로드 (맥) · 클로드 (PC) · 트레이딩 · 그냥(피클) · 미등록: 버드",
+    "extra": {
+     "active": 7,
+     "registered": 7,
+     "total": 8,
+     "active_bots": [
+      "피클",
+      "뮤즈",
+      "DB muse",
+      "클로드 (맥)",
+      "클로드 (PC)",
+      "트레이딩",
+      "그냥(피클)"
+     ],
+     "missing": [
+      "버드"
+     ],
+     "inactive": []
+    }
+   },
+   {
+    "key": "auto_logs",
+    "icon": "📡",
+    "label": "오늘 자동 로그·동기화",
+    "value": 11,
+    "unit": "건",
+    "sub": "로그 7 · 실행 4 · 동기화 14:23",
+    "title": "Supabase routine_logs 오늘 7건(미동기화 5) + routine-runs.jsonl 오늘 4건 · 최근 동기화 12-20 14:23",
+    "extra": {
+     "supabase_today": 7,
+     "routine_runs_today": 4,
+     "unsynced": 5,
+     "supabase_queried": true,
+     "last_synced_at": "2026-12-20T14:23:00+09:00",
+     "last_synced_hhmm": "14:23"
+    }
    }
   ],
   "sources": [
@@ -290,12 +394,15 @@
    "data/foodsafety-db.jsonl",
    "data/biz-grants.jsonl",
    "data/products-verified.jsonl",
-   "notes/gmgn-wallet-pool.json"
+   "notes/gmgn-wallet-pool.json",
+   "supabase:bot_tokens",
+   "supabase:routine_logs",
+   "data/routine-runs.jsonl"
   ],
-  "note": "로컬 파일·DB 실측 줄 수를 매 빌드마다 동적으로 집계 — 키워드 검색광고 캐시·뜨는 키워드 · Supabase reactions·키워드 ROI · 식약처 품목제조보고·지원사업·검증 상품 jsonl · GMGN 지갑 풀"
+  "note": "로컬 파일·DB 실측 줄 수를 매 빌드마다 동적으로 집계 — 키워드 검색광고 캐시·뜨는 키워드 · Supabase reactions·키워드 ROI · 식약처 품목제조보고·지원사업·검증 상품 jsonl · GMGN 지갑 풀 · Supabase bot_tokens(봇 키 인증) · routine_logs+routine-runs.jsonl(오늘 자동 로그·동기화)"
  },
  "funnel_channels": {
-  "generated_at": "2026-12-20T19:50:34+09:00",
+  "generated_at": "2026-12-20T20:00:55+09:00",
   "today": "2026-12-20",
   "as_of": "2026-12-20",
   "count": 6,
@@ -614,7 +721,7 @@
   }
  ],
  "owner_decisions": {
-  "generated_at": "2026-12-20T19:50:34+09:00",
+  "generated_at": "2026-12-20T20:00:55+09:00",
   "count": 1,
   "queue_count": 0,
   "business_count": 1,
@@ -1374,7 +1481,7 @@
  },
  "trending_keywords": {
   "schema": 2,
-  "generated_at": "2026-12-20T19:50:32+09:00",
+  "generated_at": "2026-12-20T20:00:53+09:00",
   "public_url": "https://jdstr86.github.io/command-center/trending-keywords.json",
   "audience": "콘텐츠 봇(버드 · X manager · 뮤즈 · DB muse · 그냥(피클) · 클로드(맥)) + 지휘통제실",
   "as_of": {
@@ -2419,7 +2526,7 @@
   ]
  },
  "channel_insights": {
-  "generated_at": "2026-12-20T19:50:33+09:00",
+  "generated_at": "2026-12-20T20:00:54+09:00",
   "today": "2026-12-20",
   "sources": [
    "notion:📊 계정별 인사이트 (27행)",
