@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-20T18:28:02+09:00",
+ "generated_at": "2026-12-20T18:52:50+09:00",
  "public_url": "https://jdstr86.github.io/command-center/trending-keywords.json",
  "audience": "콘텐츠 봇(버드 · X manager · 뮤즈 · DB muse · 그냥(피클)) + 지휘통제실",
  "as_of": {
@@ -75,6 +75,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 1
    },
    {
@@ -95,6 +99,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 2
    },
    {
@@ -115,6 +123,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 3
    },
    {
@@ -135,6 +147,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 4
    },
    {
@@ -155,6 +171,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 5
    }
   ],
@@ -177,6 +197,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 6
    },
    {
@@ -197,6 +221,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 8
    },
    {
@@ -217,6 +245,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 11
    },
    {
@@ -237,6 +269,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 14
    },
    {
@@ -257,6 +293,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 16
    }
   ],
@@ -279,6 +319,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 12
    },
    {
@@ -299,6 +343,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 13
    },
    {
@@ -319,6 +367,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 18
    },
    {
@@ -339,6 +391,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 43
    },
    {
@@ -359,6 +415,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 44
    }
   ],
@@ -381,6 +441,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 30
    },
    {
@@ -401,6 +465,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": 38
    },
    {
@@ -421,6 +489,10 @@
     "views": 0,
     "reactions": 0,
     "revenue_krw": 0,
+    "used": false,
+    "usage_label": "미사용",
+    "bots": [],
+    "bot_names": [],
     "overall_rank": null
    }
   ]
@@ -446,6 +518,10 @@
    "views": 0,
    "reactions": 0,
    "revenue_krw": 0,
+   "used": false,
+   "usage_label": "미사용",
+   "bots": [],
+   "bot_names": [],
    "overall_rank": 1
   },
   {
@@ -466,6 +542,10 @@
    "views": 0,
    "reactions": 0,
    "revenue_krw": 0,
+   "used": false,
+   "usage_label": "미사용",
+   "bots": [],
+   "bot_names": [],
    "overall_rank": 2
   },
   {
@@ -486,6 +566,10 @@
    "views": 0,
    "reactions": 0,
    "revenue_krw": 0,
+   "used": false,
+   "usage_label": "미사용",
+   "bots": [],
+   "bot_names": [],
    "overall_rank": 3
   },
   {
@@ -506,6 +590,10 @@
    "views": 0,
    "reactions": 0,
    "revenue_krw": 0,
+   "used": false,
+   "usage_label": "미사용",
+   "bots": [],
+   "bot_names": [],
    "overall_rank": 4
   },
   {
@@ -526,6 +614,10 @@
    "views": 0,
    "reactions": 0,
    "revenue_krw": 0,
+   "used": false,
+   "usage_label": "미사용",
+   "bots": [],
+   "bot_names": [],
    "overall_rank": 5
   },
   {
@@ -546,6 +638,10 @@
    "views": 0,
    "reactions": 0,
    "revenue_krw": 0,
+   "used": false,
+   "usage_label": "미사용",
+   "bots": [],
+   "bot_names": [],
    "overall_rank": 6
   },
   {
@@ -566,6 +662,10 @@
    "views": 0,
    "reactions": 0,
    "revenue_krw": 0,
+   "used": false,
+   "usage_label": "미사용",
+   "bots": [],
+   "bot_names": [],
    "overall_rank": 7
   },
   {
@@ -586,6 +686,10 @@
    "views": 0,
    "reactions": 0,
    "revenue_krw": 0,
+   "used": false,
+   "usage_label": "미사용",
+   "bots": [],
+   "bot_names": [],
    "overall_rank": 8
   },
   {
@@ -606,6 +710,10 @@
    "views": 0,
    "reactions": 0,
    "revenue_krw": 0,
+   "used": false,
+   "usage_label": "미사용",
+   "bots": [],
+   "bot_names": [],
    "overall_rank": 9
   },
   {
@@ -626,6 +734,10 @@
    "views": 0,
    "reactions": 0,
    "revenue_krw": 0,
+   "used": false,
+   "usage_label": "미사용",
+   "bots": [],
+   "bot_names": [],
    "overall_rank": 10
   }
  ]
