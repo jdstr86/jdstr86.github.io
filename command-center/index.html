@@ -422,8 +422,8 @@ table.mx tr:last-child td{border-bottom:0}
 .kw-item .kw-score small{font-size:10px;font-weight:700;color:var(--muted)}
 .kw-item .trend-rank{margin-right:0;width:18px;height:18px;font-size:10.5px}
 @media (max-width:760px){
-  .kw-item .trend-badge{order:3}.kw-item .kw-low{order:4}.kw-item .kw-score{order:5}
-  .kw-item .kw-sub{order:6;flex-basis:100%;padding-left:23px}
+  .kw-item .kw-use{order:3}.kw-item .trend-badge{order:4}.kw-item .kw-low{order:5}.kw-item .kw-score{order:6}
+  .kw-item .kw-sub{order:7;flex-basis:100%;padding-left:23px}
 }
 .kw-low{font-size:10px;font-weight:800;color:var(--amber);background:var(--amber-soft);border-radius:999px;padding:0 5px;white-space:nowrap}
 .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;
@@ -442,6 +442,69 @@ table.mx tr:last-child td{border-bottom:0}
   background:var(--fg);color:var(--bg);font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:999px;
   box-shadow:var(--shadow);text-align:center;line-height:1.45}
 
+/* ── v6: 🙋 대표님 결정 필요 박스 ── */
+.owner-decisions{padding:12px 14px;margin-top:14px;border-left:4px solid var(--amber);background:linear-gradient(0deg,var(--card),var(--card));min-width:0}
+.owner-decisions.od-empty{border-left-color:var(--line2)}
+.od-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.od-title{font-size:14px;font-weight:850;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.od-count{display:inline-flex;align-items:center;font-size:12px;font-weight:850;padding:1px 8px;border-radius:999px;background:var(--amber-soft);color:var(--amber)}
+.od-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.od-item{display:flex;flex-direction:column;gap:1px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card2);min-width:0}
+.od-line1{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12.5px;line-height:1.4;min-width:0}
+.od-src{flex:none;font-size:10px;font-weight:850;padding:0 5px;border-radius:5px;white-space:nowrap;line-height:1.65}
+.od-src.queue{background:var(--blue-soft);color:var(--blue)}
+.od-src.business{background:var(--green-soft);color:var(--green)}
+.od-tag{flex:none;font-size:10.5px;font-weight:850;padding:0 6px;border-radius:999px;background:var(--gray-soft);color:var(--fg);white-space:nowrap;line-height:1.6}
+.od-name{font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 120px}
+.od-meta{flex:none;font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.od-reason{font-size:11.5px;color:var(--muted);line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.od-foot{margin-top:7px;font-size:11px;color:var(--muted);font-weight:600}
+
+/* ── v6: 사업 마스터 접힌 요약 바 ── */
+.biz-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 11px;box-shadow:var(--shadow)}
+.biz-summary .bs-chips{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.biz-summary .bs-total{font-size:11.5px;color:var(--muted);font-weight:700}
+.biz-body{margin-top:10px}
+
+/* ── v6: 돈 흐름 세로 막대(0원 제외) ── */
+.vm-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;font-weight:700;color:var(--muted)}
+.vm-legend span{display:inline-flex;align-items:center;gap:4px}
+.vm-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}
+.vm-legend .rev{background:linear-gradient(180deg,var(--green),var(--pri))}
+.vm-legend .cost{background:linear-gradient(180deg,#d96356,var(--red))}
+.vm-chart{display:flex;align-items:stretch;gap:0;min-width:0}
+.vm-group{display:flex;align-items:flex-end;justify-content:space-around;gap:8px;flex:1 1 0;min-width:0;padding:0 4px}
+.vm-sep{width:1px;background:var(--line2);margin:0 2px;flex:none}
+.vm-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;flex:1 1 0;min-width:0}
+.vm-val{font-size:10.5px;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+.vm-col.rev .vm-val{color:var(--green)}
+.vm-col.cost .vm-val{color:var(--red)}
+.vm-track{width:100%;max-width:38px;height:104px;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid var(--line2)}
+.vm-fill{display:block;width:100%;border-radius:6px 6px 2px 2px;min-height:5px;transition:height .5s ease}
+.vm-fill.rev{background:linear-gradient(180deg,var(--green),var(--pri))}
+.vm-fill.cost{background:linear-gradient(180deg,#d96356,var(--red))}
+.vm-name{font-size:10.5px;font-weight:750;color:var(--muted);text-align:center;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;width:100%}
+.vm-empty{padding:14px 0;text-align:center;color:var(--muted);font-size:12px}
+@media (max-width:420px){.vm-track{height:84px}.vm-group{gap:5px}}
+
+/* ── v6: 채널 인사이트 증감(▲/▼) ── */
+.ci-meta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:1px 6px;min-width:0}
+.ci-stat{white-space:nowrap}
+.ci-stat b{color:var(--fg);font-weight:800}
+.ci-delta{font-size:10.5px;font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ci-delta.up{color:var(--green)}
+.ci-delta.down{color:var(--red)}
+.ci-delta.flat{color:var(--muted)}
+.ci-basis{font-size:10px;font-weight:750;color:var(--muted);background:var(--gray-soft);border-radius:999px;padding:0 6px;white-space:nowrap;line-height:1.6}
+
+/* ── v6: 뜨는 키워드 사용 여부 배지 ── */
+.kw-use{display:inline-block;font-size:10px;font-weight:850;padding:0 6px;border-radius:999px;white-space:nowrap;line-height:1.6}
+.kw-use.used{background:var(--green-soft);color:var(--green)}
+.kw-use.unused{background:var(--amber-soft);color:var(--amber)}
+.kw-bot{display:inline-block;font-size:10px;font-weight:800;padding:0 5px;border-radius:6px;background:var(--blue-soft);color:var(--blue);white-space:nowrap;line-height:1.6}
+
+/* ── v6: 시스템 건강도 (도넛 제거 → 봇별 막대 전폭) ── */
+.health-bars{display:block;min-width:0}
 footer{margin-top:30px;border-top:1px solid var(--line);padding:16px 0 30px;color:var(--muted);font-size:11.5px;line-height:1.7}
 footer b{color:var(--fg)}
 .skeleton{background:linear-gradient(90deg,var(--gray-soft) 25%,var(--card2) 50%,var(--gray-soft) 75%);
@@ -470,6 +533,9 @@ footer b{color:var(--fg)}
 <main class="wrap">
   <div class="error-box" id="errorBox" hidden></div>
 
+  <!-- ── v6: 맨 위 🙋 대표님 결정 필요 박스 (노션 지시·협업 큐 미완료 + 사업 마스터 🔴/⚪) ── -->
+  <section class="card owner-decisions hidden" id="ownerDecisions" aria-label="대표님 결정 필요"></section>
+
   <!-- ── KPI 4칸 ── -->
   <section class="kpi-grid" aria-label="핵심 지표">
     <article class="kpi" id="kpiProfit"><div class="kpi-label">💰 오늘 수익 · 누적 순수익</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
@@ -485,15 +551,18 @@ footer b{color:var(--fg)}
     <article class="card chart-card" id="chartChannel"></article>
   </section>
 
-  <!-- ── 섹션 1: 사업 마스터 ── -->
+  <!-- ── 섹션 1: 사업 마스터 (기본 접힘 · 얇은 요약 바 + 자세히 보기) ── -->
   <section class="section" id="sec-business">
     <div class="sec-head">
       <h2>🚀 사업 마스터 · BEP &amp; 멈출 기준 신호등</h2>
       <div class="sec-meta" id="businessMeta"></div>
     </div>
-    <div class="filter-chips" id="bizFilter" role="group" aria-label="사업 상태 필터"></div>
-    <p class="tiny muted filter-hint" id="bizHint"></p>
-    <div class="biz-grid" id="bizGrid"></div>
+    <div class="biz-summary" id="bizSummary"></div>
+    <div class="biz-body hidden" id="bizBody">
+      <div class="filter-chips" id="bizFilter" role="group" aria-label="사업 상태 필터"></div>
+      <p class="tiny muted filter-hint" id="bizHint"></p>
+      <div class="biz-grid" id="bizGrid"></div>
+    </div>
   </section>
 
   <!-- ── 섹션 2: 누적 순수익 ── -->
@@ -567,7 +636,7 @@ const state = {
   loading: false,
   bizFilter: "todo",
   trendTab: "cat",
-  open: { money: false, problems: false, kwWarn: false },
+  open: { money: false, problems: false, kwWarn: false, business: false, decisions: false },
 };
 
 /* ── 포맷 도구 ── */
@@ -812,7 +881,7 @@ function buildModel() {
   };
   state.prevLive = business.live || routineLogs.live || alerts.live || costsLiveFlag;
 
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null };
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null };
 }
 
 function normalizeBusinessRow(r) {
@@ -876,6 +945,41 @@ function summarizeRevenueRows(rows) {
 /* ── 배지 ── */
 function srcBadge(isLive) {
   return isLive ? '<span class="src-badge live">실시간</span>' : '<span class="src-badge snap">스냅샷</span>';
+}
+
+/* ── v6: 맨 위 🙋 대표님 결정 필요 박스 ── */
+function renderOwnerDecisions(m) {
+  const box = $("ownerDecisions"); if (!box) return;
+  const od = m.ownerDecisions || null;
+  const items = (od && Array.isArray(od.items)) ? od.items : [];
+  if (!items.length) {
+    box.classList.add("hidden");
+    box.innerHTML = "";
+    return;
+  }
+  box.classList.remove("hidden");
+  const open = !!state.open.decisions;
+  const shown = open ? items : items.slice(0, 3);
+  const rest = items.length - shown.length;
+  const srcCls = (s) => s === "business" ? "business" : "queue";
+  const srcLabel = (it) => it.source === "business" ? "🏢 사업" : "📨 큐";
+  const rows = shown.map((it) => {
+    const line = '<div class="od-line1">' +
+      '<span class="od-src ' + srcCls(it.source) + '">' + srcLabel(it) + '</span>' +
+      (it.tag ? '<span class="od-tag">' + esc(it.tag) + '</span>' : '') +
+      '<span class="od-name" title="' + esc(it.title || "") + '">' + esc(it.title || "(제목 없음)") + '</span>' +
+      '<span class="od-meta">→ ' + esc(it.target || "—") + ' · ' + esc(it.priority || "보통") + '</span></div>';
+    const reason = it.reason ? '<div class="od-reason" title="' + esc(it.reason) + '">' + esc(it.reason) + '</div>' : "";
+    return '<li class="od-item">' + line + reason + '</li>';
+  }).join("");
+  box.innerHTML =
+    '<div class="od-head"><div class="od-title">🙋 대표님 결정 필요 <span class="od-count">' + fmtInt(items.length) + '건</span>' +
+      '<span class="tiny muted">지시·협업 큐 ' + fmtInt(od.queue_count || 0) + ' · 사업 마스터 ' + fmtInt(od.business_count || 0) + '</span></div>' +
+      (items.length > 3 ? '<button type="button" class="toggle-btn" data-toggle="decisions" aria-expanded="' + open + '">' + (open ? '접기 ▴' : '전체 보기 ▾') + '</button>' : '') +
+    '</div>' +
+    '<ul class="od-list">' + rows + '</ul>' +
+    (!open && rest > 0 ? '<div class="od-foot">… 외 ' + fmtInt(rest) + '건 — 「전체 보기」로 펼침</div>' : '') +
+    '<div class="od-foot">노션 📨 지시·협업 큐(검증=대표 확인 · 상태≠완료) + 사업 마스터 🔴 중단검토 / ⚪ 준비중 — 처리 후 새로고침하면 자동 반영</div>';
 }
 
 /* ── KPI 렌더 ── */
@@ -974,6 +1078,22 @@ function renderBusiness(m) {
   BIZ_FILTERS.forEach((f) => { counts[f.key] = f.key === "all" ? m.business.length : m.business.filter((b) => bizMatches(b, f)).length; });
   if (!BIZ_FILTERS.some((f) => f.key === state.bizFilter)) state.bizFilter = "todo";
   const curFilter = BIZ_FILTERS.find((f) => f.key === state.bizFilter) || BIZ_FILTERS[0];
+  // v6: 사업 마스터는 기본 접힘 — 얇은 요약 바 + 자세히 보기
+  const stC = { active: 0, watch: 0, review: 0, preparing: 0 };
+  m.business.forEach((b) => { const k = b.status === "stopped" ? "review" : (b.status || "preparing"); if (k in stC) stC[k]++; else stC.preparing++; });
+  const openBiz = !!state.open.business;
+  const sumEl = $("bizSummary");
+  if (sumEl) sumEl.innerHTML =
+    '<div class="bs-chips">' +
+      '<span class="chip ok">🟢 정상 ' + stC.active + '</span>' +
+      '<span class="chip warn">🟡 주의 ' + stC.watch + '</span>' +
+      '<span class="chip blk">🔴 중단검토 ' + stC.review + '</span>' +
+      '<span class="chip gray">⚪ 준비중 ' + stC.preparing + '</span>' +
+      '<span class="bs-total">전체 ' + m.business.length + '개 · 손댈 것만 ' + (counts.todo || 0) + '건' + ((stC.review + stC.preparing) ? ' · 🔴·⚪는 위 결정 필요 박스에 표시' : '') + '</span>' +
+    '</div>' +
+    '<button type="button" class="toggle-btn" data-toggle="business" aria-expanded="' + openBiz + '">' + (openBiz ? '접기 ▴' : '자세히 보기 ▾') + '</button>';
+  const bizBody = $("bizBody");
+  if (bizBody) bizBody.classList.toggle("hidden", !openBiz);
   $("bizFilter").innerHTML = BIZ_FILTERS.map((f) =>
     '<button type="button" class="fchip' + (state.bizFilter === f.key ? ' on' : '') + '" data-filter="' + f.key + '" aria-pressed="' + (state.bizFilter === f.key) + '"' +
     (f.key === "todo" ? ' title="손댈 것만 = 🟢 정상 제외 (🔴 중단검토 · 🟡 주의 · ⚪ 준비중)"' : '') + '>' +
@@ -1440,34 +1560,37 @@ function renderCharts(m) {
   renderChannelChart(m);
 }
 
-/* ── 차트 A: 돈 흐름 — 채널별 수익 vs 비용 항목 비교 막대만 (총수익·총비용·순수익 숫자 박스는 KPI·섹션 2와 중복이라 제거) ── */
+/* ── 차트 A: 돈 흐름 — 금액이 발생한 항목(>0원)만 세로(수직) 막대 그래프 ── */
 function renderMoneyChart(m) {
   const cum = m.cumulative || {};
-  const chItems = (cum.by_channel || []).slice().sort((a, b) => (num(b.amount_krw) || 0) - (num(a.amount_krw) || 0))
-    .map((c) => ({ label: c.channel || "(채널)", value: num(c.amount_krw) || 0 }));
-  const costItems = ((m.costsDoc || {}).entries || []).slice().sort((a, b) => (num(b.amount_krw) || 0) - (num(a.amount_krw) || 0))
-    .map((c) => ({ label: shortLabel(c.item || c.id || "(비용)"), value: num(c.amount_krw) || 0 }));
-  const cmax = Math.max(1, ...chItems.map((x) => x.value), ...costItems.map((x) => x.value));
-  const rowHtml = (x, kind) => {
-    const w = clamp(x.value / cmax * 100, 0, 100);
-    return '<div class="cmp-row" title="' + esc(x.label) + ' · ' + fmtKRW(x.value) + '">' +
-      '<span class="c-label">' + esc(x.label) + '</span>' +
-      '<span class="c-track"><i class="c-fill ' + kind + '" style="width:' + w.toFixed(1) + '%"></i></span>' +
-      '<span class="c-amt ' + (kind === "rev" ? "pos" : "neg") + '">' + fmtKRW(x.value) + '</span></div>';
+  const chAll = (cum.by_channel || []).map((c) => ({ label: c.channel || "(채널)", value: num(c.amount_krw) || 0 }));
+  const costAll = ((m.costsDoc || {}).entries || []).map((c) => ({ label: shortLabel(c.item || c.id || "(비용)"), value: num(c.amount_krw) || 0 }));
+  const chItems = chAll.filter((x) => x.value > 0).sort((a, b) => b.value - a.value);
+  const costItems = costAll.filter((x) => x.value > 0).sort((a, b) => b.value - a.value);
+  const zeroN = (chAll.length - chItems.length) + (costAll.length - costItems.length);
+  const vmax = Math.max(1, ...chItems.map((x) => x.value), ...costItems.map((x) => x.value));
+  const colHtml = (x, kind) => {
+    const h = clamp(x.value / vmax * 100, 0, 100);
+    return '<div class="vm-col ' + kind + '" title="' + esc(x.label) + ' · ' + fmtKRW(x.value) + '">' +
+      '<span class="vm-val">' + fmtKRW(x.value) + '</span>' +
+      '<span class="vm-track"><i class="vm-fill ' + kind + '" style="height:' + h.toFixed(1) + '%"></i></span>' +
+      '<span class="vm-name">' + esc(x.label) + '</span></div>';
   };
-  const rows = [];
-  chItems.forEach((x) => rows.push(rowHtml(x, "rev")));
-  if (!chItems.length) rows.push('<div class="muted tiny">채널별 수익 데이터 없음</div>');
-  rows.push('<div class="cmp-sep"></div>');
-  costItems.forEach((x) => rows.push(rowHtml(x, "cost")));
-  if (!costItems.length) rows.push('<div class="muted tiny">비용 항목 데이터 없음</div>');
+  const groups = [];
+  if (chItems.length) groups.push('<div class="vm-group">' + chItems.map((x) => colHtml(x, "rev")).join("") + '</div>');
+  if (costItems.length) groups.push('<div class="vm-group">' + costItems.map((x) => colHtml(x, "cost")).join("") + '</div>');
+  const chart = groups.length
+    ? '<div class="vm-chart">' + groups.join('<div class="vm-sep"></div>') + '</div>'
+    : '<div class="vm-empty">0원이 아닌 금액 항목이 없습니다.</div>';
   $("chartMoney").innerHTML =
-    '<div class="chart-head"><h3>💰 돈 흐름 <span class="ch-sub">채널별 수익 vs 비용 항목 비교 막대</span></h3></div>' +
-    '<div class="cmp-legend"><span><i class="rev"></i>채널별 수익 ' + fmtInt(chItems.length) + '개</span><span><i class="cost"></i>비용 항목 ' + fmtInt(costItems.length) + '개</span><span>같은 눈금 비교</span></div>' +
-    '<div class="cmp-rows">' + rows.join("") + '</div>';
+    '<div class="chart-head"><h3>💰 돈 흐름 <span class="ch-sub">발생 항목만 · 세로 막대</span></h3></div>' +
+    '<div class="vm-legend"><span><i class="rev"></i>채널별 수익 ' + fmtInt(chItems.length) + '개</span>' +
+      '<span><i class="cost"></i>비용 항목 ' + fmtInt(costItems.length) + '개</span>' +
+      '<span>막대 높이 = 금액 비례' + (zeroN ? ' · 0원 ' + fmtInt(zeroN) + '개 제외' : '') + '</span></div>' +
+    chart;
 }
 
-/* ── 차트 B: 시스템 건강도 (봇별 정상 진행률 가로 막대 + 사업 마스터 신호등 도넛) ── */
+/* ── 차트 B: 시스템 건강도 (봇별 정상 진행률 가로 막대 + 백업 상태 · 사업 신호등 도넛 제거) ── */
 function renderHealthChart(m) {
   const rt = m.routines || {};
   const owners = (rt.by_owner || []).slice().sort((a, b) => {
@@ -1490,41 +1613,26 @@ function renderHealthChart(m) {
       '<span class="hb-rate ' + cls + '">' + (r === null ? "대기" : fmtPct(r, 0)) + '</span></div>';
   }).join("") + '</div>' : '<div class="muted tiny">봇별 진행률 데이터 없음</div>';
 
-  const st = { active: 0, watch: 0, review: 0, preparing: 0 };
-  (m.business || []).forEach((b) => { const k = b.status === "stopped" ? "review" : b.status; if (k in st) st[k]++; else st.preparing++; });
-  const total = m.business ? m.business.length : 0;
-  const segs = [
-    { key: "active", color: "var(--green)", label: "🟢 정상" },
-    { key: "watch", color: "var(--amber)", label: "🟡 주의" },
-    { key: "review", color: "var(--red)", label: "🔴 중단검토" },
-    { key: "preparing", color: "#8796a0", label: "⚪ 준비중" },
-  ];
-  const R = 44, C = 2 * Math.PI * R;
-  let acc = 0;
-  const arcs = total ? segs.filter((s) => st[s.key] > 0).map((s) => {
-    const len = C * st[s.key] / total;
-    const el = '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="' + s.color + '" stroke-width="16" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-acc).toFixed(2) + '" transform="rotate(-90 60 60)"><title>' + esc(s.label) + ' ' + st[s.key] + '개</title></circle>';
-    acc += len;
-    return el;
-  }).join("") : '';
-  const donutHtml = '<div class="donut-wrap"><svg class="donut" viewBox="0 0 120 120" role="img" aria-label="사업 마스터 신호등">' +
-      '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="var(--gray-soft)" stroke-width="16"/>' + arcs +
-      '<text x="60" y="57" text-anchor="middle" font-size="24" font-weight="800" fill="var(--fg)">' + fmtInt(total) + '</text>' +
-      '<text x="60" y="73" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">사업</text></svg>' +
-    '<div class="donut-legend">' + segs.map((s) => '<span><i style="background:' + s.color + '"></i>' + esc(s.label) + ' ' + fmtInt(st[s.key]) + '</span>').join("") + '</div></div>';
-
   const bk = rt.backup || {};
   $("chartHealth").innerHTML =
-    '<div class="chart-head"><h3>🩺 시스템 건강도 <span class="ch-sub">봇별 루틴 정상 진행률 · 사업 마스터 신호등</span></h3>' +
+    '<div class="chart-head"><h3>🩺 시스템 건강도 <span class="ch-sub">봇별 루틴 정상 진행률 · 백업 상태</span></h3>' +
       '<div class="ch-stats">' +
         '<span class="ch-stat">정상 진행률 <b>' + (rate === null ? "—" : fmtPct(rate)) + '</b></span>' +
         '<span class="ch-stat neg">문제 루틴 <b>' + fmtInt(rt.problems_count || 0) + '</b></span>' +
       '</div></div>' +
-    '<div class="health-cols"><div>' + hbarHtml + '</div>' + donutHtml + '</div>' +
+    '<div class="health-bars">' + hbarHtml + '</div>' +
     '<div class="chart-foot">백업 상태: 🔄 진행중 ' + fmtInt(bk.running || 0) + ' · ⏳ 대기 ' + fmtInt(bk.waiting || 0) + ' · ✅ 완료 ' + fmtInt(bk.done || 0) + ' · 👤 본인 전용(수동) ' + fmtInt(bk.manual || 0) + ' · 30분 이상 방치 기준</div>';
 }
 
-/* ── 차트 C: 채널 인사이트 종합 (총 누적 조회수 · 구독/팔로워 + 플랫폼별 미니 막대) ── */
+/* ── 차트 C: 채널 인사이트 종합 (총 누적 조회수 · 구독/팔로워 + 플랫폼별 미니 막대 + 전일 대비 증감 ▲/▼) ── */
+function ciDeltaSpan(n, basisDate) {
+  if (n === null || n === undefined || isNaN(Number(n))) return "";
+  const v = Math.round(Number(n));
+  const tip = basisDate ? '직전 기록(' + basisDate + ') 대비' : '직전 기록 대비';
+  if (v > 0) return '<span class="ci-delta up" title="' + esc(tip) + '">▲ +' + fmtInt(v) + '</span>';
+  if (v < 0) return '<span class="ci-delta down" title="' + esc(tip) + '">▼ -' + fmtInt(Math.abs(v)) + '</span>';
+  return '<span class="ci-delta flat" title="' + esc(tip) + '">– 0</span>';
+}
 function renderChannelChart(m) {
   const box = $("chartChannel"); if (!box) return;
   const ci = m.channelInsights;
@@ -1552,24 +1660,39 @@ function renderChannelChart(m) {
     const fl = p.followers_label || "팔로워";
     const fv = num(p.followers);
     const pv = num(p.posts);
-    const tip = p.platform + (p.accounts ? ' · 계정 ' + p.accounts + '개' : '') + (p.posts_source ? ' · 게시 ' + p.posts_source : '') + (p.as_of ? ' · ' + p.as_of : '');
+    const dv = (p.views_delta === null || p.views_delta === undefined) ? null : Number(p.views_delta);
+    const df = (p.followers_delta === null || p.followers_delta === undefined) ? null : Number(p.followers_delta);
+    const bdate = (p.delta_basis && p.delta_basis.date) ? String(p.delta_basis.date).slice(5).replace("-", "/") : null;
+    const basisTxt = p.delta_label || (p.as_of ? "기준일 " + String(p.as_of).slice(5).replace("-", "/") : "");
+    const hasDelta = dv !== null || df !== null;
+    const tip = p.platform + (p.accounts ? ' · 계정 ' + p.accounts + '개' : '') + (p.posts_source ? ' · 게시 ' + p.posts_source : '') + (p.as_of ? ' · ' + p.as_of : '') + (hasDelta && bdate ? ' · 직전 ' + bdate + ' 대비' : '');
     return '<div class="ci-row" title="' + esc(tip) + '">' +
       '<div class="ci-top"><span class="ci-name">' + esc(p.icon || "") + ' ' + esc(p.platform) + '</span>' +
-      '<span class="ci-meta"><b>' + (v === null ? "—" : fmtInt(v)) + '</b> 조회 · ' + esc(fl) + ' <b>' + (fv === null ? "—" : fmtInt(fv)) + '</b> · 게시 <b>' + (pv === null ? "—" : fmtInt(pv)) + '</b></span></div>' +
+      '<span class="ci-meta">' +
+        '<span class="ci-stat">조회 <b>' + (v === null ? "—" : fmtInt(v)) + '</b> ' + ciDeltaSpan(dv, bdate) + '</span>' +
+        '<span class="ci-stat">' + esc(fl) + ' <b>' + (fv === null ? "—" : fmtInt(fv)) + '</b> ' + ciDeltaSpan(df, bdate) + '</span>' +
+        '<span class="ci-stat">게시 <b>' + (pv === null ? "—" : fmtInt(pv)) + '</b></span>' +
+        (!hasDelta && basisTxt ? '<span class="ci-basis">' + esc(basisTxt) + '</span>' : '') +
+      '</span></div>' +
       '<span class="ci-track"><i class="ci-fill ' + platformCls(p.platform) + '" style="width:' + w.toFixed(1) + '%"></i></span></div>';
   }).join("");
   const asTxt = ci.as_of ? String(ci.as_of).slice(5).replace("-", "/") + " 기준" : "";
   const othersN = (ci.others || []).length;
+  const tv = (totals.views_delta === null || totals.views_delta === undefined) ? null : Number(totals.views_delta);
+  const tf = (totals.followers_delta === null || totals.followers_delta === undefined) ? null : Number(totals.followers_delta);
+  const tb = (totals.delta_basis && totals.delta_basis.date) ? String(totals.delta_basis.date).slice(5).replace("-", "/") : null;
+  const totBasis = ci.as_of ? "기준일 " + String(ci.as_of).slice(5).replace("-", "/") : "";
   box.innerHTML =
-    '<div class="chart-head"><h3>📣 채널 인사이트 종합 <span class="ch-sub">총 누적 조회수 · 구독/팔로워 · 플랫폼별</span></h3>' +
+    '<div class="chart-head"><h3>📣 채널 인사이트 종합 <span class="ch-sub">총 누적 조회수 · 구독/팔로워 · 플랫폼별 · 전일 대비 ▲/▼</span></h3>' +
       '<div class="ch-stats">' +
-        '<span class="ch-stat">누적 조회수 <b>' + fmtInt(totals.views) + '</b></span>' +
-        '<span class="ch-stat pos">구독·팔로워 <b>' + fmtInt(totals.followers) + '</b></span>' +
+        '<span class="ch-stat">누적 조회수 <b>' + fmtInt(totals.views) + '</b> ' + ciDeltaSpan(tv, tb) + '</span>' +
+        '<span class="ch-stat pos">구독·팔로워 <b>' + fmtInt(totals.followers) + '</b> ' + ciDeltaSpan(tf, tb) + '</span>' +
+        ((tv === null && tf === null) ? '<span class="ci-basis">' + esc(totBasis || "기준일") + '</span>' : '') +
       '</div></div>' +
     '<div class="ci-rows">' + rowsHtml + '</div>' +
     '<div class="chart-foot">계정 ' + fmtInt(totals.accounts) + '개 최신 집계 합(기간 계정마다 상이)' + (asTxt ? ' · ' + esc(asTxt) : '') +
       ' · 게시 ' + fmtInt(totals.posts) + '건(인사이트 메모·반응 기록 DB 기준)' + (othersN ? ' · 그 외 ' + fmtInt(othersN) + '개 채널은 스냅샷 others' : '') +
-      ' · 뉴스레터 구독자는 수동 확인값</div>';
+      ' · ▲/▼는 일별 히스토리(channel-insights-history.jsonl) 직전 기록 대비 · 뉴스레터 구독자는 수동 확인값</div>';
 }
 
 /* ── 뜨는 키워드 TOP 10 · 분류별 (콘텐츠 봇 연동) ── */
@@ -1580,6 +1703,14 @@ function fmtSearch(n) {
   return fmtInt(v);
 }
 function trendBadgeClass(t) { return t === "🔥 급상승" ? "hot" : t === "상승" ? "up" : t === "하락" ? "down" : ""; }
+function kwUsageBadge(x) {
+  const bots = (x.bot_names && x.bot_names.length) ? x.bot_names : ((x.bots || []).map((b) => (typeof b === "string" ? b : b.bot))).filter(Boolean);
+  if (x.used) {
+    return '<span class="kw-use used">게시 ' + fmtInt(x.posts || 0) + '건</span>' +
+      bots.slice(0, 3).map((b) => ' <span class="kw-bot">' + esc(b) + '</span>').join("");
+  }
+  return '<span class="kw-use unused">미사용</span>';
+}
 function renderTrending(m) {
   const box = $("trendingCard"); if (!box) return;
   const t = m.trending;
@@ -1593,7 +1724,7 @@ function renderTrending(m) {
     const gi = x.golden_index === null || x.golden_index === undefined ? "—" : Number(x.golden_index).toLocaleString("ko-KR");
     const sc = x.score === null || x.score === undefined ? "—" : Number(x.score).toLocaleString("ko-KR");
     return '<tr><td><span class="trend-rank' + (x.rank <= 3 ? ' top3' : '') + '">' + fmtInt(x.rank) + '</span></td>' +
-      '<td><b>' + esc(x.keyword) + '</b>' + (x.note ? '<div class="tiny muted">' + esc(x.note) + '</div>' : '') + '</td>' +
+      '<td><b>' + esc(x.keyword) + '</b> ' + kwUsageBadge(x) + (x.note ? '<div class="tiny muted">' + esc(x.note) + '</div>' : '') + '</td>' +
       '<td>' + esc(x.group || x.category || "—") + '</td>' +
       '<td class="num"><b>' + gi + '</b></td>' +
       '<td class="num">' + fmtInt(x.monthly_search) + '</td>' +
@@ -1604,7 +1735,7 @@ function renderTrending(m) {
   }).join("");
   const topTable =
     '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>순위</th><th>키워드</th><th>분류</th><th class="num">황금지수</th><th class="num">월 검색량</th><th class="num">모멘텀</th><th>추세</th><th class="num">점수</th><th class="num">게시</th><th class="num">조회</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<p class="tiny muted" style="margin:8px 0 0">전체 위계 TOP 10 (월 검색량 100 이상) · 점수 = 황금지수 × (1 + 모멘텀 가중) · 노션 🔑 키워드 분석 DB 「뜨는 순위」에도 같은 순위가 반영됩니다 · 게시·조회는 반응 기록 DB의 키워드별 누적 성과(되돌아온 값)</p>';
+    '<p class="tiny muted" style="margin:8px 0 0">전체 위계 TOP 10 (월 검색량 100 이상) · 점수 = 황금지수 × (1 + 모멘텀 가중) · 노션 🔑 키워드 분석 DB 「뜨는 순위」에도 같은 순위가 반영됩니다 · 게시·조회는 반응 기록 DB의 키워드별 누적 성과(되돌아온 값) · <b>사용 여부 배지</b> = keyword-roi.json 대조(게시 N건 + 봇 / 미사용)</p>';
   const order = t.category_order || Object.keys(t.by_category || {});
   const meta = t.category_meta || {};
   const catCards = order.map((g) => {
@@ -1618,6 +1749,7 @@ function renderTrending(m) {
       return '<li class="kw-item" title="' + esc((x.note || "") + (x.below_min ? " · 월 검색량 100 미만 차순위" : "")) + '">' +
         '<span class="trend-rank' + (x.rank <= 3 ? " top3" : "") + '">' + fmtInt(x.rank) + '</span>' +
         '<span class="kw-name">' + esc(x.keyword) + '</span>' +
+        kwUsageBadge(x) +
         '<span class="kw-sub">월 ' + fmtSearch(x.monthly_search) + ' · 황금 ' + gi + (mom ? ' · ' + mom : '') + '</span>' +
         (x.below_min ? '<span class="kw-low">검색량 낮음</span>' : '') +
         '<span class="trend-badge ' + tb + '">' + esc(x.trend || "—") + '</span>' +
@@ -1645,7 +1777,7 @@ function renderTrending(m) {
       '</div>' : '') +
     (tab === "cat" && hasCat
       ? '<div class="kw-cat-grid">' + catCards + '</div>' +
-        '<p class="tiny muted" style="margin:9px 0 0">' + esc(t.category_rule || "분류별 상위 3~5개") + ' · 각 봇은 자기 분야 카드의 keyword를 메인 키워드로 고르고 게시 직후 반응 기록 DB에 키워드(단어)·게시 링크를 남깁니다.</p>'
+        '<p class="tiny muted" style="margin:9px 0 0">' + esc(t.category_rule || "분류별 상위 3~5개") + ' · 각 봇은 자기 분야 카드의 keyword를 메인 키워드로 고르고 게시 직후 반응 기록 DB에 키워드(단어)·게시 링크를 남깁니다. · <b>사용 여부 배지</b> = keyword-roi.json 대조(게시 N건 + 봇 / 미사용)</p>'
       : topTable);
 }
 
@@ -1667,7 +1799,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
-    '<div><b>스냅샷(data.json)</b> — anon RLS로 막혀 브라우저에서 직접 읽지 않는 routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending-keywords.json(분류별 TOP·전체 TOP 10) · channel_insights(노션 계정별 인사이트·반응 기록 종합) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>스냅샷(data.json)</b> — anon RLS로 막혀 브라우저에서 직접 읽지 않는 routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending-keywords.json(분류별 TOP·전체 TOP 10·사용 여부) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감) · owner_decisions(대표님 결정 필요) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼.</div>';
 }
 
@@ -1675,6 +1807,7 @@ function renderAll() {
   const m = buildModel();
   renderChrome(m);
   renderKpi(m);
+  renderOwnerDecisions(m);
   renderCharts(m);
   renderBusiness(m);
   renderMoney(m);
