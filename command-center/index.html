@@ -106,6 +106,15 @@ main.wrap{padding-bottom:36px}
   gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
 .kpi-foot .warn-text{color:var(--amber);font-weight:700}
 .kpi-foot .blk{color:var(--red);font-weight:700}
+/* v14: KPI 카드 1·2·4 중간 여백 상태 칩 (채널별 누적 · 미확인 · 백업 상태 · 감시/최신 알림) */
+.kpi-mid{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:3px;min-width:0}
+.kchip{display:inline-flex;align-items:center;gap:3px;max-width:100%;font-size:11px;font-weight:700;line-height:1.35;padding:2px 6px;border-radius:999px;background:var(--gray-soft);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.kchip.ok{background:var(--green-soft);color:var(--green)}
+.kchip.warn{background:var(--amber-soft);color:var(--amber)}
+.kchip.blk{background:var(--red-soft);color:var(--red)}
+.kchip.info{background:var(--blue-soft);color:var(--blue)}
+.kchip.wide{flex:1 1 100%;justify-content:flex-start}
+.kchip .kt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .src-badge{flex:none;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
 .src-badge.live{background:var(--green-soft);color:var(--green)}
 .src-badge.snap{background:var(--amber-soft);color:var(--amber)}
@@ -118,9 +127,10 @@ main.wrap{padding-bottom:36px}
 .chip.blk{background:var(--red-soft);color:var(--red)}
 .chip.info{background:var(--blue-soft);color:var(--blue)}
 .chip.gray{background:var(--gray-soft);color:var(--muted)}
-/* v13: ⚡ 봇별 사용량 도넛 게이지 (원형 링 SVG + 아래 봇 이름, 4열 × 2줄) */
+/* v14: ⚡ 봇별 사용량 계정 그룹 도넛 (원형 링 SVG + 아래 이름, 4열 × 2줄 고정 순서 — 피클·그냥 | 뮤즈·DB뮤즈 / 클(맥)·클(PC) | 버드·그록) */
 .usage-gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 2px;margin-top:0;padding:1px 0 0}
 .ug-item{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:2px 0 1px;border-radius:10px;cursor:pointer}
+.ug-item:nth-child(4n+2){box-shadow:inset -1px 0 0 var(--line2)}
 .ug-item:hover,.ug-item:active{background:var(--card2)}
 .ug-ring{display:block;width:38px;height:38px;flex:none}
 .ug-track{fill:none;stroke:var(--line2);stroke-width:4.2}
@@ -131,7 +141,7 @@ main.wrap{padding-bottom:36px}
 .ug-pct{font-size:10.5px;font-weight:800;fill:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
 .ug-pct.long{font-size:8.6px;letter-spacing:-.04em}
 .ug-name{display:block;max-width:100%;font-size:11.5px;font-weight:700;color:var(--fg);line-height:1.25;white-space:nowrap;letter-spacing:-.01em}
-@media (max-width:420px){.ug-name{font-size:11px}.usage-gauges{gap:8px 2px}}
+@media (max-width:420px){.ug-name{font-size:11px}.usage-gauges{gap:8px 2px;grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* ── 공통 섹션 ── */
 .section{margin-top:26px}
@@ -1108,13 +1118,24 @@ function buildModel() {
   let alertsSummary;
   if (alerts.live) {
     const rows = alerts.value;
+    let bestTs = null, latest = null;
+    for (const r of rows) {
+      const ts = Date.parse(r.resolved_at || r.created_at || "");
+      if (!isNaN(ts) && (bestTs === null || ts >= bestTs)) {
+        bestTs = ts;
+        latest = { id: r.id, title: r.title, resolved: !!r.resolved, resolved_at: r.resolved_at || null, created_at: r.created_at };
+      }
+    }
     alertsSummary = {
       total: rows.length,
       unresolved: rows.filter((r) => !r.resolved).length,
       recent: rows.slice(0, 30).map((r) => ({
         id: r.id, sender: r.sender, target: r.target, severity: r.severity, category: r.category,
-        title: r.title, detail: r.detail, resolved: !!r.resolved, created_at: r.created_at,
+        title: r.title, detail: r.detail, resolved: !!r.resolved, resolved_by: r.resolved_by || null,
+        resolved_at: r.resolved_at || null, created_at: r.created_at,
       })),
+      latest,
+      watcher: (d.urgent_alerts && d.urgent_alerts.watcher) || null,
     };
   } else alertsSummary = d.urgent_alerts || { total: 0, unresolved: 0, recent: [] };
   applyBackupStates(routines, parseBackupAlerts(alertsSummary.recent));
@@ -1251,6 +1272,19 @@ function renderOwnerDecisions(m) {
     '<div class="od-foot"><b>[✅ 승인] · [⏸ 보류]</b> = PIN 1회 입력(이 브라우저에 저장) → 디스코드 #🚨-긴급알림에 <b>[대표 결정: 승인/보류] 제목</b> 즉시 전송 + 15분 감시기가 노션 기록·후속 처리 — 처리 후 새로고침하면 자동 반영</div>';
 }
 
+/* ── v14-kpi-mid-helpers:start KPI 1·2·4 중간 상태 칩 도우미 ── */
+const CH_SHORT = { "쿠팡 파트너스": "파트너스", "토스 쉐어링크": "쉐어링크", "GMGN 카피트레이딩": "GMGN", "쿠팡 위탁(윙)": "쿠팡 위탁" };
+function shortChannel(s) {
+  const k = String(s || "").trim();
+  if (CH_SHORT[k]) return CH_SHORT[k];
+  return k.replace(/^(쿠팡|토스)\s+/, "").replace(/\s*카피트레이딩$/, "").trim() || k;
+}
+function shortAlertTitle(s, n = 18) {
+  const t = String(s || "").replace(/\s+/g, " ").trim().replace(/^\[[^\]]*\]\s*/, "") || String(s || "").trim();
+  return t.length > n ? t.slice(0, n - 1).trim() + "…" : t;
+}
+/* ── v14-kpi-mid-helpers:end ── */
+
 /* ── v13-gauge-helpers:start ⚡ 봇별 사용량 도넛 게이지 순수 함수 (단위 테스트용) ── */
 const BU_GAUGE_R = 16;             // SVG viewBox 40×40 안 링 반지름
 const BU_GAUGE_MAX = 8;            // 도넛 게이지 최대 표시 수 (4열 × 2줄)
@@ -1304,6 +1338,61 @@ function buGaugeItems(buBots) {
 }
 /* ── v13-gauge-helpers:end ── */
 
+/* ── v14-group-helpers:start ⚡ 봇별 사용량 계정 그룹 도넛 8개 (4열 × 2줄 고정 순서) ── */
+const BU_GROUP_DEFS = [
+  { group: "피클", label: "피클", members: ["피클"] },
+  { group: "그냥", label: "그냥", members: ["그냥(피클)"] },
+  { group: "뮤즈", label: "뮤즈", members: ["뮤즈"] },
+  { group: "DB뮤즈", label: "DB뮤즈", members: ["DB muse"] },
+  { group: "클로드 (맥)", label: "클(맥)", members: ["클로드 (맥)"] },
+  { group: "클로드 (PC)", label: "클(PC)", members: ["클로드 (PC)"] },
+  { group: "버드", label: "버드", members: ["버드"] },
+  { group: "그록", label: "그록", members: ["X manager", "트레이딩"] },
+];
+const BU_GROUP_FULL_LOAD = 24;
+function buGroupNorm(s) { return String(s || "").replace(/[\s()]/g, "").toLowerCase(); }
+function buGroupHasPct(v) { return v !== null && v !== undefined && v !== "" && !isNaN(Number(v)); }
+function buGroupItems(buBots, buGroups) {
+  const byKey = new Map();
+  for (const x of (buBots || [])) {
+    if (!x || !x.bot) continue;
+    const k = buGroupNorm(x.bot);
+    if (!byKey.has(k)) byKey.set(k, x);
+  }
+  const gByKey = new Map();
+  for (const g of (buGroups || [])) {
+    if (!g) continue;
+    const gk = buGroupNorm(g.group || g.label);
+    if (gk && !gByKey.has(gk)) gByKey.set(gk, g);
+  }
+  const n0 = (v) => { const n = Number(v); return isFinite(n) ? n : 0; };
+  return BU_GROUP_DEFS.map((def) => {
+    const g = gByKey.get(buGroupNorm(def.group)) || gByKey.get(buGroupNorm(def.label)) || null;
+    const recs = def.members.map((m) => byKey.get(buGroupNorm(m))).filter(Boolean);
+    let load = 0, runs = 0, heavy = 0, rawPct = null;
+    if (g) {
+      load = n0(g.load_score); runs = n0(g.runs_today); heavy = n0(g.heavy_runs);
+      if (buGroupHasPct(g.usage_pct)) rawPct = Number(g.usage_pct);
+    } else {
+      for (const r of recs) {
+        load += n0(r.load_score); runs += n0(r.runs_today); heavy += n0(r.heavy_runs);
+        if (rawPct === null && buGroupHasPct(r.usage_pct)) rawPct = Number(r.usage_pct);
+      }
+    }
+    const pct = rawPct !== null
+      ? Math.max(0, Math.min(100, Math.round(rawPct)))
+      : Math.max(0, Math.min(100, Math.round(load / BU_GROUP_FULL_LOAD * 100)));
+    const level = pct >= 85 ? "bad" : pct >= 60 ? "warn" : "ok";
+    return {
+      bot: def.label, group: def.group, label: def.label, _short: def.label,
+      _members: def.members.slice(), _merged: def.members.length > 1,
+      _pct: pct, _level: level, _recorded: g ? !!(g.recorded || recs.length) : recs.length > 0,
+      usage_pct: rawPct, load_score: load, runs_today: runs, heavy_runs: heavy,
+    };
+  });
+}
+/* ── v14-group-helpers:end ── */
+
 /* ── KPI 렌더 ── */
 function renderKpi(m) {
   // KPI 1 — 오늘 수익 + 누적 순수익 (주간 상세·비용률은 섹션 2 접힘으로 이동)
@@ -1317,11 +1406,24 @@ function renderKpi(m) {
   const cumCost = num(cum.cost_krw) || 0;
   const cumNet = num(cum.net_krw);
   const netCls = cumNet === null ? "" : cumNet < 0 ? "neg" : cumNet > 0 ? "ok" : "";
+  const wk = m.week || {};
+  const cumChannels = Array.isArray(cum.by_channel) ? cum.by_channel : [];
+  const cumChips = cumChannels.map((c) => {
+    const amt = num(c.amount_krw) || 0;
+    const tip = String(c.channel || "") + " 누적 " + fmtKRW(amt) + (c.as_of ? " · " + String(c.as_of) + " 기준" : "");
+    return '<span class="kchip' + (amt > 0 ? " ok" : "") + '" title="' + esc(tip) + '">' + esc(shortChannel(c.channel)) + ' ' + fmtInt(amt) + '</span>';
+  }).join("");
+  const unconf = (Array.isArray(tr.unconfirmed) && tr.unconfirmed.length) ? tr.unconfirmed : (Array.isArray(wk.unconfirmed_channels) ? wk.unconfirmed_channels : []);
+  const unconfChip = unconf.length
+    ? '<span class="kchip warn wide" title="미확인 채널: ' + esc(unconf.join(", ")) + '"><span class="kt">미확인 ' + unconf.length + '채널(' + esc(unconf.map(shortChannel).join(" · ")) + ')</span></span>'
+    : '<span class="kchip ok wide"><span class="kt">미확인 채널 없음</span></span>';
+  const k1Mid = '<div class="kpi-mid" aria-label="채널별 누적 수익·미확인 채널">' + (cumChips || '<span class="kchip">채널별 누적 없음</span>') + unconfChip + '</div>';
   $("kpiProfit").className = "kpi" + (cumNet !== null && cumNet < 0 ? " k-neg" : "");
   $("kpiProfit").innerHTML =
     '<div class="kpi-head"><span class="kpi-label">💰 오늘 수익 · 누적 순수익</span>' + srcBadge(!!state.sources.week) + '</div>' +
     '<div class="kpi-value ' + (todayAmt > 0 ? "ok" : "") + '">' + fmtKRW(todayAmt) + '</div>' +
     '<div class="kpi-sub">누적 순수익 <b class="' + netCls + '">' + (cumNet === null ? "—" : fmtKRW(cumNet)) + '</b></div>' +
+    k1Mid +
     '<div class="kpi-foot"><span>' + esc(dateLabel) + ' 일일 신규</span><span>총수익 ' + fmtKRW(cumRev) + ' − 비용 ' + fmtKRW(cumCost) + '</span></div>';
 
   // KPI 2 — 루틴 (성공 ÷ 판정 대상(성공+경고) = 정상 진행률)
@@ -1338,35 +1440,45 @@ function renderKpi(m) {
   if (rt.warn_failed) warnBits.push("실패 " + rt.warn_failed);
   if (rt.warn_none) warnBits.push("기록없음 " + rt.warn_none);
   const k2 = $("kpiRoutine");
+  const bk = rt.backup || {};
+  const bkChips = [];
+  if ((num(bk.done) || 0) > 0) bkChips.push('<span class="kchip ok" title="문제 루틴 중 백업 완료">✅ 백업완료 ' + fmtInt(bk.done) + '</span>');
+  if ((num(bk.waiting) || 0) > 0) bkChips.push('<span class="kchip warn" title="30분 이상 방치되면 피클이 백업 대행">⏳ 대기 ' + fmtInt(bk.waiting) + '</span>');
+  if ((num(bk.running) || 0) > 0) bkChips.push('<span class="kchip info" title="피클이 백업 진행 중">🔄 진행 ' + fmtInt(bk.running) + '</span>');
+  if ((num(bk.manual) || 0) > 0) bkChips.push('<span class="kchip" title="본인 전용 — 피클 백업 불가">👤 수동 ' + fmtInt(bk.manual) + '</span>');
+  const k2Mid = '<div class="kpi-mid" aria-label="문제 루틴 백업 처리 상태">' + (bkChips.length ? bkChips.join("") : '<span class="kchip ok">문제 루틴 없음</span>') + '</div>';
   k2.className = "kpi" + (probN ? " k-warn" : "");
   k2.innerHTML =
     '<div class="kpi-head"><span class="kpi-label">⏱ 루틴 정상 진행률</span>' + srcBadge(!!state.sources.routines && !rt._carried_over) + '</div>' +
     '<div class="kpi-value ' + (rRate === null ? "" : rRate >= 90 ? "ok" : rRate >= 60 ? "warn" : "neg") + '">' + (rRate === null ? "—" : fmtPct(rRate)) + '</div>' +
     '<div class="kpi-sub">활성 ' + active + '개 · 판정 ' + judgedN + '개 중 성공 ' + okN + '개</div>' +
+    k2Mid +
     '<div class="kpi-foot"><span class="' + (probN ? 'warn-text' : '') + '">' + (probN ? '⚠ 문제 루틴 ' + probN + '건' + (warnBits.length ? ' (' + warnBits.join(' · ') + ')' : '') : '문제 루틴 없음') + '</span>' +
     '<span>대기 ' + fmtInt((rt.by_status || {})["대기"] || 0) + '</span></div>';
 
-  // KPI 3 — ⚡ 봇별 오늘 사용량(부하) (v13: 도넛 게이지 — 실측 usage_pct 우선, 없으면 부하/24 → 0~100%, 초록/노랑/빨강)
+  // KPI 3 — ⚡ 봇별 오늘 사용량(부하) (v14: 계정 그룹 도넛 8개 4열×2줄 고정 순서 — 피클·그냥 | 뮤즈·DB뮤즈 / 클(맥)·클(PC) | 버드·그록, 그록만 X manager+트레이딩 합산)
   const bu = m.botUsage || {};
   const buBots = Array.isArray(bu.bots) ? bu.bots : [];
   const buRuns = num(bu.total_runs_today) || 0;
   const buScore = num(bu.total_load_score) || 0;
-  const buTop = buBots.length ? buBots[0] : null;
   const buHasPct = (x) => x.usage_pct !== null && x.usage_pct !== undefined && x.usage_pct !== "" && !isNaN(Number(x.usage_pct));
   const buPct = (p) => String(Math.round(Number(p) * 10) / 10) + "%";
   const k3 = $("kpiUsage");
   k3.className = "kpi";
-  const buItems = m.botUsage ? buGaugeItems(buBots) : [];
+  const buItems = m.botUsage ? buGroupItems(buBots, bu.groups) : [];
+  const buTop = buItems.length ? buItems.slice().sort((a, b) => (b.load_score - a.load_score) || (b._pct - a._pct))[0] : null;
+  const buActive = buItems.filter((x) => x.load_score > 0 || x.runs_today > 0 || buHasPct(x)).length;
   const buCirc = +(2 * Math.PI * BU_GAUGE_R).toFixed(2);
   const buGauges = buItems.map((x) => {
     const pct = x._pct;
     const hasPct = buHasPct(x);
     const pctText = pct + "%";
-    const tip = esc(x.bot) + " · " + (hasPct
+    const tipName = esc(x.bot) + (x._merged && x._members && x._members.length ? " (" + esc(x._members.join("+")) + ")" : "");
+    const tip = tipName + " · " + (hasPct
       ? "사용률 " + buPct(x.usage_pct)
       : "부하 " + fmtInt(x.load_score) + "점 (" + pct + "%)") + " · 오늘 실행 " + fmtInt(x.runs_today) + "회";
     const dash = Math.max(buCirc * pct / 100, 0.01);
-    return '<div class="ug-item" role="listitem" tabindex="0" title="' + tip + '" aria-label="' + tip + '" data-bot="' + esc(x.bot) + '" data-pct="' + pct + '" data-level="' + x._level + '" data-recorded="' + (x._recorded ? "1" : "0") + '">' +
+    return '<div class="ug-item" role="listitem" tabindex="0" title="' + tip + '" aria-label="' + tip + '" data-bot="' + esc(x.bot) + '" data-group="' + esc(x.group) + '" data-members="' + esc(x._members.join("+")) + '" data-pct="' + pct + '" data-level="' + x._level + '" data-recorded="' + (x._recorded ? "1" : "0") + '" data-merged="' + (x._merged ? "1" : "0") + '">' +
       '<svg class="ug-ring" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false">' +
         '<circle class="ug-track" cx="20" cy="20" r="' + BU_GAUGE_R + '"/>' +
         '<circle class="ug-fill ' + x._level + '" cx="20" cy="20" r="' + BU_GAUGE_R + '" stroke-dasharray="' + dash.toFixed(2) + ' ' + buCirc + '" transform="rotate(-90 20 20)"/>' +
@@ -1379,14 +1491,14 @@ function renderKpi(m) {
     '<div class="kpi-head"><span class="kpi-label">⚡ 봇별 사용량</span>' + srcBadge(false) + '</div>' +
     (buBots.length
       ? '<div class="kpi-value sm">오늘 ' + fmtInt(buRuns) + '회 · 부하 ' + fmtInt(buScore) + '</div>' +
-        '<div class="kpi-sub">' + (buHasPct(buTop)
+        '<div class="kpi-sub">' + (buTop ? (buHasPct(buTop)
           ? '최고 <b>' + esc(buTop.bot) + '</b> 사용률 ' + buPct(buTop.usage_pct)
-          : '최고 부하 <b>' + esc(buTop.bot) + '</b> ' + fmtInt(buTop.load_score) + '점 (' + buGaugePct(buTop) + '%)') +
-          ' · ' + fmtInt(buBots.length) + '봇 실행</div>'
+          : '최고 부하 <b>' + esc(buTop.bot) + '</b> ' + fmtInt(buTop.load_score) + '점 (' + buTop._pct + '%)') : '') +
+          ' · 8계정 중 ' + fmtInt(buActive) + '개 실행</div>'
       : '<div class="kpi-value sm">오늘 기록 없음</div>' +
         '<div class="kpi-sub muted">루틴 실행 로그가 아직 없습니다</div>') +
     (buItems.length
-      ? '<div class="usage-gauges" role="list" aria-label="봇별 사용량 도넛 게이지" title="도넛 = 실측 usage_pct, 없으면 부하 점수 ÷ 24 (최대 100%) · 초록 0~59% · 노랑 60~84% · 빨강 85~100%">' + buGauges + '</div>'
+      ? '<div class="usage-gauges" role="list" aria-label="봇별 사용량 도넛 게이지" title="도넛 = 실측 usage_pct, 없으면 부하 점수 ÷ 24 (최대 100%) · 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 피클·그냥 | 뮤즈·DB뮤즈 / 클(맥)·클(PC) | 버드·그록">' + buGauges + '</div>'
       : '') +
     '<div class="kpi-foot"><span>실측 usage_pct 우선 · 미보고 봇은 실행무게 환산</span></div>';
   const buGrid = k3.querySelector(".usage-gauges");
@@ -1405,10 +1517,29 @@ function renderKpi(m) {
   const open = al.unresolved || 0;
   k4.className = "kpi" + (open > 0 ? " k-neg" : "");
   const latestOpen = (al.recent || []).find((a) => !a.resolved);
+  const wt = al.watcher || null;
+  const wOn = !!(wt && wt.on);
+  const wInt = wt && wt.interval_min ? wt.interval_min : 15;
+  const wTip = "15분 무토큰 감시 " + ((wt && wt.status_text) || "OFF") + (wt && wt.next_run_kst ? " · 다음 점검 " + wt.next_run_kst + " KST" : "") + (wt && wt.last_run_kst ? " · 최근 점검 " + wt.last_run_kst + " KST" : "");
+  const wChip = '<span class="kchip ' + (wOn ? "ok" : "warn") + '" title="' + esc(wTip) + '">⏱ ' + wInt + '분 무토큰 감시 ' + esc((wt && wt.status_text) || "OFF") + '</span>';
+  let alLatest = al.latest || null;
+  if (!alLatest) {
+    let bestTs = null;
+    for (const a of (al.recent || [])) {
+      const t = Date.parse(a.resolved_at || a.created_at || "");
+      if (!isNaN(t) && (bestTs === null || t >= bestTs)) { bestTs = t; alLatest = a; }
+    }
+  }
+  const alWhen = alLatest ? fmtDT(alLatest.resolved_at || alLatest.created_at) : "";
+  const alLatestChip = alLatest
+    ? '<span class="kchip wide" title="' + esc((alLatest.resolved ? "해결 " : "수신 ") + alWhen + " KST · " + (alLatest.title || "")) + '"><span class="kt">' + (alLatest.resolved ? "✅ " : "🔔 ") + esc(alWhen) + ' · ' + esc(shortAlertTitle(alLatest.title)) + '</span></span>'
+    : '<span class="kchip wide"><span class="kt">최근 알림 없음</span></span>';
+  const k4Mid = '<div class="kpi-mid" aria-label="긴급 감시 상태·최신 알림">' + wChip + alLatestChip + '</div>';
   k4.innerHTML =
     '<div class="kpi-head"><span class="kpi-label">🚨 긴급 알림</span>' + srcBadge(!!state.sources.alerts) + '</div>' +
     '<div class="kpi-value ' + (open > 0 ? "neg" : "ok") + '">미해결 ' + open + '건</div>' +
     '<div class="kpi-sub">' + (open > 0 ? '미해결 알림 있음' : '미해결 없음 · 정상') + '</div>' +
+    k4Mid +
     '<div class="kpi-foot"><span>' + (latestOpen ? esc(latestOpen.title) : '전체 ' + (al.total || 0) + '건') + '</span><span>urgent_alerts</span></div>';
 }
 
@@ -2314,7 +2445,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
-    '<div><b>암호화 스냅샷(data.enc.json · PBKDF2 + AES-256-GCM · PIN 잠금)</b> — 공개 repo 에는 평문 data.json · trending-keywords.json 을 두지 않으며(삭제), 브라우저에서 PIN으로만 복호화합니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(6채널 고정 실측 퍼널) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 도넛 게이지 8봇: 초록 0~59% · 노랑 60~84% · 빨강 85~100%) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>암호화 스냅샷(data.enc.json · PBKDF2 + AES-256-GCM · PIN 잠금)</b> — 공개 repo 에는 평문 data.json · trending-keywords.json 을 두지 않으며(삭제), 브라우저에서 PIN으로만 복호화합니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(6채널 고정 실측 퍼널) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 계정 그룹 도넛 8개 4열×2줄 고정 순서(피클·그냥·뮤즈·DB뮤즈·클(맥)·클(PC)·버드·그록=X manager+트레이딩 합산): 초록 0~59% · 노랑 60~84% · 빨강 85~100%) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿과 PIN이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼 · 잠금은 🔒 버튼.</div>';
 }
 
