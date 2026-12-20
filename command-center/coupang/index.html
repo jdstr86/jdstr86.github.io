@@ -111,7 +111,8 @@ button,input,select{font-family:inherit}
 .in-unit input::placeholder{color:var(--muted);opacity:.55;font-weight:600}
 .in-unit em{font-style:normal;font-size:12px;color:var(--muted);font-weight:700;flex:none}
 .in-unit:has(input:disabled){opacity:.5}
-.switch{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--fg);cursor:pointer;height:42px;padding:0 11px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);user-select:none;white-space:nowrap}
+.switch{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--fg);cursor:pointer;height:42px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);user-select:none;white-space:nowrap}
+.switches{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .switch input{position:absolute;opacity:0;pointer-events:none}
 .sw{width:34px;height:20px;border-radius:999px;background:var(--line2);position:relative;flex:none;transition:var(--ease)}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:var(--ease)}
@@ -261,7 +262,7 @@ button,input,select{font-family:inherit}
   .k-v{font-size:20px}
   .tab{padding:9px 12px;font-size:13px}
   .set-grid{grid-template-columns:1fr 1fr}
-  .switch{grid-column:1 / -1}
+  .switch{font-size:12px;padding:0 10px}
 }
 </style>
 <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.defer=true;document.head.appendChild(s);"></script>
@@ -312,6 +313,8 @@ button,input,select{font-family:inherit}
         <label class="fld"><span>예상 종합소득세율</span><div class="in-unit"><input id="setIncomeTax" type="number" min="0" max="50" step="0.1" inputmode="decimal"><em>%</em></div></label>
         <label class="fld"><span>기본 카테고리 수수료율</span><div class="in-unit"><input id="setFee" type="number" min="0" max="50" step="0.1" inputmode="decimal"><em>%</em></div></label>
         <label class="fld"><span>기본 목표 ROAS</span><div class="in-unit"><input id="setTargetRoas" type="number" min="0" step="10" inputmode="decimal"><em>%</em></div></label>
+      </div>
+      <div class="switches">
         <label class="switch"><input type="checkbox" id="setVatOnPrice"><span class="sw"></span><span>판매가에 부가세 포함</span></label>
         <label class="switch"><input type="checkbox" id="setVatOnCost"><span class="sw"></span><span>매입가에 부가세 포함</span></label>
         <label class="switch"><input type="checkbox" id="setVatOnFee"><span class="sw"></span><span>수수료·배송비에 부가세 포함</span></label>
@@ -754,7 +757,7 @@ function findMarginMatch(name, marginRows){
 }
 function keywordVerdict(k){
   if (!k.cost || k.cost <= 0) return {label:'—', tone:''};
-  if (k.conv === 0 && k.clicks >= 30) return {label:'제외 검토', tone:'bad'};
+  if (k.conv === 0 && !(k.convRev > 0) && k.clicks >= 30) return {label:'제외 검토', tone:'bad'};
   if (k.roas >= 300) return {label:'효율 좋음', tone:'good'};
   if (k.roas >= 150) return {label:'보통', tone:'mid'};
   return {label:'비효율', tone:'bad'};
@@ -1340,8 +1343,8 @@ window.addEventListener('drop', function(e){ e.preventDefault(); });
 function supplyCellHTML(r){
   if (r.costMissing){
     return '<td class="num"><div>' + fmtWon(r.supplyCost) + '</div>' +
-      '<div class="mini-edit"><input type="number" min="0" step="100" class="mini-input" data-supply-unit="' + esc(r.key) + '" placeholder="공급단가" aria-label="' + esc(r.name) + ' 공급단가"><span>원</span></div>' +
-      '<span class="tag warn">공급단가 미입력</span></td>';
+      '<div class="mini-edit"><input type="number" min="0" step="100" class="mini-input" data-supply-unit="' + esc(r.key) + '" placeholder="공급단가 입력" aria-label="' + esc(r.name) + ' 공급단가"><span>원</span></div>' +
+      '<div style="margin-top:4px"><span class="tag warn">공급단가 미입력</span></div></td>';
   }
   var src = r.supplySrc === 'manual' ? '직접 입력' : (r.supplySrc === 'margin' ? '마진 계산기' : '주문서');
   return '<td class="num"><div>' + fmtWon(r.supplyCost) + '</div><div class="sub">단가 ' + fmtWon(r.supplyUnit) + ' · ' + src + '</div></td>';
@@ -1398,11 +1401,11 @@ function renderSettlement(){
   var K = res.totals;
   var ex = state.orders ? state.orders.excluded.length : 0;
   $('settleKpis').innerHTML =
-    '<div class="kpi"><div class="k-l">판매 수량</div><div class="k-v">' + fmtNum(K.qty) + '개</div><div class="k-s">유효 주문 ' + (state.orders ? state.orders.valid.length : 0) + '건' + (ex ? ' · 취소·반품 ' + ex + '건 제외' : '') + '</div></div>' +
+    '<div class="kpi"><div class="k-l">판매 수량</div><div class="k-v">' + fmtNum(K.qty) + '개</div><div class="k-s">유효 주문 ' + (state.orders ? state.orders.valid.length : 0) + '건' + (ex ? ' · 제외 ' + ex + '건' : '') + '</div></div>' +
     '<div class="kpi"><div class="k-l">총 매출</div><div class="k-v">' + fmtWon(K.revenue) + '</div><div class="k-s">취소·반품 제외 결제금액 합</div></div>' +
     '<div class="kpi"><div class="k-l">총 광고비</div><div class="k-v">' + fmtWon(K.adCost) + '</div><div class="k-s">' + (state.ads ? '광고 보고서 ' + state.ads.rows.length + '행 합산' : '광고 보고서 없음') + '</div></div>' +
     '<div class="kpi"><div class="k-l">전체 ROAS</div><div class="k-v">' + (K.roas == null ? '—' : K.roas.toFixed(1) + '%') + '</div><div class="k-s">총 매출 ÷ 총 광고비 × 100</div></div>' +
-    '<div class="kpi hl"><div class="k-l">실순수익</div><div class="k-v"' + (K.netProfit < 0 ? ' style="color:var(--red)"' : '') + '>' + fmtWon(K.netProfit) + '</div><div class="k-s">공급원가·수수료·배송·광고비 차감 후</div></div>' +
+    '<div class="kpi hl"><div class="k-l">실순수익</div><div class="k-v"' + (K.netProfit < 0 ? ' style="color:var(--red)"' : '') + '>' + fmtWon(K.netProfit) + '</div><div class="k-s">원가·수수료·배송·광고 차감 후</div></div>' +
     '<div class="kpi"><div class="k-l">실마진율</div><div class="k-v">' + (K.revenue > 0 ? (K.netMargin * 100).toFixed(1) + '%' : '—') + '</div><div class="k-s">실순수익 ÷ 총 매출</div></div>';
 
   var tbody = res.rows.map(function(r){
