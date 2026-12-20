@@ -594,9 +594,38 @@ footer b{color:var(--fg)}
 .skeleton{background:linear-gradient(90deg,var(--gray-soft) 25%,var(--card2) 50%,var(--gray-soft) 75%);
   background-size:200% 100%;animation:sk 1.2s infinite;border-radius:6px;height:14px}
 @keyframes sk{to{background-position:-200% 0}}
+/* ── v11: 🔒 열람 PIN 잠금 화면 (PBKDF2 + AES-256-GCM · Web Crypto) ── */
+.lock-screen{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(1100px 560px at 50% -10%, color-mix(in srgb,var(--pri) 16%, var(--bg)), var(--bg) 62%)}
+.lock-card{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow);padding:26px 22px 20px;display:flex;flex-direction:column;align-items:stretch;gap:10px;text-align:center}
+.lock-ico{font-size:34px;line-height:1}
+.lock-card h1{margin:0;font-size:18px;font-weight:850;letter-spacing:-.02em}
+.lock-sub{margin:0;font-size:12px;color:var(--muted);font-weight:650;line-height:1.55;word-break:keep-all}
+.lock-card .modal-input{margin-top:4px}
+.lock-remember{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer;line-height:1.4}
+.lock-remember input{width:15px;height:15px;accent-color:var(--pri);flex:none}
+.lock-btn{height:44px;justify-content:center;font-size:14px;width:100%}
+.lock-btn[disabled]{opacity:.6;cursor:progress}
+.lock-foot{margin:2px 0 0;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.5;word-break:keep-all}
+.lock-foot b{color:var(--fg)}
+.locked .topbar, .locked main, .locked footer, .locked #nudgeModal, .locked #toast{display:none !important}
 </style>
 </head>
-<body>
+<body class="locked">
+<!-- ── v11: 🔒 열람 PIN 잠금 화면 — 복호화 성공 시에만 대시보드 DOM 표시 ── -->
+<section class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <div class="lock-ico" aria-hidden="true">🔒</div>
+    <h1 id="lockTitle">실시간 AI 지휘통제실</h1>
+    <p class="lock-sub">열람 PIN을 입력하면 암호화된 스냅샷(PBKDF2 + AES-256-GCM)을 이 브라우저에서 복호화해 대시보드를 엽니다.</p>
+    <input id="lockPinInput" class="modal-input" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••" aria-label="열람 PIN">
+    <div id="lockErr" class="modal-err" role="alert"></div>
+    <label class="lock-remember"><input id="lockRemember" type="checkbox"> 이 브라우저에 PIN 저장 (다음부터 자동 잠금 해제)</label>
+    <button type="button" class="refresh-btn lock-btn" id="lockSubmit">🔓 잠금 해제</button>
+    <p class="lock-foot">데이터는 <b>data.enc.json</b> 으로만 배포되며 PIN은 서버·파일에 저장되지 않습니다.</p>
+  </div>
+</section>
 <header class="topbar">
   <div class="wrap bar">
     <div class="brand">
@@ -608,6 +637,7 @@ footer b{color:var(--fg)}
     </div>
     <div class="actions">
       <span class="conn" id="connBadge"><span class="dot"></span><span id="connText">연결 중…</span></span>
+      <button class="icon-btn" id="lockBtn" type="button" aria-label="잠금" title="잠금 (PIN 다시 요청)">🔒</button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="라이트·다크 테마 전환" title="테마 전환">🌙</button>
       <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침"><span class="spin" aria-hidden="true">⟳</span> 새로고침</button>
     </div>
@@ -701,7 +731,8 @@ footer b{color:var(--fg)}
 /* ──────────────────────────────────────────────────────────────
    실시간 AI 지휘통제실
    · 공개(anon/publishable) 키로는 RLS 가 허용한 테이블만 실시간 조회
-   · anon RLS 로 막힌 데이터는 같은 폴더의 data.json (민감정보 0% 스냅샷)
+   · anon RLS 로 막힌 데이터는 같은 폴더의 data.enc.json (PIN 잠금 암호화 스냅샷 · PBKDF2 + AES-256-GCM)
+     을 이 브라우저에서만 복호화해 렌더링 — 평문 data.json·trending-keywords.json 은 공개 배포하지 않음
    · 서비스 키/시크릿은 이 파일에 절대 넣지 않는다.
    ────────────────────────────────────────────────────────────── */
 const SUPABASE_URL = "https://wbfnqtwwnxnyxtlaeadj.supabase.co";
@@ -788,11 +819,92 @@ function applyBackupStates(routines, states) {
 /* ── 사이트 내 즉시 재촉 · 대표 결정 승인/보류 (Supabase Edge Function nudge-bot · PIN 검증 후 디스코드 웹훅) ── */
 const NUDGE_URL = SUPABASE_URL + "/functions/v1/nudge-bot";
 const CC_PIN_KEY = "cc-nudge-pin";
+const CC_SESSION_PIN_KEY = "cc-session-pin";
 const CC_DECIDED_KEY = "cc-decided-v1";
 let nudgePending = null;
 let toastTimer = null;
-function getSavedPin() { try { return localStorage.getItem(CC_PIN_KEY) || ""; } catch (e) { return ""; } }
+let unlockedPinMem = "";   // v11: 이 탭 메모리에만 유지(복호화·재촉/결재 공용)
+let unlocked = false;
+let lockBusy = false;
+function getSessionPin() { try { return sessionStorage.getItem(CC_SESSION_PIN_KEY) || ""; } catch (e) { return ""; } }
+function setSessionPin(v) { try { if (v) sessionStorage.setItem(CC_SESSION_PIN_KEY, v); else sessionStorage.removeItem(CC_SESSION_PIN_KEY); } catch (e) {} }
+function getLocalPin() { try { return localStorage.getItem(CC_PIN_KEY) || ""; } catch (e) { return ""; } }
+function getSavedPin() { return getLocalPin() || unlockedPinMem || getSessionPin() || ""; }
 function setSavedPin(v) { try { if (v) localStorage.setItem(CC_PIN_KEY, v); else localStorage.removeItem(CC_PIN_KEY); } catch (e) {} }
+
+/* ── v11: 🔒 열람 PIN 잠금 (PBKDF2-HMAC-SHA256 + AES-256-GCM · Web Crypto) ── */
+const CC_ENC_URL = "./data.enc.json";
+function b64Bytes(b64) {
+  const bin = atob(String(b64 || ""));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+async function fetchEncDoc() {
+  const res = await fetch(CC_ENC_URL + "?t=" + Date.now(), { cache: "no-store" });
+  if (!res.ok) return null;
+  return await res.json();
+}
+async function decryptSnapshot(pin, doc) {
+  const subtle = window.crypto && window.crypto.subtle;
+  if (!subtle) throw new Error("webcrypto_unavailable");
+  const enc = new TextEncoder();
+  const base = await subtle.importKey("raw", enc.encode(String(pin)), "PBKDF2", false, ["deriveKey"]);
+  const key = await subtle.deriveKey(
+    { name: "PBKDF2", salt: b64Bytes(doc.salt), iterations: Number(doc.iterations) || 210000, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
+  );
+  const pt = await subtle.decrypt({ name: "AES-GCM", iv: b64Bytes(doc.iv) }, key, b64Bytes(doc.ciphertext));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function setLockedUI(locked) {
+  document.body.classList.toggle("locked", !!locked);
+  const ls = $("lockScreen"); if (ls) ls.classList.toggle("hidden", !locked);
+  if (locked) {
+    const inp = $("lockPinInput"); if (inp) inp.value = "";
+    setTimeout(() => { try { $("lockPinInput").focus(); } catch (e) {} }, 40);
+  }
+}
+async function unlockWithPin(pin, { remember = false, silent = false } = {}) {
+  if (lockBusy) return false;
+  if (!/^\d{4,6}$/.test(pin)) { if (!silent) $("lockErr").textContent = "숫자 4~6자리 PIN을 입력해 주세요."; return false; }
+  if (!window.crypto || !window.crypto.subtle) { $("lockErr").textContent = "이 브라우저에서는 Web Crypto(HTTPS 보안 컨텍스트)가 필요합니다."; return false; }
+  lockBusy = true;
+  const btn = $("lockSubmit"); if (btn) { btn.disabled = true; btn.textContent = "복호화 중…"; }
+  if (!silent) $("lockErr").textContent = "";
+  try {
+    const doc = await fetchEncDoc();
+    if (!doc) throw new Error("snapshot_missing");
+    const payload = await decryptSnapshot(pin, doc);
+    state.data = payload;
+    state.error = null;
+    unlocked = true; unlockedPinMem = pin;
+    if (remember) setSavedPin(pin); else setSessionPin(pin);
+    setLockedUI(false);
+    await loadAll();
+    if (!silent) showToast("🔓 잠금 해제 — 암호화 스냅샷 복호화 완료");
+    return true;
+  } catch (e) {
+    unlocked = false; unlockedPinMem = ""; state.data = null;
+    if (!silent) {
+      $("lockErr").textContent = (e && e.message === "snapshot_missing")
+        ? "암호화 스냅샷(data.enc.json)을 불러오지 못했습니다."
+        : "PIN이 맞지 않습니다. 다시 입력해 주세요.";
+      const inp = $("lockPinInput"); if (inp) { inp.value = ""; try { inp.focus(); } catch (e2) {} }
+    }
+    return false;
+  } finally {
+    lockBusy = false;
+    if (btn) { btn.disabled = false; btn.textContent = "🔓 잠금 해제"; }
+  }
+}
+function lockNow() {
+  unlocked = false; unlockedPinMem = ""; state.data = null;
+  setSavedPin(""); setSessionPin("");
+  try { document.body.classList.add("locked"); } catch (e) {}
+  // DOM 에 남은 복호화 데이터를 완전히 지우기 위해 새로고침(잠금 화면으로 복귀)
+  try { location.reload(); } catch (e) { setLockedUI(true); }
+}
 function getDecidedMap() { try { return JSON.parse(localStorage.getItem(CC_DECIDED_KEY) || "{}") || {}; } catch (e) { return {}; } }
 function setDecidedMap(m) { try { localStorage.setItem(CC_DECIDED_KEY, JSON.stringify(m)); } catch (e) {} }
 function showToast(msg, ms) {
@@ -882,7 +994,7 @@ function submitNudgePin() {
   const job = pending.kind === "decide" ? sendDecision(pending.btn, pin) : sendNudge(pending.btn, pin);
   Promise.resolve(job).then((r) => {
     $("nudgeSubmit").disabled = false;
-    if (r.ok) { setSavedPin(pin); closeNudgeModal(); }
+    if (r.ok) { setSavedPin(pin); if (!unlockedPinMem) unlockedPinMem = pin; closeNudgeModal(); }
     else if (r.error === "invalid_pin") { $("nudgeModalErr").textContent = "PIN이 맞지 않습니다."; $("nudgePinInput").value = ""; try { $("nudgePinInput").focus(); } catch (e) {} }
     else if (r.error === "too_many") { $("nudgeModalErr").textContent = "시도가 너무 많습니다. 5분 뒤에 다시 시도해 주세요."; }
     else { $("nudgeModalErr").textContent = "전송 실패: " + r.error; }
@@ -902,9 +1014,10 @@ async function supa(table, query) {
 }
 async function fetchDataJson() {
   try {
-    const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) return null;
-    return await res.json();
+    if (!unlockedPinMem) return null;
+    const doc = await fetchEncDoc();
+    if (!doc) return null;
+    return await decryptSnapshot(unlockedPinMem, doc);
   } catch (e) { return null; }
 }
 
@@ -915,13 +1028,13 @@ function pickArr(live, fallback, { emptyValid = false } = {}) {
 }
 
 async function loadAll() {
-  if (state.loading) return;
+  if (state.loading || !unlocked) return;
   state.loading = true;
   const btn = $("refreshBtn");
   btn.disabled = true; btn.classList.add("busy");
   try {
     // 실시간(anon SELECT 허용): business_master · routine_logs · urgent_alerts · costs 4개만 조회.
-    // routines · reactions · revenue · weekly_net_profit 은 anon RLS 가 막으므로(401/빈응답) 스냅샷 data.json 전용.
+    // routines · reactions · revenue · weekly_net_profit 은 anon RLS 가 막으므로(401/빈응답) 암호화 스냅샷(data.enc.json) 전용.
     const [data, business, routineLogs, alerts, costs] = await Promise.all([
       fetchDataJson(),
       supa("business_master", "select=*&order=business_id.asc"),
@@ -929,10 +1042,10 @@ async function loadAll() {
       supa("urgent_alerts", "select=*&order=created_at.desc,id.desc&limit=100"),
       supa("costs", "select=*&order=spent_on.desc,id.desc"),
     ]);
-    state.data = data;
+    if (data) state.data = data;
     state.live = { business, routineLogs, alerts, costs };
     state.fetchedAt = new Date();
-    state.error = data ? null : "data.json 스냅샷을 불러오지 못했습니다. 실시간 테이블만 표시합니다.";
+    state.error = (data || state.data) ? null : "암호화 스냅샷(data.enc.json)을 복호화하지 못했습니다. 잠금 해제 후 다시 시도해 주세요.";
     renderAll();
   } catch (e) {
     state.error = "데이터를 불러오는 중 오류가 발생했습니다: " + String(e);
@@ -1603,7 +1716,7 @@ function renderFunnel(m) {
         (r.best ? '<span class="kw-sub">' + esc(r.best) + '에서 반응 → 다른 칸은 복제 후보</span>' : (r.category ? '<span class="kw-sub">' + esc(r.category) + '</span>' : '')) +
         '</td>' + mx.cols.map((c) => mxCell(r, c)).join("") + '</tr>').join("") +
       '</tbody></table></div>' +
-      '<p class="tiny muted pkb-more">상위 ' + fmtInt(mxRows.length) + '개 키워드만 표시 · 나머지 ' + fmtInt(mxRest) + '개 키워드는 data.json·키워드 DB에 보관' +
+      '<p class="tiny muted pkb-more">상위 ' + fmtInt(mxRows.length) + '개 키워드만 표시 · 나머지 ' + fmtInt(mxRest) + '개 키워드는 암호화 스냅샷·키워드 DB에 보관' +
       ' · 인스타는 릴스+게시물 합산 · 행 정렬 = 조회 → 반응 → 게시 순</p>'
     : '<div class="empty small">키워드 × 플랫폼 매트릭스 데이터가 없습니다.</div>';
   const blankFams = Object.entries(mx.blank.byFamily || {});
@@ -2029,7 +2142,7 @@ function renderTrending(m) {
   const box = $("trendingCard"); if (!box) return;
   const t = m.trending;
   const order = t ? (t.category_order || Object.keys(t.by_category || {})) : [];
-  if (!t || !order.length) { box.innerHTML = '<h3 class="card-title">🔥 지금 뜨는 키워드</h3><div class="empty small">trending-keywords.json 스냅샷이 없습니다.</div>'; return; }
+  if (!t || !order.length) { box.innerHTML = '<h3 class="card-title">🔥 지금 뜨는 키워드</h3><div class="empty small">trending_keywords 스냅샷이 없습니다.</div>'; return; }
   const asOf = t.as_of || {};
   const meta = t.category_meta || {};
   const catCards = order.map((g) => {
@@ -2059,7 +2172,6 @@ function renderTrending(m) {
       '<span class="kw-cat-cnt">' + fmtInt(items.length) + '개' + extra + '</span></div>' +
       '<ul class="kw-cat-list">' + (lis || '<li class="muted tiny">후보 없음</li>') + '</ul></div>';
   }).join("");
-  const pub = t.public_url || "https://jdstr86.github.io/command-center/trending-keywords.json";
   const srcMeta = t.sources || [];
   const srcChips = srcMeta.map((s) => {
     const cnt = (s.candidates !== undefined && s.candidates !== null) ? s.candidates : (s.rows !== undefined ? s.rows : 0);
@@ -2072,7 +2184,7 @@ function renderTrending(m) {
       '<span class="chip info">월 검색량 ' + esc(asOf.searchad || "—") + ' 기준</span>' +
       '<span class="chip info">포화도 ' + esc(asOf.saturation || "—") + ' 기준</span>' +
       '<span class="chip info">추세 ' + esc(asOf.trends || "—") + ' 기준</span>' +
-      '<a class="trend-link" href="' + esc(pub) + '" target="_blank" rel="noopener noreferrer">' + esc(pub) + '</a>' +
+      '<span class="chip gray">🔒 암호화 스냅샷(data.enc.json)에만 포함 · 평문 공개 JSON 없음</span>' +
     '</div>' +
     '<div class="kw-cat-grid">' + catCards + '</div>' +
     '<p class="tiny muted" style="margin:9px 0 0">' + esc(t.category_rule || "분류별 상위 3~5개") + ' · 각 봇은 자기 분야 카드의 keyword를 메인 키워드로 고르고 게시 직후 반응 기록 DB에 키워드(단어)·게시 링크를 남깁니다. · <b>사용 여부 배지</b> = keyword-roi.json 대조(게시 N건 + 봇 / 미사용) · <b>출처 배지</b> = 조사한 봇/DB</p>';
@@ -2096,8 +2208,8 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
-    '<div><b>스냅샷(data.json)</b> — anon RLS로 막혀 브라우저에서 직접 읽지 않는 routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending-keywords.json(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(6채널 고정 실측 퍼널) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
-    '<div>이 페이지에는 서비스 키·시크릿이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼.</div>';
+    '<div><b>암호화 스냅샷(data.enc.json · PBKDF2 + AES-256-GCM · PIN 잠금)</b> — 공개 repo 에는 평문 data.json · trending-keywords.json 을 두지 않으며(삭제), 브라우저에서 PIN으로만 복호화합니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(6채널 고정 실측 퍼널) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div>이 페이지에는 서비스 키·시크릿과 PIN이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼 · 잠금은 🔒 버튼.</div>';
 }
 
 function renderAll() {
@@ -2130,11 +2242,12 @@ function toggleTheme() {
 
 /* ── 이벤트 ── */
 document.addEventListener("DOMContentLoaded", () => {
-  const saved = (() => { try { return localStorage.getItem("cc-theme"); } catch (e) { return null; } })();
-  if (saved) document.documentElement.setAttribute("data-theme", saved);
+  const savedTheme = (() => { try { return localStorage.getItem("cc-theme"); } catch (e) { return null; } })();
+  if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
   applyThemeIcon();
   $("themeBtn").addEventListener("click", toggleTheme);
   $("refreshBtn").addEventListener("click", loadAll);
+  $("lockBtn").addEventListener("click", lockNow);
   $("bizFilter").addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-filter]");
     if (!btn) return;
@@ -2181,9 +2294,18 @@ document.addEventListener("DOMContentLoaded", () => {
   $("nudgeSubmit").addEventListener("click", submitNudgePin);
   $("nudgePinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitNudgePin(); } });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("nudgeModal").classList.contains("hidden")) closeNudgeModal(); });
-  loadAll();
-  // 탭이 보일 때만 60초 자동 새로고침
-  setInterval(() => { if (!document.hidden && !state.loading) loadAll(); }, 60000);
+  // v11: 🔒 열람 PIN 잠금 — 잠금 화면 이벤트 + 저장된 PIN 이 있으면 자동 잠금 해제 시도
+  $("lockSubmit").addEventListener("click", () => unlockWithPin(($("lockPinInput").value || "").trim(), { remember: !!$("lockRemember").checked }));
+  $("lockPinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("lockSubmit").click(); } });
+  setLockedUI(true);
+  const bootPin = getLocalPin() || getSessionPin();
+  if (bootPin) {
+    unlockWithPin(bootPin, { remember: !!getLocalPin(), silent: true }).then((ok) => {
+      if (!ok) { setSavedPin(""); setSessionPin(""); setLockedUI(true); $("lockErr").textContent = "저장된 PIN으로 잠금 해제하지 못했습니다. PIN을 다시 입력해 주세요."; }
+    });
+  }
+  // 탭이 보일 때만 60초 자동 새로고침 (잠금 해제 상태에서만)
+  setInterval(() => { if (!document.hidden && unlocked && !state.loading) loadAll(); }, 60000);
 });
 </script>
 </body>
