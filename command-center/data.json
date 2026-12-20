@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T16:44:59+09:00",
- "generated_at_utc": "2026-12-20T07:44:59Z",
+ "generated_at": "2026-12-20T17:00:53+09:00",
+ "generated_at_utc": "2026-12-20T08:00:53Z",
  "timezone": "Asia/Seoul",
  "meta": {
   "title": "실시간 AI 지휘통제실 데이터 스냅샷",
@@ -9,7 +9,7 @@
   "note": "공개(anon) 조회가 막힌 테이블(revenue · reactions · routines · weekly_net_profit)과 keyword-roi.json 요약. 민감정보 마스킹 완료.",
   "generator": "tools/build_command_center.py",
   "sources": [
-   "Supabase flatnpure-ops (business_master · routine_logs · urgent_alerts · costs)",
+   "Supabase flatnpure-ops (business_master · routine_logs · urgent_alerts · costs · revenue)",
    "tools/calc_net_profit.py (주간 순수익)",
    "data/revenue.json · data/costs.json",
    "data/keyword-roi.json (sync_keyword_roi.py)"
@@ -81,8 +81,58 @@
   ],
   "cost_ratio_pct": 3324.5,
   "margin_pct": -3224.5,
-  "computed_at": "2026-12-20T16:44:59+09:00",
+  "computed_at": "2026-12-20T17:00:54+09:00",
   "formula": "주간 순수익 = 수익(revenue 주간 신규분) − 비용(costs 합)"
+ },
+ "today_revenue": {
+  "date": "2026-12-19",
+  "amount_krw": 143,
+  "by_channel": [
+   {
+    "channel": "앱인토스",
+    "amount_krw": 143,
+    "amount_before": 0,
+    "amount_now": 143
+   },
+   {
+    "channel": "쿠팡 파트너스",
+    "amount_krw": 0,
+    "amount_before": 0,
+    "amount_now": 0
+   },
+   {
+    "channel": "토스 쉐어링크",
+    "amount_krw": 0,
+    "amount_before": 0,
+    "amount_now": 0
+   }
+  ],
+  "unconfirmed": [
+   "GMGN 카피트레이딩",
+   "애드센스"
+  ]
+ },
+ "cumulative": {
+  "revenue_krw": 143,
+  "cost_krw": 4754,
+  "net_krw": -4611,
+  "by_channel": [
+   {
+    "channel": "앱인토스",
+    "amount_krw": 143,
+    "as_of": "2026-12-19"
+   },
+   {
+    "channel": "쿠팡 파트너스",
+    "amount_krw": 0,
+    "as_of": "2026-12-19"
+   },
+   {
+    "channel": "토스 쉐어링크",
+    "amount_krw": 0,
+    "as_of": "2026-12-19"
+   }
+  ]
  },
  "business_master": [
   {
