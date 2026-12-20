@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T16:28:23+09:00",
- "generated_at_utc": "2026-12-20T07:28:23Z",
+ "generated_at": "2026-12-20T16:29:57+09:00",
+ "generated_at_utc": "2026-12-20T07:29:57Z",
  "timezone": "Asia/Seoul",
  "meta": {
   "title": "실시간 AI 지휘통제실 데이터 스냅샷",
@@ -81,7 +81,7 @@
   ],
   "cost_ratio_pct": 3324.5,
   "margin_pct": -3224.5,
-  "computed_at": "2026-12-20T16:28:23+09:00",
+  "computed_at": "2026-12-20T16:29:57+09:00",
   "formula": "주간 순수익 = 수익(revenue 주간 신규분) − 비용(costs 합)"
  },
  "business_master": [
