@@ -837,7 +837,7 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
 .wing-group > summary:hover{color:var(--pri)}
 .wing-group > summary::after{content:"▸";font-size:calc(8.5px*var(--fs-scale,1));color:var(--muted);margin-left:2px;transition:transform .12s ease}
 .wing-group[open] > summary::after{transform:rotate(90deg)}
-.wing-group > summary .wg-cnt{margin-left:auto;font-size:calc(9px*var(--fs-scale,1));font-weight:800;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 5px;line-height:1.5;font-variant-numeric:tabular-nums}
+.wing-group > summary .wg-cnt{margin-left:auto;flex-shrink:0;white-space:nowrap;font-size:calc(9px*var(--fs-scale,1));font-weight:800;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 5px;line-height:1.5;font-variant-numeric:tabular-nums}
 .wing-group > .wing-links{padding:0 5px 5px}
 .wing-nav .wing-top-btn{border-top:1px dashed var(--line);margin-top:2px;padding-top:5px}
 .wing-feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
@@ -3700,11 +3700,20 @@ function renderWings(m) {
   const live = !!m.liveTrendsIsLive;
   const gKr = (lt && Array.isArray(lt.google_kr)) ? lt.google_kr.slice(0, 5) : [];
   const newsKw = (lt && Array.isArray(lt.news_keywords)) ? lt.news_keywords.slice(0, 6) : [];
+  const yt = (lt && Array.isArray(lt.youtube)) ? lt.youtube.slice(0, 5) : [];
   const badge = live ? '<span class="src-badge live"><i class="breath-dot"></i>실시간</span>' : '<span class="src-badge snap">스냅샷</span>';
   const chip = (t) => '<span class="wt-chip" title="' + esc(t) + '">' + esc(t) + '</span>';
+  const ytChip = (v) => {
+    const vTitle = v.keyword || v.title || '';
+    const tip = [v.title, v.channel, (typeof v.view_count === 'number' && v.view_count > 0) ? ('조회 ' + fmtInt(v.view_count) + '회') : ''].filter(Boolean).join(' · ');
+    const label = esc((v.rank ? v.rank + '. ' : '') + vTitle);
+    const link = safeURL(v.link);
+    return link ? '<a class="wt-chip" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '">' + label + '</a>' : '<span class="wt-chip" title="' + esc(tip) + '">' + label + '</span>';
+  };
   trendsBox.innerHTML = '<div class="wing-title" style="font-size:11.5px">🔥 실시간 급상승 ' + badge + '</div>' +
     '<div class="wing-trend"><div class="wt-h">🔎 구글 트렌드 KR</div><div class="wt-list">' + (gKr.length ? gKr.map((x) => chip((x.rank ? x.rank + '. ' : '') + (x.keyword || ''))).join('') : '<span class="wing-empty">없음</span>') + '</div></div>' +
     '<div class="wing-trend"><div class="wt-h">📰 뉴스 키워드</div><div class="wt-list">' + (newsKw.length ? newsKw.map((k) => chip(typeof k === 'string' ? k : (k.keyword || ''))).join('') : '<span class="wing-empty">없음</span>') + '</div></div>' +
+    '<div class="wing-trend"><div class="wt-h">▶️ 유튜브 KR 인기</div><div class="wt-list">' + (yt.length ? yt.map((v) => ytChip(v || {})).join('') : '<span class="wing-empty">없음</span>') + '</div></div>' +
     '<div class="wing-foot">' + (live ? 'Edge Function live-trends · 방금 조회' : '스냅샷 기준 · 실시간 서버 대기') + '</div>';
   const metaEl = $("wingLiveMeta");
   if (metaEl) metaEl.textContent = 'Supabase routine_logs' + (logs.length ? ' · 최근 ' + fmtDT(logs[0].ran_at) : '') + ' · live-trends ' + (live ? '실시간' : '스냅샷');
