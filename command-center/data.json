@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T17:29:02+09:00",
- "generated_at_utc": "2026-12-20T08:29:02Z",
+ "generated_at": "2026-12-20T17:51:01+09:00",
+ "generated_at_utc": "2026-12-20T08:51:01Z",
  "timezone": "Asia/Seoul",
  "meta": {
   "title": "실시간 AI 지휘통제실 데이터 스냅샷",
@@ -12,7 +12,9 @@
    "Supabase flatnpure-ops (business_master · routine_logs · urgent_alerts · costs · revenue)",
    "tools/calc_net_profit.py (주간 순수익)",
    "data/revenue.json · data/costs.json",
-   "data/keyword-roi.json (sync_keyword_roi.py)"
+   "data/keyword-roi.json (sync_keyword_roi.py)",
+   "data/keyword-searchad.json · keyword-saturation.jsonl · keyword-trends.jsonl (뜨는 키워드 TOP 10)",
+   "data/routine-backup-map.json · urgent_alerts ([백업 착수/완료] 상태)"
   ]
  },
  "week": {
@@ -81,7 +83,7 @@
   ],
   "cost_ratio_pct": 3324.5,
   "margin_pct": -3224.5,
-  "computed_at": "2026-12-20T17:29:03+09:00",
+  "computed_at": "2026-12-20T17:51:01+09:00",
   "formula": "주간 순수익 = 수익(revenue 주간 신규분) − 비용(costs 합)"
  },
  "today_revenue": {
@@ -971,6 +973,183 @@
    ]
   }
  },
+ "trending_keywords": {
+  "schema": 1,
+  "generated_at": "2026-12-20T17:51:01+09:00",
+  "public_url": "https://jdstr86.github.io/command-center/trending-keywords.json",
+  "audience": "콘텐츠 봇(버드 · X manager · 뮤즈 · DB muse · 그냥(피클)) + 지휘통제실",
+  "as_of": {
+   "searchad": "2026-12-20",
+   "saturation": "2026-12-20",
+   "trends": "2026-12-15"
+  },
+  "min_monthly": 100,
+  "formula": "황금지수 = round(월간 검색량 ÷ max(블로그 포화도, 1) × 100, 1) · 점수 = 황금지수 × (1 + clamp(모멘텀%, −50, 100) ÷ 200) · 모멘텀 = 최근 7일 평균 검색비율 ÷ 직전 7일 평균 − 1 (%)",
+  "how_to_use": "콘텐츠 봇은 제목·캡션 작성 전 이 목록의 keyword 를 메인 키워드로 참고하고, 게시 직후 반응 기록 DB에 핵심 키워드(단어)와 게시 링크를 남긴다. 게시 후 반응 수치는 이 JSON의 posts·views·reactions 로 되돌아온다. 노션 🔑 키워드 분석 DB 의 뜨는 순위 속성도 같은 순위를 가리킨다.",
+  "count": 10,
+  "top10": [
+   {
+    "rank": 1,
+    "keyword": "젖산마그네슘",
+    "category": "건강·PB",
+    "note": "마그네슘 제형",
+    "golden_index": 449.2,
+    "monthly_search": 176900,
+    "blog_saturation": 39385,
+    "momentum_pct": 30.5,
+    "trend": "🔥 급상승",
+    "score": 517.7,
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "rank": 2,
+    "keyword": "대봉감효능",
+    "category": "건강·PB",
+    "note": "황금지수 1위·시즈널",
+    "golden_index": 127.0,
+    "monthly_search": 15720,
+    "blog_saturation": 12377,
+    "momentum_pct": null,
+    "trend": "데이터 없음",
+    "score": 127.0,
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "rank": 3,
+    "keyword": "카무트 효소",
+    "category": "건강·PB",
+    "note": "효소 PB 후보",
+    "golden_index": 136.3,
+    "monthly_search": 47910,
+    "blog_saturation": 35150,
+    "momentum_pct": -14.9,
+    "trend": "하락",
+    "score": 126.1,
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "rank": 4,
+    "keyword": "콘드로이친1200",
+    "category": "건강·PB",
+    "note": "황금 1티어·건온연 1순위 직결",
+    "golden_index": 121.2,
+    "monthly_search": 35650,
+    "blog_saturation": 29420,
+    "momentum_pct": null,
+    "trend": "데이터 없음",
+    "score": 121.2,
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "rank": 5,
+    "keyword": "파로효소",
+    "category": "건강·PB",
+    "note": "황금 1티어·PB 후보 1안",
+    "golden_index": 125.3,
+    "monthly_search": 13410,
+    "blog_saturation": 10704,
+    "momentum_pct": -9.4,
+    "trend": "하락",
+    "score": 119.4,
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "rank": 6,
+    "keyword": "파로효소 효능",
+    "category": "건강·PB",
+    "note": "PB 후보 1안",
+    "golden_index": 69.3,
+    "monthly_search": 4620,
+    "blog_saturation": 6670,
+    "momentum_pct": -10.6,
+    "trend": "하락",
+    "score": 65.6,
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "rank": 7,
+    "keyword": "2027 설 연휴",
+    "category": "지원금·시즈널",
+    "note": "블루오션 1위·설 선행",
+    "golden_index": 40.3,
+    "monthly_search": 12140,
+    "blog_saturation": 30152,
+    "momentum_pct": 89.3,
+    "trend": "🔥 급상승",
+    "score": 58.3,
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "rank": 8,
+    "keyword": "알부민 효능",
+    "category": "건강·PB",
+    "note": "PB 후보 2안",
+    "golden_index": 58.3,
+    "monthly_search": 30390,
+    "blog_saturation": 52134,
+    "momentum_pct": -1.0,
+    "trend": "유지",
+    "score": 58.0,
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "rank": 9,
+    "keyword": "소유래콘드로이친",
+    "category": "건강·PB",
+    "note": "황금·소연골 대체 검색어",
+    "golden_index": 42.9,
+    "monthly_search": 7790,
+    "blog_saturation": 18178,
+    "momentum_pct": null,
+    "trend": "데이터 없음",
+    "score": 42.9,
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "rank": 10,
+    "keyword": "근로장려금",
+    "category": "지원금·시즈널",
+    "note": "지원금·연말정산",
+    "golden_index": 47.3,
+    "monthly_search": 209000,
+    "blog_saturation": 441677,
+    "momentum_pct": -25.1,
+    "trend": "하락",
+    "score": 41.4,
+    "posts": 0,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   }
+  ]
+ },
  "routines": {
   "total": 112,
   "active": 104,
@@ -991,7 +1170,11 @@
     "waiting": 0,
     "none": 5,
     "judged": 17,
-    "rate_pct": 70.6
+    "rate_pct": 70.6,
+    "manual_warn": 0,
+    "backup_warn": 5,
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기"
    },
    {
     "owner": "뮤즈",
@@ -1001,7 +1184,11 @@
     "waiting": 0,
     "none": 1,
     "judged": 19,
-    "rate_pct": 100.0
+    "rate_pct": 100.0,
+    "manual_warn": 0,
+    "backup_warn": 0,
+    "backup_state": null,
+    "backup_badge": null
    },
    {
     "owner": "X manager",
@@ -1011,7 +1198,11 @@
     "waiting": 0,
     "none": 2,
     "judged": 15,
-    "rate_pct": 100.0
+    "rate_pct": 100.0,
+    "manual_warn": 0,
+    "backup_warn": 0,
+    "backup_state": null,
+    "backup_badge": null
    },
    {
     "owner": "그냥(피클)",
@@ -1021,7 +1212,11 @@
     "waiting": 4,
     "none": 0,
     "judged": 8,
-    "rate_pct": 100.0
+    "rate_pct": 100.0,
+    "manual_warn": 0,
+    "backup_warn": 0,
+    "backup_state": null,
+    "backup_badge": null
    },
    {
     "owner": "버드",
@@ -1031,7 +1226,11 @@
     "waiting": 0,
     "none": 2,
     "judged": 8,
-    "rate_pct": 75.0
+    "rate_pct": 75.0,
+    "manual_warn": 0,
+    "backup_warn": 2,
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기"
    },
    {
     "owner": "피클",
@@ -1041,7 +1240,11 @@
     "waiting": 0,
     "none": 0,
     "judged": 9,
-    "rate_pct": 100.0
+    "rate_pct": 100.0,
+    "manual_warn": 0,
+    "backup_warn": 0,
+    "backup_state": null,
+    "backup_badge": null
    },
    {
     "owner": "클로드 (맥)",
@@ -1051,7 +1254,11 @@
     "waiting": 0,
     "none": 0,
     "judged": 7,
-    "rate_pct": 71.4
+    "rate_pct": 71.4,
+    "manual_warn": 2,
+    "backup_warn": 0,
+    "backup_state": "manual",
+    "backup_badge": "👤 본인 전용(수동)"
    },
    {
     "owner": "클로드 듀엣",
@@ -1061,7 +1268,11 @@
     "waiting": 5,
     "none": 0,
     "judged": 0,
-    "rate_pct": null
+    "rate_pct": null,
+    "manual_warn": 0,
+    "backup_warn": 0,
+    "backup_state": null,
+    "backup_badge": null
    },
    {
     "owner": "클로드 (PC)",
@@ -1071,7 +1282,11 @@
     "waiting": 0,
     "none": 0,
     "judged": 1,
-    "rate_pct": 0.0
+    "rate_pct": 0.0,
+    "manual_warn": 1,
+    "backup_warn": 0,
+    "backup_state": "manual",
+    "backup_badge": "👤 본인 전용(수동)"
    },
    {
     "owner": "트레이딩",
@@ -1081,7 +1296,11 @@
     "waiting": 0,
     "none": 0,
     "judged": 1,
-    "rate_pct": 100.0
+    "rate_pct": 100.0,
+    "manual_warn": 0,
+    "backup_warn": 0,
+    "backup_state": null,
+    "backup_badge": null
    }
   ],
   "warnings": [
@@ -1090,70 +1309,130 @@
     "owner": "DB muse",
     "cadence": "정기 / 매일 / 17:46",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "공모전 마감·결과 점검",
     "owner": "DB muse",
     "cadence": "정기 / 매일 / 11:07",
     "last_status": "실패",
-    "updated_at": "2026-12-19T02:10:00+00:00"
+    "updated_at": "2026-12-19T02:10:00+00:00",
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "댓글 반응 문장 수집",
     "owner": "DB muse",
     "cadence": "정기 / 화, 금 / 12:06",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "캡션·해시태그 A/B 준비",
     "owner": "DB muse",
     "cadence": "정기 / 매일 / 19:19",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "키워드 확장 후보 점검",
     "owner": "DB muse",
     "cadence": "정기 / 매일 / 13:26",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "노션 협업 큐 오전 확인",
     "owner": "버드",
     "cadence": "매일 / 09:00",
     "last_status": "실패",
-    "updated_at": "2026-12-18T00:01:00+00:00"
+    "updated_at": "2026-12-18T00:01:00+00:00",
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "노션 협업 큐 오후 확인",
     "owner": "버드",
     "cadence": "매일 / 14:00",
     "last_status": "실패",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "🗂 주간 정리 (클로드)",
     "owner": "클로드 (PC)",
     "cadence": "정기 / 일 / 14:30",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "manual",
+    "backup_state": "manual",
+    "backup_badge": "👤 본인 전용(수동)",
+    "backup_reason": "로컬 PC 클로드 앱에서만 실행 — 피클이 대신 실행할 수 없음",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "⏰ 업로드 시간 8시 vs 17:30 비교 (12/31, 클로드)",
     "owner": "클로드 (맥)",
     "cadence": "1회성 / 12/31 10:30",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "manual",
+    "backup_state": "manual",
+    "backup_badge": "👤 본인 전용(수동)",
+    "backup_reason": "로컬 Mac 클로드 앱에서만 실행 — 피클이 대신 실행할 수 없음",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "🔑 유튜브 키워드 수집 (클로드)",
     "owner": "클로드 (맥)",
     "cadence": "정기 / 매일 / 17:10",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "manual",
+    "backup_state": "manual",
+    "backup_badge": "👤 본인 전용(수동)",
+    "backup_reason": "로컬 Mac 클로드 앱에서만 실행 — 피클이 대신 실행할 수 없음",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "공모전 제작 데이터 준비",
@@ -1219,70 +1498,130 @@
     "owner": "DB muse",
     "cadence": "정기 / 매일 / 17:46",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "공모전 마감·결과 점검",
     "owner": "DB muse",
     "cadence": "정기 / 매일 / 11:07",
     "last_status": "실패",
-    "updated_at": "2026-12-19T02:10:00+00:00"
+    "updated_at": "2026-12-19T02:10:00+00:00",
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "댓글 반응 문장 수집",
     "owner": "DB muse",
     "cadence": "정기 / 화, 금 / 12:06",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "캡션·해시태그 A/B 준비",
     "owner": "DB muse",
     "cadence": "정기 / 매일 / 19:19",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "키워드 확장 후보 점검",
     "owner": "DB muse",
     "cadence": "정기 / 매일 / 13:26",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "노션 협업 큐 오전 확인",
     "owner": "버드",
     "cadence": "매일 / 09:00",
     "last_status": "실패",
-    "updated_at": "2026-12-18T00:01:00+00:00"
+    "updated_at": "2026-12-18T00:01:00+00:00",
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "노션 협업 큐 오후 확인",
     "owner": "버드",
     "cadence": "매일 / 14:00",
     "last_status": "실패",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "pickle",
+    "backup_state": "waiting",
+    "backup_badge": "⏳ 백업 대기",
+    "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "🗂 주간 정리 (클로드)",
     "owner": "클로드 (PC)",
     "cadence": "정기 / 일 / 14:30",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "manual",
+    "backup_state": "manual",
+    "backup_badge": "👤 본인 전용(수동)",
+    "backup_reason": "로컬 PC 클로드 앱에서만 실행 — 피클이 대신 실행할 수 없음",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "⏰ 업로드 시간 8시 vs 17:30 비교 (12/31, 클로드)",
     "owner": "클로드 (맥)",
     "cadence": "1회성 / 12/31 10:30",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "manual",
+    "backup_state": "manual",
+    "backup_badge": "👤 본인 전용(수동)",
+    "backup_reason": "로컬 Mac 클로드 앱에서만 실행 — 피클이 대신 실행할 수 없음",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    },
    {
     "name": "🔑 유튜브 키워드 수집 (클로드)",
     "owner": "클로드 (맥)",
     "cadence": "정기 / 매일 / 17:10",
     "last_status": "미실행",
-    "updated_at": null
+    "updated_at": null,
+    "backup_mode": "manual",
+    "backup_state": "manual",
+    "backup_badge": "👤 본인 전용(수동)",
+    "backup_reason": "로컬 Mac 클로드 앱에서만 실행 — 피클이 대신 실행할 수 없음",
+    "backup_updated_at": null,
+    "backup_alert_id": null
    }
   ],
   "problems_count": 10,
@@ -1292,7 +1631,16 @@
   "success": 75,
   "judged": 87,
   "success_ratio_active_pct": 72.1,
-  "completion_rate_pct": 86.2
+  "completion_rate_pct": 86.2,
+  "backup": {
+   "stale_minutes": 30,
+   "pickle_problems": 7,
+   "manual_problems": 3,
+   "running": 0,
+   "waiting": 7,
+   "done": 0,
+   "manual": 3
+  }
  },
  "routine_logs": [
   {
