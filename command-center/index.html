@@ -3167,13 +3167,41 @@ function renderMoneyChart(m) {
           '<span class="gw-sub">' + esc(c.sub || "—") + '</span></div>').join("") +
         '</div>' + gwChipsHtml + '</div>'
     : "";
-  const moneyTip = (msItems.length || paItems.length || gwCells.length) ? '<div class="chart-foot" style="border-top:0;padding-top:0">사업 마스터·누적 손익·revenue/costs·GMGN 지갑 실측값에서 자동 계산(매 빌드)</div>' : "";
+  // v21: 거래소 트레이딩 수익률 (빗썸 · 업비트 · OKX 선물 — Supabase routine_logs 실시간 파싱)
+  const trLogs = (m.routineLogs || []).filter((r) => String(r.bot_name || "").trim() === "트레이딩" && /빗썸|업비트|OKX/i.test(String(r.metric || "")));
+  const latestTr = trLogs.length ? trLogs[0] : null;
+  const exDefs = [
+    { key: "bithumb", label: "빗썸", icon: "🟠", re: /빗썸\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
+    { key: "upbit", label: "업비트", icon: "🔵", re: /업비트\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
+    { key: "okx", label: "OKX 선물", icon: "⚫", re: /OKX(?:\s*선물)?\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
+  ];
+  const exCells = exDefs.map((ex) => {
+    let pct = null, sub = "그록 보고 대기";
+    for (const lg of trLogs) {
+      const mm = String(lg.metric || "").match(ex.re);
+      if (mm) {
+        pct = mm[1];
+        sub = mm[2] ? mm[2].trim() : "수익률 보고됨";
+        break;
+      }
+    }
+    const valNum = pct ? parseFloat(pct) : null;
+    const cls = valNum === null || isNaN(valNum) ? "" : (valNum < 0 ? "neg" : "pos");
+    return '<div class="gw-cell"><span class="gw-label">' + ex.icon + ' ' + ex.label + '</span>' +
+      '<span class="gw-val ' + cls + '" data-lv="ex-' + ex.key + '">' + esc(pct || "대기") + '</span>' +
+      '<span class="gw-sub">' + esc(sub) + '</span></div>';
+  });
+  const exBadge = latestTr ? '<span class="gw-live" title="Supabase routine_logs 실시간 조회"><i class="breath-dot"></i>실시간</span>' : '<span class="src-badge snap">보고 대기</span>';
+  const exAsOf = latestTr && latestTr.ran_at ? fmtDT(latestTr.ran_at) + " 기준" : "트레이딩 봇 연동";
+  const exHtml = '<div class="gw-box" id="exchangeBox"><div class="gw-head"><span>📈 거래소 트레이딩 수익률 ' + exBadge + '</span><span class="gw-asof">' + esc(exAsOf) + '</span></div>' +
+    '<div class="gw-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">' + exCells.join("") + '</div></div>';
+  const moneyTip = (msItems.length || paItems.length || gwCells.length) ? '<div class="chart-foot" style="border-top:0;padding-top:0">사업 마스터·누적 손익·revenue/costs·GMGN·거래소(트레이딩 봇) 실시간 계산</div>' : "";
   $("chartMoney").innerHTML =
     '<div class="chart-head"><h3>💰 돈 흐름 <span class="ch-sub">발생 항목만 · 세로 막대</span></h3></div>' +
     '<div class="vm-legend"><span><i class="rev"></i>채널별 수익 ' + fmtInt(chItems.length) + '개</span>' +
       '<span><i class="cost"></i>비용 항목 ' + fmtInt(costItems.length) + '개</span>' +
       '<span>막대 높이 = 금액 비례' + (zeroN ? ' · 0원 ' + fmtInt(zeroN) + '개 제외' : '') + '</span></div>' +
-    chart + gwHtml + msHtml + paHtml + moneyTip;
+    chart + gwHtml + exHtml + msHtml + paHtml + moneyTip;
 }
 
 /* ── 차트 B: 시스템 건강도 (봇별 정상 진행률 가로 막대 + 백업 상태 · 사업 신호등 도넛 제거) ── */
