@@ -245,7 +245,7 @@ main.wrap{padding-bottom:36px}
 [data-theme="dark"] .kv-badge.fix_cta{color:#fbbf24}
 [data-theme="dark"] .kv-badge.drop{color:#f87171}
 /* v15: 📅 중요 업무 캘린더 — 월간 미니 달력 + D-Day 일정 목록 */
-.cal-wrap{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:12px;align-items:start}
+.cal-wrap{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:12px;align-items:stretch}
 @media(max-width:860px){.cal-wrap{grid-template-columns:1fr}}
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .cal-title{font-size:14px;font-weight:850}
@@ -684,6 +684,111 @@ footer b{color:var(--fg)}
 .skeleton{background:linear-gradient(90deg,var(--gray-soft) 25%,var(--card2) 50%,var(--gray-soft) 75%);
   background-size:200% 100%;animation:sk 1.2s infinite;border-radius:6px;height:14px}
 @keyframes sk{to{background-position:-200% 0}}
+/* ── v16: 은은한 모션 (숨쉬기 점 · 펄스 점 · NEW 반짝임 · 값 갱신 페이드) ── */
+@keyframes breathe{0%,100%{opacity:.35;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes softPulseRed{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.26)}50%{box-shadow:0 0 0 5px rgba(179,38,30,0)}}
+@keyframes softPulseAmber{0%,100%{box-shadow:0 0 0 0 rgba(168,91,0,.24)}50%{box-shadow:0 0 0 5px rgba(168,91,0,0)}}
+@keyframes newShimmer{0%,100%{filter:brightness(1);opacity:.82}50%{filter:brightness(1.35);opacity:1}}
+@keyframes valFlash{0%{opacity:.3}100%{opacity:1}}
+.breath-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;animation:breathe 3s ease-in-out infinite;flex:none}
+.src-badge.live{display:inline-flex;align-items:center;gap:3px}
+.src-badge .breath-dot{width:6px;height:6px}
+.conn.live .dot{animation:breathe 3s ease-in-out infinite}
+.pulse-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);animation:softPulseRed 2.2s ease-out infinite;flex:none;margin-left:2px}
+.pulse-dot.amber{background:var(--amber);animation:softPulseAmber 2.2s ease-out infinite}
+.kpi.k-pulse{border-color:color-mix(in srgb,var(--red) 45%,var(--line));animation:softPulseRed 2.6s ease-out infinite}
+.kpi.k-pulse-amber{border-color:color-mix(in srgb,var(--amber) 45%,var(--line));animation:softPulseAmber 2.6s ease-out infinite}
+.owner-decisions.od-pulse{border-color:color-mix(in srgb,var(--amber) 45%,var(--line));animation:softPulseAmber 2.6s ease-out infinite}
+.new-badge{display:inline-flex;align-items:center;font-size:9.5px;font-weight:900;letter-spacing:.04em;padding:0 5px;border-radius:999px;background:var(--red-soft);color:var(--red);line-height:1.7;animation:newShimmer 2.4s ease-in-out infinite;white-space:nowrap;flex:none}
+.val-flash{animation:valFlash .8s ease}
+
+/* ── v16: 📢 오늘의 핵심 공고·마감 속보 (B안 — 캘린더 왼쪽 달력 아래) ── */
+.cal-left-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.external-news{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;min-width:0}
+.en-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.en-title{font-size:13.5px;font-weight:850;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.en-count{font-size:11px;font-weight:800;color:var(--muted)}
+.en-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.en-item{display:flex;gap:7px;align-items:flex-start;padding:7px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card2);min-width:0}
+.en-item.new{border-color:color-mix(in srgb,var(--red) 35%,var(--line))}
+.en-main{min-width:0;flex:1}
+.en-top{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:2px}
+.en-cat{font-size:10px;font-weight:850;padding:0 6px;border-radius:999px;line-height:1.65;white-space:nowrap}
+.en-cat.support{background:var(--green-soft);color:var(--green)}
+.en-cat.event{background:var(--amber-soft);color:var(--amber)}
+.en-cat.schedule{background:var(--blue-soft);color:var(--blue)}
+.en-dday{font-size:10.5px;font-weight:850;font-variant-numeric:tabular-nums;padding:0 5px;border-radius:6px;background:var(--card);border:1px solid var(--line2);line-height:1.65;white-space:nowrap}
+.en-dday.d0{background:#dc2626;color:#fff;border-color:#dc2626}
+.en-dday.d7{background:#d97706;color:#fff;border-color:#d97706}
+.en-link{font-size:12.5px;font-weight:800;line-height:1.35;color:var(--fg);text-decoration:none;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+a.en-link:hover{color:var(--pri);text-decoration:underline}
+.en-meta{font-size:11px;color:var(--muted);font-weight:650;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.en-sum{font-size:11px;color:var(--muted);font-weight:600;line-height:1.4;margin-top:1px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.en-empty{font-size:12px;color:var(--muted);padding:8px 2px}
+
+/* ── v16: 🪙 GMGN 보유 코인명·수익률 칩 ── */
+.gw-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;min-width:0}
+.gw-chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--card2);border:1px solid var(--line);line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gw-chip.pos{color:var(--green);border-color:color-mix(in srgb,var(--green) 35%,var(--line));background:var(--green-soft)}
+.gw-chip.neg{color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,var(--line));background:var(--red-soft)}
+.gw-chip .gw-sym{color:var(--fg);font-weight:850}
+.gw-hold-lab{font-size:10px;font-weight:800;color:var(--muted);align-self:center;white-space:nowrap;margin-right:1px}
+.gw-live{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--green-soft);color:var(--green);line-height:1.6;white-space:nowrap}
+.live-badge{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--green-soft);color:var(--green);line-height:1.6;white-space:nowrap}
+
+/* ── v16: ⚡ 실시간 급상승 키워드 (live-trends Edge Function · 실패 시 스냅샷 폴백) ── */
+.lt-box{border:1px solid var(--line);border-radius:var(--r-md);background:var(--card2);padding:9px 10px;margin-bottom:10px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.lt-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.lt-title{font-size:12.5px;font-weight:850;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.lt-asof{font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap}
+.lt-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+@media (max-width:760px){.lt-groups{grid-template-columns:1fr}}
+.lt-group{min-width:0;display:flex;flex-direction:column;gap:4px}
+.lt-gname{font-size:10.5px;font-weight:850;color:var(--muted);display:flex;align-items:center;gap:4px}
+.lt-chips{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.lt-chip{display:inline-flex;align-items:center;gap:3px;max-width:100%;font-size:11px;font-weight:750;padding:2px 7px;border-radius:999px;background:var(--card);border:1px solid var(--line);line-height:1.45;white-space:nowrap;overflow:hidden;color:var(--fg);text-decoration:none}
+a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
+.lt-chip .lt-rank{font-size:9.5px;font-weight:850;color:var(--pri);font-variant-numeric:tabular-nums}
+.lt-chip .lt-t{overflow:hidden;text-overflow:ellipsis}
+.lt-chip .lt-tr{font-size:9.5px;font-weight:700;color:var(--muted)}
+.lt-empty{font-size:11px;color:var(--muted)}
+
+/* ── v16: 양쪽 날개 패널 (1600px+ 전용 · 본문 1180px 중앙 폭은 그대로) ── */
+.wing{display:none}
+.locked .wing{display:none !important}
+@media (min-width:1600px){
+  .wing{display:flex;flex-direction:column;position:fixed;top:82px;z-index:20;gap:10px;padding:12px 11px;
+    width:clamp(190px, calc((100vw - 1180px)/2 - 24px), 232px);max-height:calc(100vh - 100px);overflow:auto;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);scrollbar-width:thin}
+  .wing-left{left:max(10px, calc((100vw - 1180px)/2 - 250px))}
+  .wing-right{right:max(10px, calc((100vw - 1180px)/2 - 250px))}
+}
+.wing-title{font-size:12.5px;font-weight:850;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.wing-sub{font-size:10.5px;color:var(--muted);font-weight:650;line-height:1.4}
+.wing-sec{display:flex;flex-direction:column;gap:5px;min-width:0}
+.wing-sec + .wing-sec{border-top:1px dashed var(--line);padding-top:9px}
+.wing-nav{display:flex;flex-direction:column;gap:2px}
+.wing-nav button{display:flex;align-items:center;gap:5px;width:100%;text-align:left;border:1px solid transparent;background:transparent;color:var(--fg);font-size:11.5px;font-weight:750;padding:5px 7px;border-radius:8px;line-height:1.35;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+.wing-nav button:hover{background:var(--card2);border-color:var(--line)}
+.wing-nav button.active{background:var(--pri-soft);color:var(--pri);border-color:color-mix(in srgb,var(--pri) 40%,var(--line));font-weight:850}
+.wing-links{display:flex;flex-direction:column;gap:4px}
+.wing-link{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:750;color:var(--fg);text-decoration:none;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:var(--card2);line-height:1.35}
+.wing-link:hover{border-color:var(--pri);color:var(--pri)}
+.wing-feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.wing-feed li{padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:var(--card2);min-width:0}
+.wing-feed .wf-top{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:750;color:var(--muted);min-width:0}
+.wing-feed .wf-bot{font-weight:850;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wing-feed .wf-ok{color:var(--green)}.wing-feed .wf-fail{color:var(--red)}
+.wing-feed .wf-time{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wing-feed .wf-name{font-size:11px;font-weight:750;line-height:1.35;margin-top:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.wing-trend{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wing-trend .wt-h{font-size:10.5px;font-weight:850;color:var(--muted)}
+.wing-trend .wt-list{display:flex;flex-wrap:wrap;gap:3px}
+.wing-trend .wt-chip{font-size:10.5px;font-weight:750;padding:1px 6px;border-radius:999px;background:var(--card2);border:1px solid var(--line);line-height:1.5;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.wing-empty{font-size:10.5px;color:var(--muted)}
+.wing-foot{font-size:10px;color:var(--muted);font-weight:600;line-height:1.45}
+#sec-kpi,#sec-calendar,#externalNews,#chartChannel,#funnelCard,#keywordCard,#gmgnBox,#sec-routines,#trendingCard{scroll-margin-top:84px}
+
 /* ── v11: 🔒 열람 PIN 잠금 화면 (PBKDF2 + AES-256-GCM · Web Crypto) ── */
 .lock-screen{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;
   background:radial-gradient(1100px 560px at 50% -10%, color-mix(in srgb,var(--pri) 16%, var(--bg)), var(--bg) 62%)}
@@ -734,6 +839,42 @@ footer b{color:var(--fg)}
   </div>
 </header>
 
+<!-- ── v16: 양쪽 날개 패널 (1600px+ PC 와이드 전용 · 좁은 창/모바일에서는 자동 숨김) ── -->
+<aside class="wing wing-left" id="wingLeft" aria-label="빠른 이동과 바로가기">
+  <div class="wing-sec">
+    <div class="wing-title">🧭 빠른 이동</div>
+    <nav class="wing-nav" id="wingNav" aria-label="섹션 바로가기">
+      <button type="button" data-wing-target="sec-kpi">⚡ KPI</button>
+      <button type="button" data-wing-target="sec-calendar">📅 캘린더</button>
+      <button type="button" data-wing-target="externalNews">📢 속보</button>
+      <button type="button" data-wing-target="chartChannel">📣 채널 인사이트</button>
+      <button type="button" data-wing-target="funnelCard">🔻 전환 퍼널</button>
+      <button type="button" data-wing-target="keywordCard">🔑 키워드 ROI</button>
+      <button type="button" data-wing-target="gmgnBox" data-wing-fallback="chartMoney">🪙 GMGN</button>
+      <button type="button" data-wing-target="sec-routines">⏱ 루틴</button>
+    </nav>
+  </div>
+  <div class="wing-sec">
+    <div class="wing-title">🔗 바로가기</div>
+    <div class="wing-links">
+      <a class="wing-link" href="https://jdstr86.github.io/" target="_blank" rel="noopener noreferrer">🌐 링크 허브</a>
+      <a class="wing-link" href="https://jdstr86.github.io/oneul-magam/" target="_blank" rel="noopener noreferrer">🎁 오늘마감</a>
+      <a class="wing-link" href="https://apps-in-toss.toss.im/workspace/112425/mini-app" target="_blank" rel="noopener noreferrer">📱 앱인토스 콘솔</a>
+      <a class="wing-link" href="https://partners.coupang.com/" target="_blank" rel="noopener noreferrer">🛒 쿠팡 파트너스</a>
+      <a class="wing-link" href="https://discord.com/channels/@me" target="_blank" rel="noopener noreferrer">💬 디스코드</a>
+      <a class="wing-link" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener noreferrer">📅 구글 캘린더</a>
+    </div>
+  </div>
+</aside>
+<aside class="wing wing-right" id="wingRight" aria-label="실시간 사이드 피드">
+  <div class="wing-sec">
+    <div class="wing-title">⚡ 실시간 사이드 피드 <span class="live-badge"><i class="breath-dot"></i>실시간</span></div>
+    <div class="wing-sub" id="wingLiveMeta">Supabase routine_logs · live-trends</div>
+  </div>
+  <div class="wing-sec" id="wingLogs"></div>
+  <div class="wing-sec" id="wingTrends"></div>
+</aside>
+
 <main class="wrap">
   <div class="error-box" id="errorBox" hidden></div>
 
@@ -741,7 +882,7 @@ footer b{color:var(--fg)}
   <section class="card owner-decisions hidden" id="ownerDecisions" aria-label="대표님 결정 필요"></section>
 
   <!-- ── KPI 4칸 ── -->
-  <section class="kpi-grid" aria-label="핵심 지표">
+  <section class="kpi-grid" id="sec-kpi" aria-label="핵심 지표">
     <article class="kpi" id="kpiProfit"><div class="kpi-label">💰 오늘 수익 · 누적 순수익</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
     <article class="kpi" id="kpiRoutine"><div class="kpi-label">⏱ 루틴 정상 진행률</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
     <article class="kpi" id="kpiUsage"><div class="kpi-label">⚡ 봇별 사용량</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
@@ -762,7 +903,10 @@ footer b{color:var(--fg)}
       <div class="sec-meta" id="calMeta"></div>
     </div>
     <div class="cal-wrap">
-      <div class="card card-pad cal-left" id="calMonth"></div>
+      <div class="cal-left-col">
+        <div class="card card-pad cal-left" id="calMonth"></div>
+        <div class="card card-pad external-news" id="externalNews" aria-label="오늘의 핵심 공고·마감 속보"></div>
+      </div>
       <div class="card card-pad cal-right" id="calList"></div>
     </div>
   </section>
@@ -841,6 +985,11 @@ const SUPABASE_URL = "https://wbfnqtwwnxnyxtlaeadj.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_1-GPdfU6BpBfUuwqxNqQRg_6oAoo_FP";
 const REST = SUPABASE_URL + "/rest/v1";
 const ANON_HEADERS = { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY };
+/* v16: 실시간 조회 — Supabase Edge Function live-trends · Solana 공개 RPC(GMGN 지갑 SOL 잔액) */
+const LIVE_TRENDS_URL = SUPABASE_URL + "/functions/v1/live-trends";
+// v16: Solana 공개 RPC — 브라우저 Origin 요청을 api.mainnet-beta 는 403 으로 막아서, CORS 허용 공개 RPC(publicnode)를 먼저 쓰고 공식 엔드포인트를 폴백으로 둔다.
+const SOL_RPCS = ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"];
+const GMGN_WALLET_ADDR = "7skifHWKg8Z8jMqXD2T6V9wBw7YfnC3gXoUWMQkSSCFe";
 const $ = (id) => document.getElementById(id);
 
 const state = {
@@ -857,6 +1006,9 @@ const state = {
   calSel: null,
   calMore: false,
   open: { money: false, problems: false, kwWarn: false, business: false, decisions: false },
+  lastVals: {},
+  liveTrends: null,
+  liveSol: null,
 };
 
 /* ── 포맷 도구 ── */
@@ -1126,6 +1278,38 @@ async function fetchDataJson() {
     return await decryptSnapshot(unlockedPinMem, doc);
   } catch (e) { return null; }
 }
+/* ── v16: ⚡ 실시간 급상승 트렌드 (Supabase Edge Function live-trends · 공개 읽기 전용 · 인증 불필요) ── */
+async function fetchLiveTrends() {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const res = await fetch(LIVE_TRENDS_URL, { cache: "no-store", signal: ctl.signal });
+    if (!res.ok) return { ok: false, status: res.status };
+    const data = await res.json();
+    if (!data || !data.ok) return { ok: false, error: (data && data.error) || "bad_payload" };
+    return { ok: true, data };
+  } catch (e) { return { ok: false, error: String(e) }; }
+  finally { clearTimeout(timer); }
+}
+/* ── v16: 🪙 GMGN 지갑 SOL 잔액 실시간 갱신 (Solana 공개 RPC getBalance — 실패 시 스냅샷 값 유지) ── */
+async function fetchSolBalance(addr) {
+  for (const rpc of SOL_RPCS) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 3500);
+    try {
+      const res = await fetch(rpc, {
+        method: "POST", cache: "no-store", signal: ctl.signal, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getBalance", params: [addr] }),
+      });
+      if (!res.ok) continue;
+      const j = await res.json();
+      const lamports = j && j.result && typeof j.result.value === "number" ? j.result.value : null;
+      if (lamports !== null) return { ok: true, lamports, sol: lamports / 1e9, rpc };
+    } catch (e) { /* 다음 RPC 로 폴백 */ }
+    finally { clearTimeout(timer); }
+  }
+  return { ok: false };
+}
 
 /* ── 데이터 결합 (실시간 우선, 막히면 스냅샷) ── */
 function pickArr(live, fallback, { emptyValid = false } = {}) {
@@ -1141,18 +1325,28 @@ async function loadAll() {
   try {
     // 실시간(anon SELECT 허용): business_master · routine_logs · urgent_alerts · costs 4개만 조회.
     // routines · reactions · revenue · weekly_net_profit 은 anon RLS 가 막으므로(401/빈응답) 암호화 스냅샷(data.enc.json) 전용.
-    const [data, business, routineLogs, alerts, costs] = await Promise.all([
+    // v16: Solana 공개 RPC(GMGN SOL 잔액)를 병렬 조회하고, live-trends Edge Function 은 화면을 먼저 그린 뒤 비동기로 갱신한다.
+    const [data, business, routineLogs, alerts, costs, sol] = await Promise.all([
       fetchDataJson(),
       supa("business_master", "select=*&order=business_id.asc"),
       supa("routine_logs", "select=*&order=ran_at.desc,id.desc&limit=100"),
       supa("urgent_alerts", "select=*&order=created_at.desc,id.desc&limit=100"),
       supa("costs", "select=*&order=spent_on.desc,id.desc"),
+      fetchSolBalance(GMGN_WALLET_ADDR),
     ]);
     if (data) state.data = data;
     state.live = { business, routineLogs, alerts, costs };
+    state.liveSol = (sol && sol.ok) ? { ok: true, sol: sol.sol, lamports: sol.lamports, at: new Date() } : null;
     state.fetchedAt = new Date();
     state.error = (data || state.data) ? null : "암호화 스냅샷(data.enc.json)을 복호화하지 못했습니다. 잠금 해제 후 다시 시도해 주세요.";
     renderAll();
+    // ⚡ 실시간 급상승 키워드 — 화면 먼저 표시(스냅샷 폴백) 후 실시간 응답이 오면 다시 렌더
+    fetchLiveTrends().then((trends) => {
+      if (trends && trends.ok) {
+        state.liveTrends = { ok: true, data: trends.data, at: new Date() };
+        try { renderAll(); } catch (e) { /* 렌더 오류는 다음 새로고침에서 복구 */ }
+      }
+    });
   } catch (e) {
     state.error = "데이터를 불러오는 중 오류가 발생했습니다: " + String(e);
     renderAll();
@@ -1233,7 +1427,7 @@ function buildModel() {
   };
   state.prevLive = business.live || routineLogs.live || alerts.live || costsLiveFlag;
 
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null };
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: (state.liveTrends && state.liveTrends.ok) ? state.liveTrends.data : (d.live_trends || null), liveTrendsIsLive: !!(state.liveTrends && state.liveTrends.ok), liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null };
 }
 
 function normalizeBusinessRow(r) {
@@ -1296,7 +1490,12 @@ function summarizeRevenueRows(rows) {
 
 /* ── 배지 ── */
 function srcBadge(isLive) {
-  return isLive ? '<span class="src-badge live">실시간</span>' : '<span class="src-badge snap">스냅샷</span>';
+  return isLive ? '<span class="src-badge live"><i class="breath-dot"></i>실시간</span>' : '<span class="src-badge snap">스냅샷</span>';
+}
+function isRecentIso(iso, hours = 24) {
+  if (!iso) return false;
+  const t = Date.parse(iso);
+  return !isNaN(t) && (Date.now() - t) <= hours * 3600 * 1000;
 }
 
 /* ── v7: 맨 위 🙋 대표님 결정 필요 박스 + [✅ 승인] · [⏸ 보류] 버튼 ── */
@@ -1306,10 +1505,12 @@ function renderOwnerDecisions(m) {
   const items = (od && Array.isArray(od.items)) ? od.items : [];
   if (!items.length) {
     box.classList.add("hidden");
+    box.classList.remove("od-pulse");
     box.innerHTML = "";
     return;
   }
   box.classList.remove("hidden");
+  box.classList.add("od-pulse");  // v16: 결재 대기 ≥ 1건일 때만 은은한 테두리 펄스
   const open = !!state.open.decisions;
   const shown = open ? items : items.slice(0, 3);
   const rest = items.length - shown.length;
@@ -1320,6 +1521,7 @@ function renderOwnerDecisions(m) {
     const line = '<div class="od-line1">' +
       '<span class="od-src ' + srcCls(it.source) + '">' + srcLabel(it) + '</span>' +
       (it.tag ? '<span class="od-tag">' + esc(it.tag) + '</span>' : '') +
+      (isRecentIso(it.at, 24) ? '<span class="new-badge" title="최근 24시간 내 새 소식">NEW</span>' : '') +
       '<span class="od-name" title="' + esc(it.title || "") + '">' + esc(it.title || "(제목 없음)") + '</span>' +
       '<span class="od-meta">→ ' + esc(it.target || "—") + ' · ' + esc(it.priority || "보통") + '</span></div>';
     const reason = it.reason ? '<div class="od-reason" title="' + esc(it.reason) + '">' + esc(it.reason) + '</div>' : "";
@@ -1343,6 +1545,7 @@ function renderOwnerDecisions(m) {
   }).join("");
   box.innerHTML =
     '<div class="od-head"><div class="od-title">🙋 대표님 결정 필요 <span class="od-count">' + fmtInt(items.length) + '건</span>' +
+      '<span class="pulse-dot amber" title="결재 대기 중" aria-hidden="true"></span>' +
       '<span class="tiny muted">지시·협업 큐 ' + fmtInt(od.queue_count || 0) + ' · 사업 마스터 ' + fmtInt(od.business_count || 0) + '</span></div>' +
       (items.length > 3 ? '<button type="button" class="toggle-btn" data-toggle="decisions" aria-expanded="' + open + '">' + (open ? '접기 ▴' : '전체 보기 ▾') + '</button>' : '') +
     '</div>' +
@@ -1535,9 +1738,9 @@ function renderKpi(m) {
   if ((num(bk.running) || 0) > 0) bkChips.push('<span class="kchip info" title="피클이 백업 진행 중">🔄 진행 ' + fmtInt(bk.running) + '</span>');
   if ((num(bk.manual) || 0) > 0) bkChips.push('<span class="kchip" title="본인 전용 — 피클 백업 불가">👤 수동 ' + fmtInt(bk.manual) + '</span>');
   const k2Mid = '<div class="kpi-mid" aria-label="문제 루틴 백업 처리 상태">' + (bkChips.length ? bkChips.join("") : '<span class="kchip ok">문제 루틴 없음</span>') + '</div>';
-  k2.className = "kpi" + (probN ? " k-warn" : "");
+  k2.className = "kpi" + (probN ? " k-warn k-pulse-amber" : "");
   k2.innerHTML =
-    '<div class="kpi-head"><span class="kpi-label">⏱ 루틴 정상 진행률</span>' + srcBadge(!!state.sources.routines && !rt._carried_over) + '</div>' +
+    '<div class="kpi-head"><span class="kpi-label">⏱ 루틴 정상 진행률' + (probN ? '<span class="pulse-dot amber" title="문제 루틴 ' + probN + '건" aria-hidden="true"></span>' : '') + '</span>' + srcBadge(!!state.sources.routines && !rt._carried_over) + '</div>' +
     '<div class="kpi-value ' + (rRate === null ? "" : rRate >= 90 ? "ok" : rRate >= 60 ? "warn" : "neg") + '">' + (rRate === null ? "—" : fmtPct(rRate)) + '</div>' +
     '<div class="kpi-sub">활성 ' + active + '개 · 판정 ' + judgedN + '개 중 성공 ' + okN + '개</div>' +
     k2Mid +
@@ -1565,7 +1768,7 @@ function renderKpi(m) {
     const anchorTip = x._anchorTip ? " · " + esc(x._anchorTip) : "";
     const tip = tipName + " · " + (hasPct
       ? "사용률 " + buPct(x.usage_pct)
-      : "부하 " + fmtInt(x.load_score) + "점 (" + pct + "%)") + " · 오늘 실행 " + fmtInt(x.runs_today) + "회" + anchorTip;
+      : "작업량 " + fmtInt(x.load_score) + "점 (" + pct + "%)") + " · 오늘 실행 " + fmtInt(x.runs_today) + "회" + anchorTip;
     const dash = Math.max(buCirc * pct / 100, 0.01);
     return '<div class="ug-item" role="listitem" tabindex="0" title="' + tip + '" aria-label="' + tip + '" data-bot="' + esc(x.bot) + '" data-group="' + esc(x.group) + '" data-members="' + esc(x._members.join("+")) + '" data-pct="' + pct + '" data-level="' + x._level + '" data-pct-source="' + esc(x._pctSource || "") + '" data-anchor-applied="' + (x._anchorTip ? "1" : "0") + '" data-recorded="' + (x._recorded ? "1" : "0") + '" data-merged="' + (x._merged ? "1" : "0") + '">' +
       '<svg class="ug-ring" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false">' +
@@ -1579,17 +1782,17 @@ function renderKpi(m) {
   k3.innerHTML =
     '<div class="kpi-head"><span class="kpi-label">⚡ 봇별 사용량</span>' + srcBadge(false) + '</div>' +
     (buBots.length
-      ? '<div class="kpi-value sm">오늘 ' + fmtInt(buRuns) + '회 · 부하 ' + fmtInt(buScore) + '</div>' +
+      ? '<div class="kpi-value sm"><span data-lv="bu-main">초기화 후 ' + fmtInt(buRuns) + '건 · 작업량 ' + fmtInt(buScore) + '점</span></div>' +
         '<div class="kpi-sub">' + (buTop ? (buHasPct(buTop)
           ? '최고 <b>' + esc(buTop.bot) + '</b> 사용률 ' + buPct(buTop.usage_pct)
-          : '최고 부하 <b>' + esc(buTop.bot) + '</b> ' + fmtInt(buTop.load_score) + '점 (' + buTop._pct + '%)') : '') +
+          : '최고 작업량 <b>' + esc(buTop.bot) + '</b> ' + fmtInt(buTop.load_score) + '점 (' + buTop._pct + '%)') : '') +
           ' · 8계정 중 ' + fmtInt(buActive) + '개 실행</div>'
-      : '<div class="kpi-value sm">오늘 기록 없음</div>' +
+      : '<div class="kpi-value sm">초기화 후 기록 없음</div>' +
         '<div class="kpi-sub muted">루틴 실행 로그가 아직 없습니다</div>') +
     (buItems.length
-      ? '<div class="usage-gauges" role="list" aria-label="봇별 사용량 도넛 게이지" title="도넛 = 실측 usage_pct, 없으면 부하 점수 ÷ 24 (최대 100%) · 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 피클·그냥 | 뮤즈·DB뮤즈 / 클(맥)·클(PC) | 버드·그록">' + buGauges + '</div>'
+      ? '<div class="usage-gauges" role="list" aria-label="봇별 사용량 도넛 게이지" title="도넛 = 실측 % 우선, 없으면 작업량 점수 ÷ 24 (최대 100%) · 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 피클·그냥 | 뮤즈·DB뮤즈 / 클(맥)·클(PC) | 버드·그록">' + buGauges + '</div>'
       : '') +
-    '<div class="kpi-foot"><span>실측 usage_pct 우선 · 미보고 봇은 실행무게 환산</span></div>';
+    '<div class="kpi-foot"><span>실측 % 우선 · 미보고 시 작업량 환산</span></div>';
   const buGrid = k3.querySelector(".usage-gauges");
   if (buGrid) {
     const buTip = (ev) => {
@@ -1604,7 +1807,7 @@ function renderKpi(m) {
   const al = m.alerts || { total: 0, unresolved: 0, recent: [] };
   const k4 = $("kpiAlerts");
   const open = al.unresolved || 0;
-  k4.className = "kpi" + (open > 0 ? " k-neg" : "");
+  k4.className = "kpi" + (open > 0 ? " k-neg k-pulse" : "");
   const latestOpen = (al.recent || []).find((a) => !a.resolved);
   const wt = al.watcher || null;
   const wOn = !!(wt && wt.on);
@@ -1625,7 +1828,7 @@ function renderKpi(m) {
     : '<span class="kchip wide"><span class="kt">최근 알림 없음</span></span>';
   const k4Mid = '<div class="kpi-mid" aria-label="긴급 감시 상태·최신 알림">' + wChip + alLatestChip + '</div>';
   k4.innerHTML =
-    '<div class="kpi-head"><span class="kpi-label">🚨 긴급 알림</span>' + srcBadge(!!state.sources.alerts) + '</div>' +
+    '<div class="kpi-head"><span class="kpi-label">🚨 긴급 알림' + (open > 0 ? '<span class="pulse-dot" title="미해결 알림 ' + open + '건" aria-hidden="true"></span>' : '') + '</span>' + srcBadge(!!state.sources.alerts) + '</div>' +
     '<div class="kpi-value ' + (open > 0 ? "neg" : "ok") + '">미해결 ' + open + '건</div>' +
     '<div class="kpi-sub">' + (open > 0 ? '미해결 알림 있음' : '미해결 없음 · 정상') + '</div>' +
     k4Mid +
@@ -2413,8 +2616,10 @@ function renderMoneyChart(m) {
         }).join("") +
         '</div></div>'
     : "";
-  // v10: 🪙 GMGN 실시간 지갑 현황 (data.json.gmgn_wallet 실측 — 매 빌드 동적 집계, 세로 막대와 마일스톤 사이 여백 채움)
+  // v10: 🪙 GMGN 실시간 지갑 현황 (data.json.gmgn_wallet 실측 — 매 빌드 동적 집계, 세로 막대와 마일스톤 사이 여백 채웠)
+  // v16: Solana 공개 RPC 실시간 SOL 잔액 갱신(실패 시 스냅샷 유지) + 📦 카피 보유 아래 코인명·수익률 칩
   const gw = (m.d && m.d.gmgn_wallet) || null;
+  const liveSolInfo = (m.liveSol && typeof m.liveSol.sol === "number") ? m.liveSol : null;
   const gwCells = (function () {
     if (!gw) return [];
     const gnum = (v) => (v === null || v === undefined || v === "" || isNaN(Number(v))) ? null : Number(v);
@@ -2425,10 +2630,16 @@ function renderMoneyChart(m) {
     const f2 = (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const signedUsd = (v) => (v === null ? "—" : (v < 0 ? "-$" : "+$") + f2(Math.abs(v)));
     const cells = [];
-    if (sol !== null || gw.sol_balance_text) {
-      cells.push({ icon: "💰", label: "SOL 잔액", val: gw.sol_balance_text || (sol + " SOL"), cls: "",
-        sub: (solUsd !== null ? "$" + f2(solUsd) + " · " : "") + "현금",
-        title: "카피 지갑 현금 " + (gw.sol_balance_text || "—") + (solUsd !== null ? " ($" + f2(solUsd) + ")" : "") +
+    if (sol !== null || gw.sol_balance_text || liveSolInfo) {
+      const usdPerSol = (sol && sol > 0 && solUsd !== null) ? solUsd / sol : null;
+      const liveSol = liveSolInfo ? liveSolInfo.sol : null;
+      const liveSolTxt = liveSol !== null ? (Math.round(liveSol * 10000) / 10000).toFixed(2) + " SOL" : null;
+      const liveSolUsd = (liveSol !== null && usdPerSol !== null) ? liveSol * usdPerSol : null;
+      const shownUsd = liveSol !== null && liveSolUsd !== null ? liveSolUsd : solUsd;
+      cells.push({ icon: "💰", label: "SOL 잔액", val: liveSolTxt || gw.sol_balance_text || (sol + " SOL"), cls: "", lv: "gmgn-sol",
+        sub: (shownUsd !== null ? "$" + f2(shownUsd) + " · " : "") + "현금" + (liveSol !== null ? " · 실시간" : ""),
+        title: "카피 지갑 현금 " + (liveSolTxt || gw.sol_balance_text || "—") + (shownUsd !== null ? " ($" + f2(shownUsd) + ")" : "") +
+          (liveSol !== null ? " · 방금 Solana RPC 실시간 조회" : " · 스냅샷") +
           (gw.wallet_address_short ? " · 지갑 " + gw.wallet_address_short : "") + (gw.pool_wallets != null ? " · 지갑 풀 활성 " + gw.pool_active + "/" + gw.pool_wallets : "") });
     }
     if (wr !== null || gw.win_rate_text) {
@@ -2439,7 +2650,7 @@ function renderMoneyChart(m) {
     if (holN !== null || holUsd !== null) {
       cells.push({ icon: "📦", label: "카피 보유", val: (holN !== null ? holN : "—") + "종목", cls: "",
         sub: [holUsd !== null ? "$" + f2(holUsd) : "", unreal !== null ? "미실현 " + signedUsd(unreal) : ""].filter(Boolean).join(" · "),
-        title: "카피 보유 " + (gw.holding_text || "—") + ((gw.holdings || []).length ? " · " + gw.holdings.map((h) => h.symbol + " $" + h.usd).join(" · ") : "") });
+        title: "카피 보유 " + (gw.holding_text || "—") + ((gw.holdings || []).length ? " · " + gw.holdings.map((h) => h.symbol + " $" + h.usd + (h.pct !== undefined && h.pct !== null ? " (" + (Number(h.pct) > 0 ? "+" : "") + Number(h.pct).toFixed(1) + "%)" : "")).join(" · ") : "") });
     }
     if (pnl !== null || gw.copy_pnl_text) {
       cells.push({ icon: "📉", label: "카피 손익", val: gw.copy_pnl_text || signedUsd(pnl), cls: pnl === null ? "" : (pnl < 0 ? "neg" : "pos"),
@@ -2449,15 +2660,27 @@ function renderMoneyChart(m) {
     }
     return cells;
   })();
+  const gwHoldings = (gw && Array.isArray(gw.holdings)) ? gw.holdings : [];
+  const gwChipsHtml = gwHoldings.length
+    ? '<div class="gw-chips" aria-label="카피 보유 코인 수익률"><span class="gw-hold-lab">📦 보유 코인</span>' + gwHoldings.map((h) => {
+        const pct = (h.pct === null || h.pct === undefined || h.pct === "" || isNaN(Number(h.pct))) ? null : Number(h.pct);
+        const cls = pct === null ? "" : (pct < 0 ? " neg" : " pos");
+        const pctTxt = pct === null ? "—" : (pct > 0 ? "+" : "") + pct.toFixed(1) + "%";
+        const usd = num(h.usd);
+        const tip = h.symbol + (usd !== null ? " $" + Number(usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "") + (pct === null ? "" : " · 수익률 " + pctTxt);
+        return '<span class="gw-chip' + cls + '" data-sym="' + esc(h.symbol) + '" data-pct="' + (pct === null ? "" : pct) + '" title="' + esc(tip) + '"><span class="gw-sym">' + esc(h.symbol) + '</span>' + esc(pctTxt) + '</span>';
+      }).join("") + '</div>'
+    : "";
+  const gwLiveBadge = liveSolInfo ? '<span class="gw-live" title="Solana 공개 RPC getBalance 실시간 조회"><i class="breath-dot"></i>SOL 실시간</span>' : '<span class="src-badge snap">스냅샷</span>';
   const gwHtml = gwCells.length
-    ? '<div class="gw-box"><div class="gw-head"><span>🪙 GMGN 실시간 지갑 현황</span><span class="gw-asof">' +
+    ? '<div class="gw-box" id="gmgnBox"><div class="gw-head"><span>🪙 GMGN 실시간 지갑 현황 ' + gwLiveBadge + '</span><span class="gw-asof">' +
         [(gw.total_value_usd != null ? "총 $" + Number(gw.total_value_usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ""),
          (gw.checked_at ? String(gw.checked_at).slice(5).replace("-", "/") + " 기준" : "")].filter(Boolean).join(" · ") +
         '</span></div><div class="gw-grid">' +
         gwCells.map((c) => '<div class="gw-cell" title="' + esc(c.title) + '"><span class="gw-label">' + esc(c.icon + " " + c.label) + '</span>' +
-          '<span class="gw-val ' + c.cls + '">' + esc(String(c.val)) + '</span>' +
+          '<span class="gw-val ' + c.cls + '"' + (c.lv ? ' data-lv="' + c.lv + '"' : '') + '>' + esc(String(c.val)) + '</span>' +
           '<span class="gw-sub">' + esc(c.sub || "—") + '</span></div>').join("") +
-        '</div></div>'
+        '</div>' + gwChipsHtml + '</div>'
     : "";
   const moneyTip = (msItems.length || paItems.length || gwCells.length) ? '<div class="chart-foot" style="border-top:0;padding-top:0">사업 마스터·누적 손익·revenue/costs·GMGN 지갑 실측값에서 자동 계산(매 빌드)</div>' : "";
   $("chartMoney").innerHTML =
@@ -2558,6 +2781,13 @@ function renderChannelChart(m) {
     return "p-other";
   };
   // v15: 플랫폼 표시 순서는 백엔드 CHANNEL_PLATFORMS 고정 순서(당근·인스타·유튜브·X·스레드·포스타입·뉴스레터·네이버 블로그)를 그대로 따른다 — 조회수순 등으로 재정렬하지 않는다.
+  // v16: 아이콘과 플랫폼명이 같으면(𝕏 X) 아이콘 한 번만 표시 — 중복 제거
+  const platLabel = (p) => {
+    const icon = String(p.icon || "").trim(), name = String(p.platform || "").trim();
+    if (!icon) return name;
+    const norm = (s) => s.replace(/𝕏/g, "X").toUpperCase();
+    return norm(icon) === norm(name) ? icon : (icon + " " + name);
+  };
   const rowsHtml = plats.map((p) => {
     const v = num(p.views);
     const w = v === null ? 0 : clamp(v / vmax * 100, 0, 100);
@@ -2590,7 +2820,7 @@ function renderChannelChart(m) {
       '<span title="' + esc(erTip) + '">참여율 <b>' + (er === null ? "—" : fmtPct(er, 2) + (partial ? '*' : '')) + '</b></span>' +
       '</div>';
     return '<div class="ci-row" title="' + esc(tip) + '">' +
-      '<div class="ci-top"><span class="ci-name">' + esc(p.icon || "") + ' ' + esc(p.platform) + '</span>' +
+      '<div class="ci-top"><span class="ci-name">' + esc(platLabel(p)) + '</span>' +
       '<span class="ci-meta">' +
         '<span class="ci-stat">조회 <b>' + (v === null ? "—" : fmtInt(v)) + '</b></span>' +
         '<span class="ci-stat">' + esc(fl) + ' <b>' + (fv === null ? "—" : fmtInt(fv)) + '</b></span>' +
@@ -2636,11 +2866,10 @@ function renderChannelChart(m) {
       '</div></div>' +
     deltaBox +
     '<div class="ci-rows">' + rowsHtml + '</div>' +
-    '<div class="chart-foot">계정 ' + fmtInt(totals.accounts) + '개 최신 집계 합(기간 계정마다 상이)' + (asTxt ? ' · ' + esc(asTxt) : '') +
-      ' · 게시 ' + fmtInt(totals.posts) + '건(인사이트 메모·반응 기록 DB 기준)' + (othersN ? ' · 그 외 ' + fmtInt(othersN) + '개 채널은 스냅샷 others' : '') +
-      ' · <b>게시당 평균 조회</b> = 조회÷게시 · <b>참여율</b> = 반응(좋아요+댓글+공유+저장)÷조회×100% · 게시 0·반응 0·미집계는 — · <b>*</b> 일부 계정 반응 미기재' +
-      ' · 상단 구독자=유튜브+뉴스레터 · 팔로워=인스타+스레드+X+포스타입+네이버 블로그(이웃) · 멤버=당근' +
-      ' · 증감은 일별 히스토리(channel-insights-history.jsonl) 직전 기록 대비 · 뉴스레터 구독자는 수동 확인값</div>';
+    '<div class="chart-foot">' +
+      '각 채널 최신 집계 합(기간은 채널마다 다름)' + (asTxt ? ' · ' + esc(asTxt) : '') + (othersN ? ' · 그 외 채널 ' + fmtInt(othersN) + '개' : '') +
+      ' · 구독자=유튜브+뉴스레터 · 팔로워=인스타+스레드+X+포스타입+네이버 블로그(이웃) · 멤버=당근' +
+      '<br>게시당 평균 조회 = 조회÷게시 · 참여율 = 반응(좋아요·댓글·공유·저장)÷조회×100% · 게시 0·반응 0·미집계는 — · <b>*</b> 일부 계정 반응 미기재 · 증감은 전날 기록 대비 · 뉴스레터 구독자는 수동 확인값</div>';
 }
 
 /* ── 뜨는 키워드 TOP 10 · 분류별 (콘텐츠 봇 연동) ── */
@@ -2661,10 +2890,12 @@ function kwUsageBadge(x) {
 }
 function renderTrending(m) {
   // v7: `🏆 전체 TOP 10` 탭 제거 — 4분류 카드(건강·PB / 지원금·세금 / 부업·AI / SNS·숏폼)만 표시
+  // v16: 맨 위에 ⚡ 실시간 급상승 키워드(live-trends Edge Function · 실패 시 스냅샷 폴백) 추가
   const box = $("trendingCard"); if (!box) return;
+  const ltHtml = renderLiveTrendsBlock(m);
   const t = m.trending;
   const order = t ? (t.category_order || Object.keys(t.by_category || {})) : [];
-  if (!t || !order.length) { box.innerHTML = '<h3 class="card-title">🔥 지금 뜨는 키워드</h3><div class="empty small">trending_keywords 스냅샷이 없습니다.</div>'; return; }
+  if (!t || !order.length) { box.innerHTML = ltHtml + '<h3 class="card-title">🔥 지금 뜨는 키워드</h3><div class="empty small">trending_keywords 스냅샷이 없습니다.</div>'; return; }
   const asOf = t.as_of || {};
   const meta = t.category_meta || {};
   const catCards = order.map((g) => {
@@ -2700,6 +2931,7 @@ function renderTrending(m) {
     return '<span class="chip ' + (s.source === "피클" ? "info" : "blk") + '" title="' + esc((s.db || "") + ' · 후보 ' + cnt + '개' + (s.discovered_by === "search" ? " · Search API 발견" : "")) + '">' + esc(s.source || "—") + ' ' + fmtInt(cnt) + '개</span>';
   }).join("");
   box.innerHTML =
+    ltHtml +
     '<h3 class="card-title">🔥 지금 뜨는 키워드 <span class="tiny muted">4분류 · 황금지수·검색량·모멘텀 기준 · 피클 + 타 봇 키워드 DB 종합(출처 표기) · 생성 ' + fmtDT(t.generated_at) + ' · 콘텐츠 봇(버드·X manager·뮤즈·DB muse·그냥(피클)·클로드(맥)) 작성 전 참조</span></h3>' +
     '<div class="chips" style="margin-bottom:8px">' +
       (srcChips ? '<span class="tiny muted" style="font-weight:700;align-self:center">조사 출처</span>' + srcChips : '') +
@@ -2710,6 +2942,155 @@ function renderTrending(m) {
     '</div>' +
     '<div class="kw-cat-grid">' + catCards + '</div>' +
     '<p class="tiny muted" style="margin:9px 0 0">' + esc(t.category_rule || "분류별 상위 3~5개") + ' · 각 봇은 자기 분야 카드의 keyword를 메인 키워드로 고르고 게시 직후 반응 기록 DB에 키워드(단어)·게시 링크를 남깁니다. · <b>사용 여부 배지</b> = keyword-roi.json 대조(게시 N건 + 봇 / 미사용) · <b>출처 배지</b> = 조사한 봇/DB</p>';
+}
+
+/* ── v16: 📢 오늘의 핵심 공고·마감 속보 (B안 — 캘린더 왼쪽 달력 아래) ── */
+function renderExternalNews(m) {
+  const box = $("externalNews"); if (!box) return;
+  const en = m.externalNews || null;
+  const items = (en && Array.isArray(en.items)) ? en.items : [];
+  const anyNew = items.some((it) => it.is_new);
+  const head = '<div class="en-head"><div class="en-title">📢 핵심 공고·마감 속보 <span class="en-count">' + fmtInt(items.length) + '건' +
+    (en && en.today ? ' · ' + esc(String(en.today).slice(5).replace("-", "/")) + ' 기준' : '') + '</span>' +
+    (anyNew ? '<span class="new-badge">NEW</span>' : '') + '</div></div>';
+  if (!items.length) { box.innerHTML = head + '<div class="en-empty">오늘 표시할 공고·마감 속보가 없습니다.</div>'; return; }
+  const rows = items.map((it) => {
+    const dd = Number(it.dday);
+    const dcls = dd === 0 ? ' d0' : (dd > 0 && dd <= 7 ? ' d7' : '');
+    const cat = esc(it.category || '');
+    const link = safeURL(it.url);
+    const titleHtml = link
+      ? '<a class="en-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title || '') + '</a>'
+      : '<span class="en-link">' + esc(it.title || '') + '</span>';
+    const dl = it.deadline ? String(it.deadline).slice(5).replace("-", "/") + (it.deadline_time ? ' ' + it.deadline_time : '') : '';
+    const meta = [it.org, it.kind, (dl ? dl + ' 마감' : '')].filter(Boolean).join(' · ');
+    return '<li class="en-item' + (it.is_new ? ' new' : '') + '" data-cat="' + cat + '" data-dday="' + esc(String(it.dday)) + '" title="' + esc([it.source, it.summary].filter(Boolean).join(' · ')) + '">' +
+      '<div class="en-main"><div class="en-top"><span class="en-cat ' + cat + '">' + esc((it.icon || '') + ' ' + (it.category_label || '')) + '</span>' +
+        '<span class="en-dday' + dcls + '">' + esc(it.dday_label || '') + '</span>' +
+        (it.is_new ? '<span class="new-badge">NEW</span>' : '') +
+      '</div>' + titleHtml +
+      (meta ? '<div class="en-meta">' + esc(meta) + '</div>' : '') +
+      (it.summary ? '<div class="en-sum">' + esc(it.summary) + '</div>' : '') +
+      '</div></li>';
+  }).join('');
+  box.innerHTML = head + '<ul class="en-list">' + rows + '</ul>';
+}
+
+/* ── v16: ⚡ 실시간 급상승 키워드 (live-trends Edge Function → 실패 시 스냅샷 폴백) ── */
+function renderLiveTrendsBlock(m) {
+  const lt = (m && m.liveTrends) || null;
+  const live = !!(m && m.liveTrendsIsLive);
+  const badge = live ? '<span class="src-badge live"><i class="breath-dot"></i>실시간</span>' : '<span class="src-badge snap">스냅샷</span>';
+  const stamp = lt && (lt.generated_at || lt.fetched_at) ? fmtDT(lt.generated_at || lt.fetched_at) + ' 기준' : '';
+  const gKr = (lt && Array.isArray(lt.google_kr)) ? lt.google_kr : [];
+  const newsKw = (lt && Array.isArray(lt.news_keywords)) ? lt.news_keywords : [];
+  const news = (lt && Array.isArray(lt.news)) ? lt.news : [];
+  const yt = (lt && Array.isArray(lt.youtube)) ? lt.youtube : [];
+  const gHtml = gKr.length ? gKr.slice(0, 10).map((x) => {
+    const kw = String(x.keyword || '').trim(); if (!kw) return '';
+    const tr = x.traffic ? '<span class="lt-tr">' + esc(x.traffic) + '</span>' : '';
+    const inner = '<span class="lt-rank">' + fmtInt(x.rank || 0) + '</span><span class="lt-t">' + esc(kw) + '</span>' + tr;
+    const link = safeURL(x.link);
+    return link ? '<a class="lt-chip" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="' + esc(kw) + '">' + inner + '</a>' : '<span class="lt-chip" title="' + esc(kw) + '">' + inner + '</span>';
+  }).join('') : '<span class="lt-empty">표시할 급상승 검색어가 없습니다</span>';
+  const newsHtml = newsKw.length
+    ? newsKw.slice(0, 10).map((k) => '<span class="lt-chip"><span class="lt-t">' + esc(typeof k === 'string' ? k : (k.keyword || '')) + '</span></span>').join('')
+    : (news.length ? news.slice(0, 8).map((n) => '<span class="lt-chip" title="' + esc(n.title || '') + '"><span class="lt-t">' + esc(n.keyword || n.title || '') + '</span></span>').join('')
+      : '<span class="lt-empty">표시할 뉴스 키워드가 없습니다</span>');
+  const ytHtml = yt.length
+    ? yt.slice(0, 6).map((v) => '<span class="lt-chip" title="' + esc([v.title, v.channel].filter(Boolean).join(' · ')) + '"><span class="lt-t">' + esc(v.keyword || v.title || '') + '</span></span>').join('')
+    : '<span class="lt-empty">유튜브 인기 피드 없음</span>';
+  return '<div class="lt-box" id="liveTrendsBox" data-live="' + (live ? '1' : '0') + '">' +
+    '<div class="lt-head"><div class="lt-title">⚡ 실시간 급상승 키워드 ' + badge +
+      (lt && lt.fallback ? '<span class="tiny muted">최근 뜨는 키워드 스냅샷</span>' : (lt && lt.stale ? '<span class="tiny muted">마지막 실시간 값</span>' : '')) +
+    '</div><span class="lt-asof">' + esc(stamp) + '</span></div>' +
+    '<div class="lt-groups">' +
+      '<div class="lt-group"><div class="lt-gname">🔎 구글 트렌드 KR</div><div class="lt-chips">' + gHtml + '</div></div>' +
+      '<div class="lt-group"><div class="lt-gname">📰 뉴스 (건강·지원금·경제)</div><div class="lt-chips">' + newsHtml + '</div></div>' +
+      '<div class="lt-group"><div class="lt-gname">▶️ 유튜브 KR 인기</div><div class="lt-chips">' + ytHtml + '</div></div>' +
+    '</div>' +
+    (lt && lt.note ? '<div class="tiny muted">' + esc(lt.note) + '</div>' : '') +
+  '</div>';
+}
+
+/* ── v16: 양쪽 날개 패널 — 오른쪽 실시간 사이드 피드 (최근 봇 로그 5건 + 실시간 트렌드 요약) ── */
+function renderWings(m) {
+  const logsBox = $("wingLogs"), trendsBox = $("wingTrends");
+  if (!logsBox || !trendsBox) return;
+  const rawLogs = Array.isArray(m.routineLogs) ? m.routineLogs : [];
+  const logs = rawLogs.slice().sort((a, b) => String(b.ran_at || '').localeCompare(String(a.ran_at || ''))).slice(0, 5);
+  logsBox.innerHTML = '<div class="wing-title" style="font-size:11.5px">🤖 최근 봇 실행 <span class="tiny muted" style="font-weight:700">' + fmtInt(logs.length) + '건</span></div>' +
+    (logs.length ? '<ul class="wing-feed">' + logs.map((r) => {
+      const ok = r.success !== false && r.success !== 0 && r.success !== "false";
+      return '<li><div class="wf-top"><span class="wf-bot">' + esc(r.bot_name || '—') + '</span><span class="' + (ok ? 'wf-ok' : 'wf-fail') + '">' + (ok ? '✓' : '✕') + '</span><span class="wf-time">' + esc(fmtDT(r.ran_at)) + '</span></div>' +
+        '<div class="wf-name" title="' + esc([r.routine_name, r.metric].filter(Boolean).join(' · ')) + '">' + esc(r.routine_name || '—') + '</div></li>';
+    }).join('') + '</ul>' : '<div class="wing-empty">최근 봇 실행 로그가 없습니다</div>');
+  const lt = m.liveTrends || null;
+  const live = !!m.liveTrendsIsLive;
+  const gKr = (lt && Array.isArray(lt.google_kr)) ? lt.google_kr.slice(0, 5) : [];
+  const newsKw = (lt && Array.isArray(lt.news_keywords)) ? lt.news_keywords.slice(0, 6) : [];
+  const badge = live ? '<span class="src-badge live"><i class="breath-dot"></i>실시간</span>' : '<span class="src-badge snap">스냅샷</span>';
+  const chip = (t) => '<span class="wt-chip" title="' + esc(t) + '">' + esc(t) + '</span>';
+  trendsBox.innerHTML = '<div class="wing-title" style="font-size:11.5px">🔥 실시간 급상승 ' + badge + '</div>' +
+    '<div class="wing-trend"><div class="wt-h">🔎 구글 트렌드 KR</div><div class="wt-list">' + (gKr.length ? gKr.map((x) => chip((x.rank ? x.rank + '. ' : '') + (x.keyword || ''))).join('') : '<span class="wing-empty">없음</span>') + '</div></div>' +
+    '<div class="wing-trend"><div class="wt-h">📰 뉴스 키워드</div><div class="wt-list">' + (newsKw.length ? newsKw.map((k) => chip(typeof k === 'string' ? k : (k.keyword || ''))).join('') : '<span class="wing-empty">없음</span>') + '</div></div>' +
+    '<div class="wing-foot">' + (live ? 'Edge Function live-trends · 방금 조회' : '스냅샷 기준 · 실시간 서버 대기') + '</div>';
+  const metaEl = $("wingLiveMeta");
+  if (metaEl) metaEl.textContent = 'Supabase routine_logs' + (logs.length ? ' · 최근 ' + fmtDT(logs[0].ran_at) : '') + ' · live-trends ' + (live ? '실시간' : '스냅샷');
+}
+
+/* ── v16: 실시간 값 갱신 시 0.8초 부드러운 페이드 (data-lv 값이 바뀈 때만) ── */
+function markLiveFlash() {
+  document.querySelectorAll("[data-lv]").forEach((el) => {
+    const k = el.getAttribute("data-lv");
+    const v = (el.textContent || "").trim();
+    const prev = state.lastVals[k];
+    if (prev !== undefined && prev !== v) {
+      el.classList.remove("val-flash");
+      void el.offsetWidth;
+      el.classList.add("val-flash");
+    }
+    state.lastVals[k] = v;
+  });
+}
+
+/* ── v16: 왼쪽 날개 — 빠른 이동 클릭 + 현재 위치 강조 ── */
+function initWingNav() {
+  const nav = $("wingNav"); if (!nav) return;
+  // DOM 순서대로 — 같은 높이의 차트 3열은 채널 인사이트 → GMGN 순으로 특정 요소를 우선한다.
+  const pairs = [["sec-kpi", "sec-kpi"], ["chartChannel", "chartChannel"], ["sec-charts", "chartChannel"],
+    ["chartMoney", "gmgnBox"], ["sec-calendar", "sec-calendar"], ["externalNews", "externalNews"],
+    ["funnelCard", "funnelCard"], ["keywordCard", "keywordCard"], ["sec-routines", "sec-routines"]];
+  const setActive = (navId) => nav.querySelectorAll("button[data-wing-target]").forEach((b) => b.classList.toggle("active", b.dataset.wingTarget === navId));
+  nav.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-wing-target]"); if (!b) return;
+    const id = b.dataset.wingTarget, fb = b.dataset.wingFallback;
+    const el = document.getElementById(id) || (fb ? document.getElementById(fb) : null);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    setActive(id);
+  });
+  let raf = null;
+  const update = () => {
+    raf = null;
+    const line = 140;
+    const inView = [], above = [];
+    pairs.forEach(([id, navId], order) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.height <= 0 || r.width <= 0) return;  // 잠금 화면 등 숨김 상태 제외
+      if (r.top <= line && r.bottom > line) inView.push({ navId, h: r.height, order });
+      else if (r.top <= line) above.push({ navId, top: r.top });
+    });
+    let act = "sec-kpi";
+    if (inView.length) { inView.sort((a, b) => (a.h - b.h) || (a.order - b.order)); act = inView[0].navId; }
+    else if (above.length) { above.sort((a, b) => b.top - a.top); act = above[0].navId; }
+    setActive(act);
+  };
+  state.wingRefresh = update;
+  window.addEventListener("scroll", () => { if (raf === null) raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener("resize", () => { if (raf === null) raf = requestAnimationFrame(update); }, { passive: true });
+  update();
 }
 
 /* ── 헤더·푸터 ── */
@@ -2743,9 +3124,13 @@ function renderAll() {
   renderBusiness(m);
   renderMoney(m);
   renderCalendar(m);
+  renderExternalNews(m);
   renderFunnel(m);
   renderTrending(m);
   renderRoutines(m);
+  renderWings(m);
+  markLiveFlash();
+  if (typeof state.wingRefresh === "function") requestAnimationFrame(state.wingRefresh);
   applyThemeIcon();
 }
 
@@ -2845,6 +3230,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("lockSubmit").addEventListener("click", () => unlockWithPin(($("lockPinInput").value || "").trim(), { remember: !!$("lockRemember").checked }));
   $("lockPinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("lockSubmit").click(); } });
   setLockedUI(true);
+  initWingNav();
   const bootPin = getLocalPin() || getSessionPin();
   if (bootPin) {
     unlockWithPin(bootPin, { remember: !!getLocalPin(), silent: true }).then((ok) => {
@@ -2853,6 +3239,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   // 탭이 보일 때만 60초 자동 새로고침 (잠금 해제 상태에서만)
   setInterval(() => { if (!document.hidden && unlocked && !state.loading) loadAll(); }, 60000);
+  // v16: 탭으로 돌아오면 즉시 실시간 데이터(routine_logs · alerts · SOL 잔액 · live-trends) 재조회
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && unlocked && !state.loading) loadAll(); });
 });
 </script>
 </body>
