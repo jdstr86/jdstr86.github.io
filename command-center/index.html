@@ -1884,6 +1884,28 @@ function pickArr(live, fallback, { emptyValid = false } = {}) {
   return { value: fallback || [], live: false };
 }
 
+/* ── v16.1: 실시간 live-trends 응답의 빈 배열은 스냅샷(d.live_trends)으로 폴백 ──
+   구글 뉴스 RSS 가 간헐 타임아웃해 news_keywords: [] 가 와도 ok:true 라는 이유로 스냅샷 키워드까지
+   지워지던 버그 수정 — google_kr · news · news_keywords · youtube 각각 비어 있으면 스냅샷의 같은 배열 유지. */
+const LIVE_TREND_ARRAY_KEYS = ["google_kr", "news", "news_keywords", "youtube"];
+function mergeLiveTrends(liveDoc, snapshot) {
+  if (!liveDoc || typeof liveDoc !== "object") return snapshot || null;
+  if (!snapshot || typeof snapshot !== "object") return liveDoc;
+  const out = Object.assign({}, liveDoc);
+  const usedSnapshot = [];
+  LIVE_TREND_ARRAY_KEYS.forEach((k) => {
+    if (!Array.isArray(out[k]) || out[k].length === 0) {
+      const fb = Array.isArray(snapshot[k]) ? snapshot[k] : [];
+      if (fb.length) { out[k] = fb; usedSnapshot.push(k); }
+    }
+  });
+  if (usedSnapshot.length) {
+    out.snapshot_fallback_keys = usedSnapshot;
+    if (!out.fetched_at && snapshot.fetched_at) out.fetched_at = snapshot.fetched_at;
+  }
+  return out;
+}
+
 async function loadAll() {
   if (state.loading || !unlocked) return;
   state.loading = true;
@@ -1996,7 +2018,10 @@ function buildModel() {
   };
   state.prevLive = business.live || routineLogs.live || alerts.live || costsLiveFlag;
 
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: (state.liveTrends && state.liveTrends.ok) ? state.liveTrends.data : (d.live_trends || null), liveTrendsIsLive: !!(state.liveTrends && state.liveTrends.ok), liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null };
+  // 실시간 응답이 와도 비어 있는 배열은 스냅샷으로 유지 (뉴스 키워드가 떴다가 사라지는 깜빡임 방지)
+  const liveTrendsRaw = (state.liveTrends && state.liveTrends.ok) ? state.liveTrends.data : null;
+  const liveTrendsMerged = liveTrendsRaw ? mergeLiveTrends(liveTrendsRaw, d.live_trends || null) : (d.live_trends || null);
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: liveTrendsMerged, liveTrendsIsLive: !!liveTrendsRaw, liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null };
 }
 
 function normalizeBusinessRow(r) {
@@ -3633,11 +3658,19 @@ function renderLiveTrendsBlock(m) {
     : (news.length ? news.slice(0, 8).map((n) => '<span class="lt-chip" title="' + esc(n.title || '') + '"><span class="lt-t">' + esc(n.keyword || n.title || '') + '</span></span>').join('')
       : '<span class="lt-empty">표시할 뉴스 키워드가 없습니다</span>');
   const ytHtml = yt.length
-    ? yt.slice(0, 6).map((v) => '<span class="lt-chip" title="' + esc([v.title, v.channel].filter(Boolean).join(' · ')) + '"><span class="lt-t">' + esc(v.keyword || v.title || '') + '</span></span>').join('')
+    ? yt.slice(0, 10).map((v) => {
+      const vTitle = v.keyword || v.title || '';
+      const tip = [v.title, v.channel, (typeof v.view_count === 'number' && v.view_count > 0) ? ('조회 ' + fmtInt(v.view_count) + '회') : ''].filter(Boolean).join(' · ');
+      const inner = '<span class="lt-t">' + esc(vTitle) + '</span>';
+      const link = safeURL(v.link);
+      return link ? '<a class="lt-chip" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '">' + inner + '</a>' : '<span class="lt-chip" title="' + esc(tip) + '">' + inner + '</span>';
+    }).join('')
     : '<span class="lt-empty">유튜브 인기 피드 없음</span>';
+  const fbNote = (lt && Array.isArray(lt.snapshot_fallback_keys) && lt.snapshot_fallback_keys.length)
+    ? '<span class="tiny muted" title="실시간 응답에서 비어 있어 스냅샷 값으로 유지한 항목: ' + esc(lt.snapshot_fallback_keys.join(', ')) + '">일부 스냅샷 유지</span>' : '';
   return '<div class="lt-box" id="liveTrendsBox" data-live="' + (live ? '1' : '0') + '">' +
     '<div class="lt-head"><div class="lt-title">⚡ 실시간 급상승 키워드 ' + badge +
-      (lt && lt.fallback ? '<span class="tiny muted">최근 뜨는 키워드 스냅샷</span>' : (lt && lt.stale ? '<span class="tiny muted">마지막 실시간 값</span>' : '')) +
+      (lt && lt.fallback ? '<span class="tiny muted">최근 뜨는 키워드 스냅샷</span>' : (lt && lt.stale ? '<span class="tiny muted">마지막 실시간 값</span>' : '')) + fbNote +
     '</div><span class="lt-asof">' + esc(stamp) + '</span></div>' +
     '<div class="lt-groups">' +
       '<div class="lt-group"><div class="lt-gname">🔎 구글 트렌드 KR</div><div class="lt-chips">' + gHtml + '</div></div>' +
