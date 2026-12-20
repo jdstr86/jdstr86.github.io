@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T16:31:28+09:00",
- "generated_at_utc": "2026-12-20T07:31:28Z",
+ "generated_at": "2026-12-20T16:44:59+09:00",
+ "generated_at_utc": "2026-12-20T07:44:59Z",
  "timezone": "Asia/Seoul",
  "meta": {
   "title": "실시간 AI 지휘통제실 데이터 스냅샷",
@@ -81,7 +81,7 @@
   ],
   "cost_ratio_pct": 3324.5,
   "margin_pct": -3224.5,
-  "computed_at": "2026-12-20T16:31:29+09:00",
+  "computed_at": "2026-12-20T16:44:59+09:00",
   "formula": "주간 순수익 = 수익(revenue 주간 신규분) − 비용(costs 합)"
  },
  "business_master": [
@@ -291,9 +291,9 @@
   ]
  },
  "keyword_roi": {
-  "generated_at": "2026-12-20T16:14:52+09:00",
+  "generated_at": "2026-12-20T16:41:29+09:00",
   "totals": {
-   "posts": 14,
+   "posts": 16,
    "views": 0,
    "reactions": 0,
    "revenue_krw": 0,
@@ -343,7 +343,7 @@
   },
   "keyword_count": 70,
   "top_keywords": [],
-  "reaction_keywords_count": 13,
+  "reaction_keywords_count": 15,
   "reaction_keywords_matched": 0,
   "top_reaction_keywords": [
    {
@@ -389,6 +389,13 @@
     "matched": false
    },
    {
+    "keyword": "북구 구립도서관 주말",
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "matched": false
+   },
+   {
     "keyword": "서구 장애인일자리",
     "posts": 1,
     "views": 0,
@@ -408,25 +415,268 @@
     "views": 0,
     "reactions": 0,
     "matched": false
+   }
+  ],
+  "platform_keyword_count": 19,
+  "platform_keyword_breakdown": [
+   {
+    "platform": "인스타 릴스",
+    "bot": "뮤즈",
+    "keyword": "(키워드 없음)",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": true,
+    "posts": 37,
+    "views": 47552,
+    "reactions": 188,
+    "revenue_krw": 0
    },
    {
-    "keyword": "클로드 코드 실시간 답장",
+    "platform": "당근 카페",
+    "bot": "그냥(피클)",
+    "keyword": "건강검진 스케일링 과태료",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
     "posts": 1,
     "views": 0,
     "reactions": 0,
-    "matched": false
+    "revenue_krw": 0
+   },
+   {
+    "platform": "당근 카페",
+    "bot": "그냥(피클)",
+    "keyword": "고양이 겨울 물 섭취",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "당근 카페",
+    "bot": "그냥(피클)",
+    "keyword": "광주 국밥 칼국수",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "당근 카페",
+    "bot": "그냥(피클)",
+    "keyword": "남구 빛여울초 시설관리",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "당근 카페",
+    "bot": "그냥(피클)",
+    "keyword": "북구 구립도서관 주말",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "당근 카페",
+    "bot": "그냥(피클)",
+    "keyword": "서구 장애인일자리",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "당근 카페",
+    "bot": "그냥(피클)",
+    "keyword": "제미나이 맥 무료",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "당근 카페",
+    "bot": "그냥(피클)",
+    "keyword": "챗GPT 카메라 화면 공유",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "당근 카페",
+    "bot": "그냥(피클)",
+    "keyword": "클로드 코드 실시간 답장",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "스레드",
+    "bot": "뮤즈",
+    "keyword": "(키워드 없음)",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": true,
+    "posts": 2,
+    "views": 50,
+    "reactions": 1,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "스레드",
+    "bot": "뮤즈",
+    "keyword": "2027 신년운세",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 2,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "(미지정)",
+    "bot": "(미지정)",
+    "keyword": "(키워드 없음)",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": true,
+    "posts": 1,
+    "views": 5,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "(미지정)",
+    "bot": "(미지정)",
+    "keyword": "계약결혼",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "(미지정)",
+    "bot": "(미지정)",
+    "keyword": "재회",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "(미지정)",
+    "bot": "(미지정)",
+    "keyword": "토끼띠 운세",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "(미지정)",
+    "bot": "(미지정)",
+    "keyword": "현대로맨스",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "(미지정)",
+    "bot": "(미지정)",
+    "keyword": "후회남",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": false,
+    "posts": 1,
+    "views": 0,
+    "reactions": 0,
+    "revenue_krw": 0
+   },
+   {
+    "platform": "인스타 게시물",
+    "bot": "뮤즈",
+    "keyword": "(키워드 없음)",
+    "matched": false,
+    "matched_keyword": "",
+    "category": "",
+    "blank": true,
+    "posts": 3,
+    "views": 8,
+    "reactions": 0,
+    "revenue_krw": 0
    }
   ],
   "warning": {
-   "generated_at": "2026-12-20T16:14:52+09:00",
+   "generated_at": "2026-12-20T16:41:29+09:00",
    "window_days": 7,
-   "total_rows": 54,
-   "flagged_total": 54,
+   "total_rows": 56,
+   "flagged_total": 56,
    "blank_count": 43,
-   "unmatched_count": 11,
+   "unmatched_count": 13,
    "partial_count": 0,
-   "new_count": 0,
-   "line": "키워드 누락·미매칭 54건(공백 43·미매칭 11·일부 0) — 인스타 릴스 37건(뮤즈) · 당근 카페 7건(그냥(피클)) · 스레드 4건(뮤즈) · (미지정) 3건((미지정)) · 인스타 게시물 3건(뮤즈) | 신규 0건",
+   "new_count": 2,
+   "line": "키워드 누락·미매칭 56건(공백 43·미매칭 13·일부 0) — 인스타 릴스 37건(뮤즈) · 당근 카페 9건(그냥(피클)) · 스레드 4건(뮤즈) · (미지정) 3건((미지정)) · 인스타 게시물 3건(뮤즈) | 신규 +2건: 당근 카페 2건(그냥(피클))",
    "by_platform": [
     {
      "platform": "인스타 릴스",
@@ -435,16 +685,68 @@
      "blank": 37,
      "unmatched": 0,
      "partial": 0,
-     "new_count": 0
+     "new_count": 0,
+     "examples": [
+      {
+       "title": "12/07 자작하게",
+       "keyword": "(비어 있음)",
+       "reason": "blank",
+       "unmatched_tokens": [],
+       "posted_on": "2026-12-07"
+      },
+      {
+       "title": "12/04 양파 투명하게 하기",
+       "keyword": "(비어 있음)",
+       "reason": "blank",
+       "unmatched_tokens": [],
+       "posted_on": "2026-12-04"
+      },
+      {
+       "title": "11/26 소고기 1000번 썰기",
+       "keyword": "(비어 있음)",
+       "reason": "blank",
+       "unmatched_tokens": [],
+       "posted_on": "2026-11-26"
+      }
+     ]
     },
     {
      "platform": "당근 카페",
      "bot": "그냥(피클)",
-     "count": 7,
+     "count": 9,
      "blank": 0,
-     "unmatched": 7,
+     "unmatched": 9,
      "partial": 0,
-     "new_count": 0
+     "new_count": 2,
+     "examples": [
+      {
+       "title": "[일자리] 북구 구립도서관 주말 근무자 10명 모집 — 23일부터 이틀간 접수",
+       "keyword": "북구 구립도서관 주말",
+       "reason": "unmatched",
+       "unmatched_tokens": [
+        "북구 구립도서관 주말"
+       ],
+       "posted_on": "2026-12-20"
+      },
+      {
+       "title": "챗GPT 이제 카메라랑 화면 공유 켜고 말하면서 바로 물어볼 수 있대요",
+       "keyword": "챗GPT 카메라 화면 공유",
+       "reason": "unmatched",
+       "unmatched_tokens": [
+        "챗GPT 카메라 화면 공유"
+       ],
+       "posted_on": "2026-12-20"
+      },
+      {
+       "title": "[광주] 12월 31일 끝나면 날아가는 건강 혜택 3가지 과태료 기준까지 정리",
+       "keyword": "건강검진 스케일링 과태료",
+       "reason": "unmatched",
+       "unmatched_tokens": [
+        "건강검진 스케일링 과태료"
+       ],
+       "posted_on": "2026-12-20"
+      }
+     ]
     },
     {
      "platform": "스레드",
@@ -453,7 +755,34 @@
      "blank": 2,
      "unmatched": 2,
      "partial": 0,
-     "new_count": 0
+     "new_count": 0,
+     "examples": [
+      {
+       "title": "2027년 양보하면 제일 손해 보는 띠 TOP 5",
+       "keyword": "2027 신년운세",
+       "reason": "unmatched",
+       "unmatched_tokens": [
+        "2027 신년운세"
+       ],
+       "posted_on": "2026-12-20"
+      },
+      {
+       "title": "호랑이띠×양자리, 호랑이띠×사자자리, 호랑이띠×사수자리. 2027년에 혼자 정하면 제일 빨리 후회하는 조합이",
+       "keyword": "2027 신년운세",
+       "reason": "unmatched",
+       "unmatched_tokens": [
+        "2027 신년운세"
+       ],
+       "posted_on": "2026-12-19"
+      },
+      {
+       "title": "12/16 오늘마감 유입 (당첨 자리 710개)",
+       "keyword": "(비어 있음)",
+       "reason": "blank",
+       "unmatched_tokens": [],
+       "posted_on": "2026-12-16"
+      }
+     ]
     },
     {
      "platform": "(미지정)",
@@ -462,7 +791,37 @@
      "blank": 1,
      "unmatched": 2,
      "partial": 0,
-     "new_count": 0
+     "new_count": 0,
+     "examples": [
+      {
+       "title": "[포스타입 @tti-star] [2027 신년운세] 토끼띠, 양보하면 손해 보는 달",
+       "keyword": "토끼띠 운세",
+       "reason": "unmatched",
+       "unmatched_tokens": [
+        "토끼띠 운세"
+       ],
+       "posted_on": "2026-12-20"
+      },
+      {
+       "title": "[포스타입 @moonlight-drawer] 8화 「계약서엔 아내라고 쓰지 마세요」",
+       "keyword": "계약결혼, 현대로맨스, 후회남, 재회",
+       "reason": "unmatched",
+       "unmatched_tokens": [
+        "계약결혼",
+        "현대로맨스",
+        "후회남",
+        "재회"
+       ],
+       "posted_on": "2026-12-19"
+      },
+      {
+       "title": "[2027 신년운세] 쥐띠, 계약하면 안 되는 달",
+       "keyword": "(비어 있음)",
+       "reason": "blank",
+       "unmatched_tokens": [],
+       "posted_on": "2026-12-16"
+      }
+     ]
     },
     {
      "platform": "인스타 게시물",
@@ -471,7 +830,30 @@
      "blank": 3,
      "unmatched": 0,
      "partial": 0,
-     "new_count": 0
+     "new_count": 0,
+     "examples": [
+      {
+       "title": "12/10 1컵 계량 카드",
+       "keyword": "(비어 있음)",
+       "reason": "blank",
+       "unmatched_tokens": [],
+       "posted_on": "2026-12-10"
+      },
+      {
+       "title": "12/11 찹쌀호떡 카드",
+       "keyword": "(비어 있음)",
+       "reason": "blank",
+       "unmatched_tokens": [],
+       "posted_on": "2026-12-11"
+      },
+      {
+       "title": "12/10 요리말 5개 카드",
+       "keyword": "(비어 있음)",
+       "reason": "blank",
+       "unmatched_tokens": [],
+       "posted_on": "2026-12-10"
+      }
+     ]
     }
    ],
    "by_bot": [
@@ -490,11 +872,11 @@
     },
     {
      "bot": "그냥(피클)",
-     "count": 7,
+     "count": 9,
      "blank": 0,
-     "unmatched": 7,
+     "unmatched": 9,
      "partial": 0,
-     "new_count": 0,
+     "new_count": 2,
      "platforms": [
       "당근 카페"
      ]
@@ -518,9 +900,11 @@
     "고양이 겨울 물 섭취",
     "광주 국밥 칼국수",
     "남구 빛여울초 시설관리",
+    "북구 구립도서관 주말",
     "서구 장애인일자리",
     "재회",
     "제미나이 맥 무료",
+    "챗GPT 카메라 화면 공유",
     "클로드 코드 실시간 답장",
     "토끼띠 운세",
     "현대로맨스",
@@ -546,7 +930,9 @@
     "success": 12,
     "warn": 5,
     "waiting": 0,
-    "none": 5
+    "none": 5,
+    "judged": 17,
+    "rate_pct": 70.6
    },
    {
     "owner": "뮤즈",
@@ -554,7 +940,9 @@
     "success": 19,
     "warn": 0,
     "waiting": 0,
-    "none": 1
+    "none": 1,
+    "judged": 19,
+    "rate_pct": 100.0
    },
    {
     "owner": "X manager",
@@ -562,7 +950,9 @@
     "success": 15,
     "warn": 0,
     "waiting": 0,
-    "none": 2
+    "none": 2,
+    "judged": 15,
+    "rate_pct": 100.0
    },
    {
     "owner": "그냥(피클)",
@@ -570,7 +960,9 @@
     "success": 8,
     "warn": 0,
     "waiting": 4,
-    "none": 0
+    "none": 0,
+    "judged": 8,
+    "rate_pct": 100.0
    },
    {
     "owner": "버드",
@@ -578,7 +970,9 @@
     "success": 6,
     "warn": 2,
     "waiting": 0,
-    "none": 2
+    "none": 2,
+    "judged": 8,
+    "rate_pct": 75.0
    },
    {
     "owner": "피클",
@@ -586,7 +980,9 @@
     "success": 9,
     "warn": 0,
     "waiting": 0,
-    "none": 0
+    "none": 0,
+    "judged": 9,
+    "rate_pct": 100.0
    },
    {
     "owner": "클로드 (맥)",
@@ -594,7 +990,9 @@
     "success": 5,
     "warn": 2,
     "waiting": 0,
-    "none": 0
+    "none": 0,
+    "judged": 7,
+    "rate_pct": 71.4
    },
    {
     "owner": "클로드 듀엣",
@@ -602,7 +1000,9 @@
     "success": 0,
     "warn": 0,
     "waiting": 5,
-    "none": 0
+    "none": 0,
+    "judged": 0,
+    "rate_pct": null
    },
    {
     "owner": "클로드 (PC)",
@@ -610,7 +1010,9 @@
     "success": 0,
     "warn": 1,
     "waiting": 0,
-    "none": 0
+    "none": 0,
+    "judged": 1,
+    "rate_pct": 0.0
    },
    {
     "owner": "트레이딩",
@@ -618,7 +1020,9 @@
     "success": 1,
     "warn": 0,
     "waiting": 0,
-    "none": 0
+    "none": 0,
+    "judged": 1,
+    "rate_pct": 100.0
    }
   ],
   "warnings": [
@@ -750,14 +1154,98 @@
    }
   ],
   "warnings_count": 18,
+  "problems": [
+   {
+    "name": "게시 전 훅 검수",
+    "owner": "DB muse",
+    "cadence": "정기 / 매일 / 17:46",
+    "last_status": "미실행",
+    "updated_at": null
+   },
+   {
+    "name": "공모전 마감·결과 점검",
+    "owner": "DB muse",
+    "cadence": "정기 / 매일 / 11:07",
+    "last_status": "실패",
+    "updated_at": "2026-12-19T02:10:00+00:00"
+   },
+   {
+    "name": "댓글 반응 문장 수집",
+    "owner": "DB muse",
+    "cadence": "정기 / 화, 금 / 12:06",
+    "last_status": "미실행",
+    "updated_at": null
+   },
+   {
+    "name": "캡션·해시태그 A/B 준비",
+    "owner": "DB muse",
+    "cadence": "정기 / 매일 / 19:19",
+    "last_status": "미실행",
+    "updated_at": null
+   },
+   {
+    "name": "키워드 확장 후보 점검",
+    "owner": "DB muse",
+    "cadence": "정기 / 매일 / 13:26",
+    "last_status": "미실행",
+    "updated_at": null
+   },
+   {
+    "name": "노션 협업 큐 오전 확인",
+    "owner": "버드",
+    "cadence": "매일 / 09:00",
+    "last_status": "실패",
+    "updated_at": "2026-12-18T00:01:00+00:00"
+   },
+   {
+    "name": "노션 협업 큐 오후 확인",
+    "owner": "버드",
+    "cadence": "매일 / 14:00",
+    "last_status": "실패",
+    "updated_at": null
+   },
+   {
+    "name": "🗂 주간 정리 (클로드)",
+    "owner": "클로드 (PC)",
+    "cadence": "정기 / 일 / 14:30",
+    "last_status": "미실행",
+    "updated_at": null
+   },
+   {
+    "name": "⏰ 업로드 시간 8시 vs 17:30 비교 (12/31, 클로드)",
+    "owner": "클로드 (맥)",
+    "cadence": "1회성 / 12/31 10:30",
+    "last_status": "미실행",
+    "updated_at": null
+   },
+   {
+    "name": "🔑 유튜브 키워드 수집 (클로드)",
+    "owner": "클로드 (맥)",
+    "cadence": "정기 / 매일 / 17:10",
+    "last_status": "미실행",
+    "updated_at": null
+   }
+  ],
+  "problems_count": 10,
   "warn_missed": 7,
   "warn_failed": 3,
   "warn_none": 8,
   "success": 75,
+  "judged": 87,
   "success_ratio_active_pct": 72.1,
   "completion_rate_pct": 86.2
  },
  "routine_logs": [
+  {
+   "id": 8,
+   "bot_name": "피클",
+   "routine_name": "변형 후보 대본·프롬프트 준비 (오후)",
+   "scheduled_round": "12-20 16시",
+   "success": true,
+   "metric": "eodige 벽걷기·robot 초콜릿 변형 각 훅/반전 2안 16초 준비, variant-scripts.md",
+   "ran_at": "2026-12-20T07:43:12.219146+00:00",
+   "auth_verified": false
+  },
   {
    "id": 7,
    "bot_name": "피클",
