@@ -3160,9 +3160,9 @@ function renderMoneyChart(m) {
         return '<span class="gw-chip' + cls + '" data-sym="' + esc(h.symbol) + '" data-pct="' + (pct === null ? "" : pct) + '" title="' + esc(tip) + '"><span class="gw-sym">' + esc(h.symbol) + '</span>' + esc(pctTxt) + '</span>';
       }).join("") + '</div>'
     : "";
-  const gwLiveBadge = liveSolInfo ? '<span class="gw-live" title="Solana 공개 RPC getBalance 실시간 조회"><i class="breath-dot"></i>SOL 실시간</span>' : '<span class="src-badge snap">스냅샷</span>';
+  const gwLiveBadge = liveSolInfo ? '<span class="gw-live" title="SOL 잔액만 Solana 공개 RPC 실시간 조회 · 보유 코인과 손익은 스냅샷 기준"><i class="breath-dot"></i>SOL 실시간 · 코인 스냅샷</span>' : '<span class="src-badge snap">스냅샷</span>';
   const gwHtml = gwCells.length
-    ? '<div class="gw-box" id="gmgnBox"><div class="gw-head"><span>🪙 GMGN 실시간 지갑 현황 ' + gwLiveBadge + '</span><span class="gw-asof">' +
+    ? '<div class="gw-box" id="gmgnBox"><div class="gw-head"><span>🪙 GMGN 지갑 현황 ' + gwLiveBadge + '</span><span class="gw-asof">' +
         [(gw.total_value_usd != null ? "총 $" + Number(gw.total_value_usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ""),
          (gw.checked_at ? String(gw.checked_at).slice(5).replace("-", "/") + " 기준" : "")].filter(Boolean).join(" · ") +
         '</span></div><div class="gw-grid">' +
