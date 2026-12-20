@@ -537,6 +537,22 @@ table.mx tr:last-child td{border-bottom:0}
   background:var(--fg);color:var(--bg);font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:999px;
   box-shadow:var(--shadow);text-align:center;line-height:1.45}
 
+/* ── v17: ⚠️ Supabase 장애 폴백(지시문 자동 복사 · 💬 #🚨-긴급알림 바로 열기) ── */
+#fallbackModal{z-index:130}
+.fb-card{width:100%;max-width:430px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px 18px 14px}
+.fb-card h4{margin:0 0 6px;font-size:15.5px;font-weight:850}
+.fb-card p{margin:0 0 8px;font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.fb-text{white-space:pre-wrap;word-break:break-word;font-size:12.5px;font-weight:700;line-height:1.5;background:var(--card2);border:1px solid var(--line2);border-radius:var(--r-sm);padding:9px 10px;margin:0 0 8px;font-family:inherit;color:var(--fg);max-height:130px;overflow:auto}
+.fb-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.fb-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:850;padding:6px 10px;border-radius:8px;text-decoration:none;border:1px solid #5865F2;background:#5865F2;color:#fff;line-height:1.3;white-space:nowrap}
+.fb-link:hover{filter:brightness(1.05)}
+.fb-copy{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:850;padding:6px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--card2);color:var(--fg);line-height:1.3;white-space:nowrap;cursor:pointer}
+.fb-copy:hover{border-color:var(--pri)}
+.fb-copy.copied{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.fb-close{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:6px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--card);color:var(--muted);cursor:pointer;line-height:1.3}
+.fb-close:hover{border-color:var(--pri);color:var(--pri)}
+.fb-clip-note{font-size:11px;font-weight:700;color:var(--muted);margin-top:5px;line-height:1.45}
+
 /* ── v6: 🙋 대표님 결정 필요 박스 ── */
 .owner-decisions{padding:12px 14px;margin-top:14px;border-left:4px solid var(--amber);background:linear-gradient(0deg,var(--card),var(--card));min-width:0}
 .owner-decisions.od-empty{border-left-color:var(--line2)}
@@ -725,6 +741,14 @@ a.en-link:hover{color:var(--pri);text-decoration:underline}
 .en-meta{font-size:11px;color:var(--muted);font-weight:650;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .en-sum{font-size:11px;color:var(--muted);font-weight:600;line-height:1.4;margin-top:1px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .en-empty{font-size:12px;color:var(--muted);padding:8px 2px}
+/* ── v17: 속보 우측 캘린더 상태(✓ 캘린더 배지 · 📅 캘린더 등록 요청 버튼) ── */
+.en-side{flex:none;display:flex;align-items:flex-start;padding-top:1px}
+.en-cal-badge{display:inline-flex;align-items:center;font-size:10px;font-weight:850;border-radius:999px;padding:1px 7px;line-height:1.7;white-space:nowrap;background:var(--green-soft);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 35%,var(--line))}
+.en-cal-badge.req{background:var(--blue-soft);color:var(--blue);border-color:color-mix(in srgb,var(--blue) 35%,var(--line))}
+.en-cal-btn{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:850;border-radius:8px;padding:2px 7px;line-height:1.6;white-space:nowrap;cursor:pointer;border:1px solid color-mix(in srgb,var(--blue) 45%,var(--line2));background:var(--blue-soft);color:var(--blue)}
+.en-cal-btn:hover{border-color:var(--blue);filter:brightness(.97)}
+.en-cal-btn[disabled]{opacity:.6;cursor:progress}
+.en-cal-btn.sent{background:var(--green-soft);color:var(--green);border-color:var(--green)}
 
 /* ── v16: 🪙 GMGN 보유 코인명·수익률 칩 ── */
 .gw-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;min-width:0}
@@ -804,7 +828,7 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
 .lock-btn[disabled]{opacity:.6;cursor:progress}
 .lock-foot{margin:2px 0 0;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.5;word-break:keep-all}
 .lock-foot b{color:var(--fg)}
-.locked .topbar, .locked main, .locked footer, .locked #nudgeModal, .locked #toast{display:none !important}
+.locked .topbar, .locked main, .locked footer, .locked #nudgeModal, .locked #fallbackModal, .locked #toast{display:none !important}
 </style>
 </head>
 <body class="locked">
@@ -968,6 +992,20 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
     </div>
   </div>
 </div>
+<!-- ── v17: ⚠️ 지휘통제실 Supabase 장애 폴백 — 지시문 자동 복사 + 💬 #🚨-긴급알림 바로 열기 ── -->
+<div id="fallbackModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+  <div class="fb-card">
+    <h4 id="fbTitle">⚠️ 지휘통제실 서버 응답 없음 — 수동 폴백</h4>
+    <p id="fbDesc">Supabase Edge Function(nudge-bot)에 연결하지 못했습니다. 아래 지시문을 디스코드 <b>#🚨-긴급알림</b>에 붙여넣어 보내면 피클이 그대로 처리합니다.</p>
+    <pre id="fbText" class="fb-text"></pre>
+    <div class="fb-actions">
+      <button type="button" class="fb-copy" id="fbCopy">📋 지시문 복사</button>
+      <a class="fb-link" id="fbDiscord" href="https://discord.com/channels/1582951851429728388/1584078762302251160" target="_blank" rel="noopener noreferrer">💬 #🚨-긴급알림 바로 열기</a>
+      <button type="button" class="fb-close" id="fbClose">닫기</button>
+    </div>
+    <div class="fb-clip-note" id="fbNote"></div>
+  </div>
+</div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <footer class="wrap" id="footer"></footer>
@@ -1074,11 +1112,49 @@ function applyBackupStates(routines, states) {
   routines.backup = Object.assign({}, routines.backup || {}, cnt, { pickle_problems: cnt.running + cnt.waiting + cnt.done, manual_problems: cnt.manual });
 }
 
-/* ── 사이트 내 즉시 재촉 · 대표 결정 승인/보류 (Supabase Edge Function nudge-bot · PIN 검증 후 디스코드 웹훅) ── */
+/* ── 사이트 내 즉시 재촉 · 대표 결정 승인/보류 · 캘린더 등록 요청 (Supabase Edge Function nudge-bot · PIN 검증 후 디스코드 웹훅) ── */
 const NUDGE_URL = SUPABASE_URL + "/functions/v1/nudge-bot";
 const CC_PIN_KEY = "cc-nudge-pin";
 const CC_SESSION_PIN_KEY = "cc-session-pin";
 const CC_DECIDED_KEY = "cc-decided-v1";
+const CC_CAL_REQUESTED_KEY = "cc-cal-requested-v1";   // v17: [📅 캘린더] 요청 보낸 항목(이 브라우저 중복 클릭 방지)
+const DISCORD_URGENT_URL = "https://discord.com/channels/1582951851429728388/1584078762302251160";  // #🚨-긴급알림
+const NUDGE_TIMEOUT_MS = 10000;   // v17: Edge Function 무응답(타임아웃) → 장애 폴백
+
+/* ── v17-fallback-helpers:start ⚠️ Supabase 장애 폴백 지시문 · 캘린더 등록 요청 도우미 (단위 테스트용) ── */
+function calRequestKey(title, deadline) {
+  const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\[[^\]]*\]|\([^)]*\)|（[^）]*）/g, " ").replace(/[^0-9a-z가-힣]+/g, "");
+  return norm(title).slice(0, 60) + "|" + String(deadline || "").slice(0, 10);
+}
+function buildNudgeInstruction(p) {
+  return "@" + String((p && p.bot) || "").trim() + " [" + String((p && p.routine) || "").trim() + "] " + String((p && p.status) || "").trim() + " 확인 및 재실행 요청";
+}
+function buildDecisionInstruction(p) {
+  const ko = p && p.decision === "hold" ? "보류" : "승인";
+  return "[대표 결정: " + ko + "] " + String((p && p.title) || "").trim();
+}
+function buildCalendarInstruction(p) {
+  const dl = String((p && p.deadline) || "").trim() + ((p && p.deadlineTime) ? " " + String(p.deadlineTime).trim() : "");
+  const parts = ["[캘린더 등록 요청] " + String((p && p.title) || "").trim(), "마감 " + dl.trim()];
+  const src = String((p && p.source) || "").trim();
+  if (src) parts.push("출처 " + src);
+  return parts.join(" · ");
+}
+function fallbackInstruction(p) {
+  if (!p) return "";
+  if (p.kind === "decide") return buildDecisionInstruction(p);
+  if (p.kind === "calendar") return buildCalendarInstruction(p);
+  return buildNudgeInstruction(p);
+}
+function isOutageResult(r) {
+  return !!(r && !r.ok && (r.outage === true || r.error === "network" || r.error === "timeout" || /^HTTP 5\d\d$/.test(String(r.error || ""))));
+}
+function pendingFromButton(kind, btn) {
+  if (kind === "decide") return { kind: "decide", decision: btn.dataset.decide === "hold" ? "hold" : "approve", itemId: btn.dataset.itemId || "", title: btn.dataset.itemTitle || "" };
+  if (kind === "calendar") return { kind: "calendar", title: btn.dataset.title || "", deadline: btn.dataset.deadline || "", deadlineTime: btn.dataset.deadlineTime || "", source: btn.dataset.source || "", key: btn.dataset.calKey || calRequestKey(btn.dataset.title || "", btn.dataset.deadline || "") };
+  return { kind: "nudge", bot: btn.dataset.bot || "", routine: btn.dataset.routine || "", status: btn.dataset.status || "" };
+}
+/* ── v17-fallback-helpers:end ── */
 let nudgePending = null;
 let toastTimer = null;
 let unlockedPinMem = "";   // v11: 이 탭 메모리에만 유지(복호화·재촉/결재 공용)
@@ -1171,19 +1247,26 @@ function showToast(msg, ms) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add("hidden"), ms || 2800);
 }
 async function postNudge(payload) {
+  const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, NUDGE_TIMEOUT_MS) : null;
   try {
     const res = await fetch(NUDGE_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY },
       body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined,
     });
     let out = null; try { out = await res.json(); } catch (e) {}
     if (res.ok && out && out.ok) return { ok: true, out };
     if (out && out.error === "invalid_pin") return { ok: false, error: "invalid_pin" };
     if (res.status === 429 || (out && out.error === "too_many_attempts")) return { ok: false, error: "too_many" };
-    return { ok: false, error: (out && out.error) || ("HTTP " + res.status) };
+    // v17: 5xx(서버 장애) → 수동 폴백 UI (지시문 복사 + #🚨-긴급알림 바로 열기)
+    return { ok: false, error: (out && out.error) || ("HTTP " + res.status), outage: res.status >= 500 };
   } catch (e) {
-    return { ok: false, error: "network" };
+    const aborted = !!(e && (e.name === "AbortError" || /abort/i.test(String(e.message || ""))));
+    return { ok: false, error: aborted ? "timeout" : "network", outage: true };
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 }
 function openNudgeModal(btn, errMsg) {
@@ -1207,7 +1290,77 @@ function openDecideModal(btn, errMsg) {
   $("nudgeModal").classList.remove("hidden");
   setTimeout(() => { try { $("nudgePinInput").focus(); } catch (e) {} }, 30);
 }
+function openCalModal(btn, errMsg) {
+  nudgePending = { kind: "calendar", title: btn.dataset.title || "", deadline: btn.dataset.deadline || "", deadlineTime: btn.dataset.deadlineTime || "", source: btn.dataset.source || "", org: btn.dataset.org || "", url: btn.dataset.url || "", key: btn.dataset.calKey || calRequestKey(btn.dataset.title || "", btn.dataset.deadline || ""), btn };
+  $("nudgeModalTitle").textContent = "📅 캘린더 등록 PIN";
+  $("nudgeModalTarget").textContent = "[" + (nudgePending.title || "(제목 없음)") + "] — 마감 " + (nudgePending.deadline || "?") + " · 출처 " + (nudgePending.source || "?") +
+    " 를 디스코드 #🚨-긴급알림으로 보내 피클이 구글 캘린더에 [마감] 일정으로 등록하도록 요청합니다. PIN은 한 번만 입력하면 이 브라우저에 저장됩니다.";
+  $("nudgeModalErr").textContent = errMsg || "";
+  $("nudgePinInput").value = "";
+  $("nudgeModal").classList.remove("hidden");
+  setTimeout(() => { try { $("nudgePinInput").focus(); } catch (e) {} }, 30);
+}
 function closeNudgeModal() { $("nudgeModal").classList.add("hidden"); nudgePending = null; }
+function getCalRequestedMap() { try { return JSON.parse(localStorage.getItem(CC_CAL_REQUESTED_KEY) || "{}") || {}; } catch (e) { return {}; } }
+function setCalRequestedMap(m) { try { localStorage.setItem(CC_CAL_REQUESTED_KEY, JSON.stringify(m)); } catch (e) {} }
+async function sendCalendar(btn, pin) {
+  const title = btn.dataset.title || "", deadline = btn.dataset.deadline || "", deadlineTime = btn.dataset.deadlineTime || "", source = btn.dataset.source || "", url = btn.dataset.url || "";
+  const key = btn.dataset.calKey || calRequestKey(title, deadline);
+  const old = btn.dataset.label || btn.textContent;
+  btn.dataset.label = old;
+  btn.disabled = true; btn.textContent = "요청 중…";
+  const r = await postNudge({ action: "calendar", title, deadline, deadline_time: deadlineTime, source, url, pin });
+  btn.disabled = false;
+  if (r.ok) {
+    const map = getCalRequestedMap();
+    map[key] = { at: new Date().toISOString(), title, deadline };
+    setCalRequestedMap(map);
+    showToast("📅 캘린더 등록 요청 → 디스코드 #🚨-긴급알림으로 전송했습니다");
+    renderExternalNews(buildModel());
+    return { ok: true };
+  }
+  if (btn.isConnected && btn.textContent === "요청 중…") btn.textContent = old;
+  return r;
+}
+/* ── v17: ⚠️ Supabase 장애 폴백 모달 — 지시문 자동 복사 + 💬 #🚨-긴급알림 바로 열기 ── */
+let fbInstruction = "";
+function legacyCopy(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch (e) { return false; }
+}
+function copyToClipboard(text) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => legacyCopy(text));
+    }
+  } catch (e) {}
+  return Promise.resolve(legacyCopy(text));
+}
+function openFallbackModal(instruction, detail) {
+  fbInstruction = String(instruction || "");
+  if (!$("fallbackModal")) return;
+  $("fbText").textContent = fbInstruction;
+  $("fbNote").textContent = "";
+  $("fbCopy").textContent = "📋 지시문 복사"; $("fbCopy").classList.remove("copied");
+  $("fbDiscord").setAttribute("href", DISCORD_URGENT_URL);
+  $("fallbackModal").classList.remove("hidden");
+  const suffix = detail ? " (" + detail + ")" : "";
+  copyToClipboard(fbInstruction).then((ok) => {
+    if (ok) {
+      $("fbCopy").textContent = "✓ 복사됨"; $("fbCopy").classList.add("copied");
+      $("fbNote").textContent = "지시문이 클립보드에 자동 복사되었습니다. 💬 #🚨-긴급알림 바로 열기 → 붙여넣어 전송하세요." + suffix;
+    } else {
+      $("fbNote").textContent = "자동 복사가 막혔습니다. [📋 지시문 복사] 버튼을 눌러 복사하세요." + suffix;
+    }
+  });
+}
+function closeFallbackModal() { const el = $("fallbackModal"); if (el) el.classList.add("hidden"); }
 async function sendNudge(btn, pin) {
   const bot = btn.dataset.bot || "", routine = btn.dataset.routine || "", status = btn.dataset.status || "";
   const old = btn.dataset.label || btn.textContent;
@@ -1249,12 +1402,13 @@ function submitNudgePin() {
   if (!nudgePending) return;
   const pending = nudgePending;
   $("nudgeSubmit").disabled = true;
-  const job = pending.kind === "decide" ? sendDecision(pending.btn, pin) : sendNudge(pending.btn, pin);
+  const job = pending.kind === "decide" ? sendDecision(pending.btn, pin) : (pending.kind === "calendar" ? sendCalendar(pending.btn, pin) : sendNudge(pending.btn, pin));
   Promise.resolve(job).then((r) => {
     $("nudgeSubmit").disabled = false;
     if (r.ok) { setSavedPin(pin); if (!unlockedPinMem) unlockedPinMem = pin; closeNudgeModal(); }
     else if (r.error === "invalid_pin") { $("nudgeModalErr").textContent = "PIN이 맞지 않습니다."; $("nudgePinInput").value = ""; try { $("nudgePinInput").focus(); } catch (e) {} }
     else if (r.error === "too_many") { $("nudgeModalErr").textContent = "시도가 너무 많습니다. 5분 뒤에 다시 시도해 주세요."; }
+    else if (isOutageResult(r)) { const instr = fallbackInstruction(pending); closeNudgeModal(); openFallbackModal(instr, "전송 실패: " + r.error); }
     else { $("nudgeModalErr").textContent = "전송 실패: " + r.error; }
   });
 }
@@ -2954,6 +3108,7 @@ function renderExternalNews(m) {
     (en && en.today ? ' · ' + esc(String(en.today).slice(5).replace("-", "/")) + ' 기준' : '') + '</span>' +
     (anyNew ? '<span class="new-badge">NEW</span>' : '') + '</div></div>';
   if (!items.length) { box.innerHTML = head + '<div class="en-empty">오늘 표시할 공고·마감 속보가 없습니다.</div>'; return; }
+  const calReqMap = getCalRequestedMap();
   const rows = items.map((it) => {
     const dd = Number(it.dday);
     const dcls = dd === 0 ? ' d0' : (dd > 0 && dd <= 7 ? ' d7' : '');
@@ -2964,6 +3119,14 @@ function renderExternalNews(m) {
       : '<span class="en-link">' + esc(it.title || '') + '</span>';
     const dl = it.deadline ? String(it.deadline).slice(5).replace("-", "/") + (it.deadline_time ? ' ' + it.deadline_time : '') : '';
     const meta = [it.org, it.kind, (dl ? dl + ' 마감' : '')].filter(Boolean).join(' · ');
+    // v17: 이미 important-calendar.json 에 있으면 ✓ 캘린더 배지, 아니면 [📅 캘린더] 등록 요청 버튼
+    const calKey = it.calendar_key || calRequestKey(it.title || '', it.deadline || '');
+    const req = calReqMap[calKey];
+    const calSide = (it.in_calendar === true)
+      ? '<span class="en-cal-badge" title="' + esc('이미 중요 업무 캘린더에 등록됨' + ((it.calendar_match && it.calendar_match.start_date) ? ' · ' + it.calendar_match.start_date : '')) + '">✓ 캘린더</span>'
+      : (req
+        ? '<span class="en-cal-badge req" title="' + esc('캘린더 등록 요청 보냄 · ' + fmtDT(req.at)) + '">📅 요청됨</span>'
+        : '<button type="button" class="en-cal-btn" data-cal-add="1" data-title="' + esc(it.title || '') + '" data-deadline="' + esc(it.deadline || '') + '" data-deadline-time="' + esc(it.deadline_time || '') + '" data-source="' + esc(it.source || '') + '" data-org="' + esc(it.org || '') + '" data-url="' + esc(safeURL(it.url) || '') + '" data-cal-key="' + esc(calKey) + '" title="구글 캘린더 등록을 피클에게 요청 (PIN 1회)">📅 캘린더</button>');
     return '<li class="en-item' + (it.is_new ? ' new' : '') + '" data-cat="' + cat + '" data-dday="' + esc(String(it.dday)) + '" title="' + esc([it.source, it.summary].filter(Boolean).join(' · ')) + '">' +
       '<div class="en-main"><div class="en-top"><span class="en-cat ' + cat + '">' + esc((it.icon || '') + ' ' + (it.category_label || '')) + '</span>' +
         '<span class="en-dday' + dcls + '">' + esc(it.dday_label || '') + '</span>' +
@@ -2971,7 +3134,7 @@ function renderExternalNews(m) {
       '</div>' + titleHtml +
       (meta ? '<div class="en-meta">' + esc(meta) + '</div>' : '') +
       (it.summary ? '<div class="en-sum">' + esc(it.summary) + '</div>' : '') +
-      '</div></li>';
+      '</div><div class="en-side">' + calSide + '</div></li>';
   }).join('');
   box.innerHTML = head + '<ul class="en-list">' + rows + '</ul>';
 }
@@ -3205,27 +3368,52 @@ document.addEventListener("DOMContentLoaded", () => {
         if (r.ok) return;
         if (r.error === "invalid_pin") { setSavedPin(""); openNudgeModal(nb, "저장된 PIN이 맞지 않아 지웠습니다. 다시 입력해 주세요."); }
         else if (r.error === "too_many") showToast("시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.");
+        else if (isOutageResult(r)) openFallbackModal(fallbackInstruction(pendingFromButton("nudge", nb)), "재촉 전송 실패: " + r.error);
         else showToast("재촉 전송 실패: " + r.error);
       });
       return;
     }
     // v7: 대표 결정 [✅ 승인] · [⏸ 보류] — 같은 PIN 으로 Edge Function decide 액션 호출
     const db = e.target.closest("button[data-decide]");
-    if (!db) return;
-    const pin = getSavedPin();
-    if (!pin) { openDecideModal(db); return; }
-    sendDecision(db, pin).then((r) => {
+    if (db) {
+      const pin = getSavedPin();
+      if (!pin) { openDecideModal(db); return; }
+      sendDecision(db, pin).then((r) => {
+        if (r.ok) return;
+        if (r.error === "invalid_pin") { setSavedPin(""); openDecideModal(db, "저장된 PIN이 맞지 않아 지웠습니다. 다시 입력해 주세요."); }
+        else if (r.error === "too_many") showToast("시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.");
+        else if (isOutageResult(r)) openFallbackModal(fallbackInstruction(pendingFromButton("decide", db)), "결재 전송 실패: " + r.error);
+        else showToast("결재 전송 실패: " + r.error);
+      });
+      return;
+    }
+    // v17: 속보 [📅 캘린더] 등록 요청 — 같은 PIN 으로 Edge Function calendar 액션 호출
+    const cb = e.target.closest("button[data-cal-add]");
+    if (!cb) return;
+    const calPin = getSavedPin();
+    if (!calPin) { openCalModal(cb); return; }
+    sendCalendar(cb, calPin).then((r) => {
       if (r.ok) return;
-      if (r.error === "invalid_pin") { setSavedPin(""); openDecideModal(db, "저장된 PIN이 맞지 않아 지웠습니다. 다시 입력해 주세요."); }
+      if (r.error === "invalid_pin") { setSavedPin(""); openCalModal(cb, "저장된 PIN이 맞지 않아 지웠습니다. 다시 입력해 주세요."); }
       else if (r.error === "too_many") showToast("시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.");
-      else showToast("결재 전송 실패: " + r.error);
+      else if (isOutageResult(r)) openFallbackModal(fallbackInstruction(pendingFromButton("calendar", cb)), "캘린더 요청 전송 실패: " + r.error);
+      else showToast("캘린더 요청 실패: " + r.error);
     });
   });
   $("nudgeCancel").addEventListener("click", closeNudgeModal);
   $("nudgeModal").addEventListener("click", (e) => { if (e.target === $("nudgeModal")) closeNudgeModal(); });
   $("nudgeSubmit").addEventListener("click", submitNudgePin);
   $("nudgePinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitNudgePin(); } });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("nudgeModal").classList.contains("hidden")) closeNudgeModal(); });
+  // v17: 장애 폴백 모달 — 복사 버튼 · 닫기 · 바깥 클릭
+  $("fbCopy").addEventListener("click", () => {
+    copyToClipboard(fbInstruction).then((ok) => {
+      if (ok) { $("fbCopy").textContent = "✓ 복사됨"; $("fbCopy").classList.add("copied"); }
+      else { $("fbNote").textContent = "복사가 막혔습니다. 지시문을 길게 눌러 직접 복사해 주세요."; }
+    });
+  });
+  $("fbClose").addEventListener("click", closeFallbackModal);
+  $("fallbackModal").addEventListener("click", (e) => { if (e.target === $("fallbackModal")) closeFallbackModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!$("fallbackModal").classList.contains("hidden")) { closeFallbackModal(); return; } if (!$("nudgeModal").classList.contains("hidden")) closeNudgeModal(); });
   // v11: 🔒 열람 PIN 잠금 — 잠금 화면 이벤트 + 저장된 PIN 이 있으면 자동 잠금 해제 시도
   $("lockSubmit").addEventListener("click", () => unlockWithPin(($("lockPinInput").value || "").trim(), { remember: !!$("lockRemember").checked }));
   $("lockPinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("lockSubmit").click(); } });
