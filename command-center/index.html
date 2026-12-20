@@ -418,6 +418,11 @@ table.mx tr:last-child td{border-bottom:0}
 .kw-item{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;line-height:1.4}
 .kw-item .kw-name{font-weight:800}
 .kw-item .kw-sub{font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kw-item .kw-src{display:inline-block;font-size:9.5px;font-weight:800;padding:0 5px;border-radius:6px;background:var(--card2);color:var(--muted);border:1px solid var(--line);white-space:nowrap;line-height:1.6}
+.funnel-tbl{min-width:760px}
+.funnel-tbl td.f-ch{min-width:170px}
+.funnel-tbl .f-basis{display:block;font-weight:600}
+.funnel-tbl td{vertical-align:middle}
 .kw-item .kw-score{margin-left:auto;font-weight:850;font-variant-numeric:tabular-nums;font-size:12px}
 .kw-item .kw-score small{font-size:10px;font-weight:700;color:var(--muted)}
 .kw-item .trend-rank{margin-right:0;width:18px;height:18px;font-size:10.5px}
@@ -947,7 +952,7 @@ function buildModel() {
   };
   state.prevLive = business.live || routineLogs.live || alerts.live || costsLiveFlag;
 
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null };
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null };
 }
 
 function normalizeBusinessRow(r) {
@@ -1415,31 +1420,67 @@ function renderFunnel(m) {
   const t = funnelTotals(applied);
   const exT = funnelTotals(excluded);
   const appliedLabels = new Set(applied.map((p) => funnelChannelOf(p.platform)));
-  $("funnelMeta").innerHTML = '<span>전환 추적 채널 ' + applied.length + '개 · 제외 SNS ' + excluded.length + '개</span>' + srcBadge(!!state.sources.reactions);
+  const fc = m.funnelChannels || null;
+  const fcRows = (fc && Array.isArray(fc.rows)) ? fc.rows : [];
+  const ft = (fc && fc.totals) ? fc.totals : null;
+  const fcAsOf = (fc && fc.as_of) ? String(fc.as_of).slice(5).replace("-", "/") : null;
+  $("funnelMeta").innerHTML = '<span>전환 추적 6채널 고정 실측' + (fcAsOf ? ' · 기준 ' + esc(fcAsOf) : '') + ' · 제외 SNS ' + excluded.length + '개</span>' + srcBadge(!!state.sources.reactions);
 
-  const funnelHtml =
-    '<h3 class="card-title">🔻 전환 퍼널 <span class="tiny muted">조회 → 클릭 → 수익 · 클릭·전환이 측정되는 적용 채널만</span></h3>' +
-    '<div class="funnel">' +
-      '<div class="fstep"><div class="f-label">게시물</div><div class="f-val">' + fmtInt(t.posts) + '</div><div class="f-rate">posts</div></div>' +
-      '<div class="fstep"><div class="f-label">조회</div><div class="f-val">' + fmtInt(t.views) + '</div><div class="f-rate">views</div></div>' +
-      '<div class="fstep"><div class="f-label">반응</div><div class="f-val">' + fmtInt(t.reactions) + '</div><div class="f-rate">반응률 ' + fmtPct(t.reaction_rate_pct, 2) + '</div></div>' +
-      '<div class="fstep"><div class="f-label">클릭</div><div class="f-val">' + fmtInt(t.clicks) + '</div><div class="f-rate">CTR ' + fmtPct(t.ctr_pct, 2) + '</div></div>' +
-      '<div class="fstep"><div class="f-label">수익</div><div class="f-val">' + fmtKRW(t.revenue_krw) + '</div><div class="f-rate">클릭당 ' + (t.click_revenue_krw === null || t.click_revenue_krw === undefined ? "—" : fmtKRW(t.click_revenue_krw)) + '</div></div>' +
-    '</div>' +
-    '<div class="chips" style="margin-top:9px">' +
-      '<span class="tiny muted" style="font-weight:700;align-self:center">적용 채널</span>' +
-      FUNNEL_CHANNELS.map((c) => '<span class="chip ' + (appliedLabels.has(c.label) ? 'ok' : 'gray') + '">' + esc(c.label) + (appliedLabels.has(c.label) ? ' ✓' : '') + '</span>').join("") +
-    '</div>' +
-    (applied.length
-      ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>플랫폼</th><th class="num">게시</th><th class="num">조회</th><th class="num">반응</th><th class="num">클릭</th><th class="num">CTR</th><th class="num">수익</th></tr></thead><tbody>' +
-        applied.map((p) =>
-          '<tr><td>' + platBadge(p.platform) + '</td><td class="num">' + fmtInt(p.posts) + '</td><td class="num">' + fmtInt(p.views) + '</td><td class="num">' + fmtInt(p.reactions) + '</td><td class="num">' + fmtInt(p.clicks) + '</td><td class="num">' + fmtPct(p.ctr_pct, 2) + '</td><td class="num">' + fmtKRW(p.revenue_krw) + '</td></tr>'
-        ).join("") + '</tbody></table></div>'
-      : '<div class="empty small" style="margin-top:10px;padding:12px">적용 채널(미니앱 · 쿠팡 파트너스 · 토스 쉐어링크 · 텐핑)에 아직 클릭·전환 측정 기록이 없습니다.<br>일반 SNS 단순 게시물은 클릭이 측정되지 않아 퍼널 표에서 제외합니다.</div>') +
+  let funnelHtml;
+  if (fcRows.length) {
+    // v8: 6채널(앱인토스 미니앱 3 + 쿠팡 파트너스 + 토스 쉐어링크 + 텐핑) 고정 실측 표 — 데이터가 0이어도 6행을 항상 표시
+    const purchases = ft ? num(ft.purchases) || 0 : 0;
+    const sales = ft ? num(ft.sales) || 0 : 0;
+    funnelHtml =
+      '<h3 class="card-title">🔻 전환 퍼널 <span class="tiny muted">6채널 고정 실측 — 앱인토스 미니앱 3종 · 쿠팡 파트너스 · 토스 쉐어링크 · 텐핑</span></h3>' +
+      '<div class="funnel">' +
+        '<div class="fstep"><div class="f-label">노출</div><div class="f-val">' + (ft ? fmtInt(ft.impressions || 0) : '—') + '</div><div class="f-rate">앱인토스 광고 노출</div></div>' +
+        '<div class="fstep"><div class="f-label">자연 유입</div><div class="f-val">' + (ft ? fmtInt(ft.natural_inflow || 0) : '—') + '</div><div class="f-rate">목표 ' + (ft ? fmtInt(ft.natural_goal || 0) : '—') + '명' + (ft && ft.natural_goal ? ' (' + fmtPct((ft.natural_inflow || 0) / ft.natural_goal * 100, 2) + ')' : '') + '</div></div>' +
+        '<div class="fstep"><div class="f-label">클릭</div><div class="f-val">' + (ft ? fmtInt(ft.clicks || 0) : '—') + '</div><div class="f-rate">쿠팡 파트너스 · 쉐어링크 · 텐핑</div></div>' +
+        '<div class="fstep"><div class="f-label">전환·이용</div><div class="f-val">' + (ft ? fmtInt(ft.dau || 0) : '—') + '</div><div class="f-rate">DAU ' + (ft ? fmtInt(ft.dau || 0) : '—') + ' · 구매·판매 ' + fmtInt(purchases + sales) + '</div></div>' +
+        '<div class="fstep"><div class="f-label">수익</div><div class="f-val">' + (ft ? fmtKRW(ft.revenue_krw || 0) : '—') + '</div><div class="f-rate">6채널 합계</div></div>' +
+      '</div>' +
+      '<div class="tbl-wrap"><table class="tbl funnel-tbl"><thead><tr><th>채널</th><th>게시/노출</th><th>유입/클릭</th><th>전환/구매</th><th class="num">전환율</th><th class="num">수익</th><th>비고/마감</th></tr></thead><tbody>' +
+      fcRows.map((row) => {
+        const c = row.cols || {};
+        const basis = row.conversion_basis ? '<span class="tiny muted f-basis">' + esc(row.conversion_basis) + '</span>' : '';
+        return '<tr class="funnel-row" data-key="' + esc(row.key || '') + '">' +
+          '<td class="f-ch"><b>' + esc(row.icon || '') + ' ' + esc(row.name || '') + '</b></td>' +
+          '<td>' + esc(c["게시/노출"] || "—") + '</td>' +
+          '<td>' + esc(c["유입/클릭"] || "—") + '</td>' +
+          '<td>' + esc(c["전환/구매"] || "—") + '</td>' +
+          '<td class="num">' + esc(c["전환율"] || "—") + basis + '</td>' +
+          '<td class="num">' + esc(c["수익"] || "—") + '</td>' +
+          '<td>' + esc(c["비고/마감"] || "—") + '</td></tr>';
+      }).join("") +
+      '</tbody></table></div>' +
+      '<p class="tiny muted" style="margin:6px 0 0">전환율 = 미니앱 자연 유입 ÷ 목표 500 · 파트너스/쉐어링크/텐핑 구매(판매) ÷ 클릭 · 6채널 고정 실측(데이터 0이어도 행 표시)</p>';
+  } else {
+    // 이전 data.json(funnel_channels 없음) 폴백
+    funnelHtml =
+      '<h3 class="card-title">🔻 전환 퍼널 <span class="tiny muted">조회 → 클릭 → 수익 · 클릭·전환이 측정되는 적용 채널만</span></h3>' +
+      '<div class="funnel">' +
+        '<div class="fstep"><div class="f-label">게시물</div><div class="f-val">' + fmtInt(t.posts) + '</div><div class="f-rate">posts</div></div>' +
+        '<div class="fstep"><div class="f-label">조회</div><div class="f-val">' + fmtInt(t.views) + '</div><div class="f-rate">views</div></div>' +
+        '<div class="fstep"><div class="f-label">반응</div><div class="f-val">' + fmtInt(t.reactions) + '</div><div class="f-rate">반응률 ' + fmtPct(t.reaction_rate_pct, 2) + '</div></div>' +
+        '<div class="fstep"><div class="f-label">클릭</div><div class="f-val">' + fmtInt(t.clicks) + '</div><div class="f-rate">CTR ' + fmtPct(t.ctr_pct, 2) + '</div></div>' +
+        '<div class="fstep"><div class="f-label">수익</div><div class="f-val">' + fmtKRW(t.revenue_krw) + '</div><div class="f-rate">클릭당 ' + (t.click_revenue_krw === null || t.click_revenue_krw === undefined ? "—" : fmtKRW(t.click_revenue_krw)) + '</div></div>' +
+      '</div>' +
+      '<div class="chips" style="margin-top:9px">' +
+        '<span class="tiny muted" style="font-weight:700;align-self:center">적용 채널</span>' +
+        FUNNEL_CHANNELS.map((c) => '<span class="chip ' + (appliedLabels.has(c.label) ? 'ok' : 'gray') + '">' + esc(c.label) + (appliedLabels.has(c.label) ? ' ✓' : '') + '</span>').join("") +
+      '</div>' +
+      (applied.length
+        ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>플랫폼</th><th class="num">게시</th><th class="num">조회</th><th class="num">반응</th><th class="num">클릭</th><th class="num">CTR</th><th class="num">수익</th></tr></thead><tbody>' +
+          applied.map((p) =>
+            '<tr><td>' + platBadge(p.platform) + '</td><td class="num">' + fmtInt(p.posts) + '</td><td class="num">' + fmtInt(p.views) + '</td><td class="num">' + fmtInt(p.reactions) + '</td><td class="num">' + fmtInt(p.clicks) + '</td><td class="num">' + fmtPct(p.ctr_pct, 2) + '</td><td class="num">' + fmtKRW(p.revenue_krw) + '</td></tr>'
+          ).join("") + '</tbody></table></div>'
+        : '<div class="empty small" style="margin-top:10px;padding:12px">적용 채널(미니앱 · 쿠팡 파트너스 · 토스 쉐어링크 · 텐핑)에 아직 클릭·전환 측정 기록이 없습니다.</div>');
+  }
+  funnelHtml +=
     (excluded.length ? '<p class="tiny muted" style="margin:9px 0 0">제외 — 일반 SNS 단순 게시물 ' + excluded.length + '개 플랫폼: ' +
       excluded.map((p) => esc(p.platform) + ' 게시 ' + fmtInt(p.posts) + '·조회 ' + fmtInt(p.views)).join(" / ") +
-      ' (합계 게시 ' + fmtInt(exT.posts) + '·조회 ' + fmtInt(exT.views) + '·반응 ' + fmtInt(exT.reactions) + ')</p>' : '') +
-    '<p class="tiny muted" style="margin:6px 0 0">CTR = 클릭 ÷ 조회 · 클릭당 단가 = 수익 ÷ 클릭 · 반응률 = 반응 ÷ 조회</p>';
+      ' (합계 게시 ' + fmtInt(exT.posts) + '·조회 ' + fmtInt(exT.views) + '·반응 ' + fmtInt(exT.reactions) + ')</p>' : '');
   $("funnelCard").innerHTML = funnelHtml;
 
   // 키워드 ROI
@@ -1854,9 +1895,12 @@ function renderTrending(m) {
       const mom = x.momentum_pct === null || x.momentum_pct === undefined ? null : (x.momentum_pct > 0 ? "+" : "") + x.momentum_pct + "%";
       const sc = x.score === null || x.score === undefined ? "—" : Number(x.score).toLocaleString("ko-KR");
       const gi = x.golden_index === null || x.golden_index === undefined ? "—" : Number(x.golden_index).toLocaleString("ko-KR");
-      return '<li class="kw-item" title="' + esc((x.note || "") + (x.below_min ? " · 월 검색량 100 미만 차순위" : "")) + '">' +
+      const srcs = (x.sources && x.sources.length) ? x.sources : (x.source ? [x.source] : []);
+      const srcTag = srcs.length ? '<span class="kw-src" title="조사 출처 DB">출처: ' + esc(srcs.join(" · ")) + '</span>' : '';
+      return '<li class="kw-item" title="' + esc((x.note || "") + (srcs.length ? " · 출처 " + srcs.join(", ") : "") + (x.below_min ? " · 월 검색량 100 미만 차순위" : "")) + '">' +
         '<span class="trend-rank' + (x.rank <= 3 ? " top3" : "") + '">' + fmtInt(x.rank) + '</span>' +
         '<span class="kw-name">' + esc(x.keyword) + '</span>' +
+        srcTag +
         kwUsageBadge(x) +
         '<span class="kw-sub">월 ' + fmtSearch(x.monthly_search) + ' · 황금 ' + gi + (mom ? ' · ' + mom : '') + '</span>' +
         (x.below_min ? '<span class="kw-low">검색량 낮음</span>' : '') +
@@ -1871,16 +1915,22 @@ function renderTrending(m) {
       '<ul class="kw-cat-list">' + (lis || '<li class="muted tiny">후보 없음</li>') + '</ul></div>';
   }).join("");
   const pub = t.public_url || "https://jdstr86.github.io/command-center/trending-keywords.json";
+  const srcMeta = t.sources || [];
+  const srcChips = srcMeta.map((s) => {
+    const cnt = (s.candidates !== undefined && s.candidates !== null) ? s.candidates : (s.rows !== undefined ? s.rows : 0);
+    return '<span class="chip ' + (s.source === "피클" ? "info" : "blk") + '" title="' + esc((s.db || "") + ' · 후보 ' + cnt + '개' + (s.discovered_by === "search" ? " · Search API 발견" : "")) + '">' + esc(s.source || "—") + ' ' + fmtInt(cnt) + '개</span>';
+  }).join("");
   box.innerHTML =
-    '<h3 class="card-title">🔥 지금 뜨는 키워드 <span class="tiny muted">4분류 · 황금지수·검색량·모멘텀 기준 · 생성 ' + fmtDT(t.generated_at) + ' · 콘텐츠 봇(버드·X manager·뮤즈·DB muse·그냥(피클)) 작성 전 참조</span></h3>' +
+    '<h3 class="card-title">🔥 지금 뜨는 키워드 <span class="tiny muted">4분류 · 황금지수·검색량·모멘텀 기준 · 피클 + 타 봇 키워드 DB 종합(출처 표기) · 생성 ' + fmtDT(t.generated_at) + ' · 콘텐츠 봇(버드·X manager·뮤즈·DB muse·그냥(피클)·클로드(맥)) 작성 전 참조</span></h3>' +
     '<div class="chips" style="margin-bottom:8px">' +
+      (srcChips ? '<span class="tiny muted" style="font-weight:700;align-self:center">조사 출처</span>' + srcChips : '') +
       '<span class="chip info">월 검색량 ' + esc(asOf.searchad || "—") + ' 기준</span>' +
       '<span class="chip info">포화도 ' + esc(asOf.saturation || "—") + ' 기준</span>' +
       '<span class="chip info">추세 ' + esc(asOf.trends || "—") + ' 기준</span>' +
       '<a class="trend-link" href="' + esc(pub) + '" target="_blank" rel="noopener noreferrer">' + esc(pub) + '</a>' +
     '</div>' +
     '<div class="kw-cat-grid">' + catCards + '</div>' +
-    '<p class="tiny muted" style="margin:9px 0 0">' + esc(t.category_rule || "분류별 상위 3~5개") + ' · 각 봇은 자기 분야 카드의 keyword를 메인 키워드로 고르고 게시 직후 반응 기록 DB에 키워드(단어)·게시 링크를 남깁니다. · <b>사용 여부 배지</b> = keyword-roi.json 대조(게시 N건 + 봇 / 미사용)</p>';
+    '<p class="tiny muted" style="margin:9px 0 0">' + esc(t.category_rule || "분류별 상위 3~5개") + ' · 각 봇은 자기 분야 카드의 keyword를 메인 키워드로 고르고 게시 직후 반응 기록 DB에 키워드(단어)·게시 링크를 남깁니다. · <b>사용 여부 배지</b> = keyword-roi.json 대조(게시 N건 + 봇 / 미사용) · <b>출처 배지</b> = 조사한 봇/DB</p>';
 }
 
 /* ── 헤더·푸터 ── */
@@ -1901,7 +1951,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
-    '<div><b>스냅샷(data.json)</b> — anon RLS로 막혀 브라우저에서 직접 읽지 않는 routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending-keywords.json(4분류 카드·사용 여부) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>스냅샷(data.json)</b> — anon RLS로 막혀 브라우저에서 직접 읽지 않는 routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending-keywords.json(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(6채널 고정 실측 퍼널) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·게시당 평균 조회·참여율) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼.</div>';
 }
 
