@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-theme="light" data-font="md">
+<html lang="ko" data-theme="light" data-font="md" data-preset="clean">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -26,6 +26,7 @@ html[data-font="lg"]{font-size:18.5px}
   --shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -18px rgba(16,24,40,.18);
   --shadow-sm:0 1px 2px rgba(16,24,40,.05);
   --radius:22px;--radius-sm:14px;
+  --chart-1:#3182f6;--chart-2:#3182f6;
   --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -38,7 +39,57 @@ html[data-theme="dark"]{
   --warn:#f2b84b;--warn-soft:rgba(242,184,75,.13);
   --shadow:0 1px 1px rgba(0,0,0,.3),0 16px 40px -24px rgba(0,0,0,.8);
   --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --chart-1:#4c8dff;--chart-2:#4c8dff;
   color-scheme:dark;
+}
+
+/* ============ 1b. 디자인 프리셋 3종 (clean · warm · pro) ============ */
+/* -- warm : 웜 스튜디오 (크림·테라코타·앰버, 둥근 24px+ 카드, 세리프) -- */
+html[data-preset="warm"]{
+  --bg:#faf6f0;--surface:#fffdf9;--surface-2:#f5eee3;--ink:#3a2a1d;--muted:#876c58;--faint:#a8917e;
+  --line:#ecdfd0;--line-strong:#dcc7b1;
+  --accent:#d97706;--accent-ink:#ffffff;--accent-soft:#fdeedb;
+  --chart-1:#f59e0b;--chart-2:#c2410c;
+  --good:#2f855a;--good-soft:#e6f4ec;
+  --danger:#c0392b;--danger-soft:#fbe9e6;
+  --warn:#b45309;--warn-soft:#fef0d6;
+  --shadow:0 1px 2px rgba(120,72,20,.06),0 16px 36px -20px rgba(120,72,20,.30);
+  --shadow-sm:0 1px 2px rgba(120,72,20,.09);
+  --radius:26px;--radius-sm:16px;
+  --font:"Gowun Batang","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",Georgia,"AppleMyungjo",serif;
+  color-scheme:light;
+}
+html[data-preset="warm"][data-theme="dark"]{
+  --bg:#1a1410;--surface:#231b15;--surface-2:#1e1712;--ink:#f7eee3;--muted:#c4ac97;--faint:#917a68;
+  --line:#362a21;--line-strong:#4b3a2c;
+  --accent:#f59e0b;--accent-ink:#2a1a08;--accent-soft:rgba(245,158,11,.15);
+  --chart-1:#fbbf24;--chart-2:#fb923c;
+  --good:#4ade80;--good-soft:rgba(74,222,128,.13);
+  --danger:#fb7185;--danger-soft:rgba(251,113,133,.14);
+  --warn:#fbbf24;--warn-soft:rgba(251,191,36,.14);
+  --shadow:0 1px 1px rgba(0,0,0,.35),0 18px 44px -26px rgba(0,0,0,.85);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --radius:26px;--radius-sm:16px;
+  --font:"Gowun Batang","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",Georgia,"AppleMyungjo",serif;
+  color-scheme:dark;
+}
+/* -- pro : 프로 커맨드 (딥 슬레이트·블랙, 에메랄드·시안 네온, 콤팩트) -- */
+html[data-preset="pro"]{
+  --bg:#090d16;--surface:#0f1726;--surface-2:#0b1220;--ink:#e8f2ff;--muted:#8ea4c2;--faint:#5f7595;
+  --line:#1a2940;--line-strong:#2a4268;
+  --accent:#10b981;--accent-ink:#03140c;--accent-soft:rgba(16,185,129,.13);
+  --chart-1:#06b6d4;--chart-2:#10b981;
+  --good:#10b981;--good-soft:rgba(16,185,129,.13);
+  --danger:#fb4a6a;--danger-soft:rgba(251,74,106,.13);
+  --warn:#f59e0b;--warn-soft:rgba(245,158,11,.13);
+  --shadow:0 0 0 1px rgba(16,185,129,.05),0 14px 34px -22px rgba(0,0,0,.95);
+  --shadow-sm:0 1px 0 rgba(255,255,255,.04);
+  --radius:14px;--radius-sm:10px;
+  color-scheme:dark;
+}
+html[data-preset="pro"][data-theme="dark"]{
+  --bg:#06090f;--surface:#0b121e;--surface-2:#080e18;--ink:#eef6ff;--muted:#93a9c8;--faint:#637a9c;
+  --line:#16233a;--line-strong:#263e63;
 }
 html,body{margin:0;padding:0}
 body{
@@ -48,6 +99,70 @@ body{
   background-repeat:no-repeat;min-height:100vh;
   transition:background-color .2s ease,color .2s ease;
 }
+/* -- 프리셋별 표면·레이아웃 밀도 -- */
+html[data-preset="warm"] body{background-image:radial-gradient(900px 460px at 50% -180px,#fbe7c8,transparent 70%)}
+html[data-preset="warm"][data-theme="dark"] body{background-image:radial-gradient(900px 460px at 50% -180px,rgba(217,119,6,.16),transparent 70%)}
+html[data-preset="warm"] .topbar-inner{padding-top:16px;padding-bottom:16px}
+html[data-preset="warm"] .brand-mark{background:#c2410c;color:#fff;border-radius:15px}
+html[data-preset="warm"] .hero h1{font-weight:700;letter-spacing:-.02em;color:#4a3222}
+html[data-preset="warm"][data-theme="dark"] .hero h1{color:#fbf3e8}
+html[data-preset="warm"] .goal{border-radius:22px;background:linear-gradient(180deg,#fffdf9,#fbf4e8)}
+html[data-preset="warm"][data-theme="dark"] .goal{background:linear-gradient(180deg,#231b15,#1e1712)}
+html[data-preset="warm"] .goal-bar span{background:linear-gradient(90deg,#d97706,#c2410c)}
+html[data-preset="warm"] .card{border-radius:26px;padding:26px;border-color:#efe3d4}
+html[data-preset="warm"][data-theme="dark"] .card{border-color:#332820}
+html[data-preset="warm"] .card-head{margin-bottom:20px}
+html[data-preset="warm"] .btn{border-radius:14px}
+html[data-preset="warm"] .mini{border-radius:16px;background:#fbf6ee}
+html[data-preset="warm"][data-theme="dark"] .mini{background:#1c1510}
+html[data-preset="warm"] .mini.cum{background:#fdeedb}
+html[data-preset="warm"][data-theme="dark"] .mini.cum{background:rgba(245,158,11,.14)}
+html[data-preset="warm"] .chip{border-radius:999px;background:#fffaf3;border-color:#eadbca}
+html[data-preset="warm"][data-theme="dark"] .chip{background:#1e1712;border-color:#3a2d23}
+html[data-preset="warm"] .chart-line{filter:drop-shadow(0 5px 6px rgba(194,65,12,.18))}
+html[data-preset="pro"] body{background-image:radial-gradient(760px 320px at 82% -120px,rgba(6,182,212,.16),transparent 70%),radial-gradient(900px 420px at 22% -180px,rgba(16,185,129,.14),transparent 70%)}
+html[data-preset="pro"] .topbar-inner{padding-top:10px;padding-bottom:10px}
+html[data-preset="pro"] .topbar{border-bottom-color:#1f3354}
+html[data-preset="pro"] .wrap{padding:22px 24px 52px}
+html[data-preset="pro"] .brand-mark{background:linear-gradient(135deg,#10b981,#06b6d4);color:#03140c;border-radius:9px}
+html[data-preset="pro"] .brand-name{font-size:.98rem;letter-spacing:.01em;font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
+html[data-preset="pro"] .hero{margin-bottom:16px}
+html[data-preset="pro"] .eyebrow{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);border-radius:6px;letter-spacing:.06em;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem}
+html[data-preset="pro"] .eyebrow.mode-demo{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.4);color:#fbbf24}
+html[data-preset="pro"] .hero h1{font-size:1.5rem;letter-spacing:-.02em}
+html[data-preset="pro"] .hero .sub{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76rem;color:#7f97b8}
+html[data-preset="pro"] .goal{border-radius:12px;padding:12px 14px;border-color:#1e3252;background:linear-gradient(180deg,#0f1a2d,#0b1322)}
+html[data-preset="pro"] .goal-bar{height:6px;border-radius:3px}
+html[data-preset="pro"] .goal-bar span{border-radius:3px;background:linear-gradient(90deg,#06b6d4,#10b981)}
+html[data-preset="pro"] .grid{gap:12px}
+html[data-preset="pro"] .card{border-radius:14px;padding:16px 18px;border-color:#1a2940;background:linear-gradient(180deg,#101a2c,#0d1524)}
+html[data-preset="pro"][data-theme="dark"] .card{background:linear-gradient(180deg,#0c1422,#090f1a)}
+html[data-preset="pro"] .card-head{margin-bottom:12px}
+html[data-preset="pro"] .card-title h2,html[data-preset="pro"] .card-title h3,html[data-preset="pro"] .section-head h2{font-size:.92rem;letter-spacing:.01em}
+html[data-preset="pro"] .pill{border-radius:5px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.66rem;padding:2px 7px}
+html[data-preset="pro"] .fin-value{font-size:1.85rem;letter-spacing:-.02em;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+html[data-preset="pro"] .mini{border-radius:8px;padding:9px 11px}
+html[data-preset="pro"] .mini.cum{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.35)}
+html[data-preset="pro"] .mini-val{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem}
+html[data-preset="pro"] .delta{border-radius:5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+html[data-preset="pro"] .chart-wrap{margin-top:12px;padding-top:6px;min-height:170px}
+html[data-preset="pro"] .chart-line{filter:drop-shadow(0 0 5px rgba(16,185,129,.55))}
+html[data-preset="pro"] .todo{padding:7px 2px}
+html[data-preset="pro"] .todo-text{font-size:.86rem}
+html[data-preset="pro"] .cal-row{padding:8px 2px}
+html[data-preset="pro"] .cal-title{font-size:.84rem}
+html[data-preset="pro"] .dday{border-radius:5px;font-family:ui-monospace,Menlo,Consolas,monospace}
+html[data-preset="pro"] .tag{border-radius:4px;font-family:ui-monospace,Menlo,Consolas,monospace}
+html[data-preset="pro"] .link-groups{gap:12px}
+html[data-preset="pro"] .chip{min-height:34px;padding:0 11px;border-radius:7px;font-size:.78rem;background:#0c1525;border-color:#1d2f4b}
+html[data-preset="pro"][data-theme="dark"] .chip{background:#0a1220}
+html[data-preset="pro"] .chip:hover{border-color:#10b981;background:rgba(16,185,129,.12);color:#6ee7b7}
+html[data-preset="pro"] .btn{border-radius:8px;min-height:36px}
+html[data-preset="pro"] .seg{border-radius:9px;padding:3px;background:#0c1525}
+html[data-preset="pro"] .seg button{border-radius:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem}
+html[data-preset="pro"] .link-cat{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;font-size:.66rem;color:#6b86ab}
+html[data-preset="pro"] .page-foot{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.7rem}
+html[data-preset="pro"] .toast{font-family:ui-monospace,Menlo,Consolas,monospace}
 [hidden]{display:none !important}
 button{font-family:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
@@ -100,6 +215,11 @@ html[data-theme="dark"] .brand-mark{background:var(--accent);color:#fff}
   font-size:.8125rem;font-weight:700;color:var(--muted);line-height:1;
 }
 .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.preset-seg button{display:inline-flex;align-items:center;gap:5px;min-width:52px}
+.preset-seg button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pdot,#8a95a6);flex:none}
+.preset-seg button[data-preset-btn="clean"]{--pdot:#3182f6}
+.preset-seg button[data-preset-btn="warm"]{--pdot:#d97706}
+.preset-seg button[data-preset-btn="pro"]{--pdot:#10b981}
 .theme-btn{display:inline-flex;align-items:center;gap:4px;min-width:74px;justify-content:center}
 .theme-btn .t-ico{font-size:.95rem;line-height:1;opacity:.35;filter:grayscale(1);transition:opacity .15s ease,filter .15s ease,transform .15s ease}
 .theme-btn .t-label{font-size:.75rem;color:var(--muted);font-weight:600;margin-left:2px}
@@ -318,6 +438,8 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
   .toolbar{width:100%;justify-content:space-between;gap:6px}
   .toolbar .btn{padding:0 10px;font-size:.76rem;min-height:38px}
   .toolbar .seg button{min-width:30px;padding:0 6px}
+  .preset-seg button{min-width:44px;gap:4px}
+  .preset-seg button::before{width:6px;height:6px}
   .theme-btn{min-width:66px}
   .wrap{padding:22px 16px 48px}
   .card{padding:19px 17px;border-radius:20px}
@@ -383,6 +505,11 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
         </span>
       </a>
       <div class="toolbar" role="toolbar" aria-label="화면 설정">
+        <div class="seg preset-seg" role="group" aria-label="디자인 프리셋">
+          <button type="button" data-preset-btn="clean" aria-pressed="true" title="클린 SaaS · 화이트/블루">클린</button>
+          <button type="button" data-preset-btn="warm" aria-pressed="false" title="웜 스튜디오 · 크림/테라코타">웜</button>
+          <button type="button" data-preset-btn="pro" aria-pressed="false" title="프로 커맨드 · 딥 슬레이트/에메랄드">프로</button>
+        </div>
         <div class="seg" role="group" aria-label="글씨 크기">
           <button type="button" data-font-btn="sm" aria-label="글씨 작게" aria-pressed="false">가-</button>
           <button type="button" data-font-btn="md" aria-label="글씨 보통" aria-pressed="true">가</button>
@@ -573,7 +700,7 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
   var diag = {
     app: 'ops-kit', version: '1.0.0', generatedAt: null,
     status: 'starting', mode: null, configStatus: null, dataStatus: null,
-    counts: null, theme: null, fontSize: null, viewport: null,
+    counts: null, theme: null, fontSize: null, preset: null, viewport: null,
     path: null, userAgent: navigator.userAgent,
     widgets: [], errors: []
   };
@@ -620,6 +747,7 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
     diag.generatedAt = new Date().toISOString();
     diag.theme = document.documentElement.getAttribute('data-theme');
     diag.fontSize = document.documentElement.getAttribute('data-font');
+    diag.preset = document.documentElement.getAttribute('data-preset');
     diag.viewport = window.innerWidth + 'x' + window.innerHeight;
     diag.path = location.pathname;
     return diag;
@@ -684,7 +812,39 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
      ============================================================ */
   var THEME_KEY = 'opskit:theme';
   var FONT_KEY = 'opskit:font';
+  var PRESET_KEY = 'opskit:preset';
+  var PRESETS = ['clean', 'warm', 'pro'];
+  var PRESET_LABELS = { clean: '클린 SaaS', warm: '웜 스튜디오', pro: '프로 커맨드' };
+  var PRESET_THEME_COLOR = {
+    clean: { light: '#f5f6f8', dark: '#0b0f16' },
+    warm: { light: '#faf6f0', dark: '#1a1410' },
+    pro: { light: '#090d16', dark: '#06090f' }
+  };
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  function currentPreset() {
+    var p = document.documentElement.getAttribute('data-preset');
+    return PRESETS.indexOf(p) === -1 ? 'clean' : p;
+  }
+
+  function syncThemeColor() {
+    var theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    var meta = document.querySelector('meta[name="theme-color"]:not([media])');
+    if (!meta) {
+      meta = document.createElement('meta'); meta.setAttribute('name', 'theme-color'); document.head.appendChild(meta);
+    }
+    meta.setAttribute('content', PRESET_THEME_COLOR[currentPreset()][theme]);
+  }
+
+  function applyPreset(preset) {
+    if (PRESETS.indexOf(preset) === -1) preset = 'clean';
+    document.documentElement.setAttribute('data-preset', preset);
+    $$('[data-preset-btn]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-preset-btn') === preset ? 'true' : 'false');
+    });
+    diag.preset = preset;
+    syncThemeColor();
+  }
 
   function applyTheme(theme) {
     if (theme !== 'light' && theme !== 'dark') theme = 'light';
@@ -693,11 +853,7 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
     if (label) label.textContent = theme === 'dark' ? '다크' : '라이트';
     var btn = $('#theme-toggle');
     if (btn) btn.setAttribute('aria-label', '라이트/다크 테마 전환 (현재: ' + (theme === 'dark' ? '다크' : '라이트') + ')');
-    var meta = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (!meta) {
-      meta = document.createElement('meta'); meta.setAttribute('name', 'theme-color'); document.head.appendChild(meta);
-    }
-    meta.setAttribute('content', theme === 'dark' ? '#0b0f16' : '#f5f6f8');
+    syncThemeColor();
   }
 
   function applyFont(font) {
@@ -710,8 +866,20 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
 
   var savedTheme = LS.get(THEME_KEY, null);
   var initialTheme = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : ((mq && mq.matches) ? 'dark' : 'light');
+  var savedPreset = LS.get(PRESET_KEY, null);
+  var initialPreset = PRESETS.indexOf(savedPreset) !== -1 ? savedPreset : currentPreset();
   applyTheme(initialTheme);
+  applyPreset(initialPreset);
   applyFont(LS.get(FONT_KEY, 'md'));
+
+  $$('[data-preset-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = btn.getAttribute('data-preset-btn');
+      applyPreset(p);
+      LS.set(PRESET_KEY, p);
+      showToast('디자인 프리셋 · ' + PRESET_LABELS[p]);
+    });
+  });
 
   var themeToggle = $('#theme-toggle');
   if (themeToggle) {
@@ -1298,8 +1466,8 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="최근 ' + count + '일 일별 순수익 추이. 오늘 ' + escapeHtml(fmtWon(nets[nets.length - 1])) + '">';
     svg += '<defs>';
     svg += '<linearGradient id="opsAreaGrad" x1="0" y1="0" x2="0" y2="1">';
-    svg += '<stop offset="0%" stop-color="var(--accent)" stop-opacity="0.26"/>';
-    svg += '<stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>';
+    svg += '<stop offset="0%" stop-color="var(--chart-1)" stop-opacity="0.26"/>';
+    svg += '<stop offset="100%" stop-color="var(--chart-1)" stop-opacity="0"/>';
     svg += '</linearGradient>';
     svg += '</defs>';
 
@@ -1315,11 +1483,11 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
     svg += '<line x1="' + padL + '" y1="' + zeroY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + zeroY.toFixed(1) + '" stroke="var(--line-strong)" stroke-width="1"/>';
 
     svg += '<path d="' + area + '" fill="url(#opsAreaGrad)"/>';
-    svg += '<path d="' + path + '" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    svg += '<path class="chart-line" d="' + path + '" fill="none" stroke="var(--chart-2)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
 
     pts.forEach(function (p, idx) {
       var isLast = idx === pts.length - 1;
-      svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (isLast ? 4.6 : 3) + '" fill="var(--surface)" stroke="var(--accent)" stroke-width="' + (isLast ? 2.8 : 2) + '"><title>' + escapeHtml(p.d.label + ' 순수익 ' + fmtWon(p.d.net)) + '</title></circle>';
+      svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (isLast ? 4.6 : 3) + '" fill="var(--surface)" stroke="var(--chart-2)" stroke-width="' + (isLast ? 2.8 : 2) + '"><title>' + escapeHtml(p.d.label + ' 순수익 ' + fmtWon(p.d.net)) + '</title></circle>';
     });
 
     // x축 라벨
@@ -1677,6 +1845,11 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
         throw me;
       }
       diag.mode = cfg.mode;
+
+      // config.json의 themePreset을 기본값으로 반영 (사용자가 직접 고른 값이 저장돼 있으면 그대로 둠)
+      if (LS.get(PRESET_KEY, null) === null && cfg.themePreset && PRESETS.indexOf(cfg.themePreset) !== -1) {
+        applyPreset(cfg.themePreset);
+      }
 
       // PIN 잠금: demo 모드에서는 잠금 없이 바로 열림
       if (cfg.mode !== 'demo' && cfg.pinHash) {
