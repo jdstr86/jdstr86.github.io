@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-20T08:41:49+09:00",
+  "generated_at": "2026-12-20T21:19:06+09:00",
   "items": [
     {
       "id": "ev-20261211-09",
@@ -19,7 +19,7 @@
       "no_login": true,
       "source_name": "부천시 공식 페이지",
       "source_url": "https://bucheon.go.kr/site/program/board/basicboard/view?boardtypeid=26736&currentpage=1&encid=JsWT5fAzn1Dd6zLGeZmnQQ%3D%3D&menuid=148002001001&pagesize=20",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -39,7 +39,7 @@
       "no_login": true,
       "source_name": "광주교통공사 공식 페이지",
       "source_url": "https://www.grtc.co.kr/subway/poll/poll136",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -59,7 +59,7 @@
       "no_login": true,
       "source_name": "응모 폼(구글폼)",
       "source_url": "https://docs.google.com/forms/d/e/1FAIpQLSdIvNcy4cWzKbQ2arJKsKiT1SoMTA5BWM5B-rzerEYkbArwhQ/viewform",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -79,7 +79,7 @@
       "no_login": true,
       "source_name": "응모 폼(구글폼)",
       "source_url": "https://docs.google.com/forms/d/e/1FAIpQLSextsK-IyWnNwUEPnyl4WN-xvSpbR5g2QPeaGyZHaxthWstCg/viewform",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -99,7 +99,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/4NCnNLpiDSS",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -119,7 +119,7 @@
       "no_login": true,
       "source_name": "응모 폼(구글폼)",
       "source_url": "https://forms.gle/MuyzeYMAJNfoFamU7",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -139,7 +139,7 @@
       "no_login": true,
       "source_name": "전남광주통합특별시 북구 공식 페이지",
       "source_url": "https://bukgu.gwangju.kr/policyQuizForm.es?mid=a10202140100&pq_seq=290",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -159,7 +159,7 @@
       "no_login": true,
       "source_name": "응모 폼(구글폼)",
       "source_url": "https://docs.google.com/forms/d/e/1FAIpQLScYElu26Ul6edLGlHMtM34BigwtiXm6VQPHvNdOB5JoGN6fDQ/viewform",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -179,7 +179,7 @@
       "no_login": true,
       "source_name": "대구광역시 공식 페이지",
       "source_url": "https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=383",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -199,7 +199,7 @@
       "no_login": true,
       "source_name": "안성시 투표 폼(구글폼)",
       "source_url": "https://docs.google.com/forms/d/e/1FAIpQLSfb6L46RLEPiC2uz_7Ztna0Bs-S5PGouR_qCChmIweQ5ateYA/viewform",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -219,7 +219,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/EBjpd7nubty",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -239,7 +239,7 @@
       "no_login": true,
       "source_name": "1Q ETF 이벤트 페이지",
       "source_url": "https://form.naver.com/response/BHYVR6InSQX",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -259,7 +259,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/ILvbAn4zlZu",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -279,7 +279,47 @@
       "no_login": true,
       "source_name": "충북 관광 공식 페이지",
       "source_url": "https://tour.chungbuk.go.kr/www/selectBbsNttView.do?key=93&bbsNo=6&nttNo=23945",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261220-02",
+      "type": "event",
+      "kind": "survey",
+      "org": "한국건강가정진흥원",
+      "org_type": "public",
+      "title": "2026 한국건강가정진흥원 온라인 홍보 채널 만족도 조사",
+      "prize": "컴포즈커피 5,000원권",
+      "prize_count": 60,
+      "start_at": null,
+      "deadline_at": "2026-12-21T12:00:00+09:00",
+      "announce_at": null,
+      "announce_method": "개별 발송(당첨자 문자 기프티콘)",
+      "conditions": "인스타그램·유튜브·블로그 채널 구독 여부와 만족도 설문 17문항(약 3분)",
+      "no_login": true,
+      "source_name": "한국건강가정진흥원 공지·응모 폼(구글폼)",
+      "source_url": "https://docs.google.com/forms/d/e/1FAIpQLSckTg4P-j-m53CzVL_O4E5pl30ZHOp3b-mGJ0uLkjnYrqIEAQ/viewform",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261220-03",
+      "type": "event",
+      "kind": "quiz",
+      "org": "경기도",
+      "org_type": "local_gov",
+      "title": "경기도 뉴스레터 '나의 경기도 핫' 연말 퀴즈 미션 4주차",
+      "prize": "네이버페이 5,000원",
+      "prize_count": 50,
+      "start_at": null,
+      "deadline_at": "2026-12-21T23:30:00+09:00",
+      "announce_at": "2026-12-30",
+      "announce_method": "경기도 홈페이지 이벤트 소식 게시판 공고",
+      "conditions": "뉴스레터 132호 반짝이는 글자 3개를 순서대로 조합해 초성 암호 풀기(약 10분)",
+      "no_login": true,
+      "source_name": "경기도 뉴스레터 이벤트 페이지·응모 폼(네이버폼)",
+      "source_url": "https://form.naver.com/response/Ls7MXaHMEvA",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -299,7 +339,27 @@
       "no_login": true,
       "source_name": "응모 폼(구글폼)",
       "source_url": "https://docs.google.com/forms/d/e/1FAIpQLSfBu5zyvQTdu1umH9byqRknjWbYyJOuUHhq6Mm-Q6PMef2qoA/viewform",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261220-01",
+      "type": "event",
+      "kind": "survey",
+      "org": "경기도농수산진흥원",
+      "org_type": "public",
+      "title": "2026년 경기도농수산진흥원 10대 사업 선정 및 2027년 사업 수요조사",
+      "prize": "메가MGC커피 아메리카노",
+      "prize_count": 50,
+      "start_at": null,
+      "deadline_at": "2026-12-21T23:59:00+09:00",
+      "announce_at": "2026-12-23",
+      "announce_method": "카카오톡채널 공지·개별 모바일 쿠폰 발송",
+      "conditions": "23개 사업 중 의미 있었던 5개 선정·2027년 중점 분야·지원 사업·개선점 설문(약 5분)",
+      "no_login": true,
+      "source_name": "경기도농수산진흥원 카카오톡채널 공지·응모 폼(구글폼)",
+      "source_url": "https://docs.google.com/forms/d/e/1FAIpQLSf9y29lrsF2QpPkBiu3j5f0kwpPaRRD6vOjMYAcI4tF80yqEg/viewform",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -319,7 +379,7 @@
       "no_login": true,
       "source_name": "KNCAP 캠페인 페이지",
       "source_url": "https://newsletter1.cafe24.com/kncap/kia-ev5.html",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -339,7 +399,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/JrXZLp8092S",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -359,7 +419,7 @@
       "no_login": true,
       "source_name": "응모 폼(구글폼)",
       "source_url": "https://forms.gle/1bMQJ13RPqagvbxS8",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -379,7 +439,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/6HNYBNx9kx1",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -399,7 +459,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/AfJ4VwFUBhq",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -419,7 +479,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/ELzF1DEjgGU",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -439,7 +499,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/1I1QjQVzdER",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -458,7 +518,7 @@
       "listing_date": "2026-12-18",
       "source_name": "DART 공시·38커뮤니케이션 기반 공모주 일정(2026-12-20 보정)",
       "source_url": "https://ipoprediction.com/companies/%EB%8B%A4%EB%B9%84%EC%98%A4",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "closed"
     },
     {
@@ -478,7 +538,7 @@
       "listing_date": "2026-12-21",
       "source_name": "DART 공시·38커뮤니케이션 기반 공모주 일정(2026-12-20 보정)",
       "source_url": "https://ipoprediction.com/companies/%EC%9D%B8%ED%84%B0%EC%97%91%EC%8A%A4",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "closed"
     },
     {
@@ -497,7 +557,7 @@
       "listing_date": "2026-12-22",
       "source_name": "DART 공시 기반 공모주 일정",
       "source_url": "https://ipo.mybestinvesting.co.kr/2026-12/",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "closed"
     },
     {
@@ -516,7 +576,7 @@
       "listing_date": "2026-12-23",
       "source_name": "DART 공시 기반 공모주 일정",
       "source_url": "https://ipo.mybestinvesting.co.kr/2026-12/",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "closed"
     },
     {
@@ -535,7 +595,7 @@
       "listing_date": "2026-12-24",
       "source_name": "DART 공시 기반 공모주 일정",
       "source_url": "https://ipo.mybestinvesting.co.kr/2026-12/",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "closed"
     },
     {
@@ -554,7 +614,7 @@
       "listing_date": null,
       "source_name": "DART 증권신고서(2026-12-02)·KIND 공모기업현황(2026-12-19 확인)",
       "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000422",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -574,7 +634,7 @@
       "listing_date": null,
       "source_name": "DART 증권신고서·공모주 일정 집계(2026-12-18 확인)",
       "source_url": "https://ipo.mybestinvesting.co.kr/2027-01/",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -594,7 +654,7 @@
       "listing_date": null,
       "source_name": "DART 증권신고서·공모주 일정 집계(2026-12-18 확인)",
       "source_url": "https://ipo.mybestinvesting.co.kr/2027-01/",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -613,7 +673,7 @@
       "listing_date": null,
       "source_name": "DART 증권신고서·공모주 일정 집계(2026-12-18 확인)",
       "source_url": "https://ipo.moahub.co.kr/ipo/01044092",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -632,7 +692,7 @@
       "listing_date": "2027-02-03",
       "source_name": "DART 증권신고서·KIND 공모기업현황(2026-12-19 확인)",
       "source_url": "https://ipo.mybestinvesting.co.kr/2027-01/",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -653,7 +713,7 @@
       "listing_date": null,
       "source_name": "DART 기재정정 증권신고서(2026-12-07) 기반 공모주 일정",
       "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000209",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     },
     {
@@ -673,7 +733,7 @@
       "listing_date": null,
       "source_name": "DART 기재정정 증권신고서(2026-12-16) 기반 공모주 일정",
       "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000283",
-      "updated_at": "2026-12-20T08:41:49.917173+09:00",
+      "updated_at": "2026-12-20T21:19:06.919091+09:00",
       "feed_status": "open"
     }
   ]
