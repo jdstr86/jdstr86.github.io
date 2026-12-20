@@ -702,24 +702,29 @@ footer b{color:var(--fg)}
 @keyframes sk{to{background-position:-200% 0}}
 /* ── v16: 은은한 모션 (숨쉬기 점 · 펄스 점 · NEW 반짝임 · 값 갱신 페이드) ── */
 /* v18: 숨쉬기 점 → 1.8s 이중 링 파동(바깥 0→8~10px 확산) + 펄스 글로우 0→9px · 불투명도 .42→0 · NEW 빛 스윕·글로우 */
+/* v19: 실시간 모션 선명화 — 에메랄드(#10b981) 8px 점 + 1.6s 바깥 링 파동(scale 1→2.8) + 라이브 배지 글로우·빛 스윕 · KPI/결재 테두리 펄스 0→12px(.55) ease-in-out */
 @keyframes breathe{0%,100%{opacity:.35;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
-@keyframes ringWave{0%{transform:scale(.88);opacity:.92}55%{transform:scale(2.2);opacity:.42}100%{transform:scale(3);opacity:0}}
+@keyframes ringWave{0%{transform:scale(1);opacity:.95}55%{transform:scale(2);opacity:.55}100%{transform:scale(2.8);opacity:0}}
+@keyframes liveGlow{0%,100%{box-shadow:inset 0 0 0 1px rgba(16,185,129,.25),0 0 4px rgba(16,185,129,.18)}50%{box-shadow:inset 0 0 0 1px rgba(16,185,129,.55),0 0 14px 1px rgba(16,185,129,.55)}}
+@keyframes liveSweep{0%{background-position:140% 0}100%{background-position:-40% 0}}
 @keyframes softPulseRed{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.42)}50%{box-shadow:0 0 0 9px rgba(179,38,30,0)}}
 @keyframes softPulseAmber{0%,100%{box-shadow:0 0 0 0 rgba(168,91,0,.42)}50%{box-shadow:0 0 0 9px rgba(168,91,0,0)}}
+@keyframes kpiPulseRed{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.55)}50%{box-shadow:0 0 0 12px rgba(220,38,38,0)}}
+@keyframes kpiPulseAmber{0%,100%{box-shadow:0 0 0 0 rgba(217,119,6,.55)}50%{box-shadow:0 0 0 12px rgba(217,119,6,0)}}
 @keyframes newShimmer{0%{background-position:130% 0;filter:brightness(1);opacity:.86;box-shadow:0 0 0 0 rgba(179,38,30,0)}50%{background-position:-30% 0;filter:brightness(1.22);opacity:1;box-shadow:0 0 7px rgba(179,38,30,.38)}100%{background-position:-170% 0;filter:brightness(1);opacity:.86;box-shadow:0 0 0 0 rgba(179,38,30,0)}}
 @keyframes valFlash{0%{opacity:.3}100%{opacity:1}}
-.breath-dot{position:relative;display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 2px color-mix(in srgb,currentColor 24%,transparent);animation:breathe 1.8s ease-in-out infinite;flex:none}
-.breath-dot::before,.breath-dot::after,.conn.live .dot::before,.conn.live .dot::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1.5px solid currentColor;opacity:0;pointer-events:none;animation:ringWave 1.8s ease-out infinite}
-.breath-dot::after,.conn.live .dot::after{animation-delay:.9s}
+.breath-dot{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 2px rgba(16,185,129,.28),0 0 8px rgba(16,185,129,.6);animation:breathe 1.6s ease-in-out infinite;flex:none}
+.breath-dot::before,.breath-dot::after,.conn.live .dot::before,.conn.live .dot::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid #10b981;opacity:0;pointer-events:none;animation:ringWave 1.6s ease-out infinite}
+.breath-dot::after,.conn.live .dot::after{animation-delay:.8s}
 .src-badge.live{display:inline-flex;align-items:center;gap:3px}
-.src-badge .breath-dot{width:6px;height:6px}
+.src-badge .breath-dot{width:8px;height:8px}
 .conn .dot{position:relative}
-.conn.live .dot{animation:breathe 1.8s ease-in-out infinite}
+.conn.live .dot{width:8px;height:8px;background:#10b981;box-shadow:0 0 0 2px rgba(16,185,129,.28),0 0 8px rgba(16,185,129,.6);animation:breathe 1.6s ease-in-out infinite}
 .pulse-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);animation:softPulseRed 2.2s ease-out infinite;flex:none;margin-left:2px}
 .pulse-dot.amber{background:var(--amber);animation:softPulseAmber 2.2s ease-out infinite}
-.kpi.k-pulse{border-color:color-mix(in srgb,var(--red) 45%,var(--line));animation:softPulseRed 2.6s ease-out infinite}
-.kpi.k-pulse-amber{border-color:color-mix(in srgb,var(--amber) 45%,var(--line));animation:softPulseAmber 2.6s ease-out infinite}
-.owner-decisions.od-pulse{border-color:color-mix(in srgb,var(--amber) 45%,var(--line));animation:softPulseAmber 2.6s ease-out infinite}
+.kpi.k-pulse{border-color:color-mix(in srgb,var(--red) 60%,var(--line));animation:kpiPulseRed 2.6s ease-in-out infinite}
+.kpi.k-pulse-amber{border-color:color-mix(in srgb,var(--amber) 60%,var(--line));animation:kpiPulseAmber 2.6s ease-in-out infinite}
+.owner-decisions.od-pulse{border-color:color-mix(in srgb,var(--amber) 60%,var(--line));animation:kpiPulseAmber 2.6s ease-in-out infinite}
 .new-badge{display:inline-flex;align-items:center;font-size:9.5px;font-weight:900;letter-spacing:.04em;padding:0 5px;border-radius:999px;background-color:var(--red-soft);background-image:linear-gradient(100deg,var(--red-soft) 30%,color-mix(in srgb,currentColor 32%,var(--red-soft)) 50%,var(--red-soft) 70%);background-size:220% 100%;background-repeat:no-repeat;background-position:130% 0;color:var(--red);line-height:1.7;animation:newShimmer 2.4s ease-in-out infinite;white-space:nowrap;flex:none}
 .val-flash{animation:valFlash .8s ease}
 
@@ -764,6 +769,8 @@ a.en-link:hover{color:var(--pri);text-decoration:underline}
 .gw-hold-lab{font-size:10px;font-weight:800;color:var(--muted);align-self:center;white-space:nowrap;margin-right:1px}
 .gw-live{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--green-soft);color:var(--green);line-height:1.6;white-space:nowrap}
 .live-badge{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--green-soft);color:var(--green);line-height:1.6;white-space:nowrap}
+/* v19: 라이브 배지(.conn.live · .src-badge.live · .gw-live · .live-badge) 공통 — 에메랄드 글로우 + 은은한 빛 스윕 */
+.conn.live,.src-badge.live,.gw-live,.live-badge{background-color:var(--green-soft);background-image:linear-gradient(100deg,rgba(16,185,129,0) 36%,rgba(16,185,129,.34) 50%,rgba(16,185,129,0) 64%);background-size:240% 100%;background-repeat:no-repeat;background-position:140% 0;animation:liveGlow 2.4s ease-in-out infinite,liveSweep 3.4s ease-in-out infinite}
 
 /* ── v16: ⚡ 실시간 급상승 키워드 (live-trends Edge Function · 실패 시 스냅샷 폴백) ── */
 .lt-box{border:1px solid var(--line);border-radius:var(--r-md);background:var(--card2);padding:9px 10px;margin-bottom:10px;display:flex;flex-direction:column;gap:7px;min-width:0}
@@ -896,7 +903,7 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
   </div>
   <div class="wing-sec">
     <div class="wing-title">🔗 바로가기</div>
-    <details class="wing-group" open>
+    <details class="wing-group">
       <summary><span>🌐 우리 웹</span><span class="wg-cnt">12</span></summary>
       <div class="wing-links">
         <a class="wing-link" href="https://jdstr86.github.io/" target="_blank" rel="noopener noreferrer" title="링크 허브 · jdstr86.github.io">🌐 링크 허브</a>
@@ -913,7 +920,7 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
         <a class="wing-link" href="https://jdstr86.github.io/nemodong-kitchen/health-check/" target="_blank" rel="noopener noreferrer" title="건강식품 호구방지 판독기 — 1일분 실제 원가·당류 계산기">🥗 건강식품 판독기</a>
       </div>
     </details>
-    <details class="wing-group" open>
+    <details class="wing-group">
       <summary><span>💰 수익 · 콘솔</span><span class="wg-cnt">9</span></summary>
       <div class="wing-links">
         <a class="wing-link" href="https://apps-in-toss.toss.im/workspace/112425/mini-app" target="_blank" rel="noopener noreferrer" title="앱인토스 콘솔 — 미니앱 워크스페이스">📱 앱인토스 콘솔</a>
@@ -927,7 +934,7 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
         <a class="wing-link" href="https://gmgn.ai/sol/address/7skifHWKg8Z8jMqXD2T6V9wBw7YfnC3gXoUWMQkSSCFe" target="_blank" rel="noopener noreferrer" title="GMGN 솔라나 지갑">🪙 GMGN 지갑</a>
       </div>
     </details>
-    <details class="wing-group" open>
+    <details class="wing-group">
       <summary><span>📣 SNS · 콘텐츠</span><span class="wg-cnt">8</span></summary>
       <div class="wing-links">
         <a class="wing-link" href="https://x.com/jjust_doit" target="_blank" rel="noopener noreferrer" title="X @jjust_doit">𝕏 X @jjust_doit</a>
@@ -940,7 +947,7 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
         <a class="wing-link" href="https://cafe.daangn.com/gwangju-ilji" target="_blank" rel="noopener noreferrer" title="당근 카페 광주 일지">🥕 당근 광주 일지</a>
       </div>
     </details>
-    <details class="wing-group" open>
+    <details class="wing-group">
       <summary><span>⚙️ 협업 · 인프라</span><span class="wg-cnt">4</span></summary>
       <div class="wing-links">
         <a class="wing-link" href="https://discord.com/channels/1582951851429728388/1582951852335440017" target="_blank" rel="noopener noreferrer" title="디스코드 📢-지휘통제실 채널">💬 디스코드 지휘통제실</a>
