@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T18:20:33+09:00",
- "generated_at_utc": "2026-12-20T09:20:33Z",
+ "generated_at": "2026-12-20T18:28:03+09:00",
+ "generated_at_utc": "2026-12-20T09:28:03Z",
  "timezone": "Asia/Seoul",
  "meta": {
   "title": "실시간 AI 지휘통제실 데이터 스냅샷",
@@ -84,7 +84,7 @@
   ],
   "cost_ratio_pct": 3324.5,
   "margin_pct": -3224.5,
-  "computed_at": "2026-12-20T18:20:34+09:00",
+  "computed_at": "2026-12-20T18:28:03+09:00",
   "formula": "주간 순수익 = 수익(revenue 주간 신규분) − 비용(costs 합)"
  },
  "today_revenue": {
@@ -976,7 +976,7 @@
  },
  "trending_keywords": {
   "schema": 2,
-  "generated_at": "2026-12-20T18:20:31+09:00",
+  "generated_at": "2026-12-20T18:28:02+09:00",
   "public_url": "https://jdstr86.github.io/command-center/trending-keywords.json",
   "audience": "콘텐츠 봇(버드 · X manager · 뮤즈 · DB muse · 그냥(피클)) + 지휘통제실",
   "as_of": {
@@ -1607,7 +1607,7 @@
   ]
  },
  "channel_insights": {
-  "generated_at": "2026-12-20T18:20:33+09:00",
+  "generated_at": "2026-12-20T18:28:03+09:00",
   "sources": [
    "notion:📊 계정별 인사이트 (27행)",
    "notion:[보관] 반응 기록 (56행)",
@@ -2165,11 +2165,11 @@
     "last_status": "미실행",
     "updated_at": null,
     "backup_mode": "pickle",
-    "backup_state": "waiting",
-    "backup_badge": "⏳ 백업 대기",
+    "backup_state": "done",
+    "backup_badge": "✅ 백업 완료",
     "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
-    "backup_updated_at": null,
-    "backup_alert_id": null
+    "backup_updated_at": "2026-12-20T09:26:21.717507+00:00",
+    "backup_alert_id": 21
    },
    {
     "name": "공모전 마감·결과 점검",
@@ -2354,11 +2354,11 @@
     "last_status": "미실행",
     "updated_at": null,
     "backup_mode": "pickle",
-    "backup_state": "waiting",
-    "backup_badge": "⏳ 백업 대기",
+    "backup_state": "done",
+    "backup_badge": "✅ 백업 완료",
     "backup_reason": "공개 데이터·API·웹 기반 — 30분 이상 방치되면 피클이 백업 대행",
-    "backup_updated_at": null,
-    "backup_alert_id": null
+    "backup_updated_at": "2026-12-20T09:26:21.717507+00:00",
+    "backup_alert_id": 21
    },
    {
     "name": "공모전 마감·결과 점검",
@@ -2491,8 +2491,8 @@
    "pickle_problems": 7,
    "manual_problems": 3,
    "running": 0,
-   "waiting": 3,
-   "done": 4,
+   "waiting": 2,
+   "done": 5,
    "manual": 3
   }
  },
@@ -2549,9 +2549,31 @@
   }
  ],
  "urgent_alerts": {
-  "total": 8,
+  "total": 10,
   "unresolved": 0,
   "recent": [
+   {
+    "id": 21,
+    "sender": "피클",
+    "target": "DB muse",
+    "severity": "info",
+    "category": "missed",
+    "title": "[백업 완료] @DB muse · 게시 전 훅 검수",
+    "detail": "담당=DB muse | 루틴=게시 전 훅 검수 | 결과=검수 대기 건 0건 확인 — 노션 📨 지시·협업 큐(126행)·초안 관련 DB 6종 12-20 오후 대기 행 없음, 4원칙 점검 대상 없음",
+    "resolved": true,
+    "created_at": "2026-12-20T09:26:21.717507+00:00"
+   },
+   {
+    "id": 20,
+    "sender": "피클",
+    "target": "DB muse",
+    "severity": "info",
+    "category": "missed",
+    "title": "[백업 착수] @DB muse · 게시 전 훅 검수",
+    "detail": "담당=DB muse | 루틴=게시 전 훅 검수 | 상태=미실행 30분 이상 방치 | 조치=검수 대기 초안 확인 및 4원칙 대행 검수",
+    "resolved": true,
+    "created_at": "2026-12-20T09:23:45.07325+00:00"
+   },
    {
     "id": 19,
     "sender": "피클",
