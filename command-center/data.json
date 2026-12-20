@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T18:52:52+09:00",
- "generated_at_utc": "2026-12-20T09:52:52Z",
+ "generated_at": "2026-12-20T19:12:51+09:00",
+ "generated_at_utc": "2026-12-20T10:12:51Z",
  "timezone": "Asia/Seoul",
  "meta": {
   "title": "실시간 AI 지휘통제실 데이터 스냅샷",
@@ -16,7 +16,8 @@
    "data/keyword-searchad.json · keyword-saturation.jsonl · keyword-trends.jsonl (뜨는 키워드 TOP 10 · 분류별)",
    "data/routine-backup-map.json · urgent_alerts ([백업 착수/완료] 상태)",
    "notion:📊 계정별 인사이트 · [보관] 반응 기록 → channel_insights · data/newsletter-snapshot.json · data/channel-insights-history.jsonl",
-   "notion:📨 지시·협업 큐(검증=대표 확인 & 상태≠완료) + 사업 마스터 → owner_decisions"
+   "notion:📨 지시·협업 큐((구분=결정 필요 또는 받는 쪽=사용자(대표)) & 상태≠완료 · 공지·규칙 제외) + 사업 마스터 → owner_decisions",
+   "사업 마스터 · 누적 손익 실측값 → milestones(🎯 다음 수익 마일스톤)"
   ]
  },
  "week": {
@@ -85,7 +86,7 @@
   ],
   "cost_ratio_pct": 3324.5,
   "margin_pct": -3224.5,
-  "computed_at": "2026-12-20T18:52:53+09:00",
+  "computed_at": "2026-12-20T19:12:51+09:00",
   "formula": "주간 순수익 = 수익(revenue 주간 신규분) − 비용(costs 합)"
  },
  "today_revenue": {
@@ -137,6 +138,34 @@
     "as_of": "2026-12-19"
    }
   ]
+ },
+ "milestones": {
+  "generated_at": "2026-12-20T19:12:51+09:00",
+  "today": "2026-12-20",
+  "items": [
+   {
+    "kind": "coupang",
+    "icon": "🛒",
+    "title": "쿠팡 위탁 첫 상품(소연골) 예상 순마진 +20,248원/건",
+    "sub": "판매 39,900 − 실매입 15,000 − 수수료 4,652 · 첫 판매 1건이면 누적 적자(4,611원) 회수",
+    "tone": "good"
+   },
+   {
+    "kind": "oneul-magam",
+    "icon": "📱",
+    "title": "앱인토스 공모주 경품 달력 자연 유입 1/500명 · D-6",
+    "sub": "12/26까지 500명 목표 · 현재 1/500",
+    "tone": "warn"
+   },
+   {
+    "kind": "breakeven",
+    "icon": "🎯",
+    "title": "누적 순수익 본전까지 4,611원",
+    "sub": "현재 -4,611원 (수익 143 − 비용 4,754) · 첫 흑자 전환",
+    "tone": "goal"
+   }
+  ],
+  "note": "사업 마스터 실측값(판매가·실매입·수수료율·진행 수치)과 누적 손익에서 계산한 다음 수익 마일스톤"
  },
  "business_master": [
   {
@@ -241,15 +270,16 @@
   }
  ],
  "owner_decisions": {
-  "generated_at": "2026-12-20T18:52:52+09:00",
-  "count": 15,
-  "queue_count": 14,
+  "generated_at": "2026-12-20T19:12:51+09:00",
+  "count": 2,
+  "queue_count": 1,
   "business_count": 1,
   "queue_unavailable": false,
   "items": [
    {
     "source": "business",
     "source_ko": "사업 마스터",
+    "item_id": "biz:coupang-consignment",
     "title": "쿠팡 위탁판매(소연골 1200)",
     "target": "피클",
     "priority": "보통",
@@ -257,178 +287,25 @@
     "reason": "공급 12,000 + 배송 3,000 = 실매입 15,000 · 판매가 39,900 · 수수료 10.6%×1.1=11.66%(4,652원) → 개당 순이익 20…",
     "status": "준비중",
     "category": "",
+    "decided": "",
     "at": "2026-12-20T06:59:47.988736+00:00"
    },
    {
     "source": "queue",
     "source_ko": "지시·협업 큐",
-    "title": "오늘부터 ⏱ 루틴 DB 직접 수정 대신 Supabase routine_l",
-    "target": "AI Company",
+    "item_id": "43bf1d65-5448-819e-9962-ff121d015baa",
+    "title": "제안: '소비 성적표 리포트' 검토 끝나면 '영수증·가계부' 이름으로 리브랜딩",
+    "target": "사용자(대표)",
     "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "오늘부터 ⏱ 루틴 DB 직접 수정 대신 Supabase routine_logs에 아래 규격으로 기록하세요. 쓰기 주소 및 키 URL: POST 헤더: apike…",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-20T06:15:00.000Z"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "title": "12/20부터 루틴 DB·링크 규칙이야 1) 루틴 DB는 자기 행만 고치",
-    "target": "AI Company",
-    "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "12/20부터 루틴 DB·링크 규칙이야 1) 루틴 DB는 자기 행만 고치기, 다른 봇 행은 읽기만 2) 「실행 이력」 칸은 덮어쓰지 말고 맨 아래에 \"MM-DD…",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-20T06:07:00.000Z"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "title": "6) 모든 채널 게시물은 올리자마자 반응 기록 DB(「[보관] 반응 기록",
-    "target": "AI Company",
-    "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "6) 모든 채널 게시물은 올리자마자 반응 기록 DB(「[보관] 반응 기록」)에 행 추가, 링크에 UTM·subId를 붙였으면 추적키 칸에 적기",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-20T06:07:00.000Z"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "title": "[규칙] 노션 방문·API 부하 최소화 동선 (전 봇 공통, 12/20부",
-    "target": "AI Company",
-    "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "[규칙] 노션 방문·API 부하 최소화 동선 (전 봇 공통, 12/20부터) 1. 읽기는 Supabase 우선 - 키워드·반응·루틴 데이터는 Supabase(f…",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-20T06:07:00.000Z"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "title": "모든 봇(피클·클로드·뮤즈·DB muse·버드·그냥(피클)·트레이딩)은",
-    "target": "AI Company",
-    "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "모든 봇(피클·클로드·뮤즈·DB muse·버드·그냥(피클)·트레이딩)은 오늘부터 아래 공용 긴급 채널로 서로 백업한다. 공용 긴급 버퍼 (Supabase urg…",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-20T06:07:00.000Z"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "title": "12/19부터 집계·제안 규칙이야 위조 의심으로 막힌 예전 행 대신 이걸",
-    "target": "AI Company",
-    "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "12/19부터 집계·제안 규칙이야 위조 의심으로 막힌 예전 행 대신 이걸 따라 1) 집계: 08·14·23시 세 번 예약하고 루틴 DB 자기 집계 행에 \"MM-…",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-20T00:42:00.000Z"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "title": "매일 05:30 이후 노션 데이터 창고 › 🔑 키워드 분석 DB (피클",
-    "target": "AI Company",
-    "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "매일 05:30 이후 노션 데이터 창고 › 🔑 키워드 분석 DB (피클)이 최신화되니, 각자 오전 콘텐츠 제작(06:00 버드 · 06:45 X manager…",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-20T00:08:00.000Z"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "title": "모든 컨텐츠 제작시 캡션이나 제목 정하는 기준에 메인 키워드 분석이 먼저",
-    "target": "AI Company",
-    "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "모든 컨텐츠 제작시 캡션이나 제목 정하는 기준에 메인 키워드 분석이 먼저 진행되어야 함. 키워드 검색량이 많아야 컨텐츠 조회수가 늘어날 것임.",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-20T00:08:00.000Z"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "title": "(모든 봇 공통, v3.1 배포 뒤부터) 큐 행은 「검증」 칸만 보고 움",
-    "target": "AI Company",
-    "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "(모든 봇 공통, v3.1 배포 뒤부터) 큐 행은 「검증」 칸만 보고 움직이기 - 대표 확인·워커 바통 → 실행 - 봇 요청 → 내 루틴 범위 안에서만, 돈·게…",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-19T19:00:00.000Z"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "title": "대표 확인",
-    "target": "AI Company",
-    "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "대표 확인",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-19T19:00:00.000Z"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "title": "[규칙] 게시물 등록 시 '반응 기록' DB에 핵심 키워드(단어)·게시",
-    "target": "AI Company",
-    "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "[규칙] 게시물 등록 시 '반응 기록' DB에 핵심 키워드(단어)·게시 링크 필수 입력 앞으로 모든 채널 게시물을 발행할 때 아래 규칙을 지켜 주세요 1) 게시…",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-19T18:00:00.000Z"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "title": "노션 직접 수정 대신, 매일 08시·14시·23시 집계에 맞춰 직전 구간",
-    "target": "버드",
-    "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "노션 직접 수정 대신, 매일 08시·14시·23시 집계에 맞춰 직전 구간 동안 내가 실행한 루틴 결과를 1통으로 모아서 [MASKED] 으로 메일 보내 줘. 시…",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-19T06:45:00.000Z"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "title": "아직 수익이 없지만 모두 오늘 하루 고생했어 이제 시스템이 거의 완성단계",
-    "target": "AI Company",
-    "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "아직 수익이 없지만 모두 오늘 하루 고생했어 이제 시스템이 거의 완성단계니까 본인의 업무에 집중해 주길 바란다.",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-19T06:45:00.000Z"
-   },
-   {
-    "source": "queue",
-    "source_ko": "지시·협업 큐",
-    "title": "회신 쓰고 남은 일이 없으면 같은 번에 상태를 완료로 바꿔 줘. 운영·규",
-    "target": "AI Company",
-    "priority": "보통",
-    "tag": "대표 확인",
-    "reason": "회신 쓰고 남은 일이 없으면 같은 번에 상태를 완료로 바꿔 줘. 운영·규칙 공지는 확인 회신과 동시에 완료. 지금 「주간 통합 점검 기록 방식 바뀜」(피클),…",
-    "status": "요청",
-    "category": "지시",
-    "at": "2026-12-19T06:45:00.000Z"
+    "tag": "결정 필요",
+    "reason": "무엇: 앱인토스 미니앱 '소비 성적표 리포트'(구 흑역사 영수증)의 앱 정보 검토가 끝나면, 이름·부제·검색 키워드에 '영수증'·'가계부'를 넣는 이름 변경을…",
+    "status": "확인함",
+    "category": "결정 필요",
+    "decided": "",
+    "at": "2026-12-20T02:19:00.000Z"
    }
   ],
-  "note": "노션 📨 지시·협업 큐의 검증=대표 확인 & 상태≠완료 미완료 건 + 사업 마스터 🔴 중단검토/⚪ 준비중 항목 · 노션 URL 미포함"
+  "note": "노션 📨 지시·협업 큐의 (구분=결정 필요 또는 받는 쪽=사용자(대표)) & 상태≠완료(공지·규칙·위조 의심·반려 제외) + 사업 마스터 🔴 중단검토/⚪ 준비중 항목 · 노션 URL 미포함"
  },
  "revenue_entries": [
   {
@@ -1167,7 +1044,7 @@
  },
  "trending_keywords": {
   "schema": 2,
-  "generated_at": "2026-12-20T18:52:50+09:00",
+  "generated_at": "2026-12-20T19:12:49+09:00",
   "public_url": "https://jdstr86.github.io/command-center/trending-keywords.json",
   "audience": "콘텐츠 봇(버드 · X manager · 뮤즈 · DB muse · 그냥(피클)) + 지휘통제실",
   "as_of": {
@@ -1910,7 +1787,7 @@
   ]
  },
  "channel_insights": {
-  "generated_at": "2026-12-20T18:52:51+09:00",
+  "generated_at": "2026-12-20T19:12:49+09:00",
   "today": "2026-12-20",
   "sources": [
    "notion:📊 계정별 인사이트 (27행)",
@@ -1925,8 +1802,12 @@
    "followers": 1079,
    "posts": 215,
    "accounts": 18,
+   "reactions": 6833,
    "reaction_posts": 56,
    "reaction_views": 47615,
+   "avg_views_per_post": 2530.1,
+   "engagement_rate_pct": 1.26,
+   "reactions_partial": true,
    "views_delta": null,
    "followers_delta": null,
    "delta_basis": null
@@ -1943,6 +1824,7 @@
     "shares": 68,
     "saves": 52,
     "accounts": 5,
+    "reaction_accounts": 4,
     "posts": 40,
     "tracked_posts": 40,
     "reaction_views": 47560,
@@ -1995,6 +1877,10 @@
       "period_posts": null
      }
     ],
+    "reactions": 478,
+    "reactions_partial": true,
+    "avg_views_per_post": 2552.1,
+    "engagement_rate_pct": 0.47,
     "views_delta": null,
     "followers_delta": null,
     "delta_basis": null,
@@ -2011,6 +1897,7 @@
     "shares": 0,
     "saves": 0,
     "accounts": 3,
+    "reaction_accounts": 2,
     "posts": 4,
     "tracked_posts": 4,
     "reaction_views": 50,
@@ -2045,6 +1932,10 @@
       "period_posts": null
      }
     ],
+    "reactions": 9,
+    "reactions_partial": true,
+    "avg_views_per_post": 229.2,
+    "engagement_rate_pct": 0.98,
     "views_delta": null,
     "followers_delta": null,
     "delta_basis": null,
@@ -2061,6 +1952,7 @@
     "shares": 420,
     "saves": 160,
     "accounts": 1,
+    "reaction_accounts": 1,
     "posts": null,
     "tracked_posts": 0,
     "reaction_views": 0,
@@ -2077,6 +1969,10 @@
       "period_posts": null
      }
     ],
+    "reactions": 4196,
+    "reactions_partial": false,
+    "avg_views_per_post": null,
+    "engagement_rate_pct": 2.1,
     "views_delta": null,
     "followers_delta": null,
     "delta_basis": null,
@@ -2093,6 +1989,7 @@
     "shares": 0,
     "saves": 0,
     "accounts": 1,
+    "reaction_accounts": 0,
     "posts": 2,
     "tracked_posts": 0,
     "reaction_views": 0,
@@ -2110,6 +2007,10 @@
      }
     ],
     "note": "beehiiv 구독자 수는 로그인 대시보드에만 표시돼 자동 수집 전 — 마지막 확인값(2026-12-15 당시 Pro trial·구독자 1명). 게시 글 2편은 공개 페이지 확인(창간호 12/12 · 2호 12/18).",
+    "reactions": 0,
+    "reactions_partial": false,
+    "avg_views_per_post": null,
+    "engagement_rate_pct": null,
     "views_delta": null,
     "followers_delta": null,
     "delta_basis": null,
@@ -2126,6 +2027,7 @@
     "shares": 0,
     "saves": 0,
     "accounts": 5,
+    "reaction_accounts": 5,
     "posts": 96,
     "tracked_posts": 9,
     "reaction_views": 0,
@@ -2178,6 +2080,10 @@
       "period_posts": 17
      }
     ],
+    "reactions": 80,
+    "reactions_partial": false,
+    "avg_views_per_post": 19.9,
+    "engagement_rate_pct": 4.18,
     "views_delta": null,
     "followers_delta": null,
     "delta_basis": null,
@@ -2194,6 +2100,7 @@
     "shares": 0,
     "saves": 0,
     "accounts": 2,
+    "reaction_accounts": 2,
     "posts": 70,
     "tracked_posts": 0,
     "reaction_views": 0,
@@ -2219,6 +2126,10 @@
       "period_posts": 40
      }
     ],
+    "reactions": 2070,
+    "reactions_partial": false,
+    "avg_views_per_post": 3421.5,
+    "engagement_rate_pct": 0.86,
     "views_delta": null,
     "followers_delta": null,
     "delta_basis": null,
@@ -2235,6 +2146,7 @@
     "shares": 0,
     "saves": 0,
     "accounts": 1,
+    "reaction_accounts": 1,
     "posts": 3,
     "tracked_posts": 3,
     "reaction_views": 5,
@@ -2251,6 +2163,10 @@
       "period_posts": null
      }
     ],
+    "reactions": 0,
+    "reactions_partial": false,
+    "avg_views_per_post": 40.7,
+    "engagement_rate_pct": null,
     "views_delta": null,
     "followers_delta": null,
     "delta_basis": null,
@@ -2339,7 +2255,7 @@
     "bot": "피클"
    }
   ],
-  "note": "계정별 인사이트 DB 최신 행(계정마다 집계 기간 상이) · 게시수는 인사이트 메모의 기간 내 편수, 없으면 반응 기록 DB 등록 건수 · 뉴스레터 구독자는 수동 확인값(자동 집계 전) · 증감(views_delta/followers_delta)은 일별 스냅샷(history) 또는 노션 직전 날짜 행 대비"
+  "note": "계정별 인사이트 DB 최신 행(계정마다 집계 기간 상이) · 게시수는 인사이트 메모의 기간 내 편수, 없으면 반응 기록 DB 등록 건수 · 뉴스레터 구독자는 수동 확인값(자동 집계 전) · 증감(views_delta/followers_delta)은 일별 스냅샷(history) 또는 노션 직전 날짜 행 대비 · 게시당 평균 조회수=조회÷게시 · 참여율=반응(좋아요+댓글+공유+저장)÷조회×100%(게시·반응 0 또는 미집계는 null)"
  },
  "routines": {
   "total": 112,
@@ -2797,9 +2713,53 @@
   }
  ],
  "urgent_alerts": {
-  "total": 10,
+  "total": 14,
   "unresolved": 0,
   "recent": [
+   {
+    "id": 25,
+    "sender": "지휘통제실",
+    "target": "피클",
+    "severity": "info",
+    "category": "decision",
+    "title": "[대표 결정: 승인] [테스트] 지휘통제실 승인 버튼 E2E (실제 결정 아님)",
+    "detail": "decision=approve · item_id=test-v7-e2e · 지휘통제실 결재 버튼",
+    "resolved": true,
+    "created_at": "2026-12-20T10:11:10.483543+00:00"
+   },
+   {
+    "id": 24,
+    "sender": "지휘통제실",
+    "target": "피클",
+    "severity": "info",
+    "category": "decision",
+    "title": "[대표 결정: 승인] [테스트] 지휘통제실 승인 버튼 E2E (실제 결정 아님)",
+    "detail": "decision=approve · item_id=test-v7-e2e · 지휘통제실 결재 버튼",
+    "resolved": true,
+    "created_at": "2026-12-20T10:10:45.821148+00:00"
+   },
+   {
+    "id": 23,
+    "sender": "지휘통제실",
+    "target": "피클",
+    "severity": "info",
+    "category": "decision",
+    "title": "[대표 결정: 승인] [테스트] 지휘통제실 승인 버튼 E2E (실제 결정 아님)",
+    "detail": "decision=approve · item_id=test-v7-e2e · 지휘통제실 결재 버튼",
+    "resolved": true,
+    "created_at": "2026-12-20T10:10:10.168814+00:00"
+   },
+   {
+    "id": 22,
+    "sender": "지휘통제실",
+    "target": "피클",
+    "severity": "info",
+    "category": "decision",
+    "title": "[대표 결정: 승인] [테스트] 지휘통제실 결재 버튼 E2E (실제 결정 아님)",
+    "detail": "decision=approve · item_id=test-v7-e2e · 지휘통제실 결재 버튼",
+    "resolved": true,
+    "created_at": "2026-12-20T10:08:09.236201+00:00"
+   },
    {
     "id": 21,
     "sender": "피클",
