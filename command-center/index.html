@@ -186,28 +186,37 @@ main.wrap{padding-bottom:36px}
 .sub-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;font-size:13.5px;font-weight:800}
 .sub-head .sum{font-size:12px;font-weight:700;color:var(--muted)}
 
-/* 시뮬레이터 */
-.sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-@media (max-width:400px){.sim-grid{grid-template-columns:1fr}}
-.sim-field{display:flex;flex-direction:column;gap:4px;min-width:0}
-.sim-field label{font-size:11.5px;font-weight:750;color:var(--muted)}
-.sim-field input{width:100%;height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2);background:var(--card2);color:var(--fg);
-  font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
-.sim-field input:focus{border-color:var(--pri);outline:2px solid color-mix(in srgb,var(--pri) 30%,transparent);outline-offset:0}
-.sim-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.sim-actions button{border:1px solid var(--line2);background:var(--card2);color:var(--fg);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700}
-.sim-actions button:hover{border-color:var(--pri)}
-.sim-out{margin-top:12px;padding:12px;border-radius:var(--r-md);background:var(--card2);border:1px solid var(--line)}
-.sim-net{font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.sim-net strong{font-size:25px;font-weight:850;letter-spacing:-.02em;color:var(--green);font-variant-numeric:tabular-nums}
-.sim-net strong.neg{color:var(--red)}
-.sim-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.stack-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--gray-soft);margin-top:10px}
-.stack-bar i{display:block;height:100%}
-.seg-supply{background:#5b8def}.seg-ship{background:#8fb2ff}.seg-fee{background:#f0a35b}.seg-other{background:#b78bea}.seg-profit{background:#2fac78}
-.sim-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:11.5px;color:var(--muted);font-weight:600}
-.sim-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-.sim-formula{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.5}
+/* 사업 상태 필터 */
+.filter-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.fchip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:750;padding:6px 12px;border-radius:999px;
+  background:var(--card);color:var(--muted);border:1px solid var(--line2);transition:border-color .12s ease,background .12s ease,color .12s ease}
+.fchip:hover{border-color:var(--pri);color:var(--fg)}
+.fchip .cnt{font-size:11px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.fchip.on{background:var(--pri);color:var(--pri-fg);border-color:var(--pri)}
+.fchip.on .cnt{color:var(--pri-fg);opacity:.85}
+/* 플랫폼 배지 */
+.plat-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:1px 7px;border-radius:6px;white-space:nowrap;line-height:1.55;
+  background:color-mix(in srgb,var(--pc,#8796a0) 16%,transparent);color:color-mix(in srgb,var(--pc,#8796a0) 78%,var(--fg))}
+.plat-badge.p-insta{--pc:#d63384}
+.plat-badge.p-insta2{--pc:#7c3aed}
+.plat-badge.p-threads{--pc:#4b5563}
+.plat-badge.p-daangn{--pc:#e0700a}
+.plat-badge.p-x{--pc:#1d9bf0}
+.plat-badge.p-youtube{--pc:#d93025}
+.plat-badge.p-misc{--pc:#8796a0}
+.kw-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--green)}
+.kw-dot.bad{background:var(--amber)}
+table.tbl tr.kw-group td{background:var(--card2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:800;font-size:12px;padding:6px 8px}
+table.tbl tr.kw-group .g-meta{font-weight:600;color:var(--muted);margin-left:6px;font-size:11.5px}
+.miss-groups{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.miss-group{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px}
+.miss-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:750}
+.miss-head .cnt{font-size:11.5px;color:var(--muted);font-weight:700}
+.miss-reasons{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.miss-ex{margin:5px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.miss-ex li{font-size:12px;color:var(--muted);line-height:1.45;display:flex;gap:8px;min-width:0}
+.miss-ex li .t{color:var(--fg);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto;max-width:58%}
+.miss-ex li .k{overflow-wrap:anywhere;flex:1 1 auto;min-width:0}
 
 /* ── 퍼널·키워드 ── */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
@@ -230,28 +239,22 @@ table.tbl tr:last-child td{border-bottom:0}
 .alert-box .a-sub{font-size:12px;color:var(--fg);margin-top:3px;line-height:1.5}
 .alert-box .chips{margin-top:7px}
 
-/* ── 루틴 로그 ── */
-.log-item{display:grid;grid-template-columns:96px 84px minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 0;border-top:1px dashed var(--line)}
-.log-item:first-child{border-top:0;padding-top:4px}
-@media (max-width:700px){.log-item{grid-template-columns:1fr auto;gap:4px 8px}
-  .log-item .log-time{grid-column:1}.log-item .log-bot{grid-column:2;justify-self:end}
-  .log-item .log-main{grid-column:1/-1}.log-item .log-side{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}}
-.log-time{font-size:12px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.log-bot{font-size:12px;font-weight:800;color:var(--pri)}
-.log-name{font-size:13.5px;font-weight:750;line-height:1.4}
-.log-meta{font-size:12px;color:var(--muted);line-height:1.45;margin-top:2px}
-.log-side{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
-.pill.ok{background:var(--green-soft);color:var(--green)}
-.pill.blk{background:var(--red-soft);color:var(--red)}
-.pill.info{background:var(--blue-soft);color:var(--blue)}
-.pill.gray{background:var(--gray-soft);color:var(--muted)}
-.owner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
-.owner-card{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-md);padding:9px 11px}
-.owner-card .o-name{font-size:12.5px;font-weight:800;display:flex;justify-content:space-between;gap:6px}
-.owner-card .o-nums{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
-.owner-card .o-nums b{color:var(--green)}.owner-card .o-nums .w{color:var(--amber)}
-.warn-list{max-height:330px;overflow:auto;display:flex;flex-direction:column;gap:5px;padding-right:2px}
+/* ── 루틴 진행 현황 ── */
+.owner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.owner-card{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;min-width:0}
+.owner-card.has-warn{border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}
+.owner-card .o-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.owner-card .o-name{font-size:13px;font-weight:800;line-height:1.3;min-width:0}
+.owner-card .o-active{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.owner-card .o-rate{font-size:19px;font-weight:850;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.3}
+.owner-card .o-rate.ok{color:var(--green)}.owner-card .o-rate.warn{color:var(--amber)}.owner-card .o-rate.neg{color:var(--red)}.owner-card .o-rate.na{color:var(--muted);font-size:13px;font-weight:750}
+.owner-card .o-bar{height:7px;border-radius:999px;background:var(--gray-soft);overflow:hidden;margin-top:3px}
+.owner-card .o-bar>i{display:block;height:100%;border-radius:999px;background:var(--green)}
+.owner-card .o-bar.warn>i{background:var(--amber)}.owner-card .o-bar.neg>i{background:var(--red)}
+.owner-card .o-nums{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.owner-card .o-nums b{color:var(--green)}.owner-card .o-nums .w{color:var(--amber);font-weight:700}
+.owner-card .o-nums .r{color:var(--red);font-weight:700}
+.warn-list{max-height:360px;overflow:auto;display:flex;flex-direction:column;gap:5px;padding-right:2px}
 .warn-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:var(--r-sm);padding:7px 9px;font-size:12.5px}
 .warn-row .w-main{min-width:0}
 .warn-row .w-name{font-weight:700;line-height:1.35}
@@ -299,6 +302,7 @@ footer b{color:var(--fg)}
       <h2>🚀 사업 마스터 · BEP &amp; 멈출 기준 신호등</h2>
       <div class="sec-meta" id="businessMeta"></div>
     </div>
+    <div class="filter-chips" id="bizFilter" role="group" aria-label="사업 상태 필터"></div>
     <div class="biz-grid" id="bizGrid"></div>
   </section>
 
@@ -308,25 +312,7 @@ footer b{color:var(--fg)}
       <h2>💰 수익 &amp; 비용</h2>
       <div class="sec-meta" id="moneyMeta"></div>
     </div>
-    <div class="money-grid">
-      <div class="card card-pad" id="moneyLeft"></div>
-      <div class="card card-pad" id="simCard">
-        <h3 class="card-title">🧮 쿠팡 순수익 시뮬레이터 <span class="tiny muted">숫자를 넣으면 바로 계산</span></h3>
-        <div class="sim-grid">
-          <div class="sim-field"><label for="simSale">판매가 (원)</label><input id="simSale" type="number" inputmode="numeric" min="0" step="100" value="39900"></div>
-          <div class="sim-field"><label for="simSupply">공급가 (원)</label><input id="simSupply" type="number" inputmode="numeric" min="0" step="100" value="12000"></div>
-          <div class="sim-field"><label for="simShip">배송비 (원)</label><input id="simShip" type="number" inputmode="numeric" min="0" step="100" value="3000"></div>
-          <div class="sim-field"><label for="simRate">카테고리 수수료율 (% · VAT 별도)</label><input id="simRate" type="number" inputmode="decimal" min="0" step="0.1" value="10.6"></div>
-          <div class="sim-field"><label for="simOther">기타비용 (원)</label><input id="simOther" type="number" inputmode="numeric" min="0" step="100" value="0"></div>
-        </div>
-        <div class="sim-actions">
-          <button type="button" id="simPreset">소연골 프리셋 (39,900 / 12,000)</button>
-          <button type="button" id="simReset">초기화</button>
-        </div>
-        <div class="sim-out" id="simOut" aria-live="polite"></div>
-        <p class="sim-formula">공식: 순수익 = 판매가 − 공급가 − 배송비 − round(판매가 × 수수료율% × 1.1, VAT 포함) − 기타비용 · 비용률 = (공급가+배송비+수수료+기타) ÷ 판매가</p>
-      </div>
-    </div>
+    <div class="card card-pad" id="moneyLeft"></div>
   </section>
 
   <!-- ── 섹션 3: 퍼널·키워드 ROI ── -->
@@ -335,23 +321,18 @@ footer b{color:var(--fg)}
       <h2>📈 퍼널 전환율 &amp; 키워드 ROI</h2>
       <div class="sec-meta" id="funnelMeta"></div>
     </div>
-    <div class="two-col">
-      <div class="card card-pad" id="funnelCard"></div>
-      <div class="card card-pad" id="keywordCard"></div>
-    </div>
+    <div class="card card-pad" id="funnelCard"></div>
+    <div class="card card-pad" id="keywordCard" style="margin-top:12px"></div>
   </section>
 
-  <!-- ── 섹션 4: 루틴 로그 ── -->
+  <!-- ── 섹션 4: 루틴 진행 현황 ── -->
   <section class="section" id="sec-routines">
     <div class="sec-head">
-      <h2>⏱ 봇별 루틴 실시간 로그</h2>
+      <h2>⏱ 루틴 진행 현황</h2>
       <div class="sec-meta" id="routineMeta"></div>
     </div>
-    <div class="card card-pad" id="routineLogCard"></div>
-    <div class="two-col" style="margin-top:12px">
-      <div class="card card-pad" id="ownerCard"></div>
-      <div class="card card-pad" id="warnCard"></div>
-    </div>
+    <div class="card card-pad" id="ownerCard"></div>
+    <div class="card card-pad" id="warnCard" style="margin-top:12px"></div>
   </section>
 </main>
 
@@ -379,6 +360,7 @@ const state = {
   fetchedAt: null,
   error: null,
   loading: false,
+  bizFilter: "all",
 };
 
 /* ── 포맷 도구 ── */
@@ -556,12 +538,19 @@ function summarizeRoutines(rows) {
   });
   const warnings = active.filter((r) => !["성공", "대기", "건너뜀"].includes(r.last_status))
     .map((r) => ({ name: r.name, owner: r.owner, cadence: r.cadence, last_status: r.last_status || "기록없음", updated_at: r.updated_at }));
+  Object.values(owners).forEach((x) => {
+    x.judged = x.success + x.warn;
+    x.rate_pct = x.judged ? roundHalfUp(x.success / x.judged * 1000) / 10 : null;
+  });
+  const problems = warnings.filter((x) => x.last_status === "미실행" || x.last_status === "실패");
   const success = byStatus["성공"] || 0;
   const judged = success + (byStatus["실패"] || 0) + (byStatus["미실행"] || 0) + (byStatus["건너뜀"] || 0) + (byStatus["미확인"] || 0);
   return {
     total: rows.length, active: active.length, by_status: byStatus,
     by_owner: Object.values(owners).sort((a, b) => b.active - a.active || a.owner.localeCompare(b.owner)),
-    warnings, warnings_count: warnings.length, warn_missed: byStatus["미실행"] || 0, warn_failed: byStatus["실패"] || 0,
+    warnings, warnings_count: warnings.length,
+    problems, problems_count: problems.length,
+    warn_missed: byStatus["미실행"] || 0, warn_failed: byStatus["실패"] || 0,
     warn_none: byStatus["기록없음"] || 0, success,
     success_ratio_active_pct: active.length ? roundHalfUp(success / active.length * 1000) / 10 : 0,
     completion_rate_pct: judged ? roundHalfUp(success / judged * 1000) / 10 : 0,
@@ -611,30 +600,25 @@ function renderKpi(m) {
     '<span>' + (week.week_start ? String(week.week_start).slice(5).replace("-", "/") + "~" + String(week.week_end).slice(5).replace("-", "/") : "이번 주") +
     (unconf.length ? ' · 미확인 ' + unconf.length : '') + '</span></div>';
 
-  // KPI 2 — 루틴
-  const today = todayLogs(m.routineLogs);
+  // KPI 2 — 루틴 (성공 ÷ 판정 대상(성공+경고) = 정상 진행률)
   const rt = m.routines || {};
   const active = rt.active || 0;
-  const success = rt.success || 0;
+  const ownersRt = rt.by_owner || [];
+  const okN = ownersRt.length ? ownersRt.reduce((s, o) => s + (num(o.success) || 0), 0) : (rt.success || 0);
+  const warnN = ownersRt.reduce((s, o) => s + (num(o.warn) || 0), 0);
+  const judgedN = okN + warnN;
+  const rRate = judgedN ? roundHalfUp(okN / judgedN * 1000) / 10 : null;
   const warnBits = [];
   if (rt.warn_missed) warnBits.push("미실행 " + rt.warn_missed);
   if (rt.warn_failed) warnBits.push("실패 " + rt.warn_failed);
   if (rt.warn_none) warnBits.push("기록없음 " + rt.warn_none);
-  let big2, sub2;
-  if (today.total > 0) {
-    big2 = today.rate + "%";
-    sub2 = "오늘 정상 " + today.ok + "/" + today.total + "건 (중복 제거)";
-  } else {
-    big2 = active ? fmtPct(rt.success_ratio_active_pct) : "—";
-    sub2 = active ? "최근 활성 루틴 성공 " + success + "/" + active + " · 오늘 로그 0건" : "루틴 데이터 없음";
-  }
   const k2 = $("kpiRoutine");
   k2.className = "kpi" + (warnBits.length ? " k-warn" : "");
   k2.innerHTML =
-    '<div class="kpi-head"><span class="kpi-label">⏱ 루틴 정상 완료율</span>' + srcBadge(!!state.sources.routineLogs && !rt._carried_over) + '</div>' +
-    '<div class="kpi-value ' + (today.total > 0 && today.failed > 0 ? "neg" : "ok") + '">' + big2 + '</div>' +
-    '<div class="kpi-sub">' + sub2 + '</div>' +
-    '<div class="kpi-foot"><span>활성 ' + active + '개 · 최근 성공 ' + fmtPct(rt.success_ratio_active_pct) + '</span>' +
+    '<div class="kpi-head"><span class="kpi-label">⏱ 루틴 정상 진행률</span>' + srcBadge(!!state.sources.routines && !rt._carried_over) + '</div>' +
+    '<div class="kpi-value ' + (rRate === null ? "" : rRate >= 90 ? "ok" : rRate >= 60 ? "warn" : "neg") + '">' + (rRate === null ? "—" : fmtPct(rRate)) + '</div>' +
+    '<div class="kpi-sub">활성 ' + active + '개 · 판정 ' + judgedN + '개 중 성공 ' + okN + '개</div>' +
+    '<div class="kpi-foot"><span>대기 ' + fmtInt((rt.by_status || {})["대기"] || 0) + '</span>' +
     (warnBits.length ? '<span class="warn-text">⚠ ' + warnBits.join(" · ") + '</span>' : '<span>경고 없음</span>') + '</div>';
 
   // KPI 3 — 사업 마스터
@@ -666,15 +650,6 @@ function renderKpi(m) {
     '<div class="kpi-foot"><span>' + (latestOpen ? esc(latestOpen.title) : '전체 ' + (al.total || 0) + '건') + '</span><span>urgent_alerts</span></div>';
 }
 
-function todayLogs(logs) {
-  const key = kstDayKey(new Date());
-  const today = (logs || []).filter((l) => l.ran_at && kstDayKey(new Date(l.ran_at)) === key);
-  const seen = new Set(), uniq = [];
-  for (const l of today) { const k = (l.routine_name || "") + "|" + (l.scheduled_round || ""); if (seen.has(k)) continue; seen.add(k); uniq.push(l); }
-  const ok = uniq.filter((l) => l.success).length;
-  return { total: uniq.length, ok, failed: uniq.length - ok, rate: uniq.length ? roundHalfUp(ok / uniq.length * 1000) / 10 : null, raw: today.length, rows: today };
-}
-
 /* ── 섹션 1: 사업 마스터 ── */
 const STATUS_META = {
   preparing: { icon: "⚪", label: "준비중", cls: "st-preparing" },
@@ -683,11 +658,28 @@ const STATUS_META = {
   review: { icon: "🔴", label: "중단검토", cls: "st-review" },
   stopped: { icon: "🔴", label: "중단검토", cls: "st-review" },
 };
+const BIZ_FILTERS = [
+  { key: "all", icon: "", label: "전체" },
+  { key: "active", icon: "🟢", label: "정상" },
+  { key: "watch", icon: "🟡", label: "주의" },
+  { key: "review", icon: "🔴", label: "중단검토" },
+  { key: "preparing", icon: "⚪", label: "준비중" },
+];
+function bizStatusKey(b) { return b.status === "stopped" ? "review" : (b.status || "preparing"); }
 function renderBusiness(m) {
-  $("businessMeta").innerHTML = '<span>business_master ' + m.business.length + '개</span>' + srcBadge(!!state.sources.business);
+  const counts = { all: m.business.length, active: 0, watch: 0, review: 0, preparing: 0 };
+  m.business.forEach((b) => { const k = bizStatusKey(b); if (k in counts) counts[k]++; else counts.preparing++; });
+  if (!BIZ_FILTERS.some((f) => f.key === state.bizFilter)) state.bizFilter = "all";
+  $("bizFilter").innerHTML = BIZ_FILTERS.map((f) =>
+    '<button type="button" class="fchip' + (state.bizFilter === f.key ? ' on' : '') + '" data-filter="' + f.key + '" aria-pressed="' + (state.bizFilter === f.key) + '">' +
+    (f.icon ? f.icon + ' ' : '') + esc(f.label) + ' <span class="cnt">' + (counts[f.key] || 0) + '</span></button>'
+  ).join("");
+  const shown = state.bizFilter === "all" ? m.business : m.business.filter((b) => bizStatusKey(b) === state.bizFilter);
+  $("businessMeta").innerHTML = '<span>business_master ' + m.business.length + '개' + (state.bizFilter === "all" ? "" : " · 표시 " + shown.length + "개") + '</span>' + srcBadge(!!state.sources.business);
   const grid = $("bizGrid");
   if (!m.business.length) { grid.innerHTML = '<div class="card empty">사업 마스터 데이터가 없습니다.</div>'; return; }
-  grid.innerHTML = m.business.map((b) => {
+  if (!shown.length) { grid.innerHTML = '<div class="card empty">「' + esc((BIZ_FILTERS.find((f) => f.key === state.bizFilter) || {}).label || "") + '」 상태인 사업이 없습니다.</div>'; return; }
+  grid.innerHTML = shown.map((b) => {
     const meta = STATUS_META[b.status === "stopped" ? "stopped" : b.status] || STATUS_META.preparing;
     const goal = num(b.goal_bep_krw);
     const cum = num(b.cumulative_net_krw) || 0;
@@ -781,59 +773,55 @@ function renderMoney(m) {
 
   $("moneyLeft").innerHTML = weekHtml + revHtml + costHtml;
 
-  // 시뮬레이터 프리셋 값 설정
-  const cp = (m.business || []).find((b) => b.business_id === "coupang-consignment");
-  const shipDefault = 3000;
-  let cpSupply = cp && num(cp.unit_cost_krw) !== null ? num(cp.unit_cost_krw) : 12000;
-  if (cp && /배송\s*3,?000/.test(String(cp.bep_note || ""))) cpSupply = Math.max(0, cpSupply - shipDefault);
-  const preset = { sale: (cp && num(cp.price_krw)) || 39900, supply: cpSupply, rate: (cp && num(cp.fee_rate_pct)) || 10.6 }; 
-  $("simPreset").dataset.sale = preset.sale; $("simPreset").dataset.supply = preset.supply; $("simPreset").dataset.rate = preset.rate;
-  $("simPreset").textContent = "소연골 프리셋 (" + fmtInt(preset.sale) + " / " + fmtInt(preset.supply) + ")";
-  runSim();
-}
-
-function runSim() {
-  const sale = num($("simSale").value) || 0;
-  const supply = num($("simSupply").value) || 0;
-  const ship = num($("simShip").value) || 0;
-  const rate = num($("simRate").value) || 0;
-  const other = num($("simOther").value) || 0;
-  const out = $("simOut");
-  if (sale <= 0) { out.innerHTML = '<div class="muted small">판매가를 1원 이상 입력하면 순수익이 표시됩니다.</div>'; return; }
-  const fee = roundHalfUp(sale * rate / 100 * 1.1);
-  const net = roundHalfUp(sale - supply - ship - fee - other);
-  const costBase = supply + ship + fee + other;
-  const costRatio = roundHalfUp(costBase / sale * 1000) / 10;
-  const margin = roundHalfUp(net / sale * 1000) / 10;
-  const scale = Math.max(sale, costBase, 1);
-  const seg = (cls, v) => '<i class="' + cls + '" style="width:' + clamp(v / scale * 100, 0, 100).toFixed(1) + '%"></i>';
-  out.innerHTML =
-    '<div class="sim-net">건당 순수익 <strong class="' + (net < 0 ? 'neg' : '') + '">' + fmtKRW(net) + '</strong></div>' +
-    '<div class="sim-pills">' +
-      '<span class="chip ' + (net < 0 ? 'blk' : 'ok') + '">순이익률 ' + fmtPct(margin) + '</span>' +
-      '<span class="chip ' + (costRatio > 100 ? 'blk' : costRatio > 70 ? 'warn' : 'gray') + '">비용률 ' + fmtPct(costRatio) + '</span>' +
-      '<span class="chip gray">수수료(VAT 포함) ' + fmtKRW(fee) + '</span>' +
-    '</div>' +
-    '<div class="stack-bar" aria-hidden="true">' + seg("seg-supply", supply) + seg("seg-ship", ship) + seg("seg-fee", fee) + seg("seg-other", other) + seg("seg-profit", Math.max(net, 0)) + '</div>' +
-    '<div class="sim-legend">' +
-      '<span><i class="seg-supply"></i>공급가 ' + fmtInt(supply) + '</span>' +
-      '<span><i class="seg-ship"></i>배송비 ' + fmtInt(ship) + '</span>' +
-      '<span><i class="seg-fee"></i>수수료 ' + fmtInt(fee) + '</span>' +
-      (other ? '<span><i class="seg-other"></i>기타 ' + fmtInt(other) + '</span>' : '') +
-      '<span><i class="seg-profit"></i>순수익 ' + fmtInt(net) + '</span>' +
-    '</div>' +
-    '<div class="tiny muted" style="margin-top:7px">판매가 ' + fmtInt(sale) + ' − 공급가 ' + fmtInt(supply) + ' − 배송비 ' + fmtInt(ship) + ' − 수수료 ' + fmtInt(fee) +
-      (other ? ' − 기타 ' + fmtInt(other) : '') + ' = ' + fmtKRW(net) + '</div>';
 }
 
 /* ── 섹션 3: 퍼널 & 키워드 ROI ── */
+const FUNNEL_CHANNELS = [
+  { key: "miniapp", label: "미니앱", re: /미니앱|앱인토스|오늘마감|공모주\s*경품|흑역사|발자취/ },
+  { key: "coupang", label: "쿠팡 파트너스", re: /쿠팡\s*파트너스/ },
+  { key: "sharelink", label: "토스 쉐어링크", re: /쉐어링크|토스쇼핑/ },
+  { key: "tenping", label: "텐핑", re: /텐핑|tenping/i },
+];
+function funnelChannelOf(platform) {
+  const p = String(platform || "");
+  const hit = FUNNEL_CHANNELS.find((c) => c.re.test(p));
+  return hit ? hit.label : null;
+}
+function funnelTotals(rows) {
+  const t = { posts: 0, views: 0, reactions: 0, clicks: 0, revenue_krw: 0 };
+  rows.forEach((r) => {
+    t.posts += num(r.posts) || 0; t.views += num(r.views) || 0; t.reactions += num(r.reactions) || 0;
+    t.clicks += num(r.clicks) || 0; t.revenue_krw += num(r.revenue_krw) || 0;
+  });
+  t.ctr_pct = t.views ? roundHalfUp(t.clicks / t.views * 10000) / 100 : 0;
+  t.reaction_rate_pct = t.views ? roundHalfUp(t.reactions / t.views * 10000) / 100 : 0;
+  t.click_revenue_krw = t.clicks ? Math.round(t.revenue_krw / t.clicks) : null;
+  return t;
+}
+function platformClass(p) {
+  const s = String(p || "");
+  if (/인스타\s*릴스/.test(s)) return "p-insta";
+  if (/인스타/.test(s)) return "p-insta2";
+  if (/스레드/.test(s)) return "p-threads";
+  if (/당근/.test(s)) return "p-daangn";
+  if (/^X$/i.test(s) || /트위터|twitter/i.test(s)) return "p-x";
+  if (/유튜브/.test(s)) return "p-youtube";
+  return "p-misc";
+}
+function platBadge(p) { return '<span class="plat-badge ' + platformClass(p) + '">' + esc(p || "(미지정)") + '</span>'; }
+
 function renderFunnel(m) {
   const r = m.reactions || {};
-  const t = r.totals || { posts: 0, views: 0, reactions: 0, clicks: 0, revenue_krw: 0 };
-  $("funnelMeta").innerHTML = '<span>reactions ' + (r.count || 0) + '건</span>' + srcBadge(!!state.sources.reactions);
+  const all = r.by_platform || [];
+  const applied = all.filter((p) => funnelChannelOf(p.platform));
+  const excluded = all.filter((p) => !funnelChannelOf(p.platform));
+  const t = funnelTotals(applied);
+  const exT = funnelTotals(excluded);
+  const appliedLabels = new Set(applied.map((p) => funnelChannelOf(p.platform)));
+  $("funnelMeta").innerHTML = '<span>전환 추적 채널 ' + applied.length + '개 · 제외 SNS ' + excluded.length + '개</span>' + srcBadge(!!state.sources.reactions);
 
   const funnelHtml =
-    '<h3 class="card-title">🔻 반응 퍼널 <span class="tiny muted">조회 → 반응 → 클릭 → 수익</span></h3>' +
+    '<h3 class="card-title">🔻 전환 퍼널 <span class="tiny muted">조회 → 클릭 → 수익 · 클릭·전환이 측정되는 적용 채널만</span></h3>' +
     '<div class="funnel">' +
       '<div class="fstep"><div class="f-label">게시물</div><div class="f-val">' + fmtInt(t.posts) + '</div><div class="f-rate">posts</div></div>' +
       '<div class="fstep"><div class="f-label">조회</div><div class="f-val">' + fmtInt(t.views) + '</div><div class="f-rate">views</div></div>' +
@@ -841,11 +829,20 @@ function renderFunnel(m) {
       '<div class="fstep"><div class="f-label">클릭</div><div class="f-val">' + fmtInt(t.clicks) + '</div><div class="f-rate">CTR ' + fmtPct(t.ctr_pct, 2) + '</div></div>' +
       '<div class="fstep"><div class="f-label">수익</div><div class="f-val">' + fmtKRW(t.revenue_krw) + '</div><div class="f-rate">클릭당 ' + (t.click_revenue_krw === null || t.click_revenue_krw === undefined ? "—" : fmtKRW(t.click_revenue_krw)) + '</div></div>' +
     '</div>' +
-    '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>플랫폼</th><th class="num">게시</th><th class="num">조회</th><th class="num">반응</th><th class="num">클릭</th><th class="num">CTR</th><th class="num">수익</th></tr></thead><tbody>' +
-    ((r.by_platform || []).length ? r.by_platform.map((p) =>
-      '<tr><td><b>' + esc(p.platform) + '</b></td><td class="num">' + fmtInt(p.posts) + '</td><td class="num">' + fmtInt(p.views) + '</td><td class="num">' + fmtInt(p.reactions) + '</td><td class="num">' + fmtInt(p.clicks) + '</td><td class="num">' + fmtPct(p.ctr_pct, 2) + '</td><td class="num">' + fmtKRW(p.revenue_krw) + '</td></tr>'
-    ).join("") : '<tr><td colspan="7" class="muted">플랫폼별 반응 데이터가 없습니다.</td></tr>') + '</tbody></table></div>' +
-    '<p class="tiny muted" style="margin:10px 0 0">CTR = 클릭 ÷ 조회 · 클릭당 단가 = 수익 ÷ 클릭 · 반응률 = 반응 ÷ 조회</p>';
+    '<div class="chips" style="margin-top:9px">' +
+      '<span class="tiny muted" style="font-weight:700;align-self:center">적용 채널</span>' +
+      FUNNEL_CHANNELS.map((c) => '<span class="chip ' + (appliedLabels.has(c.label) ? 'ok' : 'gray') + '">' + esc(c.label) + (appliedLabels.has(c.label) ? ' ✓' : '') + '</span>').join("") +
+    '</div>' +
+    (applied.length
+      ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>플랫폼</th><th class="num">게시</th><th class="num">조회</th><th class="num">반응</th><th class="num">클릭</th><th class="num">CTR</th><th class="num">수익</th></tr></thead><tbody>' +
+        applied.map((p) =>
+          '<tr><td>' + platBadge(p.platform) + '</td><td class="num">' + fmtInt(p.posts) + '</td><td class="num">' + fmtInt(p.views) + '</td><td class="num">' + fmtInt(p.reactions) + '</td><td class="num">' + fmtInt(p.clicks) + '</td><td class="num">' + fmtPct(p.ctr_pct, 2) + '</td><td class="num">' + fmtKRW(p.revenue_krw) + '</td></tr>'
+        ).join("") + '</tbody></table></div>'
+      : '<div class="empty small" style="margin-top:10px;padding:12px">적용 채널(미니앱 · 쿠팡 파트너스 · 토스 쉐어링크 · 텐핑)에 아직 클릭·전환 측정 기록이 없습니다.<br>일반 SNS 단순 게시물은 클릭이 측정되지 않아 퍼널 표에서 제외합니다.</div>') +
+    (excluded.length ? '<p class="tiny muted" style="margin:9px 0 0">제외 — 일반 SNS 단순 게시물 ' + excluded.length + '개 플랫폼: ' +
+      excluded.map((p) => esc(p.platform) + ' 게시 ' + fmtInt(p.posts) + '·조회 ' + fmtInt(p.views)).join(" / ") +
+      ' (합계 게시 ' + fmtInt(exT.posts) + '·조회 ' + fmtInt(exT.views) + '·반응 ' + fmtInt(exT.reactions) + ')</p>' : '') +
+    '<p class="tiny muted" style="margin:6px 0 0">CTR = 클릭 ÷ 조회 · 클릭당 단가 = 수익 ÷ 클릭 · 반응률 = 반응 ÷ 조회</p>';
   $("funnelCard").innerHTML = funnelHtml;
 
   // 키워드 ROI
@@ -854,21 +851,76 @@ function renderFunnel(m) {
   if (!k) { kc.innerHTML = '<h3 class="card-title">🔑 키워드 ROI</h3><div class="empty">keyword-roi.json 스냅샷이 없습니다.</div>'; return; }
   const kt = k.totals || {};
   const w = k.warning || {};
+  const pkb = k.platform_keyword_breakdown || [];
   const cats = Object.entries(k.categories || {}).sort((a, b) => (b[1].keywords || 0) - (a[1].keywords || 0));
   const catRows = cats.map(([name, c]) =>
     '<tr><td><b>' + esc(name) + '</b></td><td class="num">' + fmtInt(c.keywords) + '</td><td class="num">' + fmtInt(c.posted_keywords) + '</td><td class="num">' + fmtInt(c.posts) + '</td><td class="num">' + fmtInt(c.views) + '</td><td class="num">' + fmtInt(c.reactions) + '</td><td class="num">' + fmtKRW(c.revenue) + '</td><td class="num">' + fmtKRW(c.revenue_per_post) + '</td></tr>'
   ).join("");
+
+  // 누락·미매칭: 플랫폼별로 묶어서 표시
+  const wGroups = w.by_platform || [];
   const warnHtml = (w.flagged_total || w.total_rows)
     ? '<div class="alert-box"><div class="a-title">⚠ 키워드 누락·미매칭 ' + fmtInt(w.flagged_total) + '건 <span class="tiny" style="font-weight:600">/ 최근 ' + fmtInt(w.window_days || 7) + '일 기록 ' + fmtInt(w.total_rows) + '건</span></div>' +
       '<div class="a-sub">공백 ' + fmtInt(w.blank_count) + ' · 미매칭 ' + fmtInt(w.unmatched_count) + ' · 일부 ' + fmtInt(w.partial_count) + ' · 신규 ' + fmtInt(w.new_count) + '</div>' +
-      ((w.by_platform || []).length ? '<div class="chips">' + w.by_platform.map((p) => '<span class="chip ' + (p.count ? 'warn' : 'gray') + '">' + esc(p.platform) + ' ' + fmtInt(p.count) + (p.bot && p.bot !== p.platform && p.bot !== "(미지정)" ? ' (' + esc(p.bot) + ')' : '') + '</span>').join("") + '</div>' : '') +
-      ((w.unmatched_tokens || []).length ? '<div class="a-sub" style="margin-top:6px"><b>미매칭 키워드</b> ' + w.unmatched_tokens.slice(0, 16).map((x) => '<span class="chip gray" style="margin:2px 3px 0 0">' + esc(x) + '</span>').join("") + '</div>' : '') +
+      (wGroups.length ? '<div class="miss-groups">' + wGroups.map((p) => {
+        const reasons = [];
+        if (p.blank) reasons.push('<span class="chip warn">공백 ' + fmtInt(p.blank) + '</span>');
+        if (p.unmatched) reasons.push('<span class="chip warn">미매칭 ' + fmtInt(p.unmatched) + '</span>');
+        if (p.partial) reasons.push('<span class="chip info">일부 ' + fmtInt(p.partial) + '</span>');
+        if (p.new_count) reasons.push('<span class="chip blk">신규 +' + fmtInt(p.new_count) + '</span>');
+        const exs = p.examples || [];
+        const unm = pkb.filter((x) => x.platform === p.platform && !x.matched && !x.blank);
+        return '<div class="miss-group"><div class="miss-head">' + platBadge(p.platform) +
+          (p.bot && p.bot !== "(미지정)" && p.bot !== p.platform ? '<span class="tiny muted">' + esc(p.bot) + '</span>' : '') +
+          '<span class="cnt">' + fmtInt(p.count) + '건</span><span class="miss-reasons">' + reasons.join("") + '</span></div>' +
+          (exs.length ? '<ul class="miss-ex">' + exs.map((e) => '<li><span class="t">' + esc(e.title || "(제목 없음)") + '</span><span class="k">' +
+            (e.reason === "blank" ? "(키워드 비어 있음)" : esc(e.keyword || "") + (e.reason === "partial" && (e.unmatched_tokens || []).length ? " · 누락 " + esc((e.unmatched_tokens || []).join(", ")) : "")) + '</span></li>').join("") + '</ul>' : '') +
+          (unm.length ? '<div class="chips" style="margin-top:6px">' + unm.map((x) => '<span class="chip gray">' + esc(x.keyword) + ' · ' + fmtInt(x.posts) + '건</span>').join("") + '</div>' : '') +
+          '</div>';
+      }).join("") + '</div>' : '') +
       '</div>'
     : '<div class="alert-box" style="border-color:var(--line);background:var(--card2)"><div class="a-title" style="color:var(--green)">✓ 키워드 누락·미매칭 없음</div></div>';
 
+  // 플랫폼 × 키워드 분해
+  const pkbGroups = [];
+  const pkbIdx = {};
+  pkb.forEach((x) => {
+    const key = x.platform || "(미지정)";
+    let g = pkbIdx[key];
+    if (!g) { g = pkbIdx[key] = { platform: key, bot: x.bot, rows: [], posts: 0, views: 0, reactions: 0, revenue_krw: 0 }; pkbGroups.push(g); }
+    g.rows.push(x);
+    g.posts += num(x.posts) || 0; g.views += num(x.views) || 0; g.reactions += num(x.reactions) || 0; g.revenue_krw += num(x.revenue_krw) || 0;
+  });
+  const pkbHtml = pkb.length
+    ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>플랫폼 × 키워드</th><th>상태</th><th class="num">게시</th><th class="num">조회</th><th class="num">반응</th><th class="num">수익</th></tr></thead><tbody>' +
+      pkbGroups.map((g) =>
+        '<tr class="kw-group"><td colspan="6">' + platBadge(g.platform) +
+          (g.bot && g.bot !== "(미지정)" ? '<span class="g-meta">' + esc(g.bot) + '</span>' : '') +
+          '<span class="g-meta">게시 ' + fmtInt(g.posts) + ' · 조회 ' + fmtInt(g.views) + ' · 반응 ' + fmtInt(g.reactions) + ' · 수익 ' + fmtKRW(g.revenue_krw) + '</span></td></tr>' +
+        g.rows.map((x) => {
+          const st = x.blank ? '<span class="chip warn">키워드 누락</span>'
+            : x.matched ? '<span class="chip ok">매칭' + (x.category ? ' · ' + esc(x.category) : '') + '</span>'
+            : '<span class="chip warn">미매칭</span>';
+          return '<tr><td>' + platBadge(x.platform) + ' <span class="kw-dot ' + (x.matched ? '' : 'bad') + '"></span><b>' + esc(x.keyword) + '</b>' +
+            (x.matched && x.matched_keyword && x.matched_keyword !== x.keyword ? ' <span class="tiny muted">→ ' + esc(x.matched_keyword) + '</span>' : '') + '</td>' +
+            '<td>' + st + '</td><td class="num">' + fmtInt(x.posts) + '</td><td class="num">' + fmtInt(x.views) + '</td><td class="num">' + fmtInt(x.reactions) + '</td><td class="num">' + fmtKRW(x.revenue_krw) + '</td></tr>';
+        }).join("")
+      ).join("") + '</tbody></table></div>'
+    : '<div class="empty small">플랫폼 × 키워드 분해 데이터가 없습니다.</div>';
+
+  // 키워드 → 플랫폼 매핑 (상위 키워드 표에 플랫폼 배지로 표시)
+  const kwPlatformMap = {};
+  pkb.forEach((x) => {
+    [x.keyword, x.matched_keyword].filter(Boolean).forEach((name) => {
+      const arr = kwPlatformMap[name] || (kwPlatformMap[name] = []);
+      if (!arr.includes(x.platform)) arr.push(x.platform);
+    });
+  });
+  const kwBadges = (name) => ((kwPlatformMap[name] || []).map((p) => platBadge(p)).join(" ") || '<span class="tiny muted">—</span>');
+
   const topHtml = (k.top_keywords || []).length
-    ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>키워드</th><th>카테고리</th><th class="num">게시</th><th class="num">조회</th><th class="num">반응</th><th class="num">수익</th></tr></thead><tbody>' +
-      k.top_keywords.map((x) => '<tr><td><b>' + esc(x.keyword) + '</b></td><td>' + esc(x.category || "—") + '</td><td class="num">' + fmtInt(x.posts) + '</td><td class="num">' + fmtInt(x.views) + '</td><td class="num">' + fmtInt(x.reactions) + '</td><td class="num">' + fmtKRW(x.revenue_krw) + '</td></tr>').join("") +
+    ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>키워드</th><th>플랫폼</th><th>카테고리</th><th class="num">게시</th><th class="num">조회</th><th class="num">반응</th><th class="num">수익</th></tr></thead><tbody>' +
+      k.top_keywords.map((x) => '<tr><td><b>' + esc(x.keyword) + '</b></td><td>' + kwBadges(x.keyword) + '</td><td>' + esc(x.category || "—") + '</td><td class="num">' + fmtInt(x.posts) + '</td><td class="num">' + fmtInt(x.views) + '</td><td class="num">' + fmtInt(x.reactions) + '</td><td class="num">' + fmtKRW(x.revenue_krw) + '</td></tr>').join("") +
       '</tbody></table></div>'
     : '<div class="empty small">게시·반응이 연결된 키워드가 아직 없습니다.<br>키워드 ' + fmtInt(k.keyword_count) + '개 중 게시 ' + fmtInt(kt.posts) + '건 · 조회 ' + fmtInt(kt.views) + ' — 키워드 매칭부터 채워야 ROI가 쌓입니다.</div>';
 
@@ -884,63 +936,57 @@ function renderFunnel(m) {
       '<div class="week-cell"><div class="w-label">반응</div><div class="w-val">' + fmtInt(kt.reactions) + '</div></div>' +
       '<div class="week-cell"><div class="w-label">수익</div><div class="w-val">' + fmtKRW(kt.revenue_krw) + '</div></div>' +
     '</div>' + warnHtml +
+    '<div class="sub-block"><div class="sub-head"><span>🧩 플랫폼 × 키워드</span><span class="sum">' + fmtInt(k.platform_keyword_count || pkb.length) + '개 조합 · ' + fmtInt(pkbGroups.length) + '개 플랫폼</span></div>' + pkbHtml + '</div>' +
+    '<div class="sub-block"><div class="sub-head"><span>📂 카테고리별 ROI</span><span class="sum">' + cats.length + '개</span></div>' +
     '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>카테고리</th><th class="num">키워드</th><th class="num">게시 키워드</th><th class="num">게시</th><th class="num">조회</th><th class="num">반응</th><th class="num">수익</th><th class="num">게시당 수익</th></tr></thead><tbody>' +
-    (catRows || '<tr><td colspan="8" class="muted">카테고리 데이터 없음</td></tr>') + '</tbody></table></div>' +
+    (catRows || '<tr><td colspan="8" class="muted">카테고리 데이터 없음</td></tr>') + '</tbody></table></div></div>' +
     '<div class="sub-block"><div class="sub-head"><span>🏆 상위 키워드</span><span class="sum">' + (k.top_keywords || []).length + '개</span></div>' + topHtml + '</div>' +
     '<div class="sub-block"><div class="sub-head"><span>💬 반응 키워드</span><span class="sum">' + fmtInt(k.reaction_keywords_count) + '개 · 매칭 ' + fmtInt(k.reaction_keywords_matched) + '</span></div>' + rkHtml + '</div>';
 }
 
-/* ── 섹션 4: 루틴 로그 ── */
-function dedupeLogs(logs) {
-  const seen = new Set(), out = [];
-  for (const l of logs || []) {
-    const k = (l.bot_name || "") + "|" + (l.routine_name || "") + "|" + (l.scheduled_round || "");
-    if (seen.has(k)) continue;
-    seen.add(k); out.push(l);
-  }
-  return out;
-}
+/* ── 섹션 4: 루틴 진행 현황 ── */
+function rateClass(rate) { return rate === null || rate === undefined ? "na" : rate >= 90 ? "ok" : rate >= 60 ? "warn" : "neg"; }
 function renderRoutines(m) {
-  const rawLogs = m.routineLogs || [];
-  const logs = dedupeLogs(rawLogs);
-  const today = todayLogs(rawLogs);
-  $("routineMeta").innerHTML = '<span>routine_logs ' + rawLogs.length + '건 · 오늘 ' + today.total + '건(중복 제거)</span>' + srcBadge(!!state.sources.routineLogs);
-
-  const logHtml =
-    '<h3 class="card-title">🧾 최신 루틴 실행 로그 <span class="tiny muted">성공률(오늘) ' + (today.total ? today.rate + '%' : '—') + ' · 원본 ' + rawLogs.length + '행 → 중복 제거 ' + logs.length + '건</span></h3>' +
-    (logs.length ? '<div>' + logs.map((l) => {
-      const ok = l.success;
-      return '<div class="log-item">' +
-        '<div class="log-time">' + fmtDT(l.ran_at) + '<br><span class="tiny">' + (l.scheduled_round || "") + '</span></div>' +
-        '<div class="log-bot">🤖 ' + esc(l.bot_name || "—") + '</div>' +
-        '<div class="log-main"><div class="log-name">' + esc(l.routine_name || "—") + '</div>' +
-          (l.metric ? '<div class="log-meta">' + esc(l.metric) + '</div>' : '') + '</div>' +
-        '<div class="log-side">' +
-          '<span class="pill ' + (ok ? 'ok' : 'blk') + '">' + (ok ? '✓ 성공' : '✕ 실패') + '</span>' +
-          '<span class="pill ' + (l.auth_verified ? 'ok' : 'gray') + '" title="x-bot-key 인증 여부">' + (l.auth_verified ? '🔐 인증' : '미인증') + '</span>' +
-        '</div></div>';
-    }).join("") + '</div>' : '<div class="empty">루틴 로그가 없습니다.</div>');
-  $("routineLogCard").innerHTML = logHtml;
-
   const rt = m.routines || {};
   const owners = rt.by_owner || [];
-  $("ownerCard").innerHTML =
-    '<h3 class="card-title">🤖 봇별 활성 루틴 현황 <span class="tiny muted">활성 ' + (rt.active || 0) + ' / 전체 ' + (rt.total || 0) + ' · 최근 성공 ' + fmtPct(rt.success_ratio_active_pct) + '</span></h3>' +
-    (owners.length ? '<div class="owner-grid">' + owners.map((o) =>
-      '<div class="owner-card"><div class="o-name"><span>' + esc(o.owner) + '</span><span>' + fmtInt(o.active) + '</span></div>' +
-      '<div class="o-nums">성공 <b>' + fmtInt(o.success) + '</b> · 경고 <span class="w">' + fmtInt(o.warn) + '</span><br>대기 ' + fmtInt(o.waiting) + ' · 기록없음 ' + fmtInt(o.none) + '</div></div>'
-    ).join("") + '</div>' : '<div class="empty small">routines 스냅샷이 없습니다.</div>');
+  const okN = owners.reduce((s, o) => s + (num(o.success) || 0), 0);
+  const warnN = owners.reduce((s, o) => s + (num(o.warn) || 0), 0);
+  const judgedN = okN + warnN;
+  const rate = judgedN ? roundHalfUp(okN / judgedN * 1000) / 10 : null;
+  const problems = (rt.problems && rt.problems.length ? rt.problems : (rt.warnings || []).filter((x) => x.last_status === "미실행" || x.last_status === "실패"));
+  const waiting = (rt.by_status || {})["대기"] || 0;
+  const noneN = rt.warn_none || 0;
+  $("routineMeta").innerHTML = '<span>활성 ' + fmtInt(rt.active) + ' / 전체 ' + fmtInt(rt.total) + ' · 판정 ' + fmtInt(judgedN) + '개 중 성공 ' + fmtInt(okN) + '개</span>' + srcBadge(!!state.sources.routines && !rt._carried_over);
 
-  const warnings = rt.warnings || [];
+  $("ownerCard").innerHTML =
+    '<h3 class="card-title">🤖 봇별 정상 진행률 <span class="tiny muted">정상 진행률 = 성공 ÷ 판정 대상(성공+경고) · 대기·기록없음은 판정 제외</span></h3>' +
+    '<div class="week-strip" style="grid-template-columns:repeat(4,minmax(0,1fr))">' +
+      '<div class="week-cell"><div class="w-label">전체 정상 진행률</div><div class="w-val ' + (rate !== null && rate >= 90 ? "pos" : rate !== null && rate < 60 ? "neg" : "") + '">' + (rate === null ? "—" : fmtPct(rate)) + '</div></div>' +
+      '<div class="week-cell"><div class="w-label">활성 루틴</div><div class="w-val">' + fmtInt(rt.active) + '</div></div>' +
+      '<div class="week-cell"><div class="w-label">성공 / 경고</div><div class="w-val">' + fmtInt(okN) + ' <span class="tiny muted">/</span> ' + fmtInt(warnN) + '</div></div>' +
+      '<div class="week-cell"><div class="w-label">대기 · 기록없음</div><div class="w-val">' + fmtInt(waiting) + ' <span class="tiny muted">·</span> ' + fmtInt(noneN) + '</div></div>' +
+    '</div>' +
+    (owners.length ? '<div class="owner-grid">' + owners.map((o) => {
+      const or = o.rate_pct !== undefined ? o.rate_pct : (o.success + o.warn ? roundHalfUp(o.success / (o.success + o.warn) * 1000) / 10 : null);
+      const cls = rateClass(or);
+      const hasWarn = (o.warn || 0) > 0;
+      return '<div class="owner-card' + (hasWarn ? ' has-warn' : '') + '"><div class="o-top"><div class="o-name">' + esc(o.owner) + '</div><div class="o-active">활성 ' + fmtInt(o.active) + '</div></div>' +
+        '<div class="o-rate ' + cls + '">' + (or === null ? '판정 대기' : fmtPct(or)) + '</div>' +
+        '<div class="o-bar ' + cls + '"><i style="width:' + (or === null ? 0 : clamp(or, 0, 100)).toFixed(1) + '%"></i></div>' +
+        '<div class="o-nums">성공 <b>' + fmtInt(o.success) + '</b> · 경고 <span class="' + (hasWarn ? 'w' : '') + '">' + fmtInt(o.warn) + '</span> · 대기 ' + fmtInt(o.waiting) + ' · 기록없음 ' + fmtInt(o.none) + '</div></div>';
+    }).join("") + '</div>' : '<div class="empty small">routines 스냅샷이 없습니다.</div>');
+
   $("warnCard").innerHTML =
-    '<h3 class="card-title">⚠ 미실행·실패 경고 <span class="tiny muted">' + fmtInt(rt.warnings_count || warnings.length) + '건 (미실행 ' + fmtInt(rt.warn_missed) + ' · 실패 ' + fmtInt(rt.warn_failed) + ' · 기록없음 ' + fmtInt(rt.warn_none) + ')</span></h3>' +
-    (warnings.length ? '<div class="warn-list">' + warnings.map((x) => {
-      const st = x.last_status || "기록없음";
-      const cls = st === "실패" ? "blk" : st === "미실행" ? "warn" : "gray";
+    '<h3 class="card-title">⚠ 문제 있는 루틴 — 미실행·실패 <span class="tiny muted">' + fmtInt(problems.length) + '건 (미실행 ' + fmtInt(rt.warn_missed) + ' · 실패 ' + fmtInt(rt.warn_failed) + ')</span></h3>' +
+    (problems.length ? '<div class="warn-list">' + problems.map((x) => {
+      const st = x.last_status || "미실행";
+      const cls = st === "실패" ? "blk" : "warn";
       return '<div class="warn-row"><div class="w-main"><div class="w-name">' + esc(x.name) + '</div><div class="w-meta">' + esc(x.owner || "—") + ' · ' + esc(x.cadence || "—") + (x.updated_at ? ' · ' + fmtDT(x.updated_at) : '') + '</div></div>' +
         '<span class="chip ' + cls + '">' + esc(st) + '</span></div>';
-    }).join("") + '</div>' : '<div class="empty small">경고 중인 활성 루틴이 없습니다.</div>');
+    }).join("") + '</div>' : '<div class="empty small">문제 있는(미실행·실패) 활성 루틴이 없습니다.</div>') +
+    (noneN ? '<p class="tiny muted" style="margin:8px 0 0">기록없음 ' + fmtInt(noneN) + '건은 집계 지연일 수 있어 문제 목록에서 제외했습니다.</p>' : '');
 }
+
 
 /* ── 헤더·푸터 ── */
 function renderChrome(m) {
@@ -959,7 +1005,7 @@ function renderChrome(m) {
   if (state.error) { err.hidden = false; err.textContent = "⚠ " + state.error; } else err.hidden = true;
 
   $("footer").innerHTML =
-    '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
+    '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · urgent_alerts · costs</div>' +
     '<div><b>스냅샷(data.json)</b> — anon RLS로 막힌 revenue · reactions · routines · weekly_net_profit · keyword-roi.json 요약 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼.</div>';
 }
@@ -996,18 +1042,11 @@ document.addEventListener("DOMContentLoaded", () => {
   applyThemeIcon();
   $("themeBtn").addEventListener("click", toggleTheme);
   $("refreshBtn").addEventListener("click", loadAll);
-  ["simSale", "simSupply", "simShip", "simRate", "simOther"].forEach((id) => $(id).addEventListener("input", runSim));
-  $("simPreset").addEventListener("click", () => {
-    const b = $("simPreset");
-    $("simSale").value = b.dataset.sale || 39900;
-    $("simSupply").value = b.dataset.supply || 12000;
-    $("simShip").value = 3000;
-    $("simRate").value = b.dataset.rate || 10.6;
-    $("simOther").value = 0;
-    runSim();
-  });
-  $("simReset").addEventListener("click", () => {
-    $("simSale").value = 39900; $("simSupply").value = 12000; $("simShip").value = 3000; $("simRate").value = 10.6; $("simOther").value = 0; runSim();
+  $("bizFilter").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-filter]");
+    if (!btn) return;
+    state.bizFilter = btn.dataset.filter || "all";
+    renderBusiness(buildModel());
   });
   loadAll();
   // 탭이 보일 때만 60초 자동 새로고침
