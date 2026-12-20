@@ -606,6 +606,8 @@ table.mx tr:last-child td{border-bottom:0}
 .ci-grow .ci-delta.flat{color:var(--muted)}
 .ci-metrics{display:flex;flex-wrap:wrap;gap:1px 8px;font-size:calc(10.5px*var(--fs-scale,1));font-weight:650;color:var(--muted);line-height:1.45;min-width:0}
 .ci-metrics b{color:var(--fg);font-weight:800;font-variant-numeric:tabular-nums}
+.ci-metrics .ci-delta.er{font-size:calc(10px*var(--fs-scale,1));font-weight:800;margin-left:1px}
+.ch-stat .ci-delta.er{font-size:calc(10.5px*var(--fs-scale,1));font-weight:800;margin-left:2px}
 
 /* ── v7: 🎯 다음 수익 마일스톤 (돈 흐름 차트 아래 남은 공간) ── */
 .ms-box{margin-top:auto;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -1161,6 +1163,7 @@ try{var _fs=localStorage.getItem("cc-font-scale-v1");if(_fs==="sm"||_fs==="md"||
         <a class="wing-link" href="https://sharelink.toss.im/" target="_blank" rel="noopener noreferrer" title="토스 쉐어링크">🔗 토스 쉐어링크</a>
         <a class="wing-link" href="https://partners.coupang.com/" target="_blank" rel="noopener noreferrer" title="쿠팡 파트너스">🛒 쿠팡 파트너스</a>
         <a class="wing-link" href="https://wing.coupang.com/" target="_blank" rel="noopener noreferrer" title="쿠팡 윙 — 판매자 센터">🟠 쿠팡 윙</a>
+        <a class="wing-link" href="https://jdstr86.github.io/command-center/coupang/" target="_blank" rel="noopener noreferrer" title="쿠팡 마진·엑셀 정산 계산기">🧮 쿠팡 마진·정산기</a>
         <a class="wing-link" href="https://www.gonyb2b.com/" target="_blank" rel="noopener noreferrer" title="건온연 B2B 도매몰 — www.gonyb2b.com">📦 건온연 B2B</a>
         <a class="wing-link" href="https://itemscout.io/" target="_blank" rel="noopener noreferrer" title="아이템스카우트 — 키워드·시장 분석">🔎 아이템스카우트</a>
         <a class="wing-link" href="https://tolt.link/jdstr" target="_blank" rel="noopener noreferrer" title="Wellows 제휴 링크 — tolt.link/jdstr">🤝 Wellows 제휴</a>
@@ -3364,6 +3367,16 @@ function ciDeltaNum(n) {
   return "0";
 }
 function ciDeltaCls(n) { const v = Math.round(Number(n)); return v > 0 ? "up" : v < 0 ? "down" : "flat"; }
+/* v23: 참여율 증감(%p) — 직전 히스토리 스냅샷 대비. 예: (+0.12%p) 초록 / (-0.05%p) 빨강 / (0%p) 회색. null 이면 아무것도 표시하지 않음 */
+function ciEngDeltaSpan(n, basisDate) {
+  if (n === null || n === undefined || isNaN(Number(n))) return "";
+  const v = Number(n);
+  const cls = v > 0 ? "up" : v < 0 ? "down" : "flat";
+  const sign = v > 0 ? "+" : v < 0 ? "-" : "";
+  const txt = "(" + sign + Math.abs(v).toFixed(2) + "%p)";
+  const tip = (basisDate ? "직전 기록(" + basisDate + ") 대비 " : "직전 기록 대비 ") + "참여율 증감";
+  return ' <span class="ci-delta er ' + cls + '" title="' + esc(tip) + '">' + txt + '</span>';
+}
 function fmtAvgViews(n) {
   const v = num(n);
   if (v === null) return "—";
@@ -3412,6 +3425,7 @@ function renderChannelChart(m) {
     const hasDelta = dv !== null || df !== null;
     const av = (p.avg_views_per_post === null || p.avg_views_per_post === undefined) ? null : Number(p.avg_views_per_post);
     const er = (p.engagement_rate_pct === null || p.engagement_rate_pct === undefined) ? null : Number(p.engagement_rate_pct);
+    const erd = (p.engagement_delta === null || p.engagement_delta === undefined) ? null : Number(p.engagement_delta);
     const partial = !!p.reactions_partial;
     const tip = p.platform + (p.accounts ? ' · 계정 ' + p.accounts + '개' : '') + (p.posts_source ? ' · 게시 ' + p.posts_source : '') + (p.as_of ? ' · ' + p.as_of : '') + (hasDelta && bdate ? ' · 직전 ' + bdate + ' 대비' : '');
     // v7: 플랫폼별 증감 문구 — `인스타 · 조회 +N · 팔로워 +N` (기준선만 있는 첫날엔 `인스타 · 기준일 12/20`)
@@ -3428,7 +3442,7 @@ function renderChannelChart(m) {
     const erTip = '반응 ' + fmtInt(p.reactions || 0) + ' ÷ 조회 ' + (v === null ? '—' : fmtInt(v)) + ' × 100%' + (partial ? ' · 일부 계정 반응 미기재(' + fmtInt(p.reaction_accounts || 0) + '/' + fmtInt(p.accounts || 0) + ')' : '');
     const metrics = '<div class="ci-metrics">' +
       '<span>게시당 평균 조회 <b>' + fmtAvgViews(av) + '</b></span>' +
-      '<span title="' + esc(erTip) + '">참여율 <b>' + (er === null ? "—" : fmtPct(er, 2) + (partial ? '*' : '')) + '</b></span>' +
+      '<span title="' + esc(erTip) + '">참여율 <b>' + (er === null ? "—" : fmtPct(er, 2) + (partial ? '*' : '')) + '</b>' + (er === null ? '' : ciEngDeltaSpan(erd, bdate)) + '</span>' +
       '</div>';
     return '<div class="ci-row" title="' + esc(tip) + '">' +
       '<div class="ci-top"><span class="ci-name">' + esc(platLabel(p)) + '</span>' +
@@ -3451,6 +3465,7 @@ function renderChannelChart(m) {
   const memT = nn(totals.members_total);
   const tb = (totals.delta_basis && totals.delta_basis.date) ? String(totals.delta_basis.date).slice(5).replace("-", "/") : null;
   const totEr = (totals.engagement_rate_pct === null || totals.engagement_rate_pct === undefined) ? null : Number(totals.engagement_rate_pct);
+  const totErD = (totals.engagement_delta === null || totals.engagement_delta === undefined) ? null : Number(totals.engagement_delta);
   // v9: 📈 오늘 전일 대비 증감 전용 요약 박스 — 첫 기준선일 땐 측정 시작 안내
   const dayDeltas = [["조회", tv], ["구독", tsubD], ["팔로워", tfolD], ["멤버", tmemD]];
   const hasDayDelta = dayDeltas.some((x) => x[1] !== null);
@@ -3473,14 +3488,14 @@ function renderChannelChart(m) {
         '<span class="ch-stat" title="팔로워 = 인스타 + 스레드 + X + 포스타입 + 네이버 블로그(이웃)">팔로워 <b>' + (folT === null ? "—" : fmtInt(folT)) + '</b>' + (tfolD !== null ? ' ' + ciDeltaSpan(tfolD, tb) : '') + '</span>' +
         '<span class="ch-stat" title="멤버 = 당근 카페">멤버 <b>' + (memT === null ? "—" : fmtInt(memT)) + '</b>' + (tmemD !== null ? ' ' + ciDeltaSpan(tmemD, tb) : '') + '</span>' +
         '<span class="ch-stat">게시 <b>' + fmtInt(totals.posts) + '</b></span>' +
-        '<span class="ch-stat" title="반응 ' + fmtInt(totals.reactions || 0) + ' ÷ 조회 ' + fmtInt(totals.views) + ' × 100%">참여율 <b>' + (totEr === null ? "—" : fmtPct(totEr, 2) + (totals.reactions_partial ? '*' : '')) + '</b></span>' +
+        '<span class="ch-stat" title="반응 ' + fmtInt(totals.reactions || 0) + ' ÷ 조회 ' + fmtInt(totals.views) + ' × 100%">참여율 <b>' + (totEr === null ? "—" : fmtPct(totEr, 2) + (totals.reactions_partial ? '*' : '')) + '</b>' + (totEr === null ? '' : ciEngDeltaSpan(totErD, tb)) + '</span>' +
       '</div></div>' +
     deltaBox +
     '<div class="ci-rows">' + rowsHtml + '</div>' +
     '<div class="chart-foot">' +
       '각 채널 최신 집계 합(기간은 채널마다 다름)' + (asTxt ? ' · ' + esc(asTxt) : '') + (othersN ? ' · 그 외 채널 ' + fmtInt(othersN) + '개' : '') +
       ' · 구독자=유튜브+뉴스레터 · 팔로워=인스타+스레드+X+포스타입+네이버 블로그(이웃) · 멤버=당근' +
-      '<br>게시당 평균 조회 = 조회÷게시 · 참여율 = 반응(좋아요·댓글·공유·저장)÷조회×100% · 게시 0·반응 0·미집계는 — · <b>*</b> 일부 계정 반응 미기재 · 증감은 전날 기록 대비 · 뉴스레터 구독자는 수동 확인값</div>';
+      '<br>게시당 평균 조회 = 조회÷게시 · 참여율 = 반응(좋아요·댓글·공유·저장)÷조회×100% · 게시 0·반응 0·미집계는 — · <b>*</b> 일부 계정 반응 미기재 · 괄호 (+0.12%p)는 전일 기록 대비 참여율 증감 · 증감은 전날 기록 대비 · 뉴스레터 구독자는 수동 확인값</div>';
 }
 
 /* ── 뜨는 키워드 TOP 10 · 분류별 (콘텐츠 봇 연동) ── */
@@ -3743,7 +3758,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
-    '<div><b>암호화 스냅샷(data.enc.json · PBKDF2 + AES-256-GCM · PIN 잠금)</b> — 공개 repo 에는 평문 data.json · trending-keywords.json 을 두지 않으며(삭제), 브라우저에서 PIN으로만 복호화합니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(9채널 고정 실측 퍼널 — 앱인토스 3종·쿠팡 파트너스·토스 쉐어링크·텐핑·웹 GA4·크몽·검은망고) · calendar(📅 중요 업무 캘린더 — 구글 캘린더 ICS 주요 일정) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율 — 8개 플랫폼 고정 순서: 당근·인스타·유튜브·X·스레드·포스타입·뉴스레터·네이버 블로그) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 계정 그룹 도넛 8개 4열×2줄 고정 순서(피클·그냥·뮤즈·DB뮤즈·클(맥)·클(PC)·버드·그록=X manager+트레이딩 합산): 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 주간 초기화(클로드 목 03:00·그록 수 08:49) + 실측 Anchor 기준점) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>암호화 스냅샷(data.enc.json · PBKDF2 + AES-256-GCM · PIN 잠금)</b> — 공개 repo 에는 평문 data.json · trending-keywords.json 을 두지 않으며(삭제), 브라우저에서 PIN으로만 복호화합니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(9채널 고정 실측 퍼널 — 앱인토스 3종·쿠팡 파트너스·토스 쉐어링크·텐핑·웹 GA4·크몽·검은망고) · calendar(📅 중요 업무 캘린더 — 구글 캘린더 ICS 주요 일정) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율·참여율 증감(%p) — 8개 플랫폼 고정 순서: 당근·인스타·유튜브·X·스레드·포스타입·뉴스레터·네이버 블로그) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 계정 그룹 도넛 8개 4열×2줄 고정 순서(피클·그냥·뮤즈·DB뮤즈·클(맥)·클(PC)·버드·그록=X manager+트레이딩 합산): 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 주간 초기화(클로드 목 03:00·그록 수 08:49) + 실측 Anchor 기준점) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿과 PIN이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼 · 잠금은 🔒 버튼.</div>';
 }
 
