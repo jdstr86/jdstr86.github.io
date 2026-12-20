@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T16:26:42+09:00",
- "generated_at_utc": "2026-12-20T07:26:42Z",
+ "generated_at": "2026-12-20T16:28:23+09:00",
+ "generated_at_utc": "2026-12-20T07:28:23Z",
  "timezone": "Asia/Seoul",
  "meta": {
   "title": "실시간 AI 지휘통제실 데이터 스냅샷",
@@ -81,7 +81,7 @@
   ],
   "cost_ratio_pct": 3324.5,
   "margin_pct": -3224.5,
-  "computed_at": "2026-12-20T16:26:43+09:00",
+  "computed_at": "2026-12-20T16:28:23+09:00",
   "formula": "주간 순수익 = 수익(revenue 주간 신규분) − 비용(costs 합)"
  },
  "business_master": [
@@ -658,20 +658,6 @@
     "updated_at": null
    },
    {
-    "name": "X 답글 추천 글 및 초안 큐레이션 (10:30)",
-    "owner": "X manager",
-    "cadence": "정기 / 매일 / 10:30 (±15분)",
-    "last_status": "건너뜀",
-    "updated_at": "2026-12-18T12:31:00+00:00"
-   },
-   {
-    "name": "매일 SNS 짤 가공 및 원글 인용 큐레이션",
-    "owner": "X manager",
-    "cadence": "정기 / 매일 / 10:00 전후",
-    "last_status": "건너뜀",
-    "updated_at": "2026-12-18T03:24:00+00:00"
-   },
-   {
     "name": "노션 협업 큐 오전 확인",
     "owner": "버드",
     "cadence": "매일 / 09:00",
@@ -763,7 +749,7 @@
     "updated_at": null
    }
   ],
-  "warnings_count": 20,
+  "warnings_count": 18,
   "warn_missed": 7,
   "warn_failed": 3,
   "warn_none": 8,
