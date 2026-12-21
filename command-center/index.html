@@ -3472,7 +3472,7 @@ function renderHealthChart(m) {
     const hasD = daHasNum(it.delta);
     const ta = hasTA ? Math.round(Number(it.today_added)) : null;
     const todayBit = ta === null ? "" : '<b class="da-today' + (ta > 0 ? " up" : "") + '" title="오늘(KST) 날짜 기준 신규 적재 건수">오늘 +' + fmtInt(ta) + '</b>';
-    if (hasD) return todayBit ? '<span class="da-grow">' + todayBit + ' <span class="da-grow-muted">· 직전 기록 대비</span></span>' : "";
+    if (hasD) return todayBit ? '<span class="da-grow">' + todayBit + '</span>' : "";
     // 이력 1일차(직전 기록 없음): 오늘 +N · 기준일 측정 시작
     return '<span class="da-grow">' + (todayBit ? todayBit + ' · <span class="da-grow-muted">기준일 측정 시작</span>' : '<span class="da-grow-muted">기준일 측정 시작 · 내일부터 증감 표시</span>') + '</span>';
   };
