@@ -1468,11 +1468,12 @@ function parseBackupAlerts(rows) {
 }
 function applyBackupStates(routines, states) {
   if (!routines || !Array.isArray(routines.problems)) return;
+  const botTag = (p) => (p.backup_mode === "bot" && p.backup_bot ? "(" + p.backup_bot + ")" : "");
   routines.problems.forEach((p) => {
     if (p.backup_mode === "manual") { p.backup_state = "manual"; p.backup_badge = BK_BADGE.manual; return; }
     const st = states && states[bkKey(p.owner, p.name)];
-    if (st) { p.backup_state = st.state; p.backup_badge = BK_BADGE[st.state] || p.backup_badge; p.backup_updated_at = st.updated_at; }
-    else if (!p.backup_state) { p.backup_state = "waiting"; p.backup_badge = BK_BADGE.waiting; }
+    if (st) { p.backup_state = st.state; p.backup_badge = (BK_BADGE[st.state] || p.backup_badge) + botTag(p); p.backup_updated_at = st.updated_at; }
+    else if (!p.backup_state) { p.backup_state = "waiting"; p.backup_badge = BK_BADGE.waiting + botTag(p); }
   });
   const cnt = { running: 0, waiting: 0, done: 0, manual: 0 };
   routines.problems.forEach((p) => { const k = p.backup_state || "waiting"; cnt[k] = (cnt[k] || 0) + 1; });
@@ -1483,7 +1484,8 @@ function applyBackupStates(routines, states) {
     const pick = sts.length ? (BK_ORDER.find((k) => sts.includes(k)) || null) : null;
     o.backup_state = pick; o.backup_badge = pick ? BK_BADGE[pick] : null;
   });
-  routines.backup = Object.assign({}, routines.backup || {}, cnt, { pickle_problems: cnt.running + cnt.waiting + cnt.done, manual_problems: cnt.manual });
+  const delegated = routines.problems.filter((p) => p.backup_mode === "bot").length;
+  routines.backup = Object.assign({}, routines.backup || {}, cnt, { pickle_problems: cnt.running + cnt.waiting + cnt.done - delegated, delegated_problems: delegated, manual_problems: cnt.manual });
 }
 
 /* ── v28: 🚨 대표님 전용 긴급알림 필터 — 대표님이 직접 보고 처리할 것만 카운트·표시 (build_command_center.py is_owner_urgent_alert 와 동일 규칙) ── */
@@ -2382,9 +2384,9 @@ function renderKpi(m) {
   const bk = rt.backup || {};
   const bkChips = [];
   if ((num(bk.done) || 0) > 0) bkChips.push('<span class="kchip ok" title="문제 루틴 중 백업 완료">✅ 백업완료 ' + fmtInt(bk.done) + '</span>');
-  if ((num(bk.waiting) || 0) > 0) bkChips.push('<span class="kchip warn" title="30분 이상 방치되면 피클이 백업 대행">⏳ 대기 ' + fmtInt(bk.waiting) + '</span>');
-  if ((num(bk.running) || 0) > 0) bkChips.push('<span class="kchip info" title="피클이 백업 진행 중">🔄 진행 ' + fmtInt(bk.running) + '</span>');
-  if ((num(bk.manual) || 0) > 0) bkChips.push('<span class="kchip" title="본인 전용 — 피클 백업 불가">👤 수동 ' + fmtInt(bk.manual) + '</span>');
+  if ((num(bk.waiting) || 0) > 0) bkChips.push('<span class="kchip warn" title="30분 이상 방치되면 배정된 백업 봇(피클·DB muse·뮤즈)이 대행">⏳ 대기 ' + fmtInt(bk.waiting) + '</span>');
+  if ((num(bk.running) || 0) > 0) bkChips.push('<span class="kchip info" title="배정된 백업 봇이 백업 진행 중">🔄 진행 ' + fmtInt(bk.running) + '</span>');
+  if ((num(bk.manual) || 0) > 0) bkChips.push('<span class="kchip" title="본인 전용 — 대행 불가">👤 수동 ' + fmtInt(bk.manual) + '</span>');
   const k2Mid = '<div class="kpi-mid" aria-label="문제 루틴 백업 처리 상태">' + (bkChips.length ? bkChips.join("") : '<span class="kchip ok">문제 루틴 없음</span>') + '</div>';
   k2.className = "kpi" + (probN ? " k-warn k-pulse-amber" : "");
   k2.innerHTML =
@@ -3163,7 +3165,7 @@ function renderRoutines(m) {
       const cls = rateClass(or);
       const hasWarn = (o.warn || 0) > 0;
       return '<div class="owner-card' + (hasWarn ? ' has-warn' : '') + '"><div class="o-top"><div class="o-name">' + esc(o.owner) + '</div><div class="o-active">활성 ' + fmtInt(o.active) + '</div></div>' +
-        (o.backup_state ? '<div class="o-badges"><span class="bk-badge bk-' + esc(o.backup_state) + '" title="' + esc(o.backup_state === 'manual' ? '본인 전용(수동) — 피클이 대신 실행할 수 없음' : '30분 이상 방치된 루틴을 피클이 백업 처리') + '">' + esc(o.backup_badge || BK_BADGE[o.backup_state] || '') + '</span></div>' : '') +
+        (o.backup_state ? '<div class="o-badges"><span class="bk-badge bk-' + esc(o.backup_state) + '" title="' + esc(o.backup_state === 'manual' ? '본인 전용(수동) — 대신 실행할 수 없음' : '30분 이상 방치된 루틴을 배정된 백업 봇(피클·DB muse·뮤즈)이 백업 처리') + '">' + esc(o.backup_badge || BK_BADGE[o.backup_state] || '') + '</span></div>' : '') +
         '<div class="o-rate ' + cls + '">' + (or === null ? '판정 대기' : fmtPct(or)) + '</div>' +
         '<div class="o-bar ' + cls + '"><i style="width:' + (or === null ? 0 : clamp(or, 0, 100)).toFixed(1) + '%"></i></div>' +
         '<div class="o-nums">성공 <b>' + fmtInt(o.success) + '</b> · 경고 <span class="' + (hasWarn ? 'w' : '') + '">' + fmtInt(o.warn) + '</span> · 대기 ' + fmtInt(o.waiting) + ' · 기록없음 ' + fmtInt(o.none) + '</div></div>';
@@ -3184,11 +3186,11 @@ function renderRoutines(m) {
       const bkBadge = x.backup_badge || BK_BADGE[bk] || BK_BADGE.waiting;
       return '<div class="warn-row"><div class="w-main"><div class="w-name">' + esc(x.name) + '</div><div class="w-meta">' + esc(x.owner || "—") + ' · ' + esc(x.cadence || "—") + (x.updated_at ? ' · ' + fmtDT(x.updated_at) : '') + '</div></div>' +
         '<div class="w-actions"><span class="chip ' + cls + '">' + esc(st) + '</span>' +
-        '<span class="bk-badge bk-' + esc(bk) + '" title="' + esc(x.backup_reason || (bk === "manual" ? "본인 전용(수동) — 피클이 대신할 수 없음" : "피클 백업 상태")) + '">' + esc(bkBadge) + '</span>' +
+        '<span class="bk-badge bk-' + esc(bk) + '" title="' + esc(x.backup_reason || (bk === "manual" ? "본인 전용(수동) — 대신할 수 없음" : "백업 상태")) + '">' + esc(bkBadge) + '</span>' +
         '<button type="button" class="mini-btn nudge" data-nudge="1" data-bot="' + esc(x.owner || "") + '" data-routine="' + esc(x.name || "") + '" data-status="' + esc(st) + '">⚡ 바로 재촉</button></div></div>';
     }).join("") + '</div>' : '<div class="empty small">문제 있는(미실행·실패) 활성 루틴이 없습니다.</div>') +
     (problems.length ? '<p class="tiny muted" style="margin:8px 0 0">⚡ 바로 재촉 = PIN 1회 입력(이 탭 유지) 후 디스코드 #🚨-긴급알림으로 <b>@봇 [루틴] 상태 확인 및 재실행 요청</b> 즉시 전송</p>' : '') +
-    (problems.length ? '<p class="tiny muted" style="margin:6px 0 0">🔄 <b>백업 진행중</b> / ✅ <b>백업 완료</b> = 30분 이상 방치된 루틴을 피클이 대신 처리(urgent_alerts <b>[백업 착수]·[백업 완료]</b> 기록) · ⏳ <b>백업 대기</b> = 아직 착수 전 · 👤 <b>본인 전용(수동)</b> = 로컬 PC·대행 불가 루틴</p>' : '') +
+    (problems.length ? '<p class="tiny muted" style="margin:6px 0 0">🔄 <b>백업 진행중</b> / ✅ <b>백업 완료</b> = 30분 이상 방치된 루틴을 배정된 백업 봇(피클·DB muse·뮤즈)이 대신 처리(urgent_alerts <b>[백업 착수]·[백업 완료]</b> 기록) · ⏳ <b>백업 대기</b> = 아직 착수 전 · 👤 <b>본인 전용(수동)</b> = 로컬 파일·대행 불가 루틴</p>' : '') +
     (noneN ? '<p class="tiny muted" style="margin:8px 0 0">기록없음 ' + fmtInt(noneN) + '건은 집계 지연일 수 있어 문제 목록에서 제외했습니다.</p>' : '');
 }
 
