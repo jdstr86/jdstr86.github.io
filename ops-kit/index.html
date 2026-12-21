@@ -11,13 +11,16 @@ gtag('config','G-Y4NQ6HPEVG');
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>운영 대시보드 · Ops Kit</title>
-<meta name="description" content="소상공인·1인 사업자를 위한 운영 대시보드 템플릿. 돈 흐름, 오늘 할 일, 중요 일정, 핵심 바로가기를 한 화면에 모았습니다.">
+<title>Ops Kit — 소상공인·1인 사업자 무료 운영 대시보드 템플릿 | 돈 흐름·할 일·일정</title>
+<meta name="description" content="소상공인·1인 사업자 무료 운영 대시보드 템플릿. 돈 흐름, 오늘 할 일, 중요 일정, 핵심 바로가기를 한 화면에 모았습니다. 서버·회원가입 없이 5분 설치.">
 <meta name="robots" content="index,follow">
+<link rel="canonical" href="https://jdstr86.github.io/ops-kit/">
+<meta name="keywords" content="소상공인 대시보드, 1인 사업자 운영 대시보드, 무료 운영 템플릿, 순수익 관리, 구글 시트 대시보드, Ops Kit">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0f16" media="(prefers-color-scheme: dark)">
-<!-- SNS 공유 미리보기 (복사해 쓰는 템플릿이라 검색엔진 기준 URL은 넣지 않았습니다. 배포 페이지 유입 집계용 GA4만 붙여 두었습니다) -->
+<!-- SNS 공유·검색엔진용 메타 (기준 URL: https://jdstr86.github.io/ops-kit/) -->
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://jdstr86.github.io/ops-kit/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="Ops Kit">
 <meta property="og:title" content="Ops Kit — 소상공인 무료 AI 운영 대시보드 키트">
@@ -399,6 +402,18 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
 .w-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:.78rem;color:var(--muted)}
 .w-summary strong{color:var(--danger);font-weight:750}
 
+/* ---- 유료 키트 안내 ---- */
+.kit-upgrade{margin-top:30px}
+.upgrade-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.upgrade-card{display:flex;flex-direction:column;gap:6px;padding:18px;box-shadow:var(--shadow-sm)}
+.upgrade-card h3{margin:0;font-size:.95rem;font-weight:750;letter-spacing:-.02em}
+.upgrade-tag{margin:0;font-size:.68rem;font-weight:700;letter-spacing:.02em;color:var(--accent)}
+.upgrade-price{margin:2px 0 0;font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+.upgrade-price small{font-size:.7rem;font-weight:600;color:var(--faint)}
+.upgrade-desc{margin:0 0 10px;font-size:.78rem;line-height:1.55;color:var(--muted)}
+.upgrade-card .btn{margin-top:auto}
+.upgrade-note{margin:12px 4px 0;font-size:.72rem;line-height:1.6;color:var(--faint)}
+
 /* ---- 푸터 ---- */
 .page-foot{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--faint)}
 .page-foot a{color:var(--muted);font-weight:600;text-decoration:none}
@@ -484,6 +499,21 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
   *{transition:none !important;animation:none !important}
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ops Kit",
+  "alternateName": "3초 조종석 운영 키트",
+  "url": "https://jdstr86.github.io/ops-kit/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web browser (HTML/CSS/JS)",
+  "inLanguage": "ko-KR",
+  "description": "돈 흐름, 오늘 할 일, 중요 일정, 핵심 바로가기를 한 화면에 모은 소상공인·1인 사업자용 무료 운영 대시보드 템플릿. 서버·회원가입 없이 HTML 파일과 config.json으로 동작합니다.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "isBasedOn": "https://github.com/jdstr86/jdstr86.github.io/tree/main/ops-kit"
+}
+</script>
 </head>
 <body>
 
@@ -638,9 +668,48 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
       <div id="ai-custom-widgets" class="grid"></div>
     </section>
 
+    <!-- 5) 무료판과 유료 키트 안내 -->
+    <section class="kit-upgrade" id="paid-kit" aria-labelledby="h-upgrade">
+      <div class="section-head">
+        <h2 id="h-upgrade">🛒 무료로 충분하면 그대로, 더 필요할 때만 유료 키트</h2>
+        <span class="section-hint">무료판은 지금 보는 이 화면 그대로 · 유료판은 설치용 ZIP 파일</span>
+      </div>
+      <div class="upgrade-grid">
+        <article class="card upgrade-card">
+          <p class="upgrade-tag">무료</p>
+          <h3>Ops Kit 무료판</h3>
+          <p class="upgrade-price">0원</p>
+          <p class="upgrade-desc">지금 열려 있는 데모 · 설치 마법사 · 구글 시트 CSV · 디자인 프리셋 3종 · 기본 카드 4장.</p>
+          <a class="btn" href="setup.html">⚙️ 무료 설치 마법사</a>
+        </article>
+        <article class="card upgrade-card">
+          <p class="upgrade-tag">국내 · 래피드</p>
+          <h3>스탠다드 A</h3>
+          <p class="upgrade-price">39,000원</p>
+          <p class="upgrade-desc">노코드 스탠다드 — 업종별 설정 3종 · 구글 시트 CSV 템플릿 · 10분 설치 가이드 PDF · Zero-AS FAQ.</p>
+          <a class="btn primary" href="https://www.latpeed.com/products/7M0Ld" target="_blank" rel="noopener">🛒 래피드에서 보기</a>
+        </article>
+        <article class="card upgrade-card">
+          <p class="upgrade-tag">국내 · 래피드</p>
+          <h3>AI 자동화 프로 B</h3>
+          <p class="upgrade-price">79,000원</p>
+          <p class="upgrade-desc">A 전체 + Supabase SQL · AI 팀 프롬프트 5종 · GitHub Actions 자동 알림 크론 · PIN 보안 체크리스트.</p>
+          <a class="btn primary" href="https://www.latpeed.com/products/fE_pD" target="_blank" rel="noopener">🛒 래피드에서 보기</a>
+        </article>
+        <article class="card upgrade-card">
+          <p class="upgrade-tag">해외 · 검로드</p>
+          <h3>Ops Kit (English)</h3>
+          <p class="upgrade-price">$29 <small>/ $59</small></p>
+          <p class="upgrade-desc">Starter $29 · AI Pro $59. 영문판 ZIP을 검로드에서 즉시 다운로드.</p>
+          <a class="btn" href="https://cozylittleworldskr.gumroad.com/l/ops-kit" target="_blank" rel="noopener">🌐 검로드에서 보기</a>
+        </article>
+      </div>
+      <p class="upgrade-note">모든 유료 키트는 한 번 결제(구독 아님) · 디지털 파일이라 다운로드 후 단순 변심 환불은 어려워요. 먼저 위 무료 화면과 설치 마법사로 미리 확인해 보세요.</p>
+    </section>
+
     <footer class="page-foot">
       <span>Ops Kit v1.0 · 소상공인 운영 대시보드 템플릿 · 데이터는 이 브라우저 안에서만 표시됩니다.</span>
-      <span><a href="ai-prompts.md" target="_blank" rel="noopener">AI 확장 프롬프트 3종</a> · <a href="setup.html">⚙️ 설치 마법사</a></span>
+      <span><a href="ai-prompts.md" target="_blank" rel="noopener">AI 확장 프롬프트 3종</a> · <a href="setup.html">⚙️ 설치 마법사</a> · <a href="#paid-kit">🛒 유료 키트</a></span>
       <p class="foot-aff">매일 반복되는 확인·수집 업무를 자동으로 돌리고 싶다면 → <a href="https://www.make.com/en/register?pc=jjustdoit" target="_blank" rel="noopener sponsored">Make 노코드 워크플로 무료로 시작</a> <small>※ 제휴 링크로 가입·결제 시 일정 수수료를 받을 수 있어요.</small></p>
       <p class="foot-x">다른 무료 도구는 → <a href="/">짤랑이 머니 홈</a> · 이 키트를 만든 방식 그대로, AI로 일 줄이는 법은 → <a href="https://cafe.daangn.com/ai-jadonghwa-ke" target="_blank" rel="noopener">AI 자동화 당근 카페</a> · 매일 한 편은 → <a href="https://geunyang-ai.beehiiv.com/subscribe?utm_source=ops-kit&amp;utm_medium=web&amp;utm_campaign=crosslink" target="_blank" rel="noopener">AI 실전노트</a></p>
     </footer>
