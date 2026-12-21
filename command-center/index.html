@@ -806,6 +806,12 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
 .lt-chip .lt-t{overflow:hidden;text-overflow:ellipsis}
 .lt-chip .lt-tr{font-size:calc(9.5px*var(--fs-scale,1));font-weight:700;color:var(--muted)}
 .lt-empty{font-size:calc(11px*var(--fs-scale,1));color:var(--muted)}
+/* ── v23: 🎯 실시간 급상승 사업 연관(4분류) 배지/하이라이트 ── */
+.lt-chip.biz{border-color:color-mix(in srgb,var(--pri) 48%,var(--line));background:color-mix(in srgb,var(--pri) 11%,var(--card));font-weight:850}
+.lt-chip .lt-biz{font-size:calc(10px*var(--fs-scale,1));line-height:1;flex:none}
+.lt-legend{font-size:calc(9.5px*var(--fs-scale,1));font-weight:800;color:var(--pri);background:var(--pri-soft);border:1px solid color-mix(in srgb,var(--pri) 35%,var(--line));border-radius:999px;padding:0 6px;line-height:1.6;white-space:nowrap}
+.wing-trend .wt-chip.biz{border-color:color-mix(in srgb,var(--pri) 48%,var(--line));background:color-mix(in srgb,var(--pri) 11%,var(--card2));font-weight:850}
+.kw-item .kw-live{display:inline-block;font-size:calc(9.5px*var(--fs-scale,1));font-weight:850;padding:0 5px;border-radius:999px;background:var(--green-soft);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 35%,var(--line));white-space:nowrap;line-height:1.6}
 
 /* ── v16: 양쪽 날개 패널 (1600px+ 전용 · 본문 1180px 중앙 폭은 그대로) ── */
 .wing{display:none}
@@ -3571,9 +3577,11 @@ function renderTrending(m) {
       const gi = x.golden_index === null || x.golden_index === undefined ? "—" : Number(x.golden_index).toLocaleString("ko-KR");
       const srcs = (x.sources && x.sources.length) ? x.sources : (x.source ? [x.source] : []);
       const srcTag = srcs.length ? '<span class="kw-src" title="조사 출처 DB">출처: ' + esc(srcs.join(" · ")) + '</span>' : '';
-      return '<li class="kw-item" title="' + esc((x.note || "") + (srcs.length ? " · 출처 " + srcs.join(", ") : "") + (x.below_min ? " · 월 검색량 100 미만 차순위" : "")) + '">' +
+      const liveTag = x.is_live ? '<span class="kw-live" title="⚡ 실시간 급상승 매칭 · 점수 +35% 가점' + (x.live_match && x.live_match.sources && x.live_match.sources.length ? ' (' + esc(x.live_match.sources.join(' · ')) + ')' : '') + (x.base_score !== undefined && x.base_score !== null ? ' · 기본 점수 ' + x.base_score : '') + '">⚡ 실시간</span>' : '';
+      return '<li class="kw-item" title="' + esc((x.note || "") + (srcs.length ? " · 출처 " + srcs.join(", ") : "") + (x.is_live ? ' · 실시간 가점 +35%' : '') + (x.below_min ? " · 월 검색량 100 미만 차순위" : "")) + '">' +
         '<span class="trend-rank' + (x.rank <= 3 ? " top3" : "") + '">' + fmtInt(x.rank) + '</span>' +
         '<span class="kw-name">' + esc(x.keyword) + '</span>' +
+        liveTag +
         srcTag +
         kwUsageBadge(x) +
         '<span class="kw-sub">월 ' + fmtSearch(x.monthly_search) + ' · 황금 ' + gi + (mom ? ' · ' + mom : '') + '</span>' +
@@ -3648,6 +3656,40 @@ function renderExternalNews(m) {
   box.innerHTML = head + '<ul class="en-list">' + rows + '</ul>';
 }
 
+/* ── v23: 🎯 실시간 급상승 사업 연관(4분류) 매칭 — tools/collect_live_keywords.py BIZ_LEXICON 과 같은 사전 ── */
+const BIZ_LEXICON = [
+  ["건강·PB", ["콘드로이친","소연골","파로효소","카무트","알부민","알파CD","브로멜라인","애사비","차전자피","락토페린","글루타치온","마그네슘","유산균","프로바이오틱스","오메가3","오메가 3","루테인","루테인 지아잔틴","밀크씨슬","배도라지청","흑마늘","비타민","비타민D","비타민C","영양제","건강기능식품","건강식품","건강검진","당뇨병","당뇨","혈당","공복혈당","혈압","고혈압","콜레스테롤","중성지방","인슐린","미세먼지","면역력","면역","관절","연골","골다공증","갱년기","다이어트","체중감량","식이섬유","단백질","간 건강","숙취","변비","소화","장건강","탈모","효능","부작용","허리 통증","두통","빈혈","갑상선","호르몬","눈 건강","피부","주름","멜라토닌","수면","불면증","홍삼","흑삼","프로폴리스","아연","철분","엽산","칼슘","크릴오일","코큐텐","보스웰리아","초록입홍합","석류","콜라겐","히알루론산","MSM"]],
+  ["지원금·세금", ["소상공인","소상공인 지원금","소상공인 지원정책","소상공인정책자금","정책자금","지원금","지원정책","지원사업","보조금","보조금24","정부지원금","민생안정지원금","민생지원금","긴급지원","자영업자","개인사업자","연말정산","연말정산 환급금","연말정산환급금조회","연말정산 미리보기","환급금","근로장려금","자녀장려금","장려금","결혼장려금","출산장려금","육아수당","부모급여","아동수당","기초연금","청년도약계좌","청년지원금","청년수당","청년도약","실업급여","국민연금","건강보험료","종합소득세","종합소득세 신고","부가가치세","부가세","부가세계산기","세금","세액공제","소득공제","신용카드","IRP","IRP계좌개설","ISA","퇴직금","노인일자리","수출지원","공모전","공모주","공모주 청약","공모주 캘린더","청약","청약홈","배당금","배당"]],
+  ["부업·AI", ["부업","부업 추천","투잡","재택부업","재택알바","당근알바","알바","아르바이트","설문조사","설문조사 알바","설문알바","앱테크","리워드","상품권","배민상품권","아웃백상품권","기프티콘","토스","토스 이벤트","토스 경품","이벤트","경품","응모","이벤트 응모 사이트","AI 부업","AI 수익화","AI","챗GPT","ChatGPT","챗지피티","제미나이","클로드","클로드 AI","노션","노션 AI","GPT","프롬프트","프리랜서","위탁판매","스마트스토어","쿠팡","쿠팡 최저가","아마존","KDP","이베이","블로그 수익","애드센스","애드포스트","유튜브 수익","디지털노마드","N잡","부수입","용돈벌이","체험단","기대평"]],
+  ["SNS·숏폼·기타", ["유튜브","유튜브 쇼츠","쇼츠","숏폼","릴스","인스타그램","인스타","틱톡","스레드","조회수","알고리즘","구독자","광주","광주 맛집","광주 카페","광주 축제","광주 여행","광주 날씨","최저가","당근","당근마켓","중고거래","영수증","영수증 리포트","가계부","여행지도","국내여행","크리스마스","설 연휴","신학기"]],
+];
+const bizNorm = (s) => String(s == null ? "" : s).toLowerCase().replace(/\s+/g, "");
+const BIZ_TERMS = (() => { const out = []; for (const pair of BIZ_LEXICON) { for (const t of pair[1]) { const n = bizNorm(t); if (n) out.push([pair[0], t, n]); } } out.sort((a, b) => b[2].length - a[2].length); return out; })();
+function bizAsciiHit(nt, low) {
+  let i = low.indexOf(nt);
+  while (i >= 0) {
+    const before = i > 0 ? low[i - 1] : "";
+    const after = low[i + nt.length] || "";
+    if (!/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after)) return true;
+    i = low.indexOf(nt, i + 1);
+  }
+  return false;
+}
+function bizHit(text) {
+  const raw = String(text == null ? "" : text); if (!raw) return null;
+  const n = bizNorm(raw); const low = raw.toLowerCase();
+  for (const [group, term, nt] of BIZ_TERMS) {
+    if (/^[a-z0-9]+$/.test(nt)) { if (bizAsciiHit(nt, low)) return { group: group, term: term }; }
+    else if (n.indexOf(nt) >= 0) return { group: group, term: term };
+  }
+  return null;
+}
+function bizOf(x, text) {
+  if (x && typeof x === "object" && x.biz) return { group: x.biz_group || "사업 연관", term: x.biz_term || "" };
+  const raw = text != null ? text : (x && typeof x === "object" ? (x.keyword || x.title || "") : x);
+  return bizHit(raw);
+}
+
 /* ── v16: ⚡ 실시간 급상승 키워드 (live-trends Edge Function → 실패 시 스냅샷 폴백) ── */
 function renderLiveTrendsBlock(m) {
   const lt = (m && m.liveTrends) || null;
@@ -3658,30 +3700,41 @@ function renderLiveTrendsBlock(m) {
   const newsKw = (lt && Array.isArray(lt.news_keywords)) ? lt.news_keywords : [];
   const news = (lt && Array.isArray(lt.news)) ? lt.news : [];
   const yt = (lt && Array.isArray(lt.youtube)) ? lt.youtube : [];
+  const bizMark = (bh) => bh ? '<span class="lt-biz" title="🎯 우리 사업 연관(' + esc(bh.group) + ')">🎯</span>' : '';
   const gHtml = gKr.length ? gKr.slice(0, 10).map((x) => {
     const kw = String(x.keyword || '').trim(); if (!kw) return '';
+    const bh = bizOf(x, kw);
     const tr = x.traffic ? '<span class="lt-tr">' + esc(x.traffic) + '</span>' : '';
-    const inner = '<span class="lt-rank">' + fmtInt(x.rank || 0) + '</span><span class="lt-t">' + esc(kw) + '</span>' + tr;
+    const inner = '<span class="lt-rank">' + fmtInt(x.rank || 0) + '</span>' + bizMark(bh) + '<span class="lt-t">' + esc(kw) + '</span>' + tr;
+    const tip = (bh ? '🎯 우리 사업 연관(' + bh.group + ') · ' : '') + kw;
     const link = safeURL(x.link);
-    return link ? '<a class="lt-chip" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="' + esc(kw) + '">' + inner + '</a>' : '<span class="lt-chip" title="' + esc(kw) + '">' + inner + '</span>';
+    return link ? '<a class="lt-chip' + (bh ? ' biz' : '') + '" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '">' + inner + '</a>' : '<span class="lt-chip' + (bh ? ' biz' : '') + '" title="' + esc(tip) + '">' + inner + '</span>';
   }).join('') : '<span class="lt-empty">표시할 급상승 검색어가 없습니다</span>';
+  const newsChip = (txt, obj) => {
+    const bh = bizOf(obj, txt);
+    const tip = (bh ? '🎯 우리 사업 연관(' + bh.group + ') · ' : '') + txt;
+    return '<span class="lt-chip' + (bh ? ' biz' : '') + '" title="' + esc(tip) + '">' + bizMark(bh) + '<span class="lt-t">' + esc(txt) + '</span></span>';
+  };
   const newsHtml = newsKw.length
-    ? newsKw.slice(0, 10).map((k) => '<span class="lt-chip"><span class="lt-t">' + esc(typeof k === 'string' ? k : (k.keyword || '')) + '</span></span>').join('')
-    : (news.length ? news.slice(0, 8).map((n) => '<span class="lt-chip" title="' + esc(n.title || '') + '"><span class="lt-t">' + esc(n.keyword || n.title || '') + '</span></span>').join('')
+    ? newsKw.slice(0, 10).map((k) => newsChip(typeof k === 'string' ? k : (k.keyword || ''), k)).join('')
+    : (news.length ? news.slice(0, 8).map((n) => newsChip(n.keyword || n.title || '', n)).join('')
       : '<span class="lt-empty">표시할 뉴스 키워드가 없습니다</span>');
   const ytHtml = yt.length
     ? yt.slice(0, 10).map((v) => {
       const vTitle = v.keyword || v.title || '';
-      const tip = [v.title, v.channel, (typeof v.view_count === 'number' && v.view_count > 0) ? ('조회 ' + fmtInt(v.view_count) + '회') : ''].filter(Boolean).join(' · ');
-      const inner = '<span class="lt-t">' + esc(vTitle) + '</span>';
+      const bh = bizOf(v, vTitle);
+      const tip0 = [v.title, v.channel, (typeof v.view_count === 'number' && v.view_count > 0) ? ('조회 ' + fmtInt(v.view_count) + '회') : ''].filter(Boolean).join(' · ');
+      const tip = (bh ? '🎯 우리 사업 연관(' + bh.group + ') · ' : '') + tip0;
+      const inner = bizMark(bh) + '<span class="lt-t">' + esc(vTitle) + '</span>';
       const link = safeURL(v.link);
-      return link ? '<a class="lt-chip" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '">' + inner + '</a>' : '<span class="lt-chip" title="' + esc(tip) + '">' + inner + '</span>';
+      return link ? '<a class="lt-chip' + (bh ? ' biz' : '') + '" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '">' + inner + '</a>' : '<span class="lt-chip' + (bh ? ' biz' : '') + '" title="' + esc(tip) + '">' + inner + '</span>';
     }).join('')
     : '<span class="lt-empty">유튜브 인기 피드 없음</span>';
   const fbNote = (lt && Array.isArray(lt.snapshot_fallback_keys) && lt.snapshot_fallback_keys.length)
     ? '<span class="tiny muted" title="실시간 응답에서 비어 있어 스냅샷 값으로 유지한 항목: ' + esc(lt.snapshot_fallback_keys.join(', ')) + '">일부 스냅샷 유지</span>' : '';
   return '<div class="lt-box" id="liveTrendsBox" data-live="' + (live ? '1' : '0') + '">' +
     '<div class="lt-head"><div class="lt-title">⚡ 실시간 급상승 키워드 ' + badge +
+      '<span class="lt-legend" title="🎯 = 우리 사업 4분류(건강·PB · 지원금·세금 · 부업·AI · SNS·숏폼) 연관 키워드 — 실시간 가점 +35% 매칭">🎯 사업 연관</span>' +
       (lt && lt.fallback ? '<span class="tiny muted">최근 뜨는 키워드 스냅샷</span>' : (lt && lt.stale ? '<span class="tiny muted">마지막 실시간 값</span>' : '')) + fbNote +
     '</div><span class="lt-asof">' + esc(stamp) + '</span></div>' +
     '<div class="lt-groups">' +
@@ -3711,19 +3764,23 @@ function renderWings(m) {
   const newsKw = (lt && Array.isArray(lt.news_keywords)) ? lt.news_keywords.slice(0, 6) : [];
   const yt = (lt && Array.isArray(lt.youtube)) ? lt.youtube.slice(0, 5) : [];
   const badge = live ? '<span class="src-badge live"><i class="breath-dot"></i>실시간</span>' : '<span class="src-badge snap">스냅샷</span>';
-  const chip = (t) => '<span class="wt-chip" title="' + esc(t) + '">' + esc(t) + '</span>';
+  const chip = (t, obj) => {
+    const bh = bizOf(obj, t);
+    return '<span class="wt-chip' + (bh ? ' biz' : '') + '" title="' + esc((bh ? '🎯 우리 사업 연관(' + bh.group + ') · ' : '') + t) + '">' + (bh ? '🎯 ' : '') + esc(t) + '</span>';
+  };
   const ytChip = (v) => {
     const vTitle = v.keyword || v.title || '';
-    const tip = [v.title, v.channel, (typeof v.view_count === 'number' && v.view_count > 0) ? ('조회 ' + fmtInt(v.view_count) + '회') : ''].filter(Boolean).join(' · ');
-    const label = esc((v.rank ? v.rank + '. ' : '') + vTitle);
+    const bh = bizOf(v, vTitle);
+    const tip = (bh ? '🎯 우리 사업 연관(' + bh.group + ') · ' : '') + [v.title, v.channel, (typeof v.view_count === 'number' && v.view_count > 0) ? ('조회 ' + fmtInt(v.view_count) + '회') : ''].filter(Boolean).join(' · ');
+    const label = esc((bh ? '🎯 ' : '') + (v.rank ? v.rank + '. ' : '') + vTitle);
     const link = safeURL(v.link);
-    return link ? '<a class="wt-chip" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '">' + label + '</a>' : '<span class="wt-chip" title="' + esc(tip) + '">' + label + '</span>';
+    return link ? '<a class="wt-chip' + (bh ? ' biz' : '') + '" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tip) + '">' + label + '</a>' : '<span class="wt-chip' + (bh ? ' biz' : '') + '" title="' + esc(tip) + '">' + label + '</span>';
   };
   trendsBox.innerHTML = '<div class="wing-title" style="font-size:11.5px">🔥 실시간 급상승 ' + badge + '</div>' +
-    '<div class="wing-trend"><div class="wt-h">🔎 구글 트렌드 KR</div><div class="wt-list">' + (gKr.length ? gKr.map((x) => chip((x.rank ? x.rank + '. ' : '') + (x.keyword || ''))).join('') : '<span class="wing-empty">없음</span>') + '</div></div>' +
-    '<div class="wing-trend"><div class="wt-h">📰 뉴스 키워드</div><div class="wt-list">' + (newsKw.length ? newsKw.map((k) => chip(typeof k === 'string' ? k : (k.keyword || ''))).join('') : '<span class="wing-empty">없음</span>') + '</div></div>' +
+    '<div class="wing-trend"><div class="wt-h">🔎 구글 트렌드 KR</div><div class="wt-list">' + (gKr.length ? gKr.map((x) => chip((x.rank ? x.rank + '. ' : '') + (x.keyword || ''), x)).join('') : '<span class="wing-empty">없음</span>') + '</div></div>' +
+    '<div class="wing-trend"><div class="wt-h">📰 뉴스 키워드</div><div class="wt-list">' + (newsKw.length ? newsKw.map((k) => chip(typeof k === 'string' ? k : (k.keyword || ''), k)).join('') : '<span class="wing-empty">없음</span>') + '</div></div>' +
     '<div class="wing-trend"><div class="wt-h">▶️ 유튜브 KR 인기</div><div class="wt-list">' + (yt.length ? yt.map((v) => ytChip(v || {})).join('') : '<span class="wing-empty">없음</span>') + '</div></div>' +
-    '<div class="wing-foot">' + (live ? 'Edge Function live-trends · 방금 조회' : '스냅샷 기준 · 실시간 서버 대기') + '</div>';
+    '<div class="wing-foot">' + (live ? 'Edge Function live-trends · 방금 조회' : '스냅샷 기준 · 실시간 서버 대기') + ' · 🎯 = 사업 연관</div>';
   const metaEl = $("wingLiveMeta");
   if (metaEl) metaEl.textContent = 'Supabase routine_logs' + (logs.length ? ' · 최근 ' + fmtDT(logs[0].ran_at) : '') + ' · live-trends ' + (live ? '실시간' : '스냅샷');
 }
