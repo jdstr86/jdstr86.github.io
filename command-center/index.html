@@ -1507,6 +1507,24 @@ function applyBackupStates(routines, states) {
   routines.backup = Object.assign({}, routines.backup || {}, cnt, { pickle_problems: cnt.running + cnt.waiting + cnt.done, manual_problems: cnt.manual });
 }
 
+/* ── v28: 🚨 대표님 전용 긴급알림 필터 — 대표님이 직접 보고 처리할 것만 카운트·표시 (build_command_center.py is_owner_urgent_alert 와 동일 규칙) ── */
+const OWNER_ALERT_TARGETS = ["all", "대표", "대표님", "owner"];
+const OWNER_ALERT_CATEGORIES = ["error", "missed", "decision", "calendar"];
+function isOwnerAlertTarget(t) {
+  const s = String(t || "").trim();
+  return s.toLowerCase() === "all" || s.toLowerCase() === "owner" || s === "대표" || s === "대표님";
+}
+function isOwnerUrgentAlert(r) {
+  // 포함: target all/대표 · category error/missed/decision/calendar · target all/대표 인 directive(24h 미응답 에스컬레이션 등)
+  // 제외: 봇 간 내부 자동지시(category=directive · 특정 봇 타겟) 와 단순 인계(category=baton)
+  const cat = String((r && r.category) || "").trim().toLowerCase();
+  const target = (r && r.target) || "";
+  if (cat === "baton") return false;
+  if (cat === "directive") return isOwnerAlertTarget(target);
+  if (isOwnerAlertTarget(target)) return true;
+  return OWNER_ALERT_CATEGORIES.indexOf(cat) >= 0;
+}
+
 /* ── 사이트 내 즉시 재촉 · 대표 결정 승인/보류 · 캘린더 등록 요청 (Supabase Edge Function nudge-bot · PIN 검증 후 디스코드 웹훅) ── */
 const NUDGE_URL = SUPABASE_URL + "/functions/v1/nudge-bot";
 const CC_SESSION_PIN_KEY = "cc-session-pin";
@@ -2032,8 +2050,15 @@ function buildModel() {
   let alertsSummary;
   if (alerts.live) {
     const rows = alerts.value;
+    const ownerRows = rows.filter(isOwnerUrgentAlert);          // v28: 대표님이 보고 처리할 것만
+    const openRows = rows.filter((r) => !r.resolved);
+    const mapAlertRow = (r) => ({
+      id: r.id, sender: r.sender, target: r.target, severity: r.severity, category: r.category,
+      title: r.title, detail: r.detail, resolved: !!r.resolved, resolved_by: r.resolved_by || null,
+      resolved_at: r.resolved_at || null, created_at: r.created_at,
+    });
     let bestTs = null, latest = null;
-    for (const r of rows) {
+    for (const r of ownerRows) {
       const ts = Date.parse(r.resolved_at || r.created_at || "");
       if (!isNaN(ts) && (bestTs === null || ts >= bestTs)) {
         bestTs = ts;
@@ -2042,16 +2067,16 @@ function buildModel() {
     }
     alertsSummary = {
       total: rows.length,
-      unresolved: rows.filter((r) => !r.resolved).length,
-      recent: rows.slice(0, 30).map((r) => ({
-        id: r.id, sender: r.sender, target: r.target, severity: r.severity, category: r.category,
-        title: r.title, detail: r.detail, resolved: !!r.resolved, resolved_by: r.resolved_by || null,
-        resolved_at: r.resolved_at || null, created_at: r.created_at,
-      })),
+      unresolved: ownerRows.filter((r) => !r.resolved).length,   // 대표님 화면 미해결 카운트 — 대표님 몫만
+      owner_total: ownerRows.length,
+      unresolved_all: openRows.length,
+      unresolved_internal: openRows.filter((r) => !isOwnerUrgentAlert(r)).length,  // 봇 내부(directive 특정 봇·baton) 분리
+      recent: rows.slice(0, 30).map(mapAlertRow),                // 전체 최근(루틴 백업 상태 파싱용)
+      owner_recent: ownerRows.slice(0, 30).map(mapAlertRow),     // 대표님 몫 목록
       latest,
       watcher: (d.urgent_alerts && d.urgent_alerts.watcher) || null,
     };
-  } else alertsSummary = d.urgent_alerts || { total: 0, unresolved: 0, recent: [] };
+  } else alertsSummary = d.urgent_alerts || { total: 0, unresolved: 0, recent: [], owner_recent: [] };
   applyBackupStates(routines, parseBackupAlerts(alertsSummary.recent));
 
   let todayRevenue = d.today_revenue || null;
@@ -2485,12 +2510,15 @@ function renderKpi(m) {
     buGrid.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); buTip(ev); } });
   }
 
-  // KPI 4 — 긴급 알림
+  // KPI 4 — 긴급 알림 (v28: 대표님이 직접 보고 처리할 것만 — 봇 내부 directive·baton 분리)
   const al = m.alerts || { total: 0, unresolved: 0, recent: [] };
   const k4 = $("kpiAlerts");
   const open = al.unresolved || 0;
+  const internalOpen = (al.unresolved_internal != null) ? al.unresolved_internal
+    : ((al.unresolved_all != null && al.unresolved_all > open) ? al.unresolved_all - open : 0);
   k4.className = "kpi" + (open > 0 ? " k-neg k-pulse" : "");
-  const latestOpen = (al.recent || []).find((a) => !a.resolved);
+  const ownerAlerts = al.owner_recent || (al.recent || []).filter(isOwnerUrgentAlert);
+  const latestOpen = ownerAlerts.find((a) => !a.resolved);
   const wt = al.watcher || null;
   const wOn = !!(wt && wt.on);
   const wInt = wt && wt.interval_min ? wt.interval_min : 15;
@@ -2499,7 +2527,7 @@ function renderKpi(m) {
   let alLatest = al.latest || null;
   if (!alLatest) {
     let bestTs = null;
-    for (const a of (al.recent || [])) {
+    for (const a of ownerAlerts) {
       const t = Date.parse(a.resolved_at || a.created_at || "");
       if (!isNaN(t) && (bestTs === null || t >= bestTs)) { bestTs = t; alLatest = a; }
     }
@@ -2510,9 +2538,9 @@ function renderKpi(m) {
     : '<span class="kchip wide"><span class="kt">최근 알림 없음</span></span>';
   const k4Mid = '<div class="kpi-mid" aria-label="긴급 감시 상태·최신 알림">' + wChip + alLatestChip + '</div>';
   k4.innerHTML =
-    '<div class="kpi-head"><span class="kpi-label">🚨 긴급 알림' + (open > 0 ? '<span class="pulse-dot" title="미해결 알림 ' + open + '건" aria-hidden="true"></span>' : '') + '</span>' + srcBadge(!!state.sources.alerts) + '</div>' +
+    '<div class="kpi-head"><span class="kpi-label">🚨 긴급 알림' + (open > 0 ? '<span class="pulse-dot" title="대표님 처리 필요 미해결 알림 ' + open + '건" aria-hidden="true"></span>' : '') + '</span>' + srcBadge(!!state.sources.alerts) + '</div>' +
     '<div class="kpi-value ' + (open > 0 ? "neg" : "ok") + '">미해결 ' + open + '건</div>' +
-    '<div class="kpi-sub">' + (open > 0 ? '미해결 알림 있음' : '미해결 없음 · 정상') + '</div>' +
+    '<div class="kpi-sub">' + (open > 0 ? '대표님 처리 필요 알림 있음' : '미해결 없음 · 정상') + (internalOpen > 0 ? ' · 봇 내부 ' + internalOpen + '건 분리' : '') + '</div>' +
     k4Mid +
     '<div class="kpi-foot"><span>' + (latestOpen ? esc(latestOpen.title) : '전체 ' + (al.total || 0) + '건') + '</span><span>urgent_alerts</span></div>';
 }
