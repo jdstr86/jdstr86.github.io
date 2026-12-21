@@ -151,6 +151,9 @@ svg.ic{display:block}
 .fnav a{min-height:44px;display:inline-flex;align-items:center;font-weight:700;color:var(--fg);
   text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);text-decoration-thickness:1px}
 .fnav a:hover{color:var(--pri);text-decoration-color:var(--pri)}
+.xl{margin:var(--s8) 0 0;font-size:14.5px;line-height:1.75;color:var(--muted)}
+.xl a{color:var(--fg);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.xl a:hover{color:var(--pri);text-decoration-color:var(--pri)}
 
 /* ── 모션 (가벼운 등장) ── */
 @media (prefers-reduced-motion:no-preference){
@@ -179,7 +182,7 @@ svg.ic{display:block}
 <section class="board anim" id="board" style="--d:70ms" aria-label="광주 생활 한눈 요약">
 <div class="board-top">
 <p class="tag"><span class="dot" aria-hidden="true"></span>광주 생활</p>
-<p class="board-date">2026.12.15 기준</p>
+<p class="board-date" id="boardDate">오늘 기준</p>
 </div>
 <ul class="tags">
 <li>접수 중 지원금 <b>8건</b></li>
@@ -199,10 +202,12 @@ svg.ic{display:block}
 <a class="row anim" href="https://cafe.daangn.com/chajnyangchajga" target="_blank" rel="noopener" style="--d:330ms" id="g-pet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.1" cy="8.6" r="1.9"/><circle cx="12" cy="6.9" r="1.9"/><circle cx="15.9" cy="8.6" r="1.9"/><path d="M12 12.4c2.6 0 4.6 1.9 4.6 4 0 1.8-1.7 2.7-4.6 2.7s-4.6-.9-4.6-2.7c0-2.1 2-4 4.6-4z"/></svg><span class="tx"><b>찾냥찾개</b><span>잃어버린 강아지·고양이 제보와 동네 펫정보</span></span><span class="go">가기<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 6.2l5.6 5.8-5.6 5.8"/></svg></span></a>
 </div></section>
 
+<p class="xl">새 공고와 1인 사업에 바로 쓰는 AI 활용 한 편은 → <a href="https://geunyang-ai.beehiiv.com/subscribe?utm_source=gwangju&amp;utm_medium=web&amp;utm_campaign=crosslink" target="_blank" rel="noopener">AI 실전노트에서 받아보기</a><br>광주·전남 공고는 매일 → <a href="https://cafe.daangn.com/gwangju-ilji" target="_blank" rel="noopener">광주 일지 카페</a>에 정리해 둬요</p>
+
 <footer class="foot">
   <p><b>안내</b> · 당근 카페 링크는 광주 지역 이웃 커뮤니티로 연결돼요. 가입 없이 글을 읽을 수 있는 곳도 있어요.</p>
   <p><b>© 2026 플랫앤퓨어 · jdstr86</b> · 마지막 업데이트 2026-12-21</p>
-  <nav class="fnav" aria-label="사이트 안내"><a href="/guide/">가이드</a><a href="/about.html">소개 · 문의</a><a href="/privacy.html">개인정보처리방침</a></nav>
+  <nav class="fnav" aria-label="사이트 안내"><a href="/">홈</a><a href="/ai/">AI 실전노트</a><a href="/kitchen/">부엌</a><a href="/nemodong-kitchen/">네모동글 부엌</a><a href="/guide/">가이드</a><a href="/about.html">소개 · 문의</a><a href="/privacy.html">개인정보처리방침</a></nav>
 </footer>
 </div>
 <script>
@@ -257,6 +262,9 @@ svg.ic{display:block}
     fire(label(a),abs);
   },true);
 })();
+</script>
+<script>
+(function(){var el=document.getElementById('boardDate');if(!el)return;try{var df=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'short'});el.textContent=df.format(new Date())+' 기준';}catch(e){el.textContent='오늘 기준';}})();
 </script>
 </body>
 </html>
