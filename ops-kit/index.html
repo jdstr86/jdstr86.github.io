@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ko" data-theme="light" data-font="md" data-preset="clean">
 <head>
+<!-- Google Analytics 4 (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4NQ6HPEVG"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-Y4NQ6HPEVG');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>운영 대시보드 · Ops Kit</title>
@@ -8,7 +16,7 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0f16" media="(prefers-color-scheme: dark)">
-<!-- SNS 공유 미리보기 (복사해 쓰는 템플릿이라 검색엔진 기준 URL·추적 스크립트는 넣지 않습니다) -->
+<!-- SNS 공유 미리보기 (복사해 쓰는 템플릿이라 검색엔진 기준 URL은 넣지 않았습니다. 배포 페이지 유입 집계용 GA4만 붙여 두었습니다) -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="Ops Kit">
@@ -397,6 +405,8 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
 .page-foot a:hover{color:var(--accent)}
 .page-foot .foot-aff{flex-basis:100%;margin:0;line-height:1.6}
 .page-foot .foot-aff small{display:block;font-size:.7rem;color:var(--faint)}
+.page-foot .foot-x{flex-basis:100%;margin:0;line-height:1.65}
+.page-foot .foot-x a{color:var(--muted);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 
 /* ============ 6. PIN 잠금 게이트 ============ */
 .gate{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:var(--bg)}
@@ -632,6 +642,7 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
       <span>Ops Kit v1.0 · 소상공인 운영 대시보드 템플릿 · 데이터는 이 브라우저 안에서만 표시됩니다.</span>
       <span><a href="ai-prompts.md" target="_blank" rel="noopener">AI 확장 프롬프트 3종</a> · <a href="setup.html">⚙️ 설치 마법사</a></span>
       <p class="foot-aff">매일 반복되는 확인·수집 업무를 자동으로 돌리고 싶다면 → <a href="https://www.make.com/en/register?pc=jjustdoit" target="_blank" rel="noopener sponsored">Make 노코드 워크플로 무료로 시작</a> <small>※ 제휴 링크로 가입·결제 시 일정 수수료를 받을 수 있어요.</small></p>
+      <p class="foot-x">다른 무료 도구는 → <a href="/">짤랑이 머니 홈</a> · 이 키트를 만든 방식 그대로, AI로 일 줄이는 법은 → <a href="https://cafe.daangn.com/ai-jadonghwa-ke" target="_blank" rel="noopener">AI 자동화 당근 카페</a> · 매일 한 편은 → <a href="https://geunyang-ai.beehiiv.com/subscribe?utm_source=ops-kit&amp;utm_medium=web&amp;utm_campaign=crosslink" target="_blank" rel="noopener">AI 실전노트</a></p>
     </footer>
   </main>
 </div>
@@ -1886,6 +1897,66 @@ html[data-theme="dark"] .theme-btn .t-moon{opacity:1;filter:none}
   }
 
   boot();
+})();
+</script>
+<script>
+/* GA4 link_click — 외부·내부 링크 및 주요 CTA 클릭 */
+(function(){
+  var PG='ops-kit';
+  function label(el){
+    var n=el.getAttribute('data-ga-label')||el.getAttribute('aria-label')||el.getAttribute('title');
+    if(!n){
+      var b=el.querySelector('b,strong,h1,h2,h3');
+      n=b?b.textContent.trim():'';
+    }
+    if(!n) n=(el.textContent||'').replace(/\s+/g,' ').trim();
+    n=(n||'').slice(0,100);
+    return n;
+  }
+  function fire(name,url){
+    if(typeof gtag!=='function'||!name) return;
+    try{
+      gtag('event','link_click',{
+        link_name:name,
+        link_url:url,
+        page_group:PG,
+        page_path:location.pathname,
+        transport_type:'beacon'
+      });
+    }catch(e){}
+  }
+  function abs(href){
+    try{ return new URL(href,location.href).href; }catch(e){ return href; }
+  }
+  function closest(el,sel){
+    while(el&&el!==document){
+      if(el.nodeType===1&&el.matches&&el.matches(sel)) return el;
+      el=el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||t.nodeType!==1) return;
+    var a=closest(t,'a[href]');
+    if(a){
+      if(a.closest('[data-no-ga],[data-no-link]')) return;
+      var href=a.getAttribute('href')||'';
+      if(!href||href.charAt(0)==='#'||/^javascript:/i.test(href)) return;
+      fire(label(a),abs(href));
+      return;
+    }
+    var b=closest(t,'button,[role="button"],input[type="button"],input[type="submit"],label[for],summary');
+    if(!b||b.closest('[data-no-ga],[data-no-link]')) return;
+    if(/(복사|copy)/i.test(label(b))) return;
+    var name=label(b);
+    if(!name){
+      var it=b.querySelector('input[type="button"],input[type="submit"]');
+      name=it?(it.value||''):'';
+    }
+    var id=b.id||'';
+    fire(name,abs(id?'#'+id:'#'+((b.tagName||'').toLowerCase())));
+  },true);
 })();
 </script>
 </body>
