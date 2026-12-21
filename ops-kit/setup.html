@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ko" data-theme="light">
 <head>
+<!-- Google Analytics 4 (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4NQ6HPEVG"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-Y4NQ6HPEVG');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>설치 마법사 · Ops Kit</title>
@@ -218,6 +226,8 @@ details.preview pre{margin:10px 0 0;padding:12px 14px;border-radius:12px;backgro
 .page-foot .foot-aff{flex-basis:100%;margin:10px 0 0;line-height:1.6}
 .page-foot .foot-aff a{font-weight:600}
 .page-foot .foot-aff small{display:block;font-size:.7rem;color:var(--faint)}
+.page-foot .foot-x{margin:8px 0 0;line-height:1.65}
+.page-foot .foot-x a{color:var(--muted);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 
 .toast{position:fixed;left:50%;bottom:26px;z-index:100;transform:translate(-50%,16px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.82rem;font-weight:600;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);transition:opacity .2s ease,transform .2s ease;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -529,6 +539,7 @@ create policy "ops_kit_read" on ops_kit
   <footer class="page-foot">
     Ops Kit v1.0 · 입력한 값은 이 브라우저 안에서만 처리되며 어디에도 전송되지 않아요. 다운로드한 config.json은 내 사이트(Netlify·GitHub Pages 등)에 올려 쓰는 공개 설정 파일입니다. <br>도움이 필요하면 <a href="ai-prompts.md" target="_blank" rel="noopener">AI 확장 프롬프트 3종</a>을 확인하세요.
     <p class="foot-aff">매일 반복되는 확인·수집 업무를 자동으로 돌리고 싶다면 → <a href="https://www.make.com/en/register?pc=jjustdoit" target="_blank" rel="noopener sponsored">Make 노코드 워크플로 무료로 시작</a> <small>※ 제휴 링크로 가입·결제 시 일정 수수료를 받을 수 있어요.</small></p>
+    <p class="foot-x">다른 무료 도구는 → <a href="/">짤랑이 머니 홈</a> · 이 키트를 만든 방식 그대로, AI로 일 줄이는 법은 → <a href="https://cafe.daangn.com/ai-jadonghwa-ke" target="_blank" rel="noopener">AI 자동화 당근 카페</a> · 매일 한 편은 → <a href="https://geunyang-ai.beehiiv.com/subscribe?utm_source=ops-kit-setup&amp;utm_medium=web&amp;utm_campaign=crosslink" target="_blank" rel="noopener">AI 실전노트</a></p>
   </footer>
 </main>
 
@@ -1083,6 +1094,66 @@ create policy "ops_kit_read" on ops_kit
   applyPresetChoice(currentPresetChoice());
   refreshDownloadHint();
   updatePreview();
+})();
+</script>
+<script>
+/* GA4 link_click — 외부·내부 링크 및 주요 CTA 클릭 */
+(function(){
+  var PG='ops-kit';
+  function label(el){
+    var n=el.getAttribute('data-ga-label')||el.getAttribute('aria-label')||el.getAttribute('title');
+    if(!n){
+      var b=el.querySelector('b,strong,h1,h2,h3');
+      n=b?b.textContent.trim():'';
+    }
+    if(!n) n=(el.textContent||'').replace(/\s+/g,' ').trim();
+    n=(n||'').slice(0,100);
+    return n;
+  }
+  function fire(name,url){
+    if(typeof gtag!=='function'||!name) return;
+    try{
+      gtag('event','link_click',{
+        link_name:name,
+        link_url:url,
+        page_group:PG,
+        page_path:location.pathname,
+        transport_type:'beacon'
+      });
+    }catch(e){}
+  }
+  function abs(href){
+    try{ return new URL(href,location.href).href; }catch(e){ return href; }
+  }
+  function closest(el,sel){
+    while(el&&el!==document){
+      if(el.nodeType===1&&el.matches&&el.matches(sel)) return el;
+      el=el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||t.nodeType!==1) return;
+    var a=closest(t,'a[href]');
+    if(a){
+      if(a.closest('[data-no-ga],[data-no-link]')) return;
+      var href=a.getAttribute('href')||'';
+      if(!href||href.charAt(0)==='#'||/^javascript:/i.test(href)) return;
+      fire(label(a),abs(href));
+      return;
+    }
+    var b=closest(t,'button,[role="button"],input[type="button"],input[type="submit"],label[for],summary');
+    if(!b||b.closest('[data-no-ga],[data-no-link]')) return;
+    if(/(복사|copy)/i.test(label(b))) return;
+    var name=label(b);
+    if(!name){
+      var it=b.querySelector('input[type="button"],input[type="submit"]');
+      name=it?(it.value||''):'';
+    }
+    var id=b.id||'';
+    fire(name,abs(id?'#'+id:'#'+((b.tagName||'').toLowerCase())));
+  },true);
 })();
 </script>
 </body>
