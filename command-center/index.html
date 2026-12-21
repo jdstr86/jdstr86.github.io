@@ -572,6 +572,24 @@ table.mx tr:last-child td{border-bottom:0}
 /* ── v6: 🙋 대표님 결정 필요 박스 ── */
 .owner-decisions{padding:12px 14px;margin-top:14px;border-left:4px solid var(--amber);background:linear-gradient(0deg,var(--card),var(--card));min-width:0}
 .owner-decisions.od-empty{border-left-color:var(--line2)}
+/* ── v27: 🤖 전 봇 지시 이행 현황 (directive_compliance — 노션 AI Company 활성 지시 자동 추적) ── */
+.directive-compliance{padding:10px 14px;margin-top:12px;border-left:4px solid var(--blue);background:var(--card);min-width:0;border-radius:var(--r-lg)}
+.dc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dc-title{font-size:calc(13.5px*var(--fs-scale,1));font-weight:850;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dc-badge{display:inline-flex;align-items:center;gap:3px;font-size:calc(11.5px*var(--fs-scale,1));font-weight:850;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--gray-soft);color:var(--fg);white-space:nowrap}
+.dc-badge.ok{background:var(--green-soft);color:var(--green);border-color:transparent}
+.dc-badge.warn{background:var(--amber-soft);color:var(--amber);border-color:transparent}
+.dc-badge.bad{background:var(--red-soft);color:var(--red);border-color:transparent}
+.dc-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.dc-item{display:flex;flex-direction:column;gap:2px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card2);min-width:0}
+.dc-line1{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:calc(12.5px*var(--fs-scale,1));line-height:1.4;min-width:0}
+.dc-name{font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 160px}
+.dc-bots{display:flex;gap:4px;flex-wrap:wrap}
+.dc-bot{font-size:calc(11px*var(--fs-scale,1));font-weight:700;padding:0 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);line-height:1.6}
+.dc-bot.ok{background:var(--green-soft);color:var(--green);border-color:transparent}
+.dc-bot.pending{background:var(--red-soft);color:var(--red);border-color:transparent}
+.dc-meta{font-size:calc(11px*var(--fs-scale,1));color:var(--muted);font-weight:600}
+.dc-foot{margin-top:7px;font-size:calc(11px*var(--fs-scale,1));color:var(--muted);font-weight:600}
 .od-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .od-title{font-size:calc(14px*var(--fs-scale,1));font-weight:850;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .od-count{display:inline-flex;align-items:center;font-size:calc(12px*var(--fs-scale,1));font-weight:850;padding:1px 8px;border-radius:999px;background:var(--amber-soft);color:var(--amber)}
@@ -1267,6 +1285,9 @@ try{var _fs=localStorage.getItem("cc-font-scale-v1");if(_fs==="sm"||_fs==="md"||
 
   <!-- ── v6: 맨 위 🙋 대표님 결정 필요 박스 (노션 지시·협업 큐 미완료 + 사업 마스터 🔴/⚪) ── -->
   <section class="card owner-decisions hidden" id="ownerDecisions" aria-label="대표님 결정 필요"></section>
+
+  <!-- ── v27: 🤖 전 봇 지시 이행 현황 (노션 📨 지시·협업 큐 AI Company 활성 지시 — 확인한 봇·회신·반응 기록 교차 판정) ── -->
+  <section class="card directive-compliance hidden" id="directiveCompliance" aria-label="전 봇 지시 이행 현황"></section>
 
   <!-- ── KPI 4칸 ── -->
   <section class="kpi-grid" id="sec-kpi" aria-label="핵심 지표">
@@ -2043,7 +2064,7 @@ function buildModel() {
   // 실시간 응답이 와도 비어 있는 배열은 스냅샷으로 유지 (뉴스 키워드가 떴다가 사라지는 깜빡임 방지)
   const liveTrendsRaw = (state.liveTrends && state.liveTrends.ok) ? state.liveTrends.data : null;
   const liveTrendsMerged = liveTrendsRaw ? mergeLiveTrends(liveTrendsRaw, d.live_trends || null) : (d.live_trends || null);
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: liveTrendsMerged, liveTrendsIsLive: !!liveTrendsRaw, liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null };
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, directiveCompliance: d.directive_compliance || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: liveTrendsMerged, liveTrendsIsLive: !!liveTrendsRaw, liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null };
 }
 
 function normalizeBusinessRow(r) {
@@ -2168,6 +2189,44 @@ function renderOwnerDecisions(m) {
     '<ul class="od-list">' + rows + '</ul>' +
     (!open && rest > 0 ? '<div class="od-foot">… 외 ' + fmtInt(rest) + '건 — 「전체 보기」로 펼침</div>' : '') +
     '<div class="od-foot"><b>[✅ 승인] · [⏸ 보류]</b> = PIN 1회 입력(이 탭 유지) → 디스코드 #🚨-긴급알림에 <b>[대표 결정: 승인/보류] 제목</b> 즉시 전송 + 15분 감시기가 노션 기록·후속 처리 — 처리 후 새로고침하면 자동 반영</div>';
+}
+
+/* ── v27: 🤖 전 봇 지시 이행 현황 — 노션 📨 지시·협업 큐 AI Company 활성 지시(받는 쪽=AI Company) ── */
+function renderDirectiveCompliance(m) {
+  const box = $("directiveCompliance"); if (!box) return;
+  const dc = m.directiveCompliance || null;
+  const items = (dc && Array.isArray(dc.items)) ? dc.items : [];
+  if (!items.length) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+  box.classList.remove("hidden");
+  const shown = items.slice(0, 5);
+  const rows = shown.map((it) => {
+    const total = Number(it.required_count || 0), ok = Number(it.confirmed_count || 0);
+    const pendingBots = it.pending_bots || [];
+    const cls = (!pendingBots.length && total > 0) ? "ok" : (ok > 0 ? "warn" : "bad");
+    const confirmed = (it.confirmed_bots || []).map((b) => '<span class="dc-bot ok" title="확인·적용 완료">✓ ' + esc(b) + '</span>').join("");
+    const pending = pendingBots.map((b) => {
+      const rs = (it.pending_reasons || {})[b] || [];
+      return '<span class="dc-bot pending" title="' + esc(rs.join("·") || "미확인") + '">' + esc(b) + (rs.indexOf("미적용") >= 0 ? " 미적용" : "") + '</span>';
+    }).join("");
+    const nudged = Object.keys(it.nudged_bots || {});
+    const meta = [];
+    if (it.created_label) meta.push("등록 " + it.created_label + (it.age_hours != null ? " (" + Math.floor(it.age_hours) + "h 경과)" : ""));
+    if (nudged.length) meta.push("자동지시 " + nudged.length + "봇 · " + nudged.join("·"));
+    if (it.escalated) meta.push("24h 미응답 에스컬레이션");
+    return '<li class="dc-item"><div class="dc-line1">' +
+      '<span class="dc-badge ' + cls + '">' + esc(it.label || ("전 봇 지시 이행 " + ok + "/" + total + " 봇")) + '</span>' +
+      '<span class="dc-name" title="' + esc(it.title || "") + '">' + esc(it.title || "(제목 없음)") + '</span>' +
+      '</div><div class="dc-bots">' + confirmed + pending + '</div>' +
+      (meta.length ? '<div class="dc-meta">' + esc(meta.join(" · ")) + '</div>' : '') +
+      '</li>';
+  }).join("");
+  const rest = items.length - shown.length;
+  box.innerHTML =
+    '<div class="dc-head"><div class="dc-title">🤖 전 봇 지시 이행 <span class="dc-badge ' + ((dc.pending_total || 0) ? "warn" : "ok") + '">' + esc(dc.headline || "") + '</span>' +
+      '<span class="tiny muted">노션 📨 지시·협업 큐 AI Company 활성 지시(최근 7일) · 미확인·미적용 봇에 자동지시 행 + urgent_alerts(category=directive)</span></div></div>' +
+    '<ul class="dc-list">' + rows + '</ul>' +
+    (rest > 0 ? '<div class="dc-foot">… 외 ' + fmtInt(rest) + '건 — 자세한 목록은 노션 📨 지시·협업 큐에서</div>' : '') +
+    '<div class="dc-foot">✓ 확인·적용 / 빨강 = 미확인·미적용(자동지시 발송 대상) · 자동지시 = 노션 「[자동지시 → 봇]」 행 + Supabase urgent_alerts(target=봇) · 24h 이상 연속 미응답일 때만 대표님 #🚨-긴급알림 에스컬레이션</div>';
 }
 
 /* ── v14-kpi-mid-helpers:start KPI 1·2·4 중간 상태 칩 도우미 ── */
@@ -3904,7 +3963,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
-    '<div><b>비공개 스냅샷(서버 PIN 검증 · Supabase Edge Function command-center-data · command_center_snapshots.latest)</b> — 공개 repo 에는 스냅샷 파일을 두지 않으며(전부 삭제), PIN을 서버에서 확인한 뒤에만 내려받습니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(9채널 고정 실측 퍼널 — 앱인토스 3종·쿠팡 파트너스·토스 쉐어링크·텐핑·웹 GA4·크몽·검은망고) · calendar(📅 중요 업무 캘린더 — 구글 캘린더 ICS 주요 일정) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율·참여율 증감(%p) — 8개 플랫폼 고정 순서: 당근·인스타·유튜브·X·스레드·포스타입·뉴스레터·네이버 블로그) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 계정 그룹 도넛 8개 4열×2줄 고정 순서(피클·그냥·뮤즈·DB뮤즈·클(맥)·클(PC)·버드·그록=X manager+트레이딩 합산): 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 주간 초기화(클로드 목 03:00·그록 수 08:49) + 실측 Anchor 기준점) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>비공개 스냅샷(서버 PIN 검증 · Supabase Edge Function command-center-data · command_center_snapshots.latest)</b> — 공개 repo 에는 스냅샷 파일을 두지 않으며(전부 삭제), PIN을 서버에서 확인한 뒤에만 내려받습니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(9채널 고정 실측 퍼널 — 앱인토스 3종·쿠팡 파트너스·토스 쉐어링크·텐핑·웹 GA4·크몽·검은망고) · calendar(📅 중요 업무 캘린더 — 구글 캘린더 ICS 주요 일정) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율·참여율 증감(%p) — 8개 플랫폼 고정 순서: 당근·인스타·유튜브·X·스레드·포스타입·뉴스레터·네이버 블로그) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · directive_compliance(🤖 전 봇 지시 이행 현황 — 노션 지시·협업 큐 AI Company 활성 지시 × 확인한 봇·회신·반응 기록 키워드 교차 판정 · 미확인·미적용 봇 자동지시 행+urgent_alerts) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 계정 그룹 도넛 8개 4열×2줄 고정 순서(피클·그냥·뮤즈·DB뮤즈·클(맥)·클(PC)·버드·그록=X manager+트레이딩 합산): 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 주간 초기화(클로드 목 03:00·그록 수 08:49) + 실측 Anchor 기준점) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿과 PIN이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼 · 잠금은 🔒 버튼.</div>';
 }
 
@@ -3913,6 +3972,7 @@ function renderAll() {
   renderChrome(m);
   renderKpi(m);
   renderOwnerDecisions(m);
+  renderDirectiveCompliance(m);
   renderCharts(m);
   renderBusiness(m);
   renderMoney(m);
