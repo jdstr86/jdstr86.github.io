@@ -790,6 +790,7 @@ a.en-link:hover{color:var(--pri);text-decoration:underline}
 .gw-chip.neg{color:var(--red);border-color:color-mix(in srgb,var(--red) 35%,var(--line));background:var(--red-soft)}
 .gw-chip .gw-sym{color:var(--fg);font-weight:850}
 .gw-hold-lab{font-size:calc(10px*var(--fs-scale,1));font-weight:800;color:var(--muted);align-self:center;white-space:nowrap;margin-right:1px}
+.gw-chip-none{font-size:calc(10px*var(--fs-scale,1));font-weight:700;color:var(--muted);align-self:center;white-space:nowrap}
 .gw-live{display:inline-flex;align-items:center;gap:4px;font-size:calc(9.5px*var(--fs-scale,1));font-weight:800;padding:1px 6px;border-radius:999px;background:var(--green-soft);color:var(--green);line-height:1.6;white-space:nowrap}
 .live-badge{display:inline-flex;align-items:center;gap:4px;font-size:calc(9.5px*var(--fs-scale,1));font-weight:800;padding:1px 6px;border-radius:999px;background:var(--green-soft);color:var(--green);line-height:1.6;white-space:nowrap}
 /* v19: 라이브 배지(.conn.live · .src-badge.live · .gw-live · .live-badge) 공통 — 에메랄드 글로우 + 은은한 빛 스윕 */
@@ -3298,9 +3299,14 @@ function renderMoneyChart(m) {
     }
     return cells;
   })();
-  const gwHoldings = (gw && Array.isArray(gw.holdings)) ? gw.holdings : [];
+  // v26: 📦 보유 코인 칩 — 평가액 $1 미만 소액 잔여(먼지) 코인 제외(합계·보유 종목 수는 실제 계좌 기준 유지)
+  const gwChipMinUsd = (gw && gw.holdings_chip_min_usd != null && !isNaN(Number(gw.holdings_chip_min_usd))) ? Number(gw.holdings_chip_min_usd) : 1.0;
+  const gwHoldingsAll = (gw && Array.isArray(gw.holdings)) ? gw.holdings : [];
+  const gwHoldings = gwHoldingsAll.filter((h) => { const u = num(h && h.usd); return u !== null && u >= gwChipMinUsd; });
+  const gwDustN = Math.max((gw && gw.holdings_dust_excluded != null && !isNaN(Number(gw.holdings_dust_excluded))) ? Number(gw.holdings_dust_excluded) : 0, gwHoldingsAll.length - gwHoldings.length);
+  const gwHoldTitle = "평가액 $" + gwChipMinUsd + " 이상 보유 코인만 표시" + (gwDustN > 0 ? " · $" + gwChipMinUsd + " 미만 소액 " + gwDustN + "종목 제외" : "");
   const gwChipsHtml = gwHoldings.length
-    ? '<div class="gw-chips" aria-label="카피 보유 코인 수익률"><span class="gw-hold-lab">📦 보유 코인</span>' + gwHoldings.map((h) => {
+    ? '<div class="gw-chips" aria-label="카피 보유 코인 수익률"><span class="gw-hold-lab" title="' + esc(gwHoldTitle) + '">📦 보유 코인</span>' + gwHoldings.map((h) => {
         const pct = (h.pct === null || h.pct === undefined || h.pct === "" || isNaN(Number(h.pct))) ? null : Number(h.pct);
         const cls = pct === null ? "" : (pct < 0 ? " neg" : " pos");
         const pctTxt = pct === null ? "—" : (pct > 0 ? "+" : "") + pct.toFixed(1) + "%";
@@ -3308,7 +3314,9 @@ function renderMoneyChart(m) {
         const tip = h.symbol + (usd !== null ? " $" + Number(usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "") + (pct === null ? "" : " · 수익률 " + pctTxt);
         return '<span class="gw-chip' + cls + '" data-sym="' + esc(h.symbol) + '" data-pct="' + (pct === null ? "" : pct) + '" title="' + esc(tip) + '"><span class="gw-sym">' + esc(h.symbol) + '</span>' + esc(pctTxt) + '</span>';
       }).join("") + '</div>'
-    : "";
+    : (gwDustN > 0
+      ? '<div class="gw-chips gw-chips-empty" aria-label="카피 보유 코인 수익률"><span class="gw-hold-lab">📦 보유 코인</span><span class="gw-chip-none">보유 없음 ($' + gwChipMinUsd + ' 미만 소액 제외)</span></div>'
+      : "");
   const gwLiveBadge = liveSolInfo ? '<span class="gw-live" title="SOL 잔액만 Solana 공개 RPC 실시간 조회 · 보유 코인과 손익은 스냅샷 기준"><i class="breath-dot"></i>SOL 실시간 · 코인 스냅샷</span>' : '<span class="src-badge snap">스냅샷</span>';
   const gwHtml = gwCells.length
     ? '<div class="gw-box v25" id="gmgnBox"><div class="gw-head"><span>🪙 GMGN 지갑 현황 ' + gwLiveBadge + '</span><span class="gw-asof">' +
