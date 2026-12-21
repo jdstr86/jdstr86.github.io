@@ -655,6 +655,11 @@ table.mx tr:last-child td{border-bottom:0}
 .gw-sub{font-size:calc(9.5px*var(--fs-scale,1));font-weight:700;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gw-empty{padding:10px 8px;border:1px dashed var(--line2);border-radius:var(--r-sm);background:var(--card2);font-size:calc(11px*var(--fs-scale,1));color:var(--muted);text-align:center}
 @media (max-width:380px){.gw-grid{grid-template-columns:1fr}}
+/* v25: GMGN 4대 손익·잔고 카드 — 2×2 · 값 옆 단위 small · 보조 설명 2줄 허용 */
+.gw-box.v25 .gw-cell{gap:2px}
+.gw-box.v25 .gw-val small{font-size:calc(11px*var(--fs-scale,1));font-weight:800;color:var(--muted);margin-left:3px}
+.gw-box.v25 .gw-sub{white-space:normal;line-height:1.35}
+.gw-box.v25 .gw-sub.gw-sub2{opacity:.92}
 
 /* ── v6: 사업 마스터 접힌 요약 바 ── */
 .biz-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 11px;box-shadow:var(--shadow)}
@@ -3232,40 +3237,64 @@ function renderMoneyChart(m) {
   const gwCells = (function () {
     if (!gw) return [];
     const gnum = (v) => (v === null || v === undefined || v === "" || isNaN(Number(v))) ? null : Number(v);
-    const sol = gnum(gw.sol_balance), solUsd = gnum(gw.sol_balance_usd);
-    const wr = gnum(gw.win_rate_7d), holN = gnum(gw.holding_count), holUsd = gnum(gw.holding_usd);
-    const pnl = gnum(gw.copy_pnl_usd), pnlKrw = gnum(gw.copy_pnl_krw);
-    const realized = gnum(gw.realized_7d_usd), unreal = gnum(gw.unrealized_usd);
+    const first = (...vs) => { for (const v of vs) { const n = gnum(v); if (n !== null) return n; } return null; };
+    const wr = first(gw.win_rate_7d);
+    const cashSolS = first(gw.cash_sol, gw.sol_balance), cashUsdS = first(gw.cash_usd, gw.sol_balance_usd);
+    const tokenSolS = first(gw.token_sol), tokenUsdS = first(gw.token_usd, gw.holding_usd);
+    const totalSolS = first(gw.total_sol), totalUsdS = first(gw.total_usd, gw.total_value_usd);
+    const realized = first(gw.realized_usd, gw.realized_7d_usd), realizedPct = first(gw.realized_pct);
+    const unreal = first(gw.unrealized_copy_usd, gw.unrealized_usd);
+    const net = first(gw.copy_net_usd, gw.copy_pnl_usd), netKrw = first(gw.copy_net_krw, gw.copy_pnl_krw);
+    const fee = first(gw.fee_7d_usd), feeKrw = first(gw.fee_7d_krw);
+    const holN = first(gw.holding_count);
     const f2 = (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const signedUsd = (v) => (v === null ? "—" : (v < 0 ? "-$" : "+$") + f2(Math.abs(v)));
+    const won = (v) => (v === null ? "" : (v < 0 ? "-" : "") + Math.abs(Math.round(v)).toLocaleString("ko-KR") + "원");
+    const sol3 = (v) => (Math.round(v * 1000) / 1000).toFixed(3) + " SOL";
     const cells = [];
-    if (sol !== null || gw.sol_balance_text || liveSolInfo) {
-      const usdPerSol = (sol && sol > 0 && solUsd !== null) ? solUsd / sol : null;
+    // ① 7D 실현 손익 (초록/빨강 강조) + 승률·거래 수
+    if (realized !== null || gw.realized_text) {
+      const pctTxt = realizedPct !== null ? "(" + (realizedPct > 0 ? "+" : "") + realizedPct.toFixed(2) + "%)" : "";
+      cells.push({ icon: "📈", label: "7D 실현", val: realized !== null ? signedUsd(realized) : (gw.realized_text || "—"), small: pctTxt,
+        cls: realized === null ? "" : (realized < 0 ? "neg" : "pos"),
+        sub: [wr !== null ? "승률 " + (gw.win_rate_text || wr.toFixed(2) + "%") : "",
+          gw.win_rate_sub ? gw.win_rate_sub + " 거래" : ((gw.win_trades != null && gw.total_trades != null) ? gw.win_trades + "/" + gw.total_trades + " 거래" : "")].filter(Boolean).join(" · ") || "—",
+        title: "GMGN 7D 실현 손익 " + (gw.realized_text || signedUsd(realized)) + (wr !== null ? " · 승률 " + (gw.win_rate_text || wr + "%") : "") +
+          (gw.win_rate_sub ? " (" + gw.win_rate_sub + ")" : "") });
+    }
+    // ② 카피 미실현 손익 (기존 장기 보유 PIDOG 제외 · 최근 카피 보유분 기준)
+    if (unreal !== null || gw.unrealized_text) {
+      cells.push({ icon: "📉", label: "카피 미실현", val: unreal !== null ? signedUsd(unreal) : (gw.unrealized_text || "—"),
+        cls: unreal === null ? "" : (unreal < 0 ? "neg" : "pos"),
+        sub: [gw.excluded_symbol ? gw.excluded_symbol + " 제외" : "", holN !== null ? "보유 " + holN + "종목" : ""].filter(Boolean).join(" · ") || "최근 카피 보유분",
+        title: "카피 보유 코인 미실현 손익 " + signedUsd(unreal) + (gw.excluded_symbol ? " · 기존 장기 보유 " + gw.excluded_symbol + " 평가손실 제외 · 최근 카피 보유분 기준" : "") +
+          (gw.holding_text ? " · 보유 " + gw.holding_text : "") });
+    }
+    // ③ 카피 합산 손익 (실현+미실현) — 7D 수수료는 별도 줄
+    if (net !== null || gw.copy_net_text) {
+      cells.push({ icon: "🧮", label: "카피 합산", val: net !== null ? signedUsd(net) : (gw.copy_net_text || "—"),
+        cls: net === null ? "" : (net < 0 ? "neg" : "pos"),
+        sub: "실현+미실현" + (netKrw !== null ? " · 약 " + won(netKrw) : ""),
+        sub2: fee !== null ? "수수료 $" + f2(fee) + " 별도" + (feeKrw !== null ? " (" + won(feeKrw) + ")" : "") : "",
+        title: "카피트레이딩 전용 합산 손익(실현+미실현) " + signedUsd(net) + (netKrw !== null ? " (" + won(netKrw) + ")" : "") +
+          (gw.fx_krw_usd ? " · 환율 " + Number(gw.fx_krw_usd).toLocaleString("ko-KR") + "원/USD" : "") +
+          (fee !== null ? " · 7D 수수료 $" + Number(fee).toFixed(3) + (feeKrw !== null ? " (" + won(feeKrw) + ")" : "") + " 별도" : "") });
+    }
+    // ④ 지갑 총 잔고 = 현금 SOL(실시간 RPC 우선) + 카피 보유 코인 평가액 — 1 SOL 원금 대비 확인용
+    if (totalSolS !== null || cashSolS !== null || liveSolInfo || gw.total_sol_text) {
+      const usdPerSol = (cashSolS && cashSolS > 0 && cashUsdS !== null) ? cashUsdS / cashSolS : null;
       const liveSol = liveSolInfo ? liveSolInfo.sol : null;
-      const liveSolTxt = liveSol !== null ? (Math.round(liveSol * 10000) / 10000).toFixed(2) + " SOL" : null;
-      const liveSolUsd = (liveSol !== null && usdPerSol !== null) ? liveSol * usdPerSol : null;
-      const shownUsd = liveSol !== null && liveSolUsd !== null ? liveSolUsd : solUsd;
-      cells.push({ icon: "💰", label: "SOL 잔액", val: liveSolTxt || gw.sol_balance_text || (sol + " SOL"), cls: "", lv: "gmgn-sol",
-        sub: (shownUsd !== null ? "$" + f2(shownUsd) + " · " : "") + "현금" + (liveSol !== null ? " · 실시간" : ""),
-        title: "카피 지갑 현금 " + (liveSolTxt || gw.sol_balance_text || "—") + (shownUsd !== null ? " ($" + f2(shownUsd) + ")" : "") +
-          (liveSol !== null ? " · 방금 Solana RPC 실시간 조회" : " · 스냅샷") +
+      const cashSol = liveSol !== null ? liveSol : cashSolS;
+      const totSol = (cashSol !== null && tokenSolS !== null) ? cashSol + tokenSolS : (totalSolS !== null ? totalSolS : cashSol);
+      const totUsd = (cashSol !== null && usdPerSol !== null && tokenUsdS !== null) ? cashSol * usdPerSol + tokenUsdS : totalUsdS;
+      cells.push({ icon: "💼", label: "총 잔고", val: totSol !== null ? sol3(totSol) : (gw.total_sol_text || "—"),
+        small: totUsd !== null ? "$" + f2(totUsd) : "", cls: "", lv: "gmgn-sol",
+        sub: "현금 " + (cashSol !== null ? sol3(cashSol) : (gw.sol_balance_text || "—")) + (tokenSolS !== null ? " + 코인 " + sol3(tokenSolS) : ""),
+        title: "지갑 총 잔고(1 SOL 원금 대비 확인용) = 현금 SOL + 카피 보유 코인 평가액" + (totUsd !== null ? " · $" + f2(totUsd) : "") +
+          (cashSol !== null ? " · 현금 " + sol3(cashSol) + (liveSol !== null ? " (방금 Solana RPC 실시간 조회)" : "") + (cashUsdS !== null ? " ($" + f2(cashUsdS) + ")" : "") : "") +
+          (tokenSolS !== null ? " · 코인 " + sol3(tokenSolS) + (tokenUsdS !== null ? " ($" + f2(tokenUsdS) + ")" : "") : "") +
+          (gw.excluded_symbol ? " · 장기 보유 " + gw.excluded_symbol + " 제외" : "") +
           (gw.wallet_address_short ? " · 지갑 " + gw.wallet_address_short : "") + (gw.pool_wallets != null ? " · 지갑 풀 활성 " + gw.pool_active + "/" + gw.pool_wallets : "") });
-    }
-    if (wr !== null || gw.win_rate_text) {
-      cells.push({ icon: "🏆", label: "7D 승률", val: gw.win_rate_text || (wr + "%"), cls: wr === null ? "" : (wr >= 50 ? "pos" : "neg"),
-        sub: [gw.win_rate_sub ? gw.win_rate_sub + " 거래" : "", realized !== null ? "실현 " + signedUsd(realized) : ""].filter(Boolean).join(" · "),
-        title: "7D 승률 " + (gw.win_rate_text || "—") + (gw.win_rate_sub ? " (" + gw.win_rate_sub + ")" : "") + (realized !== null ? " · 7D 실현 " + signedUsd(realized) : "") });
-    }
-    if (holN !== null || holUsd !== null) {
-      cells.push({ icon: "📦", label: "카피 보유", val: (holN !== null ? holN : "—") + "종목", cls: "",
-        sub: [holUsd !== null ? "$" + f2(holUsd) : "", unreal !== null ? "미실현 " + signedUsd(unreal) : ""].filter(Boolean).join(" · "),
-        title: "카피 보유 " + (gw.holding_text || "—") + ((gw.holdings || []).length ? " · " + gw.holdings.map((h) => h.symbol + " $" + h.usd + (h.pct !== undefined && h.pct !== null ? " (" + (Number(h.pct) > 0 ? "+" : "") + Number(h.pct).toFixed(1) + "%)" : "")).join(" · ") : "") });
-    }
-    if (pnl !== null || gw.copy_pnl_text) {
-      cells.push({ icon: "📉", label: "카피 손익", val: gw.copy_pnl_text || signedUsd(pnl), cls: pnl === null ? "" : (pnl < 0 ? "neg" : "pos"),
-        sub: [gw.copy_pnl_krw_text || (pnlKrw !== null ? "약 " + Math.round(pnlKrw).toLocaleString("ko-KR") + "원" : ""), gw.excluded_symbol ? gw.excluded_symbol + " 제외" : ""].filter(Boolean).join(" · "),
-        title: "카피트레이딩 전용 손익(실현+미실현) " + (gw.copy_pnl_text || "—") + (gw.copy_pnl_krw_text ? " (" + gw.copy_pnl_krw_text + ")" : "") +
-          (gw.fx_krw_usd ? " · 환율 " + Number(gw.fx_krw_usd).toLocaleString("ko-KR") + "원/USD" : "") + (gw.excluded_symbol ? " · 장기보유 " + gw.excluded_symbol + " 제외" : "") });
     }
     return cells;
   })();
@@ -3282,13 +3311,13 @@ function renderMoneyChart(m) {
     : "";
   const gwLiveBadge = liveSolInfo ? '<span class="gw-live" title="SOL 잔액만 Solana 공개 RPC 실시간 조회 · 보유 코인과 손익은 스냅샷 기준"><i class="breath-dot"></i>SOL 실시간 · 코인 스냅샷</span>' : '<span class="src-badge snap">스냅샷</span>';
   const gwHtml = gwCells.length
-    ? '<div class="gw-box" id="gmgnBox"><div class="gw-head"><span>🪙 GMGN 지갑 현황 ' + gwLiveBadge + '</span><span class="gw-asof">' +
-        [(gw.total_value_usd != null ? "총 $" + Number(gw.total_value_usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ""),
+    ? '<div class="gw-box v25" id="gmgnBox"><div class="gw-head"><span>🪙 GMGN 지갑 현황 ' + gwLiveBadge + '</span><span class="gw-asof">' +
+        [((gw.total_usd != null || gw.total_value_usd != null) ? "총 $" + Number(gw.total_usd != null ? gw.total_usd : gw.total_value_usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ""),
          (gw.checked_at ? String(gw.checked_at).slice(5).replace("-", "/") + " 기준" : "")].filter(Boolean).join(" · ") +
-        '</span></div><div class="gw-grid">' +
+        '</span></div><div class="gw-grid gw-grid-4">' +
         gwCells.map((c) => '<div class="gw-cell" title="' + esc(c.title) + '"><span class="gw-label">' + esc(c.icon + " " + c.label) + '</span>' +
-          '<span class="gw-val ' + c.cls + '"' + (c.lv ? ' data-lv="' + c.lv + '"' : '') + '>' + esc(String(c.val)) + '</span>' +
-          '<span class="gw-sub">' + esc(c.sub || "—") + '</span></div>').join("") +
+          '<span class="gw-val ' + c.cls + '"' + (c.lv ? ' data-lv="' + c.lv + '"' : '') + '>' + esc(String(c.val)) + (c.small ? '<small>' + esc(String(c.small)) + '</small>' : '') + '</span>' +
+          '<span class="gw-sub">' + esc(c.sub || "—") + '</span>' + (c.sub2 ? '<span class="gw-sub gw-sub2">' + esc(c.sub2) + '</span>' : '') + '</div>').join("") +
         '</div>' + gwChipsHtml + '</div>'
     : "";
   // v21: 거래소 트레이딩 수익률 (빗썸 · 업비트 · OKX 선물 — Supabase routine_logs 실시간 파싱)
