@@ -426,6 +426,37 @@ table.mx tr:last-child td{border-bottom:0}
 .mx-cand.hot{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 50%,var(--line2));background:var(--amber-soft)}
 .mx-blank{margin-top:8px;padding:8px 10px;border:1px dashed var(--line2);border-radius:var(--r-sm);background:var(--card2);font-size:calc(11.5px*var(--fs-scale,1));color:var(--muted);line-height:1.5}
 .mx-blank b{color:var(--fg)}
+/* 플랫폼별 조회 TOP 키워드 요약 카드 + 플랫폼 열 헤더 정렬 버튼 */
+.mx-top-hd{font-size:calc(11.5px*var(--fs-scale,1));font-weight:800;color:var(--fg);margin:0 0 6px;line-height:1.45}
+.mx-top-hd .tiny{font-weight:600}
+.mx-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:0 0 10px}
+.mx-top-card{display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px;cursor:pointer;font:inherit;color:var(--fg);min-width:0;line-height:1.35}
+.mx-top-card:hover{border-color:var(--line2)}
+.mx-top-card.on{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 8%,var(--card2))}
+.mx-top-card:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.mt-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;font-size:calc(12px*var(--fs-scale,1));font-weight:850;line-height:1.3}
+.mt-head .mt-plat{font-size:calc(10.5px*var(--fs-scale,1));font-weight:700;color:var(--muted)}
+.mt-head .mt-sum{margin-left:auto;font-size:calc(10.5px*var(--fs-scale,1));font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mt-row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:5px;font-size:calc(11.5px*var(--fs-scale,1));line-height:1.35;min-width:0}
+.mt-rk{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--pri);color:#fff;font-size:calc(10px*var(--fs-scale,1));font-weight:800}
+.mt-rk.r2{background:var(--muted)}
+.mt-kw{min-width:0;overflow-wrap:anywhere}
+.mt-kw b{font-weight:800}
+.mt-tag{display:inline-block;margin-left:4px;font-size:calc(9.5px*var(--fs-scale,1));font-weight:800;border-radius:999px;padding:0 5px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.mt-tag.un{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 50%,var(--line2));background:var(--amber-soft)}
+.mt-raw{display:block;font-size:calc(10px*var(--fs-scale,1));font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.mt-v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mt-v b{display:block;font-weight:850;font-size:calc(11.5px*var(--fs-scale,1))}
+.mt-v span{display:block;font-size:calc(10px*var(--fs-scale,1));color:var(--muted);font-weight:600}
+.mt-empty{font-size:calc(11px*var(--fs-scale,1));color:var(--muted);font-weight:600;line-height:1.4}
+.mt-note{font-size:calc(10px*var(--fs-scale,1));color:var(--muted);font-weight:600;line-height:1.4}
+.pkb-more .mx-now{color:var(--pri);font-weight:800}
+table.mx thead th button.mx-sort{display:inline-flex;align-items:center;gap:3px;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap;line-height:1.3}
+table.mx thead th button.mx-sort:hover{color:var(--fg)}
+table.mx thead th button.mx-sort .mx-ar{font-size:calc(9.5px*var(--fs-scale,1));opacity:.55}
+table.mx thead th button.mx-sort .mx-sh{font-weight:600;font-size:calc(9.5px*var(--fs-scale,1));opacity:.75}
+table.mx thead th button.mx-sort.on{color:var(--pri)}
+table.mx thead th button.mx-sort.on .mx-ar{opacity:1}
 
 /* ── 바로 재촉 버튼·PIN 모달·토스트 ── */
 .mini-btn.nudge{border-color:color-mix(in srgb,var(--amber) 50%,var(--line2));color:var(--amber);background:var(--amber-soft)}
@@ -1421,6 +1452,7 @@ const state = {
   loading: false,
   bizFilter: "todo",
   kwFilter: "action",
+  mxSort: "all",
   calYM: null,
   calSel: null,
   calMore: false,
@@ -2717,9 +2749,11 @@ const MX_FAMILIES = [
   { key: "스레드", re: /스레드|threads/i },
   { key: "당근", re: /당근/ },
   { key: "X", re: /^x$|트위터|twitter/i },
+  { key: "포스타입", re: /포스타입|postype/i },
   { key: "유튜브", re: /유튜브|youtube/i },
 ];
 const MX_MAX_ROWS = 10;
+const MX_TOP_N = 2;
 function mxFamily(platform) {
   const s = String(platform || "").trim();
   const hit = MX_FAMILIES.find((f) => f.re.test(s));
@@ -2764,6 +2798,51 @@ function buildKeywordMatrix(pkb) {
   const hasOther = rows.some((r) => r.cells["기타"]) || Object.keys(blank.byFamily).includes("기타");
   const cols = MX_FAMILIES.map((f) => f.key).concat(hasOther ? ["기타"] : []);
   return { rows, cols, blank };
+}
+
+/* 플랫폼 계열별 조회 TOP 키워드 — platform_keyword_breakdown 전체(매트릭스 상위 행 밖 포함)에서
+   실제 게시물에 기록된 키워드(공백 제외, 미매칭 포함)를 조회수 내림차순으로 집계해 계열별 1~2위를 뽑는다.
+   매트릭스 행과 같은 기준으로 매칭된 키워드는 matched_keyword 로 묶고, 미매칭은 기록된 키워드 그대로 쓴다. */
+function buildPlatformTop(pkb) {
+  const fams = new Map();
+  (pkb || []).forEach((x) => {
+    const fam = mxFamily(x.platform);
+    let f = fams.get(fam);
+    if (!f) { f = { fam: fam, platforms: [], kw: new Map(), posts: 0, views: 0, blankPosts: 0, blankViews: 0 }; fams.set(fam, f); }
+    const posts = num(x.posts) || 0, views = num(x.views) || 0, reactions = num(x.reactions) || 0;
+    if (x.platform && !f.platforms.includes(x.platform)) f.platforms.push(x.platform);
+    f.posts += posts; f.views += views;
+    const kw = String(x.keyword || "").trim();
+    if (x.blank || !kw || kw === "(키워드 없음)") { f.blankPosts += posts; f.blankViews += views; return; }
+    const matchedKw = x.matched && x.matched_keyword ? String(x.matched_keyword).trim() : "";
+    const key = matchedKw || kw;
+    let it = f.kw.get(key);
+    if (!it) { it = { keyword: key, raws: [], posts: 0, views: 0, reactions: 0, matched: false }; f.kw.set(key, it); }
+    if (!it.raws.includes(kw)) it.raws.push(kw);
+    it.posts += posts; it.views += views; it.reactions += reactions;
+    if (x.matched) it.matched = true;
+  });
+  const order = MX_FAMILIES.map((f) => f.key).concat(["기타"]);
+  const out = [];
+  order.forEach((fam) => {
+    const f = fams.get(fam);
+    if (!f) return;
+    const items = [...f.kw.values()].sort((a, b) =>
+      (b.views - a.views) || (b.reactions - a.reactions) || (b.posts - a.posts) || a.keyword.localeCompare(b.keyword, "ko"));
+    const ranked = items.filter((t) => t.views > 0);
+    out.push({ fam: fam, platforms: f.platforms, posts: f.posts, views: f.views, blankPosts: f.blankPosts, blankViews: f.blankViews,
+      keywordCount: items.length, zeroCount: items.length - ranked.length, top: ranked.slice(0, MX_TOP_N) });
+  });
+  return out;
+}
+
+/* 매트릭스 행 정렬 — sortKey "all"이면 전체 조회 → 반응 → 게시 순, 플랫폼 계열이면 그 플랫폼 조회 내림차순 → 전체 조회순 */
+function sortMatrixRows(rows, sortKey) {
+  const base = (a, b) => (b.views - a.views) || (b.reactions - a.reactions) || (b.posts - a.posts) || a.keyword.localeCompare(b.keyword, "ko");
+  const arr = (rows || []).slice();
+  if (!sortKey || sortKey === "all") return arr.sort(base);
+  const colViews = (r) => { const c = r.cells && r.cells[sortKey]; return c ? (num(c.views) || 0) : 0; };
+  return arr.sort((a, b) => (colViews(b) - colViews(a)) || base(a, b));
 }
 
 /* ── v15-roi-helpers:start 🔑 키워드 ROI 4단계 자동 판정 필터 (액션 필요 기본) ── */
@@ -3043,8 +3122,11 @@ function renderFunnel(m) {
 
   // 키워드 × 플랫폼 교차 확장 매트릭스 — 상위 핵심 키워드만 표시, 나머지는 data.json·키워드 DB 보관
   const mx = buildKeywordMatrix(pkb);
-  const mxRows = mx.rows.slice(0, MX_MAX_ROWS);
-  const mxRest = Math.max(0, mx.rows.length - mxRows.length);
+  const mxTop = buildPlatformTop(pkb);
+  const mxSort = (state.mxSort && (state.mxSort === "all" || mx.cols.includes(state.mxSort))) ? state.mxSort : "all";
+  const mxSorted = sortMatrixRows(mx.rows, mxSort);
+  const mxRows = mxSorted.slice(0, MX_MAX_ROWS);
+  const mxRest = Math.max(0, mxSorted.length - mxRows.length);
   const mxCell = (row, col) => {
     const c = row.cells[col];
     if (c && (c.posts || c.views || c.reactions)) {
@@ -3060,17 +3142,48 @@ function renderFunnel(m) {
     return '<td class="mx-c"><span class="mx-cand' + (row.best ? ' hot' : '') + '">미게시 · 확장 후보</span></td>';
   };
   const mxBestN = mxRows.filter((r) => r.best).length;
+  // 플랫폼별 조회 TOP 키워드 요약 — 카드를 누르면 그 플랫폼 조회순으로 매트릭스 정렬
+  const mxTopHtml = mxTop.length
+    ? '<div class="mx-top-hd">🏅 플랫폼별 조회 TOP ' + MX_TOP_N + ' 키워드<span class="tiny muted"> · 기록된 키워드 전체(공백 제외 · 미매칭 포함) 기준 · 조회 &gt; 0 키워드만 순위 · 카드를 누르면 그 플랫폼 조회순으로 매트릭스 정렬</span></div>' +
+      '<div class="mx-top" role="group" aria-label="플랫폼별 조회 TOP 키워드">' +
+      mxTop.map((f) => {
+        const on = mxSort === f.fam;
+        const ranksHtml = f.top.length
+          ? f.top.map((t, i) => '<span class="mt-row"><span class="mt-rk r' + (i + 1) + '">' + (i + 1) + '</span>' +
+              '<span class="mt-kw"><b>' + esc(t.keyword) + '</b>' +
+              (!t.matched ? '<span class="mt-tag un">미매칭</span>' : (t.raws.length && t.raws.some((k) => k !== t.keyword) ? '<span class="mt-raw">' + t.raws.map(esc).join(" + ") + '</span>' : '')) +
+              '</span>' +
+              '<span class="mt-v"><b>조회 ' + fmtInt(t.views) + '</b><span>' + fmtInt(t.posts) + '게시' + (t.reactions ? ' · 반응 ' + fmtInt(t.reactions) : '') + '</span></span></span>').join("")
+          : '<span class="mt-empty">조회 &gt; 0 키워드 없음' + (f.keywordCount ? ' · 기록 ' + fmtInt(f.keywordCount) + '개 모두 조회 0' : '') +
+            (f.blankPosts ? ' · 키워드 공백 ' + fmtInt(f.blankPosts) + '게시·조회 ' + fmtInt(f.blankViews) : '') + '</span>';
+        const foot = [];
+        if (f.blankPosts && f.top.length) foot.push('공백 ' + fmtInt(f.blankPosts) + '게시·조회 ' + fmtInt(f.blankViews) + ' 제외');
+        if (f.zeroCount) foot.push('조회 0 키워드 ' + fmtInt(f.zeroCount) + '개');
+        return '<button type="button" class="mx-top-card' + (on ? ' on' : '') + '" data-mxs="' + esc(f.fam) + '" aria-pressed="' + on + '" title="' + esc(f.fam) + ' 조회수 내림차순으로 매트릭스 정렬">' +
+          '<span class="mt-head"><b>' + esc(f.fam) + '</b>' +
+          (f.platforms.length && !(f.platforms.length === 1 && f.platforms[0] === f.fam) ? '<span class="mt-plat">' + f.platforms.map(esc).join(" + ") + '</span>' : '') +
+          '<span class="mt-sum">' + fmtInt(f.posts) + '게시 · 조회 ' + fmtInt(f.views) + ' · 키워드 ' + fmtInt(f.keywordCount) + '</span></span>' +
+          ranksHtml + (foot.length ? '<span class="mt-note">' + foot.join(' · ') + '</span>' : '') + '</button>';
+      }).join("") + '</div>'
+    : '';
+  const mxThHtml = (key, label) => {
+    const on = mxSort === key;
+    return '<th' + (key === "all" ? ' class="mx-kh"' : '') + '><button type="button" class="mx-sort' + (on ? ' on' : '') + '" data-mxs="' + esc(key) + '" aria-pressed="' + on + '" title="' + esc((key === "all" ? "전체 조회순" : key + " 조회수 내림차순") + "으로 정렬") + '">' +
+      esc(label) + (key === "all" ? '<span class="mx-sh">전체 조회순</span>' : '') + '<span class="mx-ar">' + (on ? '▼' : '↕') + '</span></button></th>';
+  };
+  const mxSortLabel = mxSort === "all" ? "전체 조회순 (조회→반응→게시)" : mxSort + " 조회순 → 전체 조회순";
   const mxHtml = mxRows.length
     ? '<div class="mx-legend"><span class="lg best"><i></i>★ 최고 = 이 키워드가 가장 잘 터진 플랫폼</span><span class="lg cand"><i></i>미게시 · 확장 후보 = 아직 안 올린 곳(복제 대상)</span>' +
       (mxBestN ? '' : '<span class="lg">· 아직 조회·반응이 기록된 키워드 게시물이 없어 ★ 최고 하이라이트는 비어 있습니다</span>') + '</div>' +
-      '<div class="tbl-wrap"><table class="mx"><thead><tr><th class="mx-kh">키워드</th>' +
-      mx.cols.map((c) => '<th>' + esc(c) + '</th>').join("") + '</tr></thead><tbody>' +
+      '<div class="tbl-wrap"><table class="mx"><thead><tr>' +
+      mxThHtml("all", "키워드") +
+      mx.cols.map((c) => mxThHtml(c, c)).join("") + '</tr></thead><tbody>' +
       mxRows.map((r) => '<tr><td class="mx-kw">' + esc(r.keyword) +
         (r.best ? '<span class="kw-sub">' + esc(r.best) + '에서 반응 → 다른 칸은 복제 후보</span>' : (r.category ? '<span class="kw-sub">' + esc(r.category) + '</span>' : '')) +
         '</td>' + mx.cols.map((c) => mxCell(r, c)).join("") + '</tr>').join("") +
       '</tbody></table></div>' +
       '<p class="tiny muted pkb-more">상위 ' + fmtInt(mxRows.length) + '개 키워드만 표시 · 나머지 ' + fmtInt(mxRest) + '개 키워드는 서버 스냅샷·키워드 DB에 보관' +
-      ' · 인스타는 릴스+게시물 합산 · 행 정렬 = 조회 → 반응 → 게시 순</p>'
+      ' · 인스타는 릴스+게시물 합산 · <b class="mx-now">정렬: ' + esc(mxSortLabel) + '</b> — 플랫폼 열 제목을 누르면 그 플랫폼 조회순으로 바뀝니다(다시 누르면 전체 조회순)</p>'
     : '<div class="empty small">키워드 × 플랫폼 매트릭스 데이터가 없습니다.</div>';
   const blankFams = Object.entries(mx.blank.byFamily || {});
   const blankHtml = mx.blank.posts
@@ -3138,7 +3251,7 @@ function renderFunnel(m) {
       '<div class="week-cell"><div class="w-label">반응</div><div class="w-val">' + fmtInt(kt.reactions) + '</div></div>' +
       '<div class="week-cell"><div class="w-label">수익</div><div class="w-val">' + fmtKRW(kt.revenue_krw) + '</div></div>' +
     '</div>' + warnHtml +
-    '<div class="sub-block"><div class="sub-head"><span>🧩 키워드 × 플랫폼 확장 매트릭스</span><span class="sum">키워드 ' + fmtInt(mx.rows.length) + '개 중 상위 ' + fmtInt(mxRows.length) + '개 표시 · ' + mx.cols.length + '개 플랫폼</span></div>' + mxHtml + blankHtml + '</div>' +
+    '<div class="sub-block"><div class="sub-head"><span>🧩 키워드 × 플랫폼 확장 매트릭스</span><span class="sum">키워드 ' + fmtInt(mx.rows.length) + '개 중 상위 ' + fmtInt(mxRows.length) + '개 표시 · ' + mx.cols.length + '개 플랫폼</span></div>' + mxTopHtml + mxHtml + blankHtml + '</div>' +
     '<div class="sub-block"><div class="sub-head"><span>📂 카테고리별 ROI</span><span class="sum">' + cats.length + '개</span></div>' +
     '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>카테고리</th><th class="num">키워드</th><th class="num">게시 키워드</th><th class="num">게시</th><th class="num">조회</th><th class="num">반응</th><th class="num">수익</th><th class="num">게시당 수익</th></tr></thead><tbody>' +
     (catRows || '<tr><td colspan="8" class="muted">카테고리 데이터 없음</td></tr>') + '</tbody></table></div></div>' +
@@ -4068,6 +4181,14 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("click", (e) => {
     const kwb = e.target.closest("button[data-kwf]");
     if (kwb) { state.kwFilter = kwb.dataset.kwf || "action"; renderFunnel(buildModel()); return; }
+    // 키워드 × 플랫폼 매트릭스 정렬 — 플랫폼 열 헤더(th 버튼)·상단 플랫폼 TOP 카드 클릭 (다시 누르면 전체 조회순)
+    const mxs = e.target.closest("[data-mxs]");
+    if (mxs) {
+      const v = mxs.getAttribute("data-mxs") || "all";
+      state.mxSort = (v !== "all" && state.mxSort === v) ? "all" : v;
+      renderFunnel(buildModel());
+      return;
+    }
     const nav = e.target.closest("button[data-calnav]");
     if (nav) {
       const cur = state.calYM || String(((buildModel().calendar || {}).today || "")).slice(0, 7);
