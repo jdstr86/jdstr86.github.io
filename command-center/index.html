@@ -640,6 +640,14 @@ table.mx tr:last-child td{border-bottom:0}
 .da-val{font-size:calc(16px*var(--fs-scale,1));font-weight:850;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .da-val small{font-size:calc(10px*var(--fs-scale,1));font-weight:800;color:var(--muted);margin-left:2px}
 .da-sub{font-size:calc(9.5px*var(--fs-scale,1));font-weight:700;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* v29: 직전 기록 대비 증감 배지(▲ +N / ▼ -N / — 0) + 오늘 신규 적재 */
+.da-valrow{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-width:0}
+.da-delta{margin-left:auto;flex:0 0 auto}
+.da-start{font-size:calc(9.5px*var(--fs-scale,1));font-weight:800;color:var(--muted);background:var(--gray-soft);border-radius:999px;padding:0 6px;line-height:1.6;white-space:nowrap;flex:0 0 auto}
+.da-grow{font-size:calc(9.5px*var(--fs-scale,1));font-weight:800;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.da-grow .da-today{font-weight:850;color:var(--muted);font-variant-numeric:tabular-nums}
+.da-grow .da-today.up{color:var(--green)}
+.da-grow-muted{font-weight:700;color:var(--muted);opacity:.85}
 @media (max-width:380px){.da-grid{grid-template-columns:1fr}}
 
 /* ── v10: 🪙 GMGN 실시간 지갑 현황 (돈 흐름 카드 · 세로 막대와 마일스톤 사이) ── */
@@ -3445,14 +3453,42 @@ function renderHealthChart(m) {
 
   const bk = rt.backup || {};
   // v9: 🗄️ AI 팀 데이터 자산 적재량 (data.json.data_assets 실측 — 매 빌드 동적 집계)
+  // v29: 직전 기록(data/data-assets-history.jsonl) 대비 증감 배지(▲ +N / ▼ -N / — 0) + 오늘 신규 적재(today_added)
   const da = (m.d && m.d.data_assets) || null;
   const daItems = (da && Array.isArray(da.items)) ? da.items : [];
+  const daFmtDate = (s) => (s ? String(s).slice(5).replace("-", "/") : "");
+  const daHasNum = (v) => v !== null && v !== undefined && v !== "" && !isNaN(Number(v));
+  const daDeltaBadge = (it) => {
+    if (!daHasNum(it.delta)) return '<span class="da-start" title="첫 기록일 — 내일 빌드부터 직전 대비 증감(▲/▼) 표시">기준일</span>';
+    const d = Math.round(Number(it.delta));
+    const cls = d > 0 ? "up" : d < 0 ? "down" : "flat";
+    const txt = d > 0 ? "▲ +" + fmtInt(d) : d < 0 ? "▼ -" + fmtInt(Math.abs(d)) : "— 0";
+    const pd = daFmtDate(it.prev_date || (da && da.prev_date));
+    const tip = (pd ? "직전 기록(" + pd + ") 대비 " : "직전 기록 대비 ") + (d > 0 ? "+" : d < 0 ? "-" : "") + fmtInt(Math.abs(d));
+    return '<span class="ci-delta da-delta ' + cls + '" title="' + esc(tip) + '">' + txt + '</span>';
+  };
+  const daGrowLine = (it) => {
+    const hasTA = daHasNum(it.today_added);
+    const hasD = daHasNum(it.delta);
+    const ta = hasTA ? Math.round(Number(it.today_added)) : null;
+    const todayBit = ta === null ? "" : '<b class="da-today' + (ta > 0 ? " up" : "") + '" title="오늘(KST) 날짜 기준 신규 적재 건수">오늘 +' + fmtInt(ta) + '</b>';
+    if (hasD) return todayBit ? '<span class="da-grow">' + todayBit + ' <span class="da-grow-muted">· 직전 기록 대비</span></span>' : "";
+    // 이력 1일차(직전 기록 없음): 오늘 +N · 기준일 측정 시작
+    return '<span class="da-grow">' + (todayBit ? todayBit + ' · <span class="da-grow-muted">기준일 측정 시작</span>' : '<span class="da-grow-muted">기준일 측정 시작 · 내일부터 증감 표시</span>') + '</span>';
+  };
+  const daNote = (da && da.prev_date) ? ("매 빌드 실측 · 직전 기록 " + daFmtDate(da.prev_date) + " 대비") : "매 빌드 실측 · 기준일 적재 시작";
   const daHtml = daItems.length
-    ? '<div class="da-box"><div class="da-head"><span>🗄️ AI 팀 데이터 자산 적재량</span><span class="da-note">매 빌드 실측</span></div><div class="da-grid">' +
-        daItems.map((it) => '<div class="da-cell" title="' + esc(it.title || ((it.label || "") + (it.sub ? " · " + it.sub : ""))) + '">' +
-          '<span class="da-label">' + esc(it.icon || "") + ' ' + esc(it.label || "") + '</span>' +
-          '<span class="da-val">' + fmtInt(it.value || 0) + '<small>' + esc(it.unit || "") + '</small></span>' +
-          '<span class="da-sub">' + esc(it.sub || "") + '</span></div>').join("") +
+    ? '<div class="da-box"><div class="da-head"><span>🗄️ AI 팀 데이터 자산 적재량</span><span class="da-note">' + esc(daNote) + '</span></div><div class="da-grid">' +
+        daItems.map((it) => {
+          const dTxt = daHasNum(it.delta) ? (' · 직전 기록(' + (daFmtDate(it.prev_date || (da && da.prev_date)) || "—") + ') 대비 ' + (Number(it.delta) > 0 ? "+" : Number(it.delta) < 0 ? "-" : "") + fmtInt(Math.abs(Number(it.delta)))) : ' · 직전 기록 없음(기준일)';
+          const tTxt = daHasNum(it.today_added) ? (' · 오늘 +' + fmtInt(it.today_added)) : '';
+          const tip = (it.title || ((it.label || "") + (it.sub ? " · " + it.sub : ""))) + dTxt + tTxt;
+          return '<div class="da-cell" title="' + esc(tip) + '">' +
+            '<span class="da-label">' + esc(it.icon || "") + ' ' + esc(it.label || "") + '</span>' +
+            '<span class="da-valrow"><span class="da-val">' + fmtInt(it.value || 0) + '<small>' + esc(it.unit || "") + '</small></span>' + daDeltaBadge(it) + '</span>' +
+            daGrowLine(it) +
+            '<span class="da-sub">' + esc(it.sub || "") + '</span></div>';
+        }).join("") +
         '</div></div>'
     : "";
   $("chartHealth").innerHTML =
@@ -3941,7 +3977,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
-    '<div><b>비공개 스냅샷(서버 PIN 검증 · Supabase Edge Function command-center-data · command_center_snapshots.latest)</b> — 공개 repo 에는 스냅샷 파일을 두지 않으며(전부 삭제), PIN을 서버에서 확인한 뒤에만 내려받습니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(9채널 고정 실측 퍼널 — 앱인토스 3종·쿠팡 파트너스·토스 쉐어링크·텐핑·웹 GA4·크몽·검은망고) · calendar(📅 중요 업무 캘린더 — 구글 캘린더 ICS 주요 일정) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율·참여율 증감(%p) — 8개 플랫폼 고정 순서: 당근·인스타·유튜브·X·스레드·포스타입·뉴스레터·네이버 블로그) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 계정 그룹 도넛 8개 4열×2줄 고정 순서(피클·그냥·뮤즈·DB뮤즈·클(맥)·클(PC)·버드·그록=X manager+트레이딩 합산): 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 주간 초기화(클로드 목 03:00·그록 수 08:49) + 실측 Anchor 기준점) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>비공개 스냅샷(서버 PIN 검증 · Supabase Edge Function command-center-data · command_center_snapshots.latest)</b> — 공개 repo 에는 스냅샷 파일을 두지 않으며(전부 삭제), PIN을 서버에서 확인한 뒤에만 내려받습니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(9채널 고정 실측 퍼널 — 앱인토스 3종·쿠팡 파트너스·토스 쉐어링크·텐핑·웹 GA4·크몽·검은망고) · calendar(📅 중요 업무 캘린더 — 구글 캘린더 ICS 주요 일정) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율·참여율 증감(%p) — 8개 플랫폼 고정 순서: 당근·인스타·유튜브·X·스레드·포스타입·뉴스레터·네이버 블로그) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함 · v29 직전 기록 대비 증감(▲/▼)·오늘 신규 적재 today_added) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 계정 그룹 도넛 8개 4열×2줄 고정 순서(피클·그냥·뮤즈·DB뮤즈·클(맥)·클(PC)·버드·그록=X manager+트레이딩 합산): 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 주간 초기화(클로드 목 03:00·그록 수 08:49) + 실측 Anchor 기준점) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿과 PIN이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼 · 잠금은 🔒 버튼.</div>';
 }
 
