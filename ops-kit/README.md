@@ -5,10 +5,25 @@
 
 **[▶ 라이브 데모 열어보기](https://jdstr86.github.io/ops-kit/)** · **[⚙️ 5분 설치 마법사](https://jdstr86.github.io/ops-kit/setup.html)** · **[🧩 AI 확장 프롬프트 3종](ai-prompts.md)** · **[GitHub 폴더](https://github.com/jdstr86/jdstr86.github.io/tree/main/ops-kit)**
 
+> 🛒 **유료 키트(선택)** — 무료판으로 충분하면 그대로 쓰세요. 업종별 설정·설치 가이드 PDF·AI 자동화 확장이 필요할 때만: [래피드 스탠다드 A 39,000원](https://www.latpeed.com/products/7M0Ld) · [래피드 AI 자동화 프로 B 79,000원](https://www.latpeed.com/products/fE_pD) · [검로드 영문판 $29/$59](https://cozylittleworldskr.gumroad.com/l/ops-kit)
+
 서버도, 회원가입도, 설치도 필요 없습니다. `index.html`과 `config.json` 두 파일이면 충분하고, 무료 호스팅(Netlify Drop)에 폴더를 끌어다 놓으면 5분 안에 내 주소로 열립니다.
 대시보드 페이지에는 외부 추적 스크립트가 들어 있지 않고, 체크 상태 같은 입력은 내 브라우저 안에만 저장됩니다.
 
 ![클린 프리셋으로 열린 Ops Kit 대시보드](preview-clean.png)
+
+## 무료판과 유료 키트 (선택)
+
+무료판은 지금 보고 있는 데모·설치 마법사·구글 시트 CSV·프리셋 3종·기본 카드 4장 그대로입니다. 유료 키트는 한 번 결제(구독 아님)하는 설치용 ZIP 파일이며, 무료판으로 충분하면 쓰지 않아도 됩니다.
+
+| 구분 | 가격 | 들어 있는 것 | 구매 링크 |
+| --- | --- | --- | --- |
+| 무료판 | 0원 | 데모·설치 마법사·구글 시트 CSV·프리셋 3종·기본 카드 4장 | <https://jdstr86.github.io/ops-kit/> |
+| 스탠다드 A (노코드) | 39,000원 | HTML/CSS 대시보드, 업종별 설정 3종(온라인 셀러·동네 카페·1인 프리랜서), 구글 시트 CSV 템플릿, 10분 설치 가이드 PDF, Zero-AS FAQ, ZIP 즉시 발송 | <https://www.latpeed.com/products/7M0Ld> |
+| AI 자동화 프로 B | 79,000원 | A 전체 + Supabase 스키마 SQL, AI 팀 프롬프트 5종, GitHub Actions 자동 알림 크론 템플릿, PIN 보안 체크리스트, A→B 업그레이드 가이드 | <https://www.latpeed.com/products/fE_pD> |
+| Ops Kit (English) | $29 / $59 | Starter $29 · AI Pro $59 영문판 | <https://cozylittleworldskr.gumroad.com/l/ops-kit> |
+
+> 유료 키트는 디지털 콘텐츠라 다운로드 후 단순 변심 환불은 어려워요. 먼저 무료 데모와 설치 마법사로 미리 확인해 보세요.
 
 ## 3초 요약 — 한 화면에 담긴 것
 
@@ -167,7 +182,13 @@ for select using (true);
 - 설치 마법사: <https://jdstr86.github.io/ops-kit/setup.html>
 - 소스(폴더): <https://github.com/jdstr86/jdstr86.github.io/tree/main/ops-kit>
 - AI 확장 프롬프트: [`ai-prompts.md`](ai-prompts.md)
+- 스탠다드 A (39,000원): <https://www.latpeed.com/products/7M0Ld>
+- AI 자동화 프로 B (79,000원): <https://www.latpeed.com/products/fE_pD>
+- Ops Kit English ($29/$59): <https://cozylittleworldskr.gumroad.com/l/ops-kit>
 
 ---
 
-Ops Kit v1.0 · 소상공인·1인 사업자용 무료 운영 대시보드 템플릿. 샘플 데이터의 "스튜디오 블룸"은 화면을 보여 주기 위한 가상의 가게입니다.
+Ops Kit v1.0.0 · 소상공인·1인 사업자용 무료 운영 대시보드 템플릿. 샘플 데이터의 "스튜디오 블룸"은 화면을 보여 주기 위한 가상의 가게입니다.
+
+**변경 이력**
+- 2026-12-21 v1.0.0 — 무료판 공개(디자인 프리셋 3종·설치 마법사 5단계·AI 확장 슬롯), 래피드 A/B·검로드 영문판 판매 링크 연결, 검색엔진 메타(캐노니컬·구조화 데이터) 추가
