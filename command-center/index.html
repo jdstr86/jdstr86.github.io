@@ -3814,9 +3814,18 @@ function renderChannelChart(m) {
     const norm = (s) => s.replace(/𝕏/g, "X").toUpperCase();
     return norm(icon) === norm(name) ? icon : (icon + " " + name);
   };
+  const todayTot = ci.today_totals || { posts: 0, views: 0, reactions: 0 };
+  const todayByP = ci.today_by_platform || {};
+  const todayMax = Math.max(1, ...plats.map((p) => {
+    const tp = todayByP[p.platform] || {};
+    return Math.max(num(tp.posts) || 0, Math.abs(num(p.views_delta) || 0) > 0 ? 1 : 0);
+  }));
   const rowsHtml = plats.map((p) => {
     const v = num(p.views);
-    const w = v === null ? 0 : clamp(v / vmax * 100, 0, 100);
+    const tp = todayByP[p.platform] || { posts: 0, views: 0, reactions: 0 };
+    const tPosts = num(tp.posts) || 0;
+    const tViews = num(tp.views) || 0;
+    const tReacts = num(tp.reactions) || 0;
     const fl = p.followers_label || "팔로워";
     const fv = num(p.followers);
     const pv = num(p.posts);
@@ -3825,34 +3834,26 @@ function renderChannelChart(m) {
     const bdate = (p.delta_basis && p.delta_basis.date) ? String(p.delta_basis.date).slice(5).replace("-", "/") : null;
     const basisTxt = p.delta_label || (p.as_of ? "기준일 " + String(p.as_of).slice(5).replace("-", "/") : "");
     const hasDelta = dv !== null || df !== null;
-    const av = (p.avg_views_per_post === null || p.avg_views_per_post === undefined) ? null : Number(p.avg_views_per_post);
     const er = (p.engagement_rate_pct === null || p.engagement_rate_pct === undefined) ? null : Number(p.engagement_rate_pct);
     const erd = (p.engagement_delta === null || p.engagement_delta === undefined) ? null : Number(p.engagement_delta);
     const partial = !!p.reactions_partial;
-    const tip = p.platform + (p.accounts ? ' · 계정 ' + p.accounts + '개' : '') + (p.posts_source ? ' · 게시 ' + p.posts_source : '') + (p.as_of ? ' · ' + p.as_of : '') + (hasDelta && bdate ? ' · 직전 ' + bdate + ' 대비' : '');
-    // v7: 플랫폼별 증감 문구 — `인스타 · 조회 +N · 팔로워 +N` (기준선만 있는 첫날엔 `인스타 · 기준일 12/20`)
-    let grow;
-    if (hasDelta) {
-      const bits = [];
-      if (dv !== null) bits.push('<span class="ci-delta ' + ciDeltaCls(dv) + '" title="' + esc(bdate ? '직전 기록(' + bdate + ') 대비' : '직전 기록 대비') + '">조회 ' + ciDeltaNum(dv) + '</span>');
-      if (df !== null) bits.push('<span class="ci-delta ' + ciDeltaCls(df) + '" title="' + esc(bdate ? '직전 기록(' + bdate + ') 대비' : '직전 기록 대비') + '">' + esc(fl) + ' ' + ciDeltaNum(df) + '</span>');
-      grow = '<div class="ci-grow"><span class="ci-grow-name">' + esc(p.platform) + '</span> · ' + bits.join(' · ') + '</div>';
-    } else {
-      grow = '<div class="ci-grow"><span class="ci-grow-name">' + esc(p.platform) + '</span> · <span class="ci-basis">' + esc(basisTxt || "기준일") + '</span></div>';
-    }
-    // v7: 게시당 평균 조회수(조회÷게시) · 참여율(반응÷조회×100%) — 게시 0·반응 0·미집계는 —
-    const erTip = '반응 ' + fmtInt(p.reactions || 0) + ' ÷ 조회 ' + (v === null ? '—' : fmtInt(v)) + ' × 100%' + (partial ? ' · 일부 계정 반응 미기재(' + fmtInt(p.reaction_accounts || 0) + '/' + fmtInt(p.accounts || 0) + ')' : '');
+    const tip = p.platform + ' · 오늘 게시 ' + tPosts + '건 · 당일 조회 ' + fmtInt(tViews) + (hasDelta && bdate ? ' · 전일(' + bdate + ') 대비' : '');
+    const w = tPosts > 0 ? clamp(tPosts / Math.max(1, ...plats.map((x) => (todayByP[x.platform] || {}).posts || 0)) * 100, 12, 100) : ((dv || df) ? 18 : 0);
+    const erTip = '반응 ' + fmtInt(p.reactions || 0) + ' ÷ 조회 ' + (v === null ? '—' : fmtInt(v)) + ' × 100%';
     const metrics = '<div class="ci-metrics">' +
-      '<span>게시당 평균 조회 <b>' + fmtAvgViews(av) + '</b></span>' +
+      '<span>누적 조회 <b>' + (v === null ? "—" : fmtInt(v)) + '</b> · ' + esc(fl) + ' <b>' + (fv === null ? "—" : fmtInt(fv)) + '</b></span>' +
       '<span title="' + esc(erTip) + '">참여율 <b>' + (er === null ? "—" : fmtPct(er, 2) + (partial ? '*' : '')) + '</b>' + (er === null ? '' : ciEngDeltaSpan(erd, bdate)) + '</span>' +
       '</div>';
+    const dvStr = dv === null ? "—" : ciDeltaNum(dv);
+    const dfStr = df === null ? "—" : ciDeltaNum(df);
     return '<div class="ci-row" title="' + esc(tip) + '">' +
       '<div class="ci-top"><span class="ci-name">' + esc(platLabel(p)) + '</span>' +
       '<span class="ci-meta">' +
-        '<span class="ci-stat">조회 <b>' + (v === null ? "—" : fmtInt(v)) + '</b></span>' +
-        '<span class="ci-stat">' + esc(fl) + ' <b>' + (fv === null ? "—" : fmtInt(fv)) + '</b></span>' +
-        '<span class="ci-stat">게시 <b>' + (pv === null ? "—" : fmtInt(pv)) + '</b></span>' +
-      '</span></div>' + grow + metrics +
+        '<span class="ci-stat">오늘 게시 <b>' + fmtInt(tPosts) + '건</b></span>' +
+        '<span class="ci-stat">당일 조회 <b>' + fmtInt(tViews) + '</b></span>' +
+        '<span class="ci-stat">전일比 조회 <b class="' + (dv === null ? '' : ciDeltaCls(dv)) + '">' + dvStr + '</b></span>' +
+        '<span class="ci-stat">전일比 ' + esc(fl) + ' <b class="' + (df === null ? '' : ciDeltaCls(df)) + '">' + dfStr + '</b></span>' +
+      '</span></div>' + metrics +
       '<span class="ci-track"><i class="ci-fill ' + platformCls(p.platform) + '" style="width:' + w.toFixed(1) + '%"></i></span></div>';
   }).join("");
   const asTxt = ci.as_of ? String(ci.as_of).slice(5).replace("-", "/") + " 기준" : "";
@@ -3882,22 +3883,21 @@ function renderChannelChart(m) {
         ? '<div class="ci-delta-items">' + dayDeltas.map((x) => '<span class="ci-delta-item">' + esc(x[0]) + ' <b class="' + deltaCls(x[1]) + '">' + deltaFmt(x[1]) + '</b></span>').join("") + '</div>'
         : '<div class="ci-delta-note">기준일 ' + esc(asOfTxt || "오늘") + ' 측정 시작 · 내일 09:50부터 일간 증감(+N) 표시</div>') +
     '</div>';
+  const audDeltaTot = (tsubD || 0) + (tfolD || 0) + (tmemD || 0);
+  const hasAnyAudD = [tsubD, tfolD, tmemD].some((x) => x !== null);
   box.innerHTML =
-    '<div class="chart-head"><h3>📣 채널 인사이트 종합 <span class="ch-sub">총 누적 조회수 · 구독자/팔로워/멤버 · 플랫폼별 · 전일 대비 + 게시당 조회 · 참여율</span></h3>' +
+    '<div class="chart-head"><h3>📣 채널 인사이트 (당일 지표) <span class="ch-sub">오늘 게시 · 당일 조회 · 전일 대비 증감 (주간 비교는 아래)</span></h3>' +
       '<div class="ch-stats">' +
-        '<span class="ch-stat">누적 조회수 <b>' + fmtInt(totals.views) + '</b>' + (tv !== null ? ' ' + ciDeltaSpan(tv, tb) : '') + '</span>' +
-        '<span class="ch-stat" title="구독자 = 유튜브 + 뉴스레터">구독자 <b>' + (subT === null ? "—" : fmtInt(subT)) + '</b>' + (tsubD !== null ? ' ' + ciDeltaSpan(tsubD, tb) : '') + '</span>' +
-        '<span class="ch-stat" title="팔로워 = 인스타 + 스레드 + X + 포스타입 + 네이버 블로그(이웃)">팔로워 <b>' + (folT === null ? "—" : fmtInt(folT)) + '</b>' + (tfolD !== null ? ' ' + ciDeltaSpan(tfolD, tb) : '') + '</span>' +
-        '<span class="ch-stat" title="멤버 = 당근 카페">멤버 <b>' + (memT === null ? "—" : fmtInt(memT)) + '</b>' + (tmemD !== null ? ' ' + ciDeltaSpan(tmemD, tb) : '') + '</span>' +
-        '<span class="ch-stat">게시 <b>' + fmtInt(totals.posts) + '</b></span>' +
-        '<span class="ch-stat" title="반응 ' + fmtInt(totals.reactions || 0) + ' ÷ 조회 ' + fmtInt(totals.views) + ' × 100%">참여율 <b>' + (totEr === null ? "—" : fmtPct(totEr, 2) + (totals.reactions_partial ? '*' : '')) + '</b>' + (totEr === null ? '' : ciEngDeltaSpan(totErD, tb)) + '</span>' +
+        '<span class="ch-stat">오늘 게시 <b>' + fmtInt(todayTot.posts || 0) + '건</b></span>' +
+        '<span class="ch-stat">당일 조회 <b>' + fmtInt(todayTot.views || 0) + '</b></span>' +
+        '<span class="ch-stat">당일 반응 <b>' + fmtInt(todayTot.reactions || 0) + '</b></span>' +
+        '<span class="ch-stat">전일比 조회 <b>' + (tv === null ? "—" : ciDeltaNum(tv)) + '</b></span>' +
+        '<span class="ch-stat" title="구독+팔로워+멤버 전일 대비 합계">전일比 오디언스 <b>' + (hasAnyAudD ? ciDeltaNum(audDeltaTot) + '명' : "—") + '</b></span>' +
       '</div></div>' +
     deltaBox +
     '<div class="ci-rows">' + rowsHtml + '</div>' +
     '<div class="chart-foot">' +
-      '각 채널 최신 집계 합(기간은 채널마다 다름)' + (asTxt ? ' · ' + esc(asTxt) : '') + (othersN ? ' · 그 외 채널 ' + fmtInt(othersN) + '개' : '') +
-      ' · 구독자=유튜브+뉴스레터 · 팔로워=인스타+스레드+X+포스타입+네이버 블로그(이웃) · 멤버=당근' +
-      '<br>게시당 평균 조회 = 조회÷게시 · 참여율 = 반응(좋아요·댓글·공유·저장)÷조회×100% · 게시 0·반응 0·미집계는 — · <b>*</b> 일부 계정 반응 미기재 · 괄호 (+0.12%p)는 전일 기록 대비 참여율 증감 · 증감은 전날 기록 대비 · 뉴스레터 구독자는 수동 확인값</div>';
+      '오늘(' + esc(ci.today_date || asOfTxt || "당일") + ') 신규 게시·조회·반응 및 어제 대비 증감 · 주간 추세와 곡선 판정은 아래 🧭 주간 지표 비교 참고</div>';
 }
 
 /* ── 뜨는 키워드 TOP 10 · 분류별 (콘텐츠 봇 연동) ── */
