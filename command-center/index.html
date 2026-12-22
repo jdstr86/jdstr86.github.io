@@ -3390,7 +3390,8 @@ function renderWeeklyCompare(m) {
     return;
   }
   const cp = wc.cur_period || {}, pp = wc.prev_period || {};
-  if (meta) meta.textContent = `이번 주(${(cp.start || "").slice(5)}~${(cp.end || "").slice(5)}) vs 저번 주(${(pp.start || "").slice(5)}~${(pp.end || "").slice(5)})`;
+  const snapDate = wc.prev_snapshot_date ? ` · 기준 스냅샷 ${wc.prev_snapshot_date.slice(5)}` : "";
+  if (meta) meta.textContent = `이번 주(${(cp.start || "").slice(5)}~${(cp.end || "").slice(5)}) vs 저번 주(${(pp.start || "").slice(5)}~${(pp.end || "").slice(5)})${snapDate}`;
 
   const s = wc.summary;
   const fmtDelta = (obj, unit = "", isPct = false) => {
@@ -3413,16 +3414,16 @@ function renderWeeklyCompare(m) {
       delta: fmtMoneyDelta(s.net_profit_krw),
     },
     {
-      lbl: "👀 콘텐츠 조회 · 반응",
-      cur: `${fmtInt(s.views.cur)}회`,
-      prev: `저번 주 ${fmtInt(s.views.prev)}회 · 반응 ${fmtInt(s.reactions.prev)}→${fmtInt(s.reactions.cur)}`,
-      delta: fmtDelta(s.views, "", false),
+      lbl: "👥 전 채널 팔로워·구독·멤버",
+      cur: s.audience_total ? `${fmtInt(s.audience_total.cur)}명` : "-",
+      prev: s.audience_total ? `저번 주(${(wc.prev_snapshot_date || "12-20").slice(5)}) ${fmtInt(s.audience_total.prev)}명` : "-",
+      delta: s.audience_total ? fmtDelta(s.audience_total, "명", false) : "",
     },
     {
-      lbl: "🖱️ 링크 클릭 · CTR",
-      cur: `${fmtInt(s.clicks.cur)}클릭 (${(s.ctr_pct.cur || 0).toFixed(1)}%)`,
-      prev: `저번 주 ${fmtInt(s.clicks.prev)}클릭 (${(s.ctr_pct.prev || 0).toFixed(1)}%)`,
-      delta: fmtDelta(s.clicks, "", false),
+      lbl: "👀 주간 신규 게시 조회 · 반응",
+      cur: `${fmtInt(s.views.cur)}회 (${fmtInt(s.posts.cur)}건)`,
+      prev: `저번 주 ${fmtInt(s.views.prev)}회 (${fmtInt(s.posts.prev)}건) · 반응 ${fmtInt(s.reactions.prev)}→${fmtInt(s.reactions.cur)}`,
+      delta: fmtDelta(s.views, "", false),
     },
     {
       lbl: "⏱ 루틴 정상 진행률",
@@ -3437,22 +3438,40 @@ function renderWeeklyCompare(m) {
   ).join("") + '</div>';
 
   const chs = wc.channels || [];
+  const fmtSnap = (snap, unit) => {
+    const f = snap && snap.followers !== null && snap.followers !== undefined ? `${fmtInt(snap.followers)}${unit === "멤버" ? "명" : (unit === "이웃" ? "명" : "명")}` : "-";
+    const v = snap && snap.views !== null && snap.views !== undefined ? `${fmtInt(snap.views)}회` : "-";
+    return `${f} <span class="muted">· ${v}</span>`;
+  };
   const rowsHtml = chs.map((c) => {
     const pv = c.prev || {}, cv = c.cur || {};
-    const dv = Number(c.delta_views || 0);
-    const dvCls = dv > 0 ? "up" : (dv < 0 ? "down" : "flat");
-    const dvTxt = dv === 0 ? "0" : `${dv > 0 ? "+" : ""}${fmtInt(dv)}${c.delta_views_pct !== null && c.delta_views_pct !== undefined ? ` (${dv > 0 ? "+" : ""}${c.delta_views_pct}%)` : ""}`;
+    const ps = c.prev_snap || {}, cs = c.cur_snap || {};
+    const da = c.delta_aud;
+    const dsv = c.delta_snap_views;
+    let diffTxt = "0", diffCls = "flat";
+    if (da !== null && da !== undefined && da !== 0) {
+      diffCls = da > 0 ? "up" : "down";
+      diffTxt = `${da > 0 ? "+" : ""}${fmtInt(da)}명`;
+    } else if (dsv !== null && dsv !== undefined && dsv !== 0) {
+      diffCls = dsv > 0 ? "up" : "down";
+      diffTxt = `${dsv > 0 ? "+" : ""}${fmtInt(dsv)}회`;
+    } else if (c.delta_views) {
+      diffCls = c.delta_views > 0 ? "up" : "down";
+      diffTxt = `신규 ${c.delta_views > 0 ? "+" : ""}${fmtInt(c.delta_views)}회`;
+    }
+    const newReactTxt = `${fmtInt(pv.views)}→${fmtInt(cv.views)} <span class="muted">(${fmtInt(pv.posts)}→${fmtInt(cv.posts)}건)</span>`;
     return `<tr>` +
       `<td>${esc(c.icon || "📣")} ${esc(c.channel)}</td>` +
-      `<td>${fmtInt(pv.views)} <span class="muted">(${fmtInt(pv.reactions)} / ${fmtInt(pv.posts)}건)</span></td>` +
-      `<td><strong>${fmtInt(cv.views)}</strong> <span class="muted">(${fmtInt(cv.reactions)} / ${fmtInt(cv.posts)}건)</span></td>` +
-      `<td><span class="wc-delta ${dvCls}">${dvTxt}</span></td>` +
+      `<td>${fmtSnap(ps, c.aud_unit)}</td>` +
+      `<td><strong>${fmtSnap(cs, c.aud_unit)}</strong></td>` +
+      `<td>${newReactTxt}</td>` +
+      `<td><span class="wc-delta ${diffCls}">${diffTxt}</span></td>` +
       `<td><span class="wc-badge ${esc(c.curve_tone || "neutral")}">${esc(c.curve_label || "-")}</span></td>` +
     `</tr>`;
   }).join("");
 
   const tableHtml = '<div class="wc-table-wrap"><table class="wc-table"><thead><tr>' +
-    '<th>채널</th><th>저번 주 조회 (반응/게시)</th><th>이번 주 조회 (반응/게시)</th><th>조회 증감</th><th>곡선 판정</th>' +
+    '<th>채널</th><th>저번 주(12/20)</th><th>이번 주(현재)</th><th>주간 게시 조회(건)</th><th>핵심 증감</th><th>곡선 판정</th>' +
     '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
 
   box.innerHTML = kpiHtml + tableHtml;
