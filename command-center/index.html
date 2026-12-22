@@ -857,6 +857,11 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
 .lt-legend{font-size:calc(9.5px*var(--fs-scale,1));font-weight:800;color:var(--pri);background:var(--pri-soft);border:1px solid color-mix(in srgb,var(--pri) 35%,var(--line));border-radius:999px;padding:0 6px;line-height:1.6;white-space:nowrap}
 .wing-trend .wt-chip.biz{border-color:color-mix(in srgb,var(--pri) 48%,var(--line));background:color-mix(in srgb,var(--pri) 11%,var(--card2));font-weight:850}
 .kw-item .kw-live{display:inline-block;font-size:calc(9.5px*var(--fs-scale,1));font-weight:850;padding:0 5px;border-radius:999px;background:var(--green-soft);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 35%,var(--line));white-space:nowrap;line-height:1.6}
+@keyframes goldGlow{0%,100%{box-shadow:0 0 10px rgba(234,179,8,.22),inset 0 0 8px rgba(250,204,21,.10)}50%{box-shadow:0 0 18px rgba(234,179,8,.42),inset 0 0 12px rgba(250,204,21,.18)}}
+.kw-item.golden{border:1px solid rgba(234,179,8,.62);border-radius:10px;padding:6px 8px;background:linear-gradient(135deg,rgba(250,204,21,.15),rgba(245,158,11,.05));animation:goldGlow 2.8s ease-in-out infinite}
+.kw-item.golden .kw-name{color:#b45309;font-weight:900}
+[data-theme="dark"] .kw-item.golden .kw-name{color:#fde047}
+.kw-item .kw-golden{display:inline-block;font-size:calc(9.5px*var(--fs-scale,1));font-weight:900;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,#fef08a,#f59e0b);color:#78350f;border:1px solid rgba(217,119,6,.5);white-space:nowrap;line-height:1.6;box-shadow:0 0 8px rgba(245,158,11,.35)}
 
 /* ── v16: 양쪽 날개 패널 (1600px+ 전용 · 본문 1180px 중앙 폭은 그대로) ── */
 .wing{display:none}
@@ -3797,11 +3802,14 @@ function renderTrending(m) {
       const sc = x.score === null || x.score === undefined ? "—" : Number(x.score).toLocaleString("ko-KR");
       const gi = x.golden_index === null || x.golden_index === undefined ? "—" : Number(x.golden_index).toLocaleString("ko-KR");
       const srcs = (x.sources && x.sources.length) ? x.sources : (x.source ? [x.source] : []);
+      const isGolden = srcs.indexOf("황금발굴") >= 0 || Number(x.golden_index) >= 80;
+      const goldenTag = isGolden ? '<span class="kw-golden" title="✨ 황금 키워드 (황금발굴 또는 황금지수 80+)">✨ 황금</span>' : '';
       const srcTag = srcs.length ? '<span class="kw-src" title="조사 출처 DB">출처: ' + esc(srcs.join(" · ")) + '</span>' : '';
       const liveTag = x.is_live ? '<span class="kw-live" title="⚡ 실시간 급상승 매칭 · 점수 +35% 가점' + (x.live_match && x.live_match.sources && x.live_match.sources.length ? ' (' + esc(x.live_match.sources.join(' · ')) + ')' : '') + (x.base_score !== undefined && x.base_score !== null ? ' · 기본 점수 ' + x.base_score : '') + '">⚡ 실시간</span>' : '';
-      return '<li class="kw-item" title="' + esc((x.note || "") + (srcs.length ? " · 출처 " + srcs.join(", ") : "") + (x.is_live ? ' · 실시간 가점 +35%' : '') + (x.below_min ? " · 월 검색량 100 미만 차순위" : "")) + '">' +
+      return '<li class="kw-item' + (isGolden ? ' golden' : '') + '" title="' + esc((x.note || "") + (srcs.length ? " · 출처 " + srcs.join(", ") : "") + (x.is_live ? ' · 실시간 가점 +35%' : '') + (x.below_min ? " · 월 검색량 100 미만 차순위" : "")) + '">' +
         '<span class="trend-rank' + (x.rank <= 3 ? " top3" : "") + '">' + fmtInt(x.rank) + '</span>' +
         '<span class="kw-name">' + esc(x.keyword) + '</span>' +
+        goldenTag +
         liveTag +
         srcTag +
         kwUsageBadge(x) +
