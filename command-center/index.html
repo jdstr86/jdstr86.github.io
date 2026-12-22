@@ -3903,6 +3903,26 @@ function renderChannelChart(m) {
         ).join("") +
       '</div></div>'
   ) : '';
+  const tKws = ci.today_keywords || [];
+  const tGs = ci.today_golden_summary || {};
+  const tKwHtml = (tKws.length || (tGs.suggestions && tGs.suggestions.length)) ? (
+    '<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">' +
+        '<span style="font-size:calc(11.5px*var(--fs-scale,1));font-weight:800;color:var(--muted)">🏷️ 오늘 쓰인 키워드</span>' +
+        '<span style="font-size:calc(11px*var(--fs-scale,1));font-weight:800;color:#b45309">✨ 황금 키워드 반영 ' + fmtInt(tGs.hit_posts || 0) + '/' + fmtInt(tGs.total_posts || 0) + '건</span>' +
+      '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:5px">' +
+        tKws.map((k) =>
+          k.is_golden
+            ? '<span style="font-size:calc(11px*var(--fs-scale,1));font-weight:850;padding:2px 8px;border-radius:999px;background:linear-gradient(135deg,#fef08a,#f59e0b);color:#78350f;border:1px solid rgba(217,119,6,.5)">✨ ' + esc(k.keyword) + ' ×' + fmtInt(k.count) + '</span>'
+            : '<span style="font-size:calc(11px*var(--fs-scale,1));padding:2px 8px;border-radius:999px;background:var(--chip-bg,rgba(148,163,184,.14));color:var(--text);border:1px solid var(--line)">' + esc(k.keyword) + (k.count > 1 ? ' ×' + fmtInt(k.count) : '') + '</span>'
+        ).join("") +
+      '</div>' +
+      ((tGs.suggestions && tGs.suggestions.length)
+        ? '<div style="margin-top:6px;font-size:calc(11px*var(--fs-scale,1));color:var(--muted)">💡 오늘 추천 미사용 황금 키워드: <b style="color:#b45309">' + tGs.suggestions.map(esc).join(' · ') + '</b></div>'
+        : '') +
+    '</div>'
+  ) : '';
   box.innerHTML =
     '<div class="chart-head"><h3>📣 채널 인사이트 (당일 지표) <span class="ch-sub">오늘 게시 · 당일 조회 · 전일 대비 증감 (주간 비교는 아래)</span></h3>' +
       '<div class="ch-stats">' +
@@ -3915,6 +3935,7 @@ function renderChannelChart(m) {
     deltaBox +
     '<div class="ci-rows">' + rowsHtml + '</div>' +
     tRecentHtml +
+    tKwHtml +
     '<div class="chart-foot">' +
       '오늘(' + esc(ci.today_date || asOfTxt || "당일") + ') 신규 게시·조회·반응 및 어제 대비 증감 · 주간 추세와 곡선 판정은 아래 🧭 주간 지표 비교 참고</div>';
 }
