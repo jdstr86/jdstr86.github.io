@@ -3885,6 +3885,19 @@ function renderChannelChart(m) {
     '</div>';
   const audDeltaTot = (tsubD || 0) + (tfolD || 0) + (tmemD || 0);
   const hasAnyAudD = [tsubD, tfolD, tmemD].some((x) => x !== null);
+  const tRecent = ci.today_recent || [];
+  const tRecentHtml = tRecent.length ? (
+    '<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">' +
+      '<div style="font-size:calc(11.5px*var(--fs-scale,1));font-weight:800;color:var(--muted);margin-bottom:6px">📝 오늘 올라온 콘텐츠 (최신 ' + tRecent.length + '건)</div>' +
+      '<div style="display:flex;flex-direction:column;gap:5px">' +
+        tRecent.map((item) =>
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:calc(11.5px*var(--fs-scale,1));line-height:1.35">' +
+            '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b style="color:var(--text)">' + esc(item.channel) + '</b> · ' + esc(item.title) + '</span>' +
+            '<span class="muted" style="white-space:nowrap">' + fmtInt(item.views) + '회 · ' + fmtInt(item.reactions) + '</span>' +
+          '</div>'
+        ).join("") +
+      '</div></div>'
+  ) : '';
   box.innerHTML =
     '<div class="chart-head"><h3>📣 채널 인사이트 (당일 지표) <span class="ch-sub">오늘 게시 · 당일 조회 · 전일 대비 증감 (주간 비교는 아래)</span></h3>' +
       '<div class="ch-stats">' +
@@ -3896,6 +3909,7 @@ function renderChannelChart(m) {
       '</div></div>' +
     deltaBox +
     '<div class="ci-rows">' + rowsHtml + '</div>' +
+    tRecentHtml +
     '<div class="chart-foot">' +
       '오늘(' + esc(ci.today_date || asOfTxt || "당일") + ') 신규 게시·조회·반응 및 어제 대비 증감 · 주간 추세와 곡선 판정은 아래 🧭 주간 지표 비교 참고</div>';
 }
