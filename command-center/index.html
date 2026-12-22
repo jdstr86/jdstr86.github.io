@@ -1121,6 +1121,33 @@ footer{margin-top:34px;padding:18px 0 34px}
 .wing-subhd:first-child{margin-top:0}
 .wing-link{padding:4px 7px}
 .wing-group > .wing-links{max-height:min(54vh,520px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+/* ── 주간 지표 비교 (이번 주 vs 저번 주) ── */
+.wc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media(max-width:900px){.wc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wc-grid{grid-template-columns:1fr}}
+.wc-kpi{background:var(--surface-2,var(--card));border:1px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.wc-kpi-lbl{font-size:calc(11.5px*var(--fs-scale,1));color:var(--muted);font-weight:700}
+.wc-kpi-main{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wc-kpi-cur{font-size:calc(18px*var(--fs-scale,1));font-weight:850;color:var(--text)}
+.wc-kpi-prev{font-size:calc(11.5px*var(--fs-scale,1));color:var(--muted)}
+.wc-delta{font-size:calc(11.5px*var(--fs-scale,1));font-weight:800;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.wc-delta.up{background:var(--green-soft);color:var(--green)}
+.wc-delta.down{background:var(--red-soft);color:var(--red)}
+.wc-delta.flat{background:var(--chip-bg,rgba(148,163,184,.14));color:var(--muted)}
+.wc-table-wrap{overflow-x:auto}
+.wc-table{width:100%;border-collapse:collapse;font-size:calc(12.5px*var(--fs-scale,1))}
+.wc-table th,.wc-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.wc-table th:first-child,.wc-table td:first-child{text-align:left;font-weight:750}
+.wc-table th:last-child,.wc-table td:last-child{text-align:center}
+.wc-table th{font-size:calc(11px*var(--fs-scale,1));color:var(--muted);font-weight:700}
+.wc-badge{display:inline-block;font-size:calc(11px*var(--fs-scale,1));font-weight:800;padding:2px 8px;border-radius:999px}
+.wc-badge.green{background:var(--green-soft);color:var(--green)}
+.wc-badge.accent{background:rgba(99,102,241,.14);color:#6366f1}
+[data-theme="dark"] .wc-badge.accent{color:#a5b4fc}
+.wc-badge.red{background:var(--red-soft);color:var(--red)}
+.wc-badge.amber{background:rgba(245,158,11,.16);color:#d97706}
+[data-theme="dark"] .wc-badge.amber{color:#fbbf24}
+.wc-badge.neutral,.wc-badge.muted{background:var(--chip-bg,rgba(148,163,184,.14));color:var(--muted)}
 </style>
 <script>
 /* v20: 저장된 글씨 크기(cc-font-scale-v1)를 첫 페인트 전에 반영 */
@@ -1332,6 +1359,15 @@ try{var _fs=localStorage.getItem("cc-font-scale-v1");if(_fs==="sm"||_fs==="md"||
     <article class="card chart-card" id="chartMoney"></article>
     <article class="card chart-card" id="chartHealth"></article>
     <article class="card chart-card" id="chartChannel"></article>
+  </section>
+
+  <!-- ── 🧭 주간 지표 비교 (이번 주 vs 저번 주) ── -->
+  <section class="section" id="sec-weekly-compare" aria-label="주간 지표 비교">
+    <div class="sec-head">
+      <h2>🧭 주간 지표 비교 <span class="h2-sub">(이번 주 vs 저번 주 · 증감 Δ & 곡선 판정)</span></h2>
+      <div class="sec-meta" id="wcMeta"></div>
+    </div>
+    <div class="card" id="wcBody"><div class="skeleton" style="height:120px"></div></div>
   </section>
 
   <!-- ── v15: 📅 중요 업무 캘린더 (구글 캘린더 비공개 ICS → data/important-calendar.json · 월간 미니 달력 + D-Day 목록) ── -->
@@ -2122,7 +2158,7 @@ function buildModel() {
   // 실시간 응답이 와도 비어 있는 배열은 스냅샷으로 유지 (뉴스 키워드가 떴다가 사라지는 깜빡임 방지)
   const liveTrendsRaw = (state.liveTrends && state.liveTrends.ok) ? state.liveTrends.data : null;
   const liveTrendsMerged = liveTrendsRaw ? mergeLiveTrends(liveTrendsRaw, d.live_trends || null) : (d.live_trends || null);
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: liveTrendsMerged, liveTrendsIsLive: !!liveTrendsRaw, liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null };
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, weeklyComparison: d.weekly_comparison || null, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: liveTrendsMerged, liveTrendsIsLive: !!liveTrendsRaw, liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null };
 }
 
 function normalizeBusinessRow(r) {
@@ -3344,6 +3380,84 @@ function miniBars(items, { cls } = {}) {
   }).join("") + '</div>';
 }
 function shortLabel(s) { const v = String(s || "").split("(")[0].trim(); return v || String(s || ""); }
+function renderWeeklyCompare(m) {
+  const box = $("wcBody"), meta = $("wcMeta");
+  if (!box) return;
+  const wc = m.weeklyComparison;
+  if (!wc || !wc.summary) {
+    if (meta) meta.textContent = "스냅샷 대기 중";
+    box.innerHTML = '<div class="muted" style="padding:12px">이번 주와 저번 주 비교 데이터를 아직 불러오지 못했습니다.</div>';
+    return;
+  }
+  const cp = wc.cur_period || {}, pp = wc.prev_period || {};
+  if (meta) meta.textContent = `이번 주(${(cp.start || "").slice(5)}~${(cp.end || "").slice(5)}) vs 저번 주(${(pp.start || "").slice(5)}~${(pp.end || "").slice(5)})`;
+
+  const s = wc.summary;
+  const fmtDelta = (obj, unit = "", isPct = false) => {
+    if (!obj || obj.cur === null || obj.cur === undefined) return '<span class="wc-delta flat">-</span>';
+    const d = Number(obj.delta || 0);
+    const cls = d > 0 ? "up" : (d < 0 ? "down" : "flat");
+    const arrow = d > 0 ? "▲" : (d < 0 ? "▼" : "•");
+    const absStr = isPct ? Math.abs(d).toFixed(1) : fmtInt(Math.abs(d));
+    const pctStr = (obj.delta_pct !== null && obj.delta_pct !== undefined && !isPct) ? ` (${d > 0 ? "+" : ""}${obj.delta_pct}%)` : "";
+    return `<span class="wc-delta ${cls}">${arrow} ${d === 0 ? "변동없음" : absStr + unit + pctStr}</span>`;
+  };
+  const fmtMoneyDelta = (obj) => fmtDelta(obj, "원", false);
+  const rc = s.routine_cur || {}, rp = s.routine_prev || {};
+
+  const kpis = [
+    {
+      lbl: "💰 주간 순수익 (수익-비용)",
+      cur: fmtWon(s.net_profit_krw.cur),
+      prev: `저번 주 ${fmtWon(s.net_profit_krw.prev)}`,
+      delta: fmtMoneyDelta(s.net_profit_krw),
+    },
+    {
+      lbl: "👀 콘텐츠 조회 · 반응",
+      cur: `${fmtInt(s.views.cur)}회`,
+      prev: `저번 주 ${fmtInt(s.views.prev)}회 · 반응 ${fmtInt(s.reactions.prev)}→${fmtInt(s.reactions.cur)}`,
+      delta: fmtDelta(s.views, "", false),
+    },
+    {
+      lbl: "🖱️ 링크 클릭 · CTR",
+      cur: `${fmtInt(s.clicks.cur)}클릭 (${(s.ctr_pct.cur || 0).toFixed(1)}%)`,
+      prev: `저번 주 ${fmtInt(s.clicks.prev)}클릭 (${(s.ctr_pct.prev || 0).toFixed(1)}%)`,
+      delta: fmtDelta(s.clicks, "", false),
+    },
+    {
+      lbl: "⏱ 루틴 정상 진행률",
+      cur: s.routine_rate_pct.cur !== null ? `${s.routine_rate_pct.cur}%` : "-",
+      prev: `저번 주 ${s.routine_rate_pct.prev !== null ? s.routine_rate_pct.prev + "%" : "-"} (${rp.ok || 0}/${rp.total || 0} → ${rc.ok || 0}/${rc.total || 0})`,
+      delta: fmtDelta(s.routine_rate_pct, "%p", true),
+    },
+  ];
+
+  const kpiHtml = '<div class="wc-grid">' + kpis.map((k) =>
+    `<div class="wc-kpi"><div class="wc-kpi-lbl">${esc(k.lbl)}</div><div class="wc-kpi-main"><span class="wc-kpi-cur">${k.cur}</span>${k.delta}</div><div class="wc-kpi-prev">${esc(k.prev)}</div></div>`
+  ).join("") + '</div>';
+
+  const chs = wc.channels || [];
+  const rowsHtml = chs.map((c) => {
+    const pv = c.prev || {}, cv = c.cur || {};
+    const dv = Number(c.delta_views || 0);
+    const dvCls = dv > 0 ? "up" : (dv < 0 ? "down" : "flat");
+    const dvTxt = dv === 0 ? "0" : `${dv > 0 ? "+" : ""}${fmtInt(dv)}${c.delta_views_pct !== null && c.delta_views_pct !== undefined ? ` (${dv > 0 ? "+" : ""}${c.delta_views_pct}%)` : ""}`;
+    return `<tr>` +
+      `<td>${esc(c.icon || "📣")} ${esc(c.channel)}</td>` +
+      `<td>${fmtInt(pv.views)} <span class="muted">(${fmtInt(pv.reactions)} / ${fmtInt(pv.posts)}건)</span></td>` +
+      `<td><strong>${fmtInt(cv.views)}</strong> <span class="muted">(${fmtInt(cv.reactions)} / ${fmtInt(cv.posts)}건)</span></td>` +
+      `<td><span class="wc-delta ${dvCls}">${dvTxt}</span></td>` +
+      `<td><span class="wc-badge ${esc(c.curve_tone || "neutral")}">${esc(c.curve_label || "-")}</span></td>` +
+    `</tr>`;
+  }).join("");
+
+  const tableHtml = '<div class="wc-table-wrap"><table class="wc-table"><thead><tr>' +
+    '<th>채널</th><th>저번 주 조회 (반응/게시)</th><th>이번 주 조회 (반응/게시)</th><th>조회 증감</th><th>곡선 판정</th>' +
+    '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+
+  box.innerHTML = kpiHtml + tableHtml;
+}
+
 function renderCharts(m) {
   renderMoneyChart(m);
   renderHealthChart(m);
@@ -4108,6 +4222,7 @@ function renderAll() {
   renderKpi(m);
   renderOwnerDecisions(m);
   renderCharts(m);
+  renderWeeklyCompare(m);
   renderBusiness(m);
   renderMoney(m);
   renderCalendar(m);
