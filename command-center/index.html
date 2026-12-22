@@ -3841,7 +3841,7 @@ function renderChannelChart(m) {
     const w = tPosts > 0 ? clamp(tPosts / Math.max(1, ...plats.map((x) => (todayByP[x.platform] || {}).posts || 0)) * 100, 12, 100) : ((dv || df) ? 18 : 0);
     const erTip = '반응 ' + fmtInt(p.reactions || 0) + ' ÷ 조회 ' + (v === null ? '—' : fmtInt(v)) + ' × 100%';
     const metrics = '<div class="ci-metrics">' +
-      '<span>누적 조회 <b>' + (v === null ? "—" : fmtInt(v)) + '</b> · ' + esc(fl) + ' <b>' + (fv === null ? "—" : fmtInt(fv)) + '</b></span>' +
+      '<span>당일 반응 <b>' + fmtInt(tReacts) + '</b></span>' +
       '<span title="' + esc(erTip) + '">참여율 <b>' + (er === null ? "—" : fmtPct(er, 2) + (partial ? '*' : '')) + '</b>' + (er === null ? '' : ciEngDeltaSpan(erd, bdate)) + '</span>' +
       '</div>';
     const dvStr = dv === null ? "—" : ciDeltaNum(dv);
