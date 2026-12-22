@@ -1,67 +1,7 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-22T08:41:28+09:00",
+  "generated_at": "2026-12-23T08:39:43+09:00",
   "items": [
-    {
-      "id": "ev-20261214-04",
-      "type": "event",
-      "kind": "survey",
-      "org": "한국교통안전공단 자동차안전연구원(KNCAP)",
-      "org_type": "public",
-      "title": "KNCAP 자동차 안전도 평가 설문",
-      "prize": "배달의민족 1만원권",
-      "prize_count": 50,
-      "start_at": null,
-      "deadline_at": "2026-12-22T23:59:00+09:00",
-      "announce_at": "2026-12-24",
-      "announce_method": "한국교통안전공단 발표(공고 확인)",
-      "conditions": "자동차 안전도 평가 설문 4문항 응답",
-      "no_login": true,
-      "source_name": "KNCAP 캠페인 페이지",
-      "source_url": "https://newsletter1.cafe24.com/kncap/kia-ev5.html",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
-      "feed_status": "open"
-    },
-    {
-      "id": "ev-20261221-01",
-      "type": "event",
-      "kind": "survey",
-      "org": "용인문화재단",
-      "org_type": "public",
-      "title": "2026 용인문화재단 5대사업을 뽑아주세요!",
-      "prize": "이디야 밀크티",
-      "prize_count": 50,
-      "start_at": null,
-      "deadline_at": "2026-12-22T23:59:00+09:00",
-      "announce_at": "2026-12-28",
-      "announce_method": "개별 연락(공식 폼 안내 당첨자 발표)",
-      "conditions": "올해 가장 우수했던 용인문화재단 사업 1개 선택·이름·연락처 입력(약 1분)",
-      "no_login": true,
-      "source_name": "용인문화재단 응모 폼(구글폼)",
-      "source_url": "https://docs.google.com/forms/d/e/1FAIpQLSfP2EzC7thLffWeKJUJoIiLKqKFC65vWmEn-yoJP9_5awKNBg/viewform",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
-      "feed_status": "open"
-    },
-    {
-      "id": "ev-20261221-03",
-      "type": "event",
-      "kind": "survey",
-      "org": "이코노믹리뷰·MOA",
-      "org_type": "company",
-      "title": "[이코노믹리뷰 1343호] 당신의 OTT 취향은?",
-      "prize": "MOA 1개월 프리미엄 이용권·아메리카노 모바일 쿠폰",
-      "prize_count": 60,
-      "start_at": null,
-      "deadline_at": "2026-12-23T00:00:00+09:00",
-      "announce_at": "2026-12-28",
-      "announce_method": "개별 연락(공식 폼 안내 발표·경품 발송 12-31)",
-      "conditions": "OTT 구독·숏드라마 이용 취향 설문 22문항(약 3분)",
-      "no_login": true,
-      "source_name": "이코노믹리뷰·MOA 응모 폼(네이버폼)",
-      "source_url": "https://form.naver.com/response/H4ImpvWfLKU",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
-      "feed_status": "open"
-    },
     {
       "id": "ev-20261221-02",
       "type": "event",
@@ -79,7 +19,7 @@
       "no_login": true,
       "source_name": "화성시 유튜브 만족도 조사 응모 폼(구글폼)",
       "source_url": "https://docs.google.com/forms/d/e/1FAIpQLSfZVCAHtryHFDgpOGm1pAlaDXdMN5LVH0ZTsc4O640Oz-otLw/viewform",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     },
     {
@@ -99,7 +39,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/JrXZLp8092S",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     },
     {
@@ -119,7 +59,7 @@
       "no_login": true,
       "source_name": "응모 폼(구글폼)",
       "source_url": "https://forms.gle/1bMQJ13RPqagvbxS8",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     },
     {
@@ -139,7 +79,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/6HNYBNx9kx1",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     },
     {
@@ -159,7 +99,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/AfJ4VwFUBhq",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     },
     {
@@ -179,7 +119,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/ELzF1DEjgGU",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     },
     {
@@ -199,7 +139,187 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/1I1QjQVzdER",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261223-01",
+      "type": "event",
+      "kind": "survey",
+      "org": "한국소비자원",
+      "org_type": "public",
+      "title": "2026년 KCA 혁신과제 국민 체감도 조사",
+      "prize": "디지털 온누리상품권 2만원권",
+      "prize_count": 60,
+      "start_at": null,
+      "deadline_at": "2026-12-23T23:59:00+09:00",
+      "announce_at": null,
+      "announce_method": "당첨자 개별 연락",
+      "conditions": "혁신과제 체감도 설문 38문항 응답(약 10분, 무로그인)",
+      "no_login": true,
+      "source_name": "응모 폼(네이버폼)",
+      "source_url": "https://form.naver.com/response/78Jo0sCkMwQ",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261223-02",
+      "type": "event",
+      "kind": "survey",
+      "org": "한국소비자원",
+      "org_type": "public",
+      "title": "2026년 KCA 국정과제 국민 체감도 조사",
+      "prize": "디지털 온누리상품권 2만원권",
+      "prize_count": 50,
+      "start_at": null,
+      "deadline_at": "2026-12-23T23:59:00+09:00",
+      "announce_at": null,
+      "announce_method": "당첨자 개별 연락",
+      "conditions": "국정과제 체감도 설문 17문항 응답(약 8분, 무로그인)",
+      "no_login": true,
+      "source_name": "응모 폼(네이버폼)",
+      "source_url": "https://form.naver.com/response/IT7o18tHJUg",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261223-03",
+      "type": "event",
+      "kind": "survey",
+      "org": "인천광역시 도시재생지원센터",
+      "org_type": "public",
+      "title": "2026 홈페이지 이용자 만족도 조사",
+      "prize": "메가커피 아메리카노(예산 소진 시까지)",
+      "prize_count": null,
+      "start_at": null,
+      "deadline_at": "2026-12-26T23:59:00+09:00",
+      "announce_at": null,
+      "announce_method": "발표일 미기재·기프티콘 순차 발송",
+      "conditions": "홈페이지 이용자 만족도 설문 4페이지 응답(무로그인)",
+      "no_login": true,
+      "source_name": "응모 폼(구글폼)",
+      "source_url": "https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4zSYcRmJUzfjItnSk8-xfQ/viewform",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261223-04",
+      "type": "event",
+      "kind": "event",
+      "org": "한국철도공사(코레일)",
+      "org_type": "public",
+      "title": "2026 코레일 베스트 서비스 국민투표",
+      "prize": "아메리카노 1잔",
+      "prize_count": 500,
+      "start_at": null,
+      "deadline_at": "2026-12-31T14:00:00+09:00",
+      "announce_at": "2027-01-08",
+      "announce_method": "발표 2027-01-08·공지 및 개별 문자 확인",
+      "conditions": "베스트 서비스 후보 10개 중 3개 선택(무로그인)",
+      "no_login": true,
+      "source_name": "응모 폼(네이버폼)",
+      "source_url": "https://form.naver.com/response/1sMoU0ZbSt3",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261223-05",
+      "type": "event",
+      "kind": "event",
+      "org": "부산경제진흥원",
+      "org_type": "public",
+      "title": "2026 BEST 지원사업 투표 이벤트",
+      "prize": "투썸플레이스 뉴욕치즈 피스+아메리카노 R 2잔",
+      "prize_count": 20,
+      "start_at": null,
+      "deadline_at": "2026-12-27T23:59:00+09:00",
+      "announce_at": "2026-12-29",
+      "announce_method": "발표 12-29·입력 이메일 개별 발송(1인 1회)",
+      "conditions": "BEST 지원사업 선택·이유·응원 메시지 작성(무로그인)",
+      "no_login": true,
+      "source_name": "응모 폼(네이버폼)",
+      "source_url": "https://form.naver.com/response/ACscBoq8Alf",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261223-06",
+      "type": "event",
+      "kind": "survey",
+      "org": "식품의약품안전처·한국의약품안전관리원",
+      "org_type": "public",
+      "title": "2026년 마약청정 대한민국 정보시스템 만족도 조사",
+      "prize": "기프티콘 3,000원 상당",
+      "prize_count": 40,
+      "start_at": null,
+      "deadline_at": "2026-12-27T23:59:00+09:00",
+      "announce_at": null,
+      "announce_method": "발표일 미기재·기관 공지(공고 확인)",
+      "conditions": "정보시스템 만족도 설문 응답(무로그인)",
+      "no_login": true,
+      "source_name": "응모 폼(왈라)",
+      "source_url": "https://form.drugsafe.or.kr/v/lPACrd9aG38LAVw86CJQ",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261223-07",
+      "type": "event",
+      "kind": "quiz",
+      "org": "한국농어촌공사",
+      "org_type": "public",
+      "title": "웹진 《흙사랑 물사랑》 11+12월호 독자 퀴즈",
+      "prize": "배달의민족 5만원권·투썸플레이스 5천원권",
+      "prize_count": 22,
+      "start_at": null,
+      "deadline_at": "2026-12-31T23:59:00+09:00",
+      "announce_at": null,
+      "announce_method": "발표일·방식 공고 미기재·기관 공지(공고 확인)",
+      "conditions": "웹진 11+12월호 퀴즈 정답 제출(구글폼·무로그인)",
+      "no_login": true,
+      "source_name": "한국농어촌공사 웹진 이벤트 페이지",
+      "source_url": "https://www.ekr.or.kr/Kkrpub/webzine/2026/11+12/event2.html",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261223-08",
+      "type": "event",
+      "kind": "quiz",
+      "org": "국가철도공단",
+      "org_type": "public",
+      "title": "웹진 《철길로 미래로》 Vol.131 OX 퀴즈",
+      "prize": "네이버페이 2만원권",
+      "prize_count": 10,
+      "start_at": null,
+      "deadline_at": "2026-12-31T23:59:00+09:00",
+      "announce_at": null,
+      "announce_method": "발표일·방식 공고 미기재·기관 공지(공고 확인)",
+      "conditions": "웹진 Vol.131 '철도교량' 테마 OX 퀴즈 5문항 응답(무로그인)",
+      "no_login": true,
+      "source_name": "국가철도공단 웹진 이벤트 페이지",
+      "source_url": "https://kr.enewsstory.com/131/sub3_7.html",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261223-09",
+      "type": "event",
+      "kind": "quiz",
+      "org": "대구광역시",
+      "org_type": "local_gov",
+      "title": "금주의 퀴즈 제384회",
+      "prize": "모바일 상품권 5,000원",
+      "prize_count": 10,
+      "start_at": null,
+      "deadline_at": "2026-12-27T23:59:00+09:00",
+      "announce_at": "2026-12-28",
+      "announce_method": "매주 월요일 누리집 게시·당첨자 개별 문자 발송",
+      "conditions": "제384회 퀴즈 정답·성명·성별·연령·휴대폰·거주지역 입력(무로그인)",
+      "no_login": true,
+      "source_name": "대구광역시 금주의 퀴즈 페이지",
+      "source_url": "https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=384",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     },
     {
@@ -218,7 +338,7 @@
       "listing_date": "2026-12-18",
       "source_name": "DART 공시·38커뮤니케이션 기반 공모주 일정(2026-12-20 보정)",
       "source_url": "https://ipoprediction.com/companies/%EB%8B%A4%EB%B9%84%EC%98%A4",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "closed"
     },
     {
@@ -238,7 +358,7 @@
       "listing_date": "2026-12-21",
       "source_name": "DART 공시·38커뮤니케이션 기반 공모주 일정(2026-12-20 보정)",
       "source_url": "https://ipoprediction.com/companies/%EC%9D%B8%ED%84%B0%EC%97%91%EC%8A%A4",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "closed"
     },
     {
@@ -257,7 +377,7 @@
       "listing_date": "2026-12-22",
       "source_name": "DART 공시 기반 공모주 일정",
       "source_url": "https://ipo.mybestinvesting.co.kr/2026-12/",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "closed"
     },
     {
@@ -276,7 +396,7 @@
       "listing_date": "2026-12-23",
       "source_name": "DART 공시 기반 공모주 일정",
       "source_url": "https://ipo.mybestinvesting.co.kr/2026-12/",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "closed"
     },
     {
@@ -295,7 +415,7 @@
       "listing_date": "2026-12-24",
       "source_name": "DART 공시 기반 공모주 일정",
       "source_url": "https://ipo.mybestinvesting.co.kr/2026-12/",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "closed"
     },
     {
@@ -314,7 +434,7 @@
       "listing_date": null,
       "source_name": "DART 증권신고서(2026-12-02)·KIND 공모기업현황(2026-12-19 확인)",
       "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000422",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     },
     {
@@ -334,7 +454,7 @@
       "listing_date": null,
       "source_name": "DART 증권신고서·공모주 일정 집계(2026-12-18 확인)",
       "source_url": "https://ipo.mybestinvesting.co.kr/2027-01/",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     },
     {
@@ -354,7 +474,7 @@
       "listing_date": null,
       "source_name": "DART 증권신고서·공모주 일정 집계(2026-12-18 확인)",
       "source_url": "https://ipo.mybestinvesting.co.kr/2027-01/",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     },
     {
@@ -373,7 +493,7 @@
       "listing_date": null,
       "source_name": "DART 증권신고서·공모주 일정 집계(2026-12-18 확인)",
       "source_url": "https://ipo.moahub.co.kr/ipo/01044092",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     },
     {
@@ -392,7 +512,7 @@
       "listing_date": "2027-02-03",
       "source_name": "DART 증권신고서·KIND 공모기업현황(2026-12-19 확인)",
       "source_url": "https://ipo.mybestinvesting.co.kr/2027-01/",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     },
     {
@@ -413,7 +533,7 @@
       "listing_date": null,
       "source_name": "DART 기재정정 증권신고서(2026-12-07) 기반 공모주 일정",
       "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000209",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     },
     {
@@ -433,7 +553,26 @@
       "listing_date": null,
       "source_name": "DART 기재정정 증권신고서(2026-12-16) 기반 공모주 일정",
       "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000283",
-      "updated_at": "2026-12-22T08:41:28.251691+09:00",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ipo-byda",
+      "type": "ipo",
+      "name": "바이다",
+      "brokers": [
+        "NH투자증권"
+      ],
+      "sub_start": "2027-02-02",
+      "sub_end": "2027-02-03",
+      "price_band": "7,000~9,000원",
+      "final_price": null,
+      "demand_ratio": null,
+      "refund_date": "2027-02-05",
+      "listing_date": null,
+      "source_name": "38커뮤니케이션 공모주 일정·DART 증권신고서(2026-12-21) 기반 공모주 일정",
+      "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000270",
+      "updated_at": "2026-12-23T08:39:43.086724+09:00",
       "feed_status": "open"
     }
   ]
