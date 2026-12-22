@@ -3839,10 +3839,9 @@ function renderChannelChart(m) {
     const partial = !!p.reactions_partial;
     const tip = p.platform + ' · 오늘 게시 ' + tPosts + '건 · 당일 조회 ' + fmtInt(tViews) + (hasDelta && bdate ? ' · 전일(' + bdate + ') 대비' : '');
     const w = tPosts > 0 ? clamp(tPosts / Math.max(1, ...plats.map((x) => (todayByP[x.platform] || {}).posts || 0)) * 100, 12, 100) : ((dv || df) ? 18 : 0);
-    const erTip = '반응 ' + fmtInt(p.reactions || 0) + ' ÷ 조회 ' + (v === null ? '—' : fmtInt(v)) + ' × 100%';
     const metrics = '<div class="ci-metrics">' +
       '<span>당일 반응 <b>' + fmtInt(tReacts) + '</b></span>' +
-      '<span title="' + esc(erTip) + '">참여율 <b>' + (er === null ? "—" : fmtPct(er, 2) + (partial ? '*' : '')) + '</b>' + (er === null ? '' : ciEngDeltaSpan(erd, bdate)) + '</span>' +
+      '<span>어제(' + esc(bdate || '직전') + ') 대비 순증 <b>' + (dv === null && df === null ? '집계 대기' : ((dv !== null ? '조회 ' + ciDeltaNum(dv) : '') + (dv !== null && df !== null ? ' · ' : '') + (df !== null ? esc(fl) + ' ' + ciDeltaNum(df) : ''))) + '</b></span>' +
       '</div>';
     const dvStr = dv === null ? "—" : ciDeltaNum(dv);
     const dfStr = df === null ? "—" : ciDeltaNum(df);
