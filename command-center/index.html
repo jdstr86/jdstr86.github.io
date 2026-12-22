@@ -3488,13 +3488,13 @@ function renderMoneyChart(m) {
         '</div>' + gwChipsHtml + '</div>'
     : "";
   // v21: 거래소 트레이딩 수익률 (빗썸 · 업비트 · OKX 선물 — Supabase routine_logs 실시간 파싱)
-  const trLogs = (m.routineLogs || []).filter((r) => String(r.bot_name || "").trim() === "트레이딩" && /빗썸|업비트|OKX|MMT/i.test(String(r.metric || "")));
+  const trLogs = (m.routineLogs || []).filter((r) => String(r.bot_name || "").trim() === "트레이딩" && /빗썸|업비트|OKX|MMT|bithumb|upbit/i.test(String(r.metric || "")));
   const latestTr = trLogs.length ? trLogs[0] : null;
   const exDefs = [
-    { key: "bithumb", label: "빗썸", icon: "🟠", re: /빗썸\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
-    { key: "upbit", label: "업비트", icon: "🔵", re: /업비트\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
-    { key: "okx", label: "OKX 선물", icon: "⚫", re: /OKX(?:\s*선물)?\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
-    { key: "mmt", label: "MMT 유동성 풀", icon: "💧", re: /MMT(?:\s*유동성\s*풀|\s*풀)?\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
+    { key: "bithumb", label: "빗썸", icon: "🟠", re: /(?:빗썸|bithumb)\s*[:：=]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
+    { key: "upbit", label: "업비트", icon: "🔵", re: /(?:업비트|upbit)\s*[:：=]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
+    { key: "okx", label: "OKX 선물", icon: "⚫", re: /OKX(?:\s*선물)?\s*[:：=]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
+    { key: "mmt", label: "MMT 유동성 풀", icon: "💧", re: /MMT(?:\s*유동성\s*풀|\s*풀)?\s*[:：=]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
   ];
   const exCells = exDefs.map((ex) => {
     let pct = null, sub = "그록 보고 대기";
