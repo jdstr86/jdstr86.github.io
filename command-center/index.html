@@ -3408,8 +3408,8 @@ function renderWeeklyCompare(m) {
   const kpis = [
     {
       lbl: "💰 주간 순수익 (수익-비용)",
-      cur: fmtWon(s.net_profit_krw.cur),
-      prev: `저번 주 ${fmtWon(s.net_profit_krw.prev)}`,
+      cur: fmtKRW(s.net_profit_krw.cur),
+      prev: `저번 주 ${fmtKRW(s.net_profit_krw.prev)}`,
       delta: fmtMoneyDelta(s.net_profit_krw),
     },
     {
