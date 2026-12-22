@@ -3460,10 +3460,16 @@ function renderWeeklyCompare(m) {
       diffTxt = `신규 ${c.delta_views > 0 ? "+" : ""}${fmtInt(c.delta_views)}회`;
     }
     const newReactTxt = `${fmtInt(pv.views)}→${fmtInt(cv.views)} <span class="muted">(${fmtInt(pv.posts)}→${fmtInt(cv.posts)}건)</span>`;
+    const pEr = (ps.engagement_rate_pct !== null && ps.engagement_rate_pct !== undefined) ? `${Number(ps.engagement_rate_pct).toFixed(2)}%` : "—";
+    const cEr = (cs.engagement_rate_pct !== null && cs.engagement_rate_pct !== undefined) ? `${Number(cs.engagement_rate_pct).toFixed(2)}%` : "—";
+    const erDeltaTxt = (c.delta_er_pct !== null && c.delta_er_pct !== undefined)
+      ? `<span class="wc-delta ${c.delta_er_pct > 0 ? "up" : (c.delta_er_pct < 0 ? "down" : "flat")}">${c.delta_er_pct > 0 ? "+" : ""}${Number(c.delta_er_pct).toFixed(2)}%p</span>`
+      : "";
     return `<tr>` +
       `<td>${esc(c.icon || "📣")} ${esc(c.channel)}</td>` +
       `<td>${fmtSnap(ps, c.aud_unit)}</td>` +
       `<td><strong>${fmtSnap(cs, c.aud_unit)}</strong></td>` +
+      `<td>${pEr} → <b>${cEr}</b> ${erDeltaTxt}</td>` +
       `<td>${newReactTxt}</td>` +
       `<td><span class="wc-delta ${diffCls}">${diffTxt}</span></td>` +
       `<td><span class="wc-badge ${esc(c.curve_tone || "neutral")}">${esc(c.curve_label || "-")}</span></td>` +
@@ -3471,7 +3477,7 @@ function renderWeeklyCompare(m) {
   }).join("");
 
   const tableHtml = '<div class="wc-table-wrap"><table class="wc-table"><thead><tr>' +
-    '<th>채널</th><th>저번 주(12/20)</th><th>이번 주(현재)</th><th>주간 게시 조회(건)</th><th>핵심 증감</th><th>곡선 판정</th>' +
+    '<th>채널</th><th>저번 주(12/20)</th><th>이번 주(현재)</th><th>참여율 (전주→금주)</th><th>주간 게시 조회(건)</th><th>핵심 증감</th><th>곡선 판정</th>' +
     '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
 
   box.innerHTML = kpiHtml + tableHtml;
