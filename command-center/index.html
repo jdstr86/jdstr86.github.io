@@ -3541,7 +3541,14 @@ function renderCharts(m) {
 /* ── 차트 A: 돈 흐름 — 금액이 발생한 항목(>0원)만 세로(수직) 막대 그래프 ── */
 function renderMoneyChart(m) {
   const cum = m.cumulative || {};
+  const gw = (m.d && m.d.gmgn_wallet) || null;
   const chAll = (cum.by_channel || []).map((c) => ({ label: c.channel || "(채널)", value: num(c.amount_krw) || 0 }));
+  // v30+: GMGN 실현 수익(원화 환산 참고치)을 돈 흐름 막대에 함께 표시해 수수료만 보이는 착시 해소
+  const gmgnRealizedUsd = gw ? num(gw.realized_usd != null ? gw.realized_usd : gw.realized_7d_usd) : null;
+  const gmgnFx = (gw && num(gw.fx_krw_usd)) ? num(gw.fx_krw_usd) : 1337;
+  if (gmgnRealizedUsd !== null && gmgnRealizedUsd > 0 && !chAll.some((x) => /GMGN/i.test(x.label))) {
+    chAll.push({ label: "GMGN 실현(참고)", value: Math.round(gmgnRealizedUsd * gmgnFx) });
+  }
   const costAll = ((m.costsDoc || {}).entries || []).map((c) => ({ label: shortLabel(c.item || c.id || "(비용)"), value: num(c.amount_krw) || 0 }));
   const chItems = chAll.filter((x) => x.value > 0).sort((a, b) => b.value - a.value);
   const costItems = costAll.filter((x) => x.value > 0).sort((a, b) => b.value - a.value);
@@ -3585,7 +3592,6 @@ function renderMoneyChart(m) {
     : "";
   // v10: 🪙 GMGN 실시간 지갑 현황 (data.json.gmgn_wallet 실측 — 매 빌드 동적 집계, 세로 막대와 마일스톤 사이 여백 채웠)
   // v16: Solana 공개 RPC 실시간 SOL 잔액 갱신(실패 시 스냅샷 유지) + 📦 카피 보유 아래 코인명·수익률 칩
-  const gw = (m.d && m.d.gmgn_wallet) || null;
   const liveSolInfo = (m.liveSol && typeof m.liveSol.sol === "number") ? m.liveSol : null;
   const gwCells = (function () {
     if (!gw) return [];
