@@ -3917,7 +3917,7 @@ function renderChannelChart(m) {
       '<span>신규 글 조회 <b>' + fmtInt(tViews) + '</b></span>' +
       '<span>반응 <b>' + fmtInt(tReacts) + '</b></span>' +
       (avgV !== null ? '<span>게시당 <b>' + fmtAvgViews(avgV) + '</b></span>' : '') +
-      (er !== null ? '<span>참여율 <b>' + er.toFixed(2) + '%</b>' + ciErSpan(erd, bdate) + '</span>' : '') +
+      (er !== null ? '<span>참여율 <b>' + er.toFixed(2) + '%</b>' + ciEngDeltaSpan(erd, bdate) + '</span>' : '') +
       '</div>';
     return '<div class="ci-row" title="' + esc(tip) + '">' +
       '<div class="ci-top"><span class="ci-name">' + esc(platLabel(p)) + '</span>' +
