@@ -3922,7 +3922,7 @@ function renderChannelChart(m) {
     return '<div class="ci-row" title="' + esc(tip) + '">' +
       '<div class="ci-top"><span class="ci-name">' + esc(platLabel(p)) + '</span>' +
       '<span class="ci-meta">' +
-        '<span class="ci-stat">조회 <b>' + (v === null ? "—" : fmtInt(v)) + '</b>' + (dv !== null ? ' ' + ciDeltaSpan(dv, bdate) : '') + '</span>' +
+        '<span class="ci-stat">조회 <b>' + (v === null ? "—" : fmtInt(v)) + '</b></span>' +
         '<span class="ci-stat">' + esc(fl) + ' <b>' + (fv === null ? "—" : fmtInt(fv)) + '</b>' + (df !== null ? ' ' + ciDeltaSpan(df, bdate) : '') + '</span>' +
       '</span></div>' + metrics +
       '<span class="ci-track"><i class="ci-fill ' + platformCls(p.platform) + '" style="width:' + w.toFixed(1) + '%"></i></span></div>';
@@ -3991,9 +3991,9 @@ function renderChannelChart(m) {
   ) : '';
   const totAud = (subT || 0) + (folT || 0) + (memT || 0);
   box.innerHTML =
-    '<div class="chart-head"><h3>📣 채널 인사이트 <span class="ch-sub">현재 조회 · 오디언스 · 전일 대비 증감</span></h3>' +
+    '<div class="chart-head"><h3>📣 채널 인사이트 <span class="ch-sub">현재 조회 · 오디언스 · 오늘 게시</span></h3>' +
       '<div class="ch-stats">' +
-        '<span class="ch-stat">현재 조회 <b>' + (totals.views === null || totals.views === undefined ? "—" : fmtInt(totals.views)) + '</b>' + (tv !== null ? ' ' + ciDeltaSpan(tv, tb) : '') + '</span>' +
+        '<span class="ch-stat">현재 조회 <b>' + (totals.views === null || totals.views === undefined ? "—" : fmtInt(totals.views)) + '</b></span>' +
         '<span class="ch-stat" title="구독+팔로워+멤버 합계">오디언스 <b>' + fmtInt(totAud) + '명</b>' + (hasAnyAudD ? ' ' + ciDeltaSpan(audDeltaTot, tb) : '') + '</span>' +
         '<span class="ch-stat">오늘 게시 <b>' + fmtInt(todayTot.posts || 0) + '건</b></span>' +
         '<span class="ch-stat" title="오늘 올라온 신규 글의 조회수(21:30 반응 추적 반영)">신규 글 조회 <b>' + fmtInt(todayTot.views || 0) + '</b></span>' +
