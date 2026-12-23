@@ -1348,7 +1348,7 @@ try{var _fs=localStorage.getItem("cc-font-scale-v1");if(_fs==="sm"||_fs==="md"||
 
   <!-- ── KPI 4칸 ── -->
   <section class="kpi-grid" id="sec-kpi" aria-label="핵심 지표">
-    <article class="kpi" id="kpiProfit"><div class="kpi-label">💰 오늘 수익 · 누적 순수익</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
+    <article class="kpi" id="kpiProfit"><div class="kpi-label">💰 오늘 순수익 · 누적 순수익</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
     <article class="kpi" id="kpiRoutine"><div class="kpi-label">⏱ 루틴 정상 진행률</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
     <article class="kpi" id="kpiUsage"><div class="kpi-label">⚡ 봇별 사용량</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
     <article class="kpi" id="kpiAlerts"><div class="kpi-label">🚨 긴급 알림</div><div class="skeleton" style="height:28px;margin-top:8px"></div></article>
@@ -2466,10 +2466,13 @@ function buGroupItems(buBots, buGroups) {
 
 /* ── KPI 렌더 ── */
 function renderKpi(m) {
-  // KPI 1 — 오늘 수익 + 누적 순수익 (주간 상세·비용률은 섹션 2 접힘으로 이동)
+  // KPI 1 — 오늘 순수익 + 누적 순수익 (주간 상세·비용률은 섹션 2 접힘으로 이동)
   const tr = m.todayRevenue || {};
   const cum = m.cumulative || {};
   const todayAmt = num(tr.amount_krw) || 0;
+  const todayCost = num(tr.cost_krw) || 0;
+  const todayNet = (tr.net_krw !== undefined && tr.net_krw !== null) ? num(tr.net_krw) : (todayAmt - todayCost);
+  const todayNetCls = todayNet > 0 ? "ok" : todayNet < 0 ? "neg" : "";
   const todayDate = tr.date ? String(tr.date) : null;
   const isToday = todayDate && todayDate === kstDayKey(new Date());
   const dateLabel = todayDate ? (isToday ? "오늘" : todayDate.slice(5).replace("-", "/") + " 기준") : "기록 없음";
@@ -2491,11 +2494,11 @@ function renderKpi(m) {
   const k1Mid = '<div class="kpi-mid" aria-label="채널별 누적 수익·미확인 채널">' + (cumChips || '<span class="kchip">채널별 누적 없음</span>') + unconfChip + '</div>';
   $("kpiProfit").className = "kpi" + (cumNet !== null && cumNet < 0 ? " k-neg" : "");
   $("kpiProfit").innerHTML =
-    '<div class="kpi-head"><span class="kpi-label">💰 오늘 수익 · 누적 순수익</span>' + srcBadge(!!state.sources.week) + '</div>' +
-    '<div class="kpi-value ' + (todayAmt > 0 ? "ok" : "") + '">' + fmtKRW(todayAmt) + '</div>' +
+    '<div class="kpi-head"><span class="kpi-label">💰 오늘 순수익 · 누적 순수익</span>' + srcBadge(!!state.sources.week) + '</div>' +
+    '<div class="kpi-value ' + todayNetCls + '">' + fmtKRW(todayNet) + '</div>' +
     '<div class="kpi-sub">누적 순수익 <b class="' + netCls + '">' + (cumNet === null ? "—" : fmtKRW(cumNet)) + '</b></div>' +
     k1Mid +
-    '<div class="kpi-foot"><span>' + esc(dateLabel) + ' 일일 신규</span><span>총수익 ' + fmtKRW(cumRev) + ' − 비용 ' + fmtKRW(cumCost) + '</span></div>';
+    '<div class="kpi-foot"><span>' + esc(dateLabel) + ' 수익 ' + fmtKRW(todayAmt) + ' − 비용 ' + fmtKRW(todayCost) + '</span><span>총수익 ' + fmtKRW(cumRev) + ' − 비용 ' + fmtKRW(cumCost) + '</span></div>';
 
   // KPI 2 — 루틴 (성공 ÷ 판정 대상(성공+경고) = 정상 진행률)
   const rt = m.routines || {};
