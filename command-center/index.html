@@ -4027,8 +4027,9 @@ function renderChannelChart(m) {
   const ciFresh = (ciAsOf && ciTodayStr && String(ciAsOf).slice(0, 10) !== ciTodayStr)
     ? ' <span class="badge warn" style="font-size:10px;vertical-align:middle" title="인사이트 DB 기준일">인사이트 ' + esc(String(ciAsOf).slice(5, 10).replace("-", "/")) + '</span>'
     : "";
+  const cutoffTxt = ci.day_cutoff ? (esc(ci.day_cutoff) + ' ~ 익일 · ') : '';
   box.innerHTML =
-    '<div class="chart-head"><h3>📣 채널 인사이트' + ciFresh + ' <span class="ch-sub">오늘 조회 · 오디언스 · 어제 신규 글 대비</span></h3>' +
+    '<div class="chart-head"><h3>📣 채널 인사이트' + ciFresh + ' <span class="ch-sub">' + cutoffTxt + '오늘 조회 · 오디언스 · 어제 신규 글 대비</span></h3>' +
       '<div class="ch-stats">' +
         '<span class="ch-stat" title="오늘 올린 신규 글 조회수 합계(21:30 반응 추적 반영)">오늘 조회 <b>' + fmtInt(tViewsTot) + '</b>' + (tvNew !== null ? ' ' + ciDeltaSpan(tvNew, yDateTxt) : '') + '</span>' +
         '<span class="ch-stat" title="구독+팔로워+멤버 합계">오디언스 <b>' + fmtInt(totAud) + '명</b>' + (hasAnyAudD ? ' ' + ciDeltaSpan(audDeltaTot, tb) : '') + '</span>' +
