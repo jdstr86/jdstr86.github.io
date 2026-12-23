@@ -2492,14 +2492,14 @@ function renderKpi(m) {
     ? '<span class="kchip warn wide" title="미확인 채널: ' + esc(unconf.join(", ")) + '"><span class="kt">미확인 ' + unconf.length + '채널(' + esc(unconf.map(shortChannel).join(" · ")) + ')</span></span>'
     : '<span class="kchip ok wide"><span class="kt">미확인 채널 없음</span></span>';
   const k1Mid = '<div class="kpi-mid" aria-label="채널별 누적 수익·미확인 채널">' + (cumChips || '<span class="kchip">채널별 누적 없음</span>') + unconfChip + '</div>';
-  const todayKstStr = (d.generated_at ? String(d.generated_at).slice(0, 10) : "") || (ci.today_date || "");
+  const todayKstStr = (state && state.data && state.data.generated_at) ? String(state.data.generated_at).slice(0, 10) : ((m.channel_insights && m.channel_insights.today_date) || "");
   function freshnessBadge(dateStr) {
     if (!dateStr || !todayKstStr) return "";
     const ds = String(dateStr).slice(0, 10);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(ds) || ds === todayKstStr) return "";
     return ' <span class="badge warn" style="font-size:10px;vertical-align:middle" title="오늘(' + esc(todayKstStr) + ') 기준이 아닌 이전 스냅샷">기준 ' + esc(ds.slice(5).replace("-", "/")) + '</span>';
   }
-  const revDate = (rev.today_revenue && rev.today_revenue.date) || "";
+  const revDate = todayDate || "";
   $("kpiProfit").className = "kpi" + (cumNet !== null && cumNet < 0 ? " k-neg" : "");
   $("kpiProfit").innerHTML =
     '<div class="kpi-head"><span class="kpi-label">💰 오늘 순수익 · 누적 순수익' + freshnessBadge(revDate) + '</span>' + srcBadge(!!state.sources.week) + '</div>' +
@@ -4022,7 +4022,7 @@ function renderChannelChart(m) {
     '</div>'
   ) : '';
   const totAud = (subT || 0) + (folT || 0) + (memT || 0);
-  const ciTodayStr = ci.today_date || (d.generated_at ? String(d.generated_at).slice(0, 10) : "");
+  const ciTodayStr = ci.today_date || ((state && state.data && state.data.generated_at) ? String(state.data.generated_at).slice(0, 10) : "");
   const ciAsOf = (ci.totals && ci.totals.as_of) || (plats[0] && plats[0].as_of) || "";
   const ciFresh = (ciAsOf && ciTodayStr && String(ciAsOf).slice(0, 10) !== ciTodayStr)
     ? ' <span class="badge warn" style="font-size:10px;vertical-align:middle" title="인사이트 DB 기준일">인사이트 ' + esc(String(ciAsOf).slice(5, 10).replace("-", "/")) + '</span>'
