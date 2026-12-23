@@ -1914,20 +1914,69 @@ async function fetchLiveTrends() {
   } catch (e) { return { ok: false, error: String(e) }; }
   finally { clearTimeout(timer); }
 }
-/* ── v16: 🪙 GMGN 지갑 SOL 잔액 실시간 갱신 (Solana 공개 RPC getBalance — 실패 시 스냅샷 값 유지) ── */
+/* ── v30: 🪙 GMGN 지갑 SOL + 보유 코인 실시간 갱신 (Solana 공개 RPC + DexScreener — 실패 시 스냅샷 폴백) ── */
+const SOL_MINT = "So11111111111111111111111111111111111111112";
+const GMGN_EXCLUDED_SYMS = new Set(["PIDOG"]);
 async function fetchSolBalance(addr) {
   for (const rpc of SOL_RPCS) {
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 3500);
+    const timer = setTimeout(() => ctl.abort(), 5500);
     try {
-      const res = await fetch(rpc, {
+      const rpcCall = (method, params) => fetch(rpc, {
         method: "POST", cache: "no-store", signal: ctl.signal, headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getBalance", params: [addr] }),
-      });
-      if (!res.ok) continue;
-      const j = await res.json();
-      const lamports = j && j.result && typeof j.result.value === "number" ? j.result.value : null;
-      if (lamports !== null) return { ok: true, lamports, sol: lamports / 1e9, rpc };
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+      }).then((r) => (r.ok ? r.json() : null));
+      const [balRes, tok1Res, tok2Res] = await Promise.all([
+        rpcCall("getBalance", [addr]),
+        rpcCall("getTokenAccountsByOwner", [addr, { programId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" }, { encoding: "jsonParsed" }]),
+        rpcCall("getTokenAccountsByOwner", [addr, { programId: "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb" }, { encoding: "jsonParsed" }]),
+      ]);
+      const lamports = balRes && balRes.result && typeof balRes.result.value === "number" ? balRes.result.value : null;
+      if (lamports === null) continue;
+      const sol = lamports / 1e9;
+      const rawToks = [];
+      for (const tr of [tok1Res, tok2Res]) {
+        const vals = (tr && tr.result && tr.result.value) || [];
+        for (const v of vals) {
+          const info = v && v.account && v.account.data && v.account.data.parsed && v.account.data.parsed.info;
+          const amt = info && info.tokenAmount ? Number(info.tokenAmount.uiAmount || 0) : 0;
+          if (info && info.mint && amt > 0) rawToks.push({ mint: info.mint, amt });
+        }
+      }
+      let solUsd = null, tokenUsd = 0, tokenSol = null, holdings = null, dustCount = 0;
+      try {
+        const mints = [SOL_MINT].concat(rawToks.map((t) => t.mint).slice(0, 29));
+        const dRes = await fetch("https://api.dexscreener.com/latest/dex/tokens/" + mints.join(","), { cache: "no-store", signal: ctl.signal });
+        if (dRes.ok) {
+          const dj = await dRes.json();
+          const pairs = (dj && dj.pairs) || [];
+          const pMap = {}, sMap = {};
+          for (const p of pairs) {
+            if (!p || p.chainId !== "solana") continue;
+            const bm = p.baseToken && p.baseToken.address;
+            if (bm && pMap[bm] == null && p.priceUsd) {
+              pMap[bm] = Number(p.priceUsd);
+              sMap[bm] = (p.baseToken && p.baseToken.symbol) || bm.slice(0, 6);
+            }
+          }
+          if (pMap[SOL_MINT] > 0) solUsd = pMap[SOL_MINT];
+          holdings = [];
+          for (const t of rawToks) {
+            const sym = sMap[t.mint] || t.mint.slice(0, 6);
+            if (GMGN_EXCLUDED_SYMS.has(sym)) continue;
+            const px = pMap[t.mint] || 0;
+            const u = t.amt * px;
+            if (u >= 0.01) {
+              tokenUsd += u;
+              if (u >= 1.0) holdings.push({ symbol: sym, usd: Math.round(u * 100) / 100, pct: null });
+              else dustCount += 1;
+            }
+          }
+          holdings.sort((a, b) => (b.usd || 0) - (a.usd || 0));
+          if (solUsd && solUsd > 0) tokenSol = tokenUsd / solUsd;
+        }
+      } catch (e) { /* DexScreener 실패 시 SOL 만 반환 */ }
+      return { ok: true, lamports, sol, solUsd, tokenSol, tokenUsd: holdings ? Math.round(tokenUsd * 100) / 100 : null, holdings, dustCount, rpc };
     } catch (e) { /* 다음 RPC 로 폴백 */ }
     finally { clearTimeout(timer); }
   }
@@ -2056,7 +2105,7 @@ async function loadAll() {
     ]);
     if (data) state.data = data;
     state.live = { business, routineLogs, alerts, costs };
-    state.liveSol = (sol && sol.ok) ? { ok: true, sol: sol.sol, lamports: sol.lamports, at: new Date() } : null;
+    state.liveSol = (sol && sol.ok) ? Object.assign({}, sol, { at: new Date() }) : null;
     state.liveSui = (sui && sui.ok) ? Object.assign({}, sui, { at: new Date() }) : null;
     state.fetchedAt = new Date();
     state.error = (data || state.data) ? null : "스냅샷을 불러오지 못했습니다. 새로고침하거나 잠금 해제 후 다시 시도해 주세요.";
@@ -3584,43 +3633,51 @@ function renderMoneyChart(m) {
           (gw.fx_krw_usd ? " · 환율 " + Number(gw.fx_krw_usd).toLocaleString("ko-KR") + "원/USD" : "") +
           (fee !== null ? " · 7D 수수료 $" + Number(fee).toFixed(3) + (feeKrw !== null ? " (" + won(feeKrw) + ")" : "") + " 별도" : "") });
     }
-    // ④ 지갑 총 잔고 = 현금 SOL(실시간 RPC 우선) + 카피 보유 코인 평가액 — 1 SOL 원금 대비 확인용
+    // ④ 지갑 총 잔고 = 현금 SOL(실시간 RPC 우선) + 카피 보유 코인 평가액(실시간 DexScreener 우선)
     if (totalSolS !== null || cashSolS !== null || liveSolInfo || gw.total_sol_text) {
-      const usdPerSol = (cashSolS && cashSolS > 0 && cashUsdS !== null) ? cashUsdS / cashSolS : null;
+      const usdPerSol = (liveSolInfo && liveSolInfo.solUsd) ? liveSolInfo.solUsd : ((cashSolS && cashSolS > 0 && cashUsdS !== null) ? cashUsdS / cashSolS : null);
       const liveSol = liveSolInfo ? liveSolInfo.sol : null;
       const cashSol = liveSol !== null ? liveSol : cashSolS;
-      const totSol = (cashSol !== null && tokenSolS !== null) ? cashSol + tokenSolS : (totalSolS !== null ? totalSolS : cashSol);
-      const totUsd = (cashSol !== null && usdPerSol !== null && tokenUsdS !== null) ? cashSol * usdPerSol + tokenUsdS : totalUsdS;
+      const effTokenSol = (liveSolInfo && liveSolInfo.tokenSol != null) ? liveSolInfo.tokenSol : tokenSolS;
+      const effTokenUsd = (liveSolInfo && liveSolInfo.tokenUsd != null) ? liveSolInfo.tokenUsd : tokenUsdS;
+      const totSol = (cashSol !== null && effTokenSol !== null) ? cashSol + effTokenSol : (totalSolS !== null ? totalSolS : cashSol);
+      const totUsd = (cashSol !== null && usdPerSol !== null && effTokenUsd !== null) ? cashSol * usdPerSol + effTokenUsd : totalUsdS;
       cells.push({ icon: "💼", label: "총 잔고", val: totSol !== null ? sol3(totSol) : (gw.total_sol_text || "—"),
         small: totUsd !== null ? "$" + f2(totUsd) : "", cls: "", lv: "gmgn-sol",
-        sub: "현금 " + (cashSol !== null ? sol3(cashSol) : (gw.sol_balance_text || "—")) + (tokenSolS !== null ? " + 코인 " + sol3(tokenSolS) : ""),
+        sub: "현금 " + (cashSol !== null ? sol3(cashSol) : (gw.sol_balance_text || "—")) + (effTokenSol !== null ? " + 코인 " + sol3(effTokenSol) : ""),
         title: "지갑 총 잔고(1 SOL 원금 대비 확인용) = 현금 SOL + 카피 보유 코인 평가액" + (totUsd !== null ? " · $" + f2(totUsd) : "") +
           (cashSol !== null ? " · 현금 " + sol3(cashSol) + (liveSol !== null ? " (방금 Solana RPC 실시간 조회)" : "") + (cashUsdS !== null ? " ($" + f2(cashUsdS) + ")" : "") : "") +
-          (tokenSolS !== null ? " · 코인 " + sol3(tokenSolS) + (tokenUsdS !== null ? " ($" + f2(tokenUsdS) + ")" : "") : "") +
+          (effTokenSol !== null ? " · 코인 " + sol3(effTokenSol) + (effTokenUsd !== null ? " ($" + f2(effTokenUsd) + ")" : "") : "") +
           (gw.excluded_symbol ? " · 장기 보유 " + gw.excluded_symbol + " 제외" : "") +
           (gw.wallet_address_short ? " · 지갑 " + gw.wallet_address_short : "") + (gw.pool_wallets != null ? " · 지갑 풀 활성 " + gw.pool_active + "/" + gw.pool_wallets : "") });
     }
     return cells;
   })();
-  // v26: 📦 보유 코인 칩 — 평가액 $1 미만 소액 잔여(먼지) 코인 제외(합계·보유 종목 수는 실제 계좌 기준 유지)
+  // v26+v30: 📦 보유 코인 칩 — 실시간 보유분 우선, 평가액 $1 미만 소액 잔여(먼지) 코인 제외
   const gwChipMinUsd = (gw && gw.holdings_chip_min_usd != null && !isNaN(Number(gw.holdings_chip_min_usd))) ? Number(gw.holdings_chip_min_usd) : 1.0;
-  const gwHoldingsAll = (gw && Array.isArray(gw.holdings)) ? gw.holdings : [];
+  const hasLiveHoldings = !!(liveSolInfo && Array.isArray(liveSolInfo.holdings));
+  const gwHoldingsAll = hasLiveHoldings ? liveSolInfo.holdings : ((gw && Array.isArray(gw.holdings)) ? gw.holdings : []);
   const gwHoldings = gwHoldingsAll.filter((h) => { const u = num(h && h.usd); return u !== null && u >= gwChipMinUsd; });
-  const gwDustN = Math.max((gw && gw.holdings_dust_excluded != null && !isNaN(Number(gw.holdings_dust_excluded))) ? Number(gw.holdings_dust_excluded) : 0, gwHoldingsAll.length - gwHoldings.length);
+  const gwDustN = hasLiveHoldings
+    ? Number(liveSolInfo.dustCount || 0)
+    : Math.max((gw && gw.holdings_dust_excluded != null && !isNaN(Number(gw.holdings_dust_excluded))) ? Number(gw.holdings_dust_excluded) : 0, gwHoldingsAll.length - gwHoldings.length);
   const gwHoldTitle = "평가액 $" + gwChipMinUsd + " 이상 보유 코인만 표시" + (gwDustN > 0 ? " · $" + gwChipMinUsd + " 미만 소액 " + gwDustN + "종목 제외" : "");
   const gwChipsHtml = gwHoldings.length
-    ? '<div class="gw-chips" aria-label="카피 보유 코인 수익률"><span class="gw-hold-lab" title="' + esc(gwHoldTitle) + '">📦 보유 코인</span>' + gwHoldings.map((h) => {
+    ? '<div class="gw-chips" aria-label="카피 보유 코인 현황"><span class="gw-hold-lab" title="' + esc(gwHoldTitle) + '">📦 보유 코인</span>' + gwHoldings.map((h) => {
         const pct = (h.pct === null || h.pct === undefined || h.pct === "" || isNaN(Number(h.pct))) ? null : Number(h.pct);
         const cls = pct === null ? "" : (pct < 0 ? " neg" : " pos");
-        const pctTxt = pct === null ? "—" : (pct > 0 ? "+" : "") + pct.toFixed(1) + "%";
         const usd = num(h.usd);
+        const pctTxt = pct !== null ? ((pct > 0 ? "+" : "") + pct.toFixed(1) + "%") : (usd !== null ? "$" + Number(usd).toFixed(2) : "—");
         const tip = h.symbol + (usd !== null ? " $" + Number(usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "") + (pct === null ? "" : " · 수익률 " + pctTxt);
         return '<span class="gw-chip' + cls + '" data-sym="' + esc(h.symbol) + '" data-pct="' + (pct === null ? "" : pct) + '" title="' + esc(tip) + '"><span class="gw-sym">' + esc(h.symbol) + '</span>' + esc(pctTxt) + '</span>';
       }).join("") + '</div>'
     : (gwDustN > 0
-      ? '<div class="gw-chips gw-chips-empty" aria-label="카피 보유 코인 수익률"><span class="gw-hold-lab">📦 보유 코인</span><span class="gw-chip-none">보유 없음 ($' + gwChipMinUsd + ' 미만 소액 제외)</span></div>'
+      ? '<div class="gw-chips gw-chips-empty" aria-label="카피 보유 코인 현황"><span class="gw-hold-lab">📦 보유 코인</span><span class="gw-chip-none">보유 없음 ($' + gwChipMinUsd + ' 미만 소액 ' + gwDustN + '건 제외)</span></div>'
       : "");
-  const gwLiveBadge = liveSolInfo ? '<span class="gw-live" title="SOL 잔액만 Solana 공개 RPC 실시간 조회 · 보유 코인과 손익은 스냅샷 기준"><i class="breath-dot"></i>SOL 실시간 · 코인 스냅샷</span>' : '<span class="src-badge snap">스냅샷</span>';
+  const gwLiveBadge = liveSolInfo
+    ? (hasLiveHoldings ? '<span class="gw-live" title="현금 SOL과 보유 코인 평가액은 Solana RPC + DexScreener 실시간 조회 · 7D 손익·승률은 스냅샷 기준"><i class="breath-dot"></i>SOL·코인 실시간</span>'
+      : '<span class="gw-live" title="SOL 잔액만 Solana 공개 RPC 실시간 조회 · 보유 코인과 손익은 스냅샷 기준"><i class="breath-dot"></i>SOL 실시간 · 코인 스냅샷</span>')
+    : '<span class="src-badge snap">스냅샷</span>';
   const gwHtml = gwCells.length
     ? '<div class="gw-box v25" id="gmgnBox"><div class="gw-head"><span>🪙 GMGN 지갑 현황 ' + gwLiveBadge + '</span><span class="gw-asof">' +
         [((gw.total_usd != null || gw.total_value_usd != null) ? "총 $" + Number(gw.total_usd != null ? gw.total_usd : gw.total_value_usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ""),
