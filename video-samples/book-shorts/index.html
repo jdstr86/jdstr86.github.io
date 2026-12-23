@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>도서 홍보 쇼츠 샘플 — 『하루 끝의 문장』 (가상 도서)</title>
+<meta name="description" content="도서 홍보용 세로형(9:16) 쇼츠 포트폴리오 샘플. 22초 세로형, 한국어 나레이션·자막·BGM 포함. 가상 도서로 제작한 예시입니다.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14100c">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="도서 홍보 쇼츠 샘플 — 22초 세로형">
+<meta property="og:description" content="포트폴리오 샘플 · 가상 도서 예시. 한국어 나레이션 + 자막 + BGM.">
+<meta property="og:image" content="https://jdstr86.github.io/video-samples/book-shorts/thumb.png">
+<meta property="og:video" content="https://jdstr86.github.io/video-samples/book-shorts/book-shorts-sample.mp4">
+<meta property="og:video:width" content="1080">
+<meta property="og:video:height" content="1920">
+<link rel="preload" as="image" href="thumb.png">
+<style>
+:root{
+  --bg:#14100c;
+  --bg-2:#1d1711;
+  --ink:#f7efe3;
+  --muted:#b3a594;
+  --accent:#e8b872;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100svh;
+  background:radial-gradient(120% 60% at 50% 0%, var(--bg-2) 0%, var(--bg) 62%);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  justify-content:center;
+  padding:max(14px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+}
+.wrap{width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center}
+.badge{
+  margin:0 0 14px;
+  display:inline-flex;align-items:center;
+  font-size:12px;font-weight:600;letter-spacing:.02em;
+  color:var(--accent);
+  background:rgba(232,184,114,.1);
+  border:1px solid rgba(232,184,114,.32);
+  border-radius:999px;padding:5px 12px;
+  white-space:nowrap;
+}
+.stage{width:100%;display:flex;justify-content:center}
+.player{
+  display:block;
+  width:auto;height:auto;
+  max-width:100%;
+  max-height:min(62vh,720px);
+  max-height:min(62svh,720px);
+  border-radius:16px;
+  background:#000;
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.08);
+}
+.info{width:100%;margin-top:22px;text-align:center}
+h1{margin:0;font-size:20px;line-height:1.35;letter-spacing:-.02em;font-weight:700}
+.sub{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.specs{
+  list-style:none;margin:16px auto 0;padding:0;
+  display:inline-flex;flex-direction:column;gap:7px;
+  text-align:left;font-size:15px;line-height:1.5;font-weight:500;
+}
+.specs li{display:flex;align-items:center;gap:9px}
+.specs li::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--accent);flex:none}
+.note{margin:16px 0 0;font-size:12px;color:rgba(179,165,148,.75)}
+@media (min-width:700px){
+  .player{max-height:min(68vh,760px);max-height:min(68svh,760px)}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="badge">포트폴리오 샘플 · 가상 도서 예시</p>
+  <div class="stage">
+    <video class="player" controls playsinline preload="metadata" poster="thumb.png" width="1080" height="1920" src="book-shorts-sample.mp4">
+      이 브라우저에서는 영상을 재생할 수 없습니다. <a href="book-shorts-sample.mp4">샘플 영상(MP4) 내려받기</a>
+    </video>
+  </div>
+  <section class="info">
+    <h1>도서 홍보 쇼츠 샘플</h1>
+    <p class="sub">가상 도서 『하루 끝의 문장』 · 30일 에세이</p>
+    <ul class="specs">
+      <li>22초 세로형 (1080×1920)</li>
+      <li>한국어 나레이션 + 자막 + BGM</li>
+      <li>도서별 반복 제작 가능</li>
+    </ul>
+    <p class="note">실존 도서·출판사와 무관한 포트폴리오 샘플입니다.</p>
+  </section>
+</main>
+</body>
+</html>
