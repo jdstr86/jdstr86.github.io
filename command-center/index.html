@@ -3888,41 +3888,37 @@ function renderChannelChart(m) {
   };
   const todayTot = ci.today_totals || { posts: 0, views: 0, reactions: 0 };
   const todayByP = ci.today_by_platform || {};
-  const todayMax = Math.max(1, ...plats.map((p) => {
-    const tp = todayByP[p.platform] || {};
-    return Math.max(num(tp.posts) || 0, Math.abs(num(p.views_delta) || 0) > 0 ? 1 : 0);
-  }));
+  const yestTot = ci.yesterday_totals || null;
+  const yestByP = ci.yesterday_by_platform || {};
+  const yDateTxt = ci.yesterday_date ? String(ci.yesterday_date).slice(5).replace("-", "/") : "어제";
+  const todayVMax = Math.max(0, ...plats.map((p) => num((todayByP[p.platform] || {}).views) || 0));
+  const todayPMax = Math.max(1, ...plats.map((p) => num((todayByP[p.platform] || {}).posts) || 0));
   const rowsHtml = plats.map((p) => {
-    const v = num(p.views);
     const tp = todayByP[p.platform] || { posts: 0, views: 0, reactions: 0 };
+    const yp = yestByP[p.platform] || { posts: 0, views: 0, reactions: 0 };
     const tPosts = num(tp.posts) || 0;
     const tViews = num(tp.views) || 0;
     const tReacts = num(tp.reactions) || 0;
+    const yPosts = num(yp.posts) || 0;
+    const yViews = num(yp.views) || 0;
+    const tDeltaV = yestTot ? (tViews - yViews) : null;
     const fl = p.followers_label || "팔로워";
     const fv = num(p.followers);
-    const pv = num(p.posts);
-    const dv = (p.views_delta === null || p.views_delta === undefined) ? null : Number(p.views_delta);
     const df = (p.followers_delta === null || p.followers_delta === undefined) ? null : Number(p.followers_delta);
     const bdate = (p.delta_basis && p.delta_basis.date) ? String(p.delta_basis.date).slice(5).replace("-", "/") : null;
-    const basisTxt = p.delta_label || (p.as_of ? "기준일 " + String(p.as_of).slice(5).replace("-", "/") : "");
-    const hasDelta = dv !== null || df !== null;
-    const avgV = num(p.avg_views_per_post);
-    const er = (p.engagement_rate_pct === null || p.engagement_rate_pct === undefined) ? null : Number(p.engagement_rate_pct);
-    const erd = (p.engagement_delta === null || p.engagement_delta === undefined) ? null : Number(p.engagement_delta);
-    const partial = !!p.reactions_partial;
-    const tip = p.platform + ' · 현재 조회 ' + (v === null ? '—' : fmtInt(v)) + ' · ' + fl + ' ' + (fv === null ? '—' : fmtInt(fv)) + ' · 오늘 게시 ' + tPosts + '건' + (hasDelta && bdate ? ' · 전일(' + bdate + ') 대비' : '');
-    const w = (v !== null && v > 0) ? clamp(v / vmax * 100, 4, 100) : (tPosts > 0 ? 8 : 0);
+    const tip = p.platform + ' · 오늘 조회 ' + fmtInt(tViews) + ' · 어제 신규 글 ' + fmtInt(yViews) + ' · 오늘 게시 ' + tPosts + '건 · ' + fl + ' ' + (fv === null ? '—' : fmtInt(fv));
+    const w = todayVMax > 0
+      ? (tViews > 0 ? clamp(tViews / todayVMax * 100, 6, 100) : (tPosts > 0 ? 6 : 0))
+      : (tPosts > 0 ? clamp(tPosts / todayPMax * 100, 10, 100) : 0);
     const metrics = '<div class="ci-metrics">' +
       '<span>오늘 게시 <b>' + fmtInt(tPosts) + '건</b></span>' +
-      '<span>신규 글 조회 <b>' + fmtInt(tViews) + '</b></span>' +
-      '<span>반응 <b>' + fmtInt(tReacts) + '</b></span>' +
-      (avgV !== null ? '<span>게시당 <b>' + fmtAvgViews(avgV) + '</b></span>' : '') +
-      (er !== null ? '<span>참여율 <b>' + er.toFixed(2) + '%</b>' + ciEngDeltaSpan(erd, bdate) + '</span>' : '') +
+      '<span>오늘 반응 <b>' + fmtInt(tReacts) + '</b></span>' +
+      (yestTot ? '<span>어제 글 <b>' + fmtInt(yPosts) + '건·' + fmtInt(yViews) + '회</b></span>' : '') +
       '</div>';
     return '<div class="ci-row" title="' + esc(tip) + '">' +
       '<div class="ci-top"><span class="ci-name">' + esc(platLabel(p)) + '</span>' +
       '<span class="ci-meta">' +
-        '<span class="ci-stat">조회 <b>' + (v === null ? "—" : fmtInt(v)) + '</b></span>' +
+        '<span class="ci-stat">오늘 조회 <b>' + fmtInt(tViews) + '</b>' + (tDeltaV !== null ? ' ' + ciDeltaSpan(tDeltaV, yDateTxt) : '') + '</span>' +
         '<span class="ci-stat">' + esc(fl) + ' <b>' + (fv === null ? "—" : fmtInt(fv)) + '</b>' + (df !== null ? ' ' + ciDeltaSpan(df, bdate) : '') + '</span>' +
       '</span></div>' + metrics +
       '<span class="ci-track"><i class="ci-fill ' + platformCls(p.platform) + '" style="width:' + w.toFixed(1) + '%"></i></span></div>';
@@ -3941,7 +3937,10 @@ function renderChannelChart(m) {
   const totEr = (totals.engagement_rate_pct === null || totals.engagement_rate_pct === undefined) ? null : Number(totals.engagement_rate_pct);
   const totErD = (totals.engagement_delta === null || totals.engagement_delta === undefined) ? null : Number(totals.engagement_delta);
   // v9: 📈 오늘 전일 대비 증감 전용 요약 박스 — 첫 기준선일 땐 측정 시작 안내
-  const dayDeltas = [["조회", tv], ["구독", tsubD], ["팔로워", tfolD], ["멤버", tmemD]];
+  const tViewsTot = num(todayTot.views) || 0;
+  const yViewsTot = yestTot ? (num(yestTot.views) || 0) : null;
+  const tvNew = yViewsTot === null ? null : (tViewsTot - yViewsTot);
+  const dayDeltas = [["오늘 조회", tvNew], ["구독", tsubD], ["팔로워", tfolD], ["멤버", tmemD]];
   const hasDayDelta = dayDeltas.some((x) => x[1] !== null);
   const asOfTxt = String(ci.as_of || ci.today || "").slice(5).replace("-", "/");
   const rangeTxt = tb ? tb + " → " + (asOfTxt || "오늘") : "";
@@ -3991,12 +3990,12 @@ function renderChannelChart(m) {
   ) : '';
   const totAud = (subT || 0) + (folT || 0) + (memT || 0);
   box.innerHTML =
-    '<div class="chart-head"><h3>📣 채널 인사이트 <span class="ch-sub">현재 조회 · 오디언스 · 오늘 게시</span></h3>' +
+    '<div class="chart-head"><h3>📣 채널 인사이트 <span class="ch-sub">오늘 조회 · 오디언스 · 어제 신규 글 대비</span></h3>' +
       '<div class="ch-stats">' +
-        '<span class="ch-stat">현재 조회 <b>' + (totals.views === null || totals.views === undefined ? "—" : fmtInt(totals.views)) + '</b></span>' +
+        '<span class="ch-stat" title="오늘 올린 신규 글 조회수 합계(21:30 반응 추적 반영)">오늘 조회 <b>' + fmtInt(tViewsTot) + '</b>' + (tvNew !== null ? ' ' + ciDeltaSpan(tvNew, yDateTxt) : '') + '</span>' +
         '<span class="ch-stat" title="구독+팔로워+멤버 합계">오디언스 <b>' + fmtInt(totAud) + '명</b>' + (hasAnyAudD ? ' ' + ciDeltaSpan(audDeltaTot, tb) : '') + '</span>' +
         '<span class="ch-stat">오늘 게시 <b>' + fmtInt(todayTot.posts || 0) + '건</b></span>' +
-        '<span class="ch-stat" title="오늘 올라온 신규 글의 조회수(21:30 반응 추적 반영)">신규 글 조회 <b>' + fmtInt(todayTot.views || 0) + '</b></span>' +
+        '<span class="ch-stat">오늘 반응 <b>' + fmtInt(todayTot.reactions || 0) + '</b></span>' +
       '</div></div>' +
     deltaBox +
     '<div class="ci-rows">' + rowsHtml + '</div>' +
