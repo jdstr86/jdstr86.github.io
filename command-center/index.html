@@ -3902,7 +3902,7 @@ function renderChannelChart(m) {
   const todayVMax = Math.max(0, ...plats.map((p) => {
     const tp = todayByP[p.platform] || {};
     const yp = yestByP[p.platform] || {};
-    const hasTracked = (num(p.tracked_posts) || 0) > 0 || (num(tp.posts) || 0) > 0 || (num(yp.posts) || 0) > 0;
+    const hasTracked = (num(tp.posts) || 0) > 0 || (num(yp.posts) || 0) > 0 || (num(tp.views) || 0) > 0 || (num(yp.views) || 0) > 0;
     const tv = num(tp.views) || 0;
     const dv = (!hasTracked && p.views_delta !== null && p.views_delta !== undefined) ? Math.max(0, Number(p.views_delta) || 0) : 0;
     return tv || dv;
@@ -3917,7 +3917,7 @@ function renderChannelChart(m) {
     const tReacts = num(tp.reactions) || 0;
     const yPosts = num(yp.posts) || 0;
     const yViews = num(yp.views) || 0;
-    const hasTracked = (num(p.tracked_posts) || 0) > 0 || tPosts > 0 || yPosts > 0;
+    const hasTracked = tPosts > 0 || yPosts > 0 || tViews > 0 || yViews > 0;
     const usedInsightDelta = !hasTracked && p.views_delta !== null && p.views_delta !== undefined;
     if (usedInsightDelta) {
       tViews = Math.max(0, Number(p.views_delta) || 0);
