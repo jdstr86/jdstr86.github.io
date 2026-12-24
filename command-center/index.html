@@ -552,6 +552,23 @@ table.mx thead th button.mx-sort.on .mx-ar{opacity:1}
 .kw-cat-desc{font-size:calc(11px*var(--fs-scale,1));color:var(--muted);font-weight:600}
 .kw-cat-cnt{margin-left:auto;font-size:calc(11px*var(--fs-scale,1));font-weight:800;color:var(--muted);white-space:nowrap}
 .kw-cat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+/* ── v32: 🎯 4대 플랫폼별 황금 키워드 분리 카드 ── */
+.kw-plat-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 8px}
+.kw-plat-title{font-size:calc(13.5px*var(--fs-scale,1));font-weight:850}
+.kw-plat-sub{font-size:calc(11px*var(--fs-scale,1));color:var(--muted);font-weight:600}
+.kw-plat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.kw-plat-grid{grid-template-columns:1fr}}
+.kw-plat{background:var(--card2);border:1px solid var(--line);border-top:3px solid var(--line2);border-radius:var(--r-md);padding:10px 11px;min-width:0}
+.kw-plat.p-X{border-top-color:#1d9bf0}
+.kw-plat.p-daangn{border-top-color:#e0700a}
+.kw-plat.p-insta{border-top-color:#c2185b}
+.kw-plat.p-blog{border-top-color:#03c75a}
+.kw-plat-head-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.kw-plat-name{font-size:calc(13px*var(--fs-scale,1));font-weight:850}
+.kw-plat-desc{font-size:calc(11px*var(--fs-scale,1));color:var(--muted);font-weight:600;margin-bottom:2px}
+.kw-plat-cnt{margin-left:auto;font-size:calc(11px*var(--fs-scale,1));font-weight:800;color:var(--muted);white-space:nowrap}
+.kw-new{display:inline-block;font-size:calc(9.5px*var(--fs-scale,1));font-weight:850;padding:0 5px;border-radius:999px;background:var(--green-soft);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 35%,transparent);line-height:1.6;white-space:nowrap}
+.kw-item .kw-new{order:0}
 .kw-item{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:calc(12px*var(--fs-scale,1));line-height:1.4}
 .kw-item .kw-name{font-weight:800}
 .kw-item .kw-sub{font-size:calc(10.5px*var(--fs-scale,1));color:var(--muted);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -4074,31 +4091,34 @@ function renderTrending(m) {
   if (!t || !order.length) { box.innerHTML = ltHtml + '<h3 class="card-title">🔥 지금 뜨는 키워드</h3><div class="empty small">trending_keywords 스냅샷이 없습니다.</div>'; return; }
   const asOf = t.as_of || {};
   const meta = t.category_meta || {};
+  const kwItemHtml = (x) => {
+    const tb = trendBadgeClass(x.trend);
+    const mom = x.momentum_pct === null || x.momentum_pct === undefined ? null : (x.momentum_pct > 0 ? "+" : "") + x.momentum_pct + "%";
+    const sc = x.score === null || x.score === undefined ? "—" : Number(x.score).toLocaleString("ko-KR");
+    const gi = x.golden_index === null || x.golden_index === undefined ? "—" : Number(x.golden_index).toLocaleString("ko-KR");
+    const srcs = (x.sources && x.sources.length) ? x.sources : (x.source ? [x.source] : []);
+    const isGolden = srcs.indexOf("황금발굴") >= 0 || Number(x.golden_index) >= 80;
+    const goldenTag = isGolden ? '<span class="kw-golden" title="✨ 황금 키워드 (황금발굴 또는 황금지수 80+)">✨ 황금</span>' : '';
+    const newTag = x.is_recent_discovery ? '<span class="kw-new" title="🆕 최근 48시간 신규 황금발굴 우선">🆕 NEW</span>' : '';
+    const srcTag = srcs.length ? '<span class="kw-src" title="조사 출처 DB">출처: ' + esc(srcs.join(" · ")) + '</span>' : '';
+    const liveTag = x.is_live ? '<span class="kw-live" title="⚡ 실시간 급상승 매칭 · 점수 +35% 가점' + (x.live_match && x.live_match.sources && x.live_match.sources.length ? ' (' + esc(x.live_match.sources.join(' · ')) + ')' : '') + (x.base_score !== undefined && x.base_score !== null ? ' · 기본 점수 ' + x.base_score : '') + '">⚡ 실시간</span>' : '';
+    return '<li class="kw-item' + (isGolden ? ' golden' : '') + '" title="' + esc((x.note || "") + (srcs.length ? " · 출처 " + srcs.join(", ") : "") + (x.is_live ? ' · 실시간 가점 +35%' : '') + (x.is_recent_discovery ? ' · 최근 48시간 신규 발굴' : '') + (x.below_min ? " · 월 검색량 100 미만 차순위" : "")) + '">' +
+      '<span class="trend-rank' + (x.rank <= 3 ? " top3" : "") + '">' + fmtInt(x.rank) + '</span>' +
+      '<span class="kw-name">' + esc(x.keyword) + '</span>' +
+      goldenTag +
+      newTag +
+      liveTag +
+      srcTag +
+      kwUsageBadge(x) +
+      '<span class="kw-sub">월 ' + fmtSearch(x.monthly_search) + ' · 황금 ' + gi + (mom ? ' · ' + mom : '') + '</span>' +
+      (x.below_min ? '<span class="kw-low">검색량 낮음</span>' : '') +
+      '<span class="trend-badge ' + tb + '">' + esc(x.trend || "—") + '</span>' +
+      '<span class="kw-score" title="점수">' + sc + '</span></li>';
+  };
   const catCards = order.map((g) => {
     const items = (t.by_category || {})[g] || [];
     const mm = meta[g] || {};
-    const lis = items.map((x) => {
-      const tb = trendBadgeClass(x.trend);
-      const mom = x.momentum_pct === null || x.momentum_pct === undefined ? null : (x.momentum_pct > 0 ? "+" : "") + x.momentum_pct + "%";
-      const sc = x.score === null || x.score === undefined ? "—" : Number(x.score).toLocaleString("ko-KR");
-      const gi = x.golden_index === null || x.golden_index === undefined ? "—" : Number(x.golden_index).toLocaleString("ko-KR");
-      const srcs = (x.sources && x.sources.length) ? x.sources : (x.source ? [x.source] : []);
-      const isGolden = srcs.indexOf("황금발굴") >= 0 || Number(x.golden_index) >= 80;
-      const goldenTag = isGolden ? '<span class="kw-golden" title="✨ 황금 키워드 (황금발굴 또는 황금지수 80+)">✨ 황금</span>' : '';
-      const srcTag = srcs.length ? '<span class="kw-src" title="조사 출처 DB">출처: ' + esc(srcs.join(" · ")) + '</span>' : '';
-      const liveTag = x.is_live ? '<span class="kw-live" title="⚡ 실시간 급상승 매칭 · 점수 +35% 가점' + (x.live_match && x.live_match.sources && x.live_match.sources.length ? ' (' + esc(x.live_match.sources.join(' · ')) + ')' : '') + (x.base_score !== undefined && x.base_score !== null ? ' · 기본 점수 ' + x.base_score : '') + '">⚡ 실시간</span>' : '';
-      return '<li class="kw-item' + (isGolden ? ' golden' : '') + '" title="' + esc((x.note || "") + (srcs.length ? " · 출처 " + srcs.join(", ") : "") + (x.is_live ? ' · 실시간 가점 +35%' : '') + (x.below_min ? " · 월 검색량 100 미만 차순위" : "")) + '">' +
-        '<span class="trend-rank' + (x.rank <= 3 ? " top3" : "") + '">' + fmtInt(x.rank) + '</span>' +
-        '<span class="kw-name">' + esc(x.keyword) + '</span>' +
-        goldenTag +
-        liveTag +
-        srcTag +
-        kwUsageBadge(x) +
-        '<span class="kw-sub">월 ' + fmtSearch(x.monthly_search) + ' · 황금 ' + gi + (mom ? ' · ' + mom : '') + '</span>' +
-        (x.below_min ? '<span class="kw-low">검색량 낮음</span>' : '') +
-        '<span class="trend-badge ' + tb + '">' + esc(x.trend || "—") + '</span>' +
-        '<span class="kw-score" title="점수">' + sc + '</span></li>';
-    }).join("");
+    const lis = items.map(kwItemHtml).join("");
     const qc = mm.qualified_count;
     const extra = (items.length && qc !== undefined && qc !== items.length) ? ' · 차순위 ' + fmtInt(items.length - qc) : "";
     return '<div class="kw-cat"><div class="kw-cat-head"><span class="kw-cat-name">' + esc(mm.icon || "") + ' ' + esc(g) + '</span>' +
@@ -4106,6 +4126,26 @@ function renderTrending(m) {
       '<span class="kw-cat-cnt">' + fmtInt(items.length) + '개' + extra + '</span></div>' +
       '<ul class="kw-cat-list">' + (lis || '<li class="muted tiny">후보 없음</li>') + '</ul></div>';
   }).join("");
+  // v32: 🎯 4대 플랫폼별 황금 키워드 분리 카드 — X(AI·자동화) · 당근(지원금·지역) · 인스타·스레드(부업·생활팁) · 블로그·쿠팡(건강·PB)
+  const platList = Array.isArray(t.by_platform) ? t.by_platform : [];
+  const platCards = platList.map((p) => {
+    const items = Array.isArray(p.items) ? p.items : [];
+    const pcls = p.platform === "X" ? "p-X" : (p.platform === "당근" ? "p-daangn" : (p.platform === "블로그·쿠팡" ? "p-blog" : "p-insta"));
+    const lis = items.map(kwItemHtml).join("");
+    const recent = Number(p.recent_count) || 0;
+    return '<div class="kw-plat ' + pcls + '" data-platform="' + esc(p.platform || "") + '">' +
+      '<div class="kw-plat-head-row"><span class="kw-plat-name">' + esc(p.label || ((p.icon || "") + " " + (p.platform || ""))) + '</span>' +
+      '<span class="kw-plat-cnt">' + fmtInt(items.length) + '개' + (recent ? ' · 🆕 최근 48시간 ' + fmtInt(recent) + '개' : '') + '</span></div>' +
+      '<div class="kw-plat-desc">' + esc(p.desc || "") + '</div>' +
+      '<ul class="kw-cat-list" style="margin-top:6px">' + (lis || '<li class="muted tiny">후보 없음</li>') + '</ul></div>';
+  }).join("");
+  const platBlock = platCards
+    ? '<div class="kw-plat-head"><span class="kw-plat-title">🎯 4대 플랫폼별 황금 키워드</span>' +
+      '<span class="kw-plat-sub" title="' + esc(t.platform_rule || "") + '">플랫폼마다 따로 · 최근 48시간 신규 발굴 우선 → 황금발굴 → 실시간 → 점수순 · 각 상위 5개</span></div>' +
+      '<div class="kw-plat-grid">' + platCards + '</div>' +
+      '<div class="kw-plat-head" style="margin-top:14px"><span class="kw-plat-title">🗂️ 4분류별 키워드</span>' +
+      '<span class="kw-plat-sub">피클 + 타 봇 키워드 DB 종합(출처 표기) · 분야별 상위 3~5개</span></div>'
+    : '';
   const srcMeta = t.sources || [];
   const srcChips = srcMeta.map((s) => {
     const cnt = (s.candidates !== undefined && s.candidates !== null) ? s.candidates : (s.rows !== undefined ? s.rows : 0);
@@ -4113,7 +4153,7 @@ function renderTrending(m) {
   }).join("");
   box.innerHTML =
     ltHtml +
-    '<h3 class="card-title">🔥 지금 뜨는 키워드 <span class="tiny muted">4분류 · 황금지수·검색량·모멘텀 기준 · 피클 + 타 봇 키워드 DB 종합(출처 표기) · 생성 ' + fmtDT(t.generated_at) + ' · 콘텐츠 봇(버드·X manager·뮤즈·DB muse·그냥(피클)·클로드(맥)) 작성 전 참조</span></h3>' +
+    '<h3 class="card-title">🔥 지금 뜨는 키워드 <span class="tiny muted">4대 플랫폼별 + 4분류 · 황금지수·검색량·모멘텀 기준 · 피클 + 타 봇 키워드 DB 종합(출처 표기) · 생성 ' + fmtDT(t.generated_at) + ' · 콘텐츠 봇(버드·X manager·뮤즈·DB muse·그냥(피클)·클로드(맥)) 작성 전 참조</span></h3>' +
     '<div class="chips" style="margin-bottom:8px">' +
       (srcChips ? '<span class="tiny muted" style="font-weight:700;align-self:center">조사 출처</span>' + srcChips : '') +
       '<span class="chip info">월 검색량 ' + esc(asOf.searchad || "—") + ' 기준</span>' +
@@ -4121,8 +4161,9 @@ function renderTrending(m) {
       '<span class="chip info">추세 ' + esc(asOf.trends || "—") + ' 기준</span>' +
       '<span class="chip gray">🔒 서버 PIN 검증 스냅샷에만 포함 · 공개 파일 없음</span>' +
     '</div>' +
+    platBlock +
     '<div class="kw-cat-grid">' + catCards + '</div>' +
-    '<p class="tiny muted" style="margin:9px 0 0">' + esc(t.category_rule || "분류별 상위 3~5개") + ' · 각 봇은 자기 분야 카드의 keyword를 메인 키워드로 고르고 게시 직후 반응 기록 DB에 키워드(단어)·게시 링크를 남깁니다. · <b>사용 여부 배지</b> = keyword-roi.json 대조(게시 N건 + 봇 / 미사용) · <b>출처 배지</b> = 조사한 봇/DB</p>';
+    '<p class="tiny muted" style="margin:9px 0 0"><b>🎯 4대 플랫폼 카드</b> = 채널 대상 플랫폼별 상위 5개(X=AI·자동화 · 당근=지원금·지역 · 인스타·스레드=부업·생활팁 · 블로그·쿠팡=건강·PB · 🆕 최근 48시간 신규 발굴 우선 · ✨ 황금발굴) · ' + esc(t.category_rule || "분류별 상위 3~5개") + ' · 각 봇은 자기 채널의 플랫폼 카드 또는 분야 카드의 keyword를 메인 키워드로 고르고 게시 직후 반응 기록 DB에 키워드(단어)·게시 링크를 남깁니다. · <b>사용 여부 배지</b> = keyword-roi.json 대조(게시 N건 + 봇 / 미사용) · <b>출처 배지</b> = 조사한 봇/DB</p>';
 }
 
 /* ── v16: 📢 오늘의 핵심 공고·마감 속보 (B안 — 캘린더 왼쪽 달력 아래) ── */
@@ -4379,7 +4420,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: business_master · routine_logs · urgent_alerts · costs</div>' +
-    '<div><b>비공개 스냅샷(서버 PIN 검증 · Supabase Edge Function command-center-data · command_center_snapshots.latest)</b> — 공개 repo 에는 스냅샷 파일을 두지 않으며(전부 삭제), PIN을 서버에서 확인한 뒤에만 내려받습니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(9채널 고정 실측 퍼널 — 앱인토스 3종·쿠팡 파트너스·토스 쉐어링크·텐핑·웹 GA4·크몽·검은망고) · calendar(📅 중요 업무 캘린더 — 구글 캘린더 ICS 주요 일정) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율·참여율 증감(%p) — 8개 플랫폼 고정 순서: 당근·인스타·유튜브·X·스레드·포스타입·뉴스레터·네이버 블로그) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함 · v29 직전 기록 대비 증감(▲/▼)·오늘 신규 적재 today_added) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 계정 그룹 도넛 8개 4열×2줄 고정 순서(피클·그냥·뮤즈·DB뮤즈·클(맥)·클(PC)·버드·그록=X manager+트레이딩 합산): 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 주간 초기화(클로드 목 03:00·그록 수 08:49) + 실측 Anchor 기준점) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>비공개 스냅샷(서버 PIN 검증 · Supabase Edge Function command-center-data · command_center_snapshots.latest)</b> — 공개 repo 에는 스냅샷 파일을 두지 않으며(전부 삭제), PIN을 서버에서 확인한 뒤에만 내려받습니다: routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4대 플랫폼별 by_platform 카드 + 4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(9채널 고정 실측 퍼널 — 앱인토스 3종·쿠팡 파트너스·토스 쉐어링크·텐핑·웹 GA4·크몽·검은망고) · calendar(📅 중요 업무 캘린더 — 구글 캘린더 ICS 주요 일정) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율·참여율 증감(%p) — 8개 플랫폼 고정 순서: 당근·인스타·유튜브·X·스레드·포스타입·뉴스레터·네이버 블로그) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 2×3 — 봇 키 인증·오늘 자동 로그·동기화 포함 · v29 직전 기록 대비 증감(▲/▼)·오늘 신규 적재 today_added) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 계정 그룹 도넛 8개 4열×2줄 고정 순서(피클·그냥·뮤즈·DB뮤즈·클(맥)·클(PC)·버드·그록=X manager+트레이딩 합산): 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 주간 초기화(클로드 목 03:00·그록 수 08:49) + 실측 Anchor 기준점) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿과 PIN이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼 · 잠금은 🔒 버튼.</div>';
 }
 
