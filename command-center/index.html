@@ -3961,12 +3961,12 @@ function renderChannelChart(m) {
   const yestTot = ci.yesterday_totals || null;
   const yestByP = ci.yesterday_by_platform || {};
   const yDateTxt = ci.yesterday_date ? String(ci.yesterday_date).slice(5).replace("-", "/") : "어제";
+  // v30b: todayVMax — 오늘 개별 글 조회 합계(tv)가 0이어도 계정 인사이트 전일 대비 순증(+)이 있으면 그 값을 오늘 조회로 인정(스레드 등)
   const todayVMax = Math.max(0, ...plats.map((p) => {
     const tp = todayByP[p.platform] || {};
-    const yp = yestByP[p.platform] || {};
-    const hasTracked = (num(tp.posts) || 0) > 0 || (num(yp.posts) || 0) > 0 || (num(tp.views) || 0) > 0 || (num(yp.views) || 0) > 0;
     const tv = num(tp.views) || 0;
-    const dv = (!hasTracked && p.views_delta !== null && p.views_delta !== undefined) ? Math.max(0, Number(p.views_delta) || 0) : 0;
+    const dRaw = (p.views_delta === null || p.views_delta === undefined) ? null : Number(p.views_delta);
+    const dv = (tv === 0 && dRaw !== null && !isNaN(dRaw) && dRaw > 0) ? dRaw : 0;
     return tv || dv;
   }));
   const todayPMax = Math.max(1, ...plats.map((p) => num((todayByP[p.platform] || {}).posts) || 0));
@@ -3979,10 +3979,12 @@ function renderChannelChart(m) {
     const tReacts = num(tp.reactions) || 0;
     const yPosts = num(yp.posts) || 0;
     const yViews = num(yp.views) || 0;
-    const hasTracked = tPosts > 0 || yPosts > 0 || tViews > 0 || yViews > 0;
-    const usedInsightDelta = !hasTracked && p.views_delta !== null && p.views_delta !== undefined;
+    // v30b: 개별 글 조회 합계(tViews)가 0이면 게시·반응 기록이 있어도 계정 인사이트 전일 대비 순증(+)을 오늘 조회로 폴백
+    //      (기존: tPosts>0 이면 hasTracked=true 가 되어 스레드 '오늘 조회 0'으로 표시되던 버그) · 음수·0·없음이면 폴백하지 않음
+    const deltaRaw = (p.views_delta === null || p.views_delta === undefined) ? null : Number(p.views_delta);
+    const usedInsightDelta = tViews === 0 && deltaRaw !== null && !isNaN(deltaRaw) && deltaRaw > 0;
     if (usedInsightDelta) {
-      tViews = Math.max(0, Number(p.views_delta) || 0);
+      tViews = deltaRaw;
       extraFallbackViews += tViews;
     }
     const tDeltaV = (!usedInsightDelta && yestTot) ? (tViews - yViews) : null;
@@ -3991,7 +3993,7 @@ function renderChannelChart(m) {
     const df = (p.followers_delta === null || p.followers_delta === undefined) ? null : Number(p.followers_delta);
     const bdate = (p.delta_basis && p.delta_basis.date) ? String(p.delta_basis.date).slice(5).replace("-", "/") : null;
     const tip = usedInsightDelta
-      ? (p.platform + ' · 인사이트 전일 대비 순증 ' + fmtInt(tViews) + ' · 계정 반응 ' + fmtInt(num(p.reactions) || 0) + ' · ' + fl + ' ' + (fv === null ? '—' : fmtInt(fv)))
+      ? (p.platform + ' · 인사이트 전일 대비 순증 ' + fmtInt(tViews) + (tPosts > 0 ? ' · 오늘 게시 ' + tPosts + '건' : '') + ' · 계정 반응 ' + fmtInt(num(p.reactions) || 0) + ' · ' + fl + ' ' + (fv === null ? '—' : fmtInt(fv)))
       : (p.platform + ' · 오늘 조회 ' + fmtInt(tViews) + ' · 어제 신규 글 ' + fmtInt(yViews) + ' · 오늘 게시 ' + tPosts + '건 · ' + fl + ' ' + (fv === null ? '—' : fmtInt(fv)));
     const w = todayVMax > 0
       ? (tViews > 0 ? clamp(tViews / todayVMax * 100, 6, 100) : (tPosts > 0 ? 6 : 0))
@@ -3999,6 +4001,8 @@ function renderChannelChart(m) {
     const metrics = usedInsightDelta
       ? ('<div class="ci-metrics">' +
           '<span>기준 <b>전일 대비 순증</b></span>' +
+          (tPosts > 0 ? '<span>오늘 게시 <b>' + fmtInt(tPosts) + '건</b></span>' : '') +
+          (tReacts > 0 ? '<span>오늘 반응 <b>' + fmtInt(tReacts) + '</b></span>' : '') +
           '<span>계정 반응 <b>' + fmtInt(num(p.reactions) || 0) + '</b></span>' +
           (bdate ? '<span>비교일 <b>' + esc(bdate) + '</b></span>' : '') +
         '</div>')
