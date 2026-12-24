@@ -1148,19 +1148,6 @@ footer{margin-top:34px;padding:18px 0 34px}
 .wc-badge.amber{background:rgba(245,158,11,.16);color:#d97706}
 [data-theme="dark"] .wc-badge.amber{color:#fbbf24}
 .wc-badge.neutral,.wc-badge.muted{background:var(--chip-bg,rgba(148,163,184,.14));color:var(--muted)}
-/* ── 🤖 AI 자동화 구축 일지 (ops_changelog) 타임라인 ── */
-.oc-timeline{display:flex;flex-direction:column;gap:14px;padding:4px 2px}
-.oc-day{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:start}
-.oc-date{position:sticky;top:8px;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
-.oc-date-main{font-size:calc(13px*var(--fs-scale,1));font-weight:850;color:var(--pri);background:var(--pri-soft);border:1px solid color-mix(in srgb,var(--pri) 35%,var(--line));border-radius:8px;padding:3px 8px;white-space:nowrap}
-.oc-count{font-size:calc(10.5px*var(--fs-scale,1));color:var(--muted);font-weight:700;padding-left:2px}
-.oc-items{display:flex;flex-direction:column;gap:8px;border-left:2px solid var(--line);padding-left:12px}
-.oc-item{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
-.oc-title{margin:0 0 4px;font-size:calc(13.5px*var(--fs-scale,1));font-weight:800;line-height:1.4;color:var(--fg)}
-.oc-summary{margin:0;font-size:calc(12.5px*var(--fs-scale,1));color:var(--muted);line-height:1.62}
-.oc-hook{margin-top:7px;padding:7px 10px;border-radius:9px;background:var(--pri-soft);font-size:calc(12px*var(--fs-scale,1));line-height:1.55;color:var(--fg)}
-.oc-hook-lbl{font-weight:850;color:var(--pri);margin-right:6px}
-@media(max-width:640px){.oc-day{grid-template-columns:1fr;gap:6px}.oc-date{position:static;flex-direction:row;align-items:center;gap:6px}.oc-items{padding-left:10px}}
 </style>
 <script>
 /* v20: 저장된 글씨 크기(cc-font-scale-v1)를 첫 페인트 전에 반영 */
@@ -1210,7 +1197,6 @@ try{var _fs=localStorage.getItem("cc-font-scale-v1");if(_fs==="sm"||_fs==="md"||
   <div class="wing-sec">
     <div class="wing-title">🧭 빠른 이동</div>
     <nav class="wing-nav" id="wingNav" aria-label="섹션 바로가기">
-      <button type="button" data-wing-target="sec-ops-changelog">🤖 구축 일지</button>
       <button type="button" data-wing-target="sec-calendar">📅 캘린더</button>
       <button type="button" data-wing-target="externalNews">📢 속보</button>
       <button type="button" data-wing-target="funnelCard">🔻 전환 퍼널</button>
@@ -1382,15 +1368,6 @@ try{var _fs=localStorage.getItem("cc-font-scale-v1");if(_fs==="sm"||_fs==="md"||
       <div class="sec-meta" id="wcMeta"></div>
     </div>
     <div class="card" id="wcBody"><div class="skeleton" style="height:120px"></div></div>
-  </section>
-
-  <!-- ── 🤖 AI 자동화 구축 일지 (data/ops-changelog.json → ops_changelog · 최신순 타임라인 · X 게시글 소재) ── -->
-  <section class="section" id="sec-ops-changelog" aria-label="AI 자동화 구축 일지">
-    <div class="sec-head">
-      <h2>🤖 AI 자동화 구축 일지 <span class="h2-sub">(12/11~12/24 시스템·지휘통제실 업그레이드 타임라인 · 최신순 · 𝕏 훅)</span></h2>
-      <div class="sec-meta" id="ocMeta"></div>
-    </div>
-    <div class="card card-pad" id="ocBody"><div class="skeleton" style="height:120px"></div></div>
   </section>
 
   <!-- ── v15: 📅 중요 업무 캘린더 (구글 캘린더 비공개 ICS → data/important-calendar.json · 월간 미니 달력 + D-Day 목록) ── -->
@@ -2230,7 +2207,7 @@ function buildModel() {
   // 실시간 응답이 와도 비어 있는 배열은 스냅샷으로 유지 (뉴스 키워드가 떴다가 사라지는 깜빡임 방지)
   const liveTrendsRaw = (state.liveTrends && state.liveTrends.ok) ? state.liveTrends.data : null;
   const liveTrendsMerged = liveTrendsRaw ? mergeLiveTrends(liveTrendsRaw, d.live_trends || null) : (d.live_trends || null);
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, weeklyComparison: d.weekly_comparison || null, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: liveTrendsMerged, liveTrendsIsLive: !!liveTrendsRaw, liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null, opsChangelog: d.ops_changelog || null, opsChangelogMeta: d.ops_changelog_meta || null };
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, weeklyComparison: d.weekly_comparison || null, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: liveTrendsMerged, liveTrendsIsLive: !!liveTrendsRaw, liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null };
 }
 
 function normalizeBusinessRow(r) {
@@ -3566,45 +3543,6 @@ function renderWeeklyCompare(m) {
   box.innerHTML = kpiHtml + tableHtml;
 }
 
-function renderOpsChangelog(m) {
-  const box = $("ocBody"), meta = $("ocMeta");
-  if (!box) return;
-  const list = Array.isArray(m.opsChangelog) ? m.opsChangelog : [];
-  const info = m.opsChangelogMeta || {};
-  if (!list.length) {
-    if (meta) meta.textContent = "일지 데이터 대기 중";
-    box.innerHTML = '<div class="muted" style="padding:12px">AI 자동화 구축 일지(ops_changelog)를 아직 불러오지 못했습니다.</div>';
-    return;
-  }
-  const rng = info.range || {};
-  if (meta) meta.textContent = `${list.length}건 · ${rng.from ? String(rng.from).slice(5) : ""}~${rng.to ? String(rng.to).slice(5) : ""} · 최신 ${String(list[0].date || "").slice(5)}`;
-  const groups = [];
-  list.forEach((it) => {
-    const d = String(it.date || "").slice(0, 10);
-    let g = groups[groups.length - 1];
-    if (!g || g.date !== d) { g = { date: d, items: [] }; groups.push(g); }
-    g.items.push(it);
-  });
-  const wd = ["일", "월", "화", "수", "목", "금", "토"];
-  const dayLabel = (d) => {
-    const dt = new Date(d + "T00:00:00+09:00");
-    const w = isNaN(dt.getTime()) ? "" : " " + wd[dt.getDay()];
-    return `${d.slice(5)}${w}`;
-  };
-  box.innerHTML = '<div class="oc-timeline">' + groups.map((g) =>
-    '<div class="oc-day">' +
-      `<div class="oc-date"><span class="oc-date-main">${esc(dayLabel(g.date))}</span><span class="oc-count">${g.items.length}건</span></div>` +
-      '<div class="oc-items">' + g.items.map((it) =>
-        '<article class="oc-item">' +
-          `<h3 class="oc-title">${esc(it.title || "")}</h3>` +
-          (it.summary ? `<p class="oc-summary">${esc(it.summary)}</p>` : "") +
-          (it.x_hook ? `<div class="oc-hook"><span class="oc-hook-lbl">𝕏 훅</span><span>${esc(it.x_hook)}</span></div>` : "") +
-        '</article>'
-      ).join("") + '</div>' +
-    '</div>'
-  ).join("") + '</div>';
-}
-
 function renderCharts(m) {
   renderMoneyChart(m);
   renderHealthChart(m);
@@ -4452,7 +4390,6 @@ function renderAll() {
   renderOwnerDecisions(m);
   renderCharts(m);
   renderWeeklyCompare(m);
-  renderOpsChangelog(m);
   renderBusiness(m);
   renderMoney(m);
   renderCalendar(m);
