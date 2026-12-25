@@ -3542,10 +3542,25 @@ function renderWeeklyCompare(m) {
     const erDeltaTxt = (c.delta_er_pct !== null && c.delta_er_pct !== undefined)
       ? `<span class="wc-delta ${c.delta_er_pct > 0 ? "up" : (c.delta_er_pct < 0 ? "down" : "flat")}">${c.delta_er_pct > 0 ? "+" : ""}${Number(c.delta_er_pct).toFixed(2)}%p</span>`
       : "";
+    // 조회수(채널 인사이트 스냅샷 views) + 전주 스냅샷 대비 증감(delta_snap_views)
+    const cViews = cs.views;
+    const viewsDelta = (dsv === null || dsv === undefined) ? null : Number(dsv);
+    const viewsTip = (cViews === null || cViews === undefined)
+      ? "채널 인사이트 조회수 없음"
+      : ((ps.views !== null && ps.views !== undefined)
+          ? `채널 인사이트 조회수 · 전주 ${fmtInt(ps.views)}회 → 이번 주 ${fmtInt(cViews)}회`
+          : `채널 인사이트 조회수 ${fmtInt(cViews)}회`);
+    const viewsCell = (cViews === null || cViews === undefined)
+      ? '<span class="muted" title="' + esc(viewsTip) + '">—</span>'
+      : (`<strong>${fmtInt(cViews)}회</strong>` +
+          ((viewsDelta === null || isNaN(viewsDelta))
+            ? ""
+            : ` <span class="wc-delta ${viewsDelta > 0 ? "up" : (viewsDelta < 0 ? "down" : "flat")}">${viewsDelta > 0 ? "▲" : (viewsDelta < 0 ? "▼" : "•")} ${viewsDelta === 0 ? "변동없음" : fmtInt(Math.abs(viewsDelta))}</span>`));
     return `<tr>` +
       `<td>${esc(c.icon || "📣")} ${esc(c.channel)}</td>` +
       `<td>${fmtSnap(ps, c.aud_unit)}</td>` +
       `<td><strong>${fmtSnap(cs, c.aud_unit)}</strong></td>` +
+      `<td title="${esc(viewsTip)}">${viewsCell}</td>` +
       `<td>${pEr} → <b>${cEr}</b> ${erDeltaTxt}</td>` +
       `<td>${newReactTxt}</td>` +
       `<td><span class="wc-delta ${diffCls}">${diffTxt}</span></td>` +
@@ -3554,7 +3569,7 @@ function renderWeeklyCompare(m) {
   }).join("");
 
   const tableHtml = '<div class="wc-table-wrap"><table class="wc-table"><thead><tr>' +
-    '<th>채널</th><th>저번 주(12/20)</th><th>이번 주(현재)</th><th>참여율 (전주→금주)</th><th>주간 게시 조회(건)</th><th>핵심 증감</th><th>곡선 판정</th>' +
+    '<th>채널</th><th>저번 주(12/20)</th><th>이번 주(현재)</th><th title="채널 인사이트 조회수 · 전주 스냅샷 대비 증감">조회수</th><th>참여율 (전주→금주)</th><th>주간 게시 조회(건)</th><th>증감</th><th>곡선 판정</th>' +
     '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
 
   box.innerHTML = kpiHtml + tableHtml;
