@@ -1,27 +1,7 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-24T21:20:04+09:00",
+  "generated_at": "2026-12-25T21:13:39+09:00",
   "items": [
-    {
-      "id": "ev-20261213-32",
-      "type": "event",
-      "kind": "survey",
-      "org": "국민체육진흥공단",
-      "org_type": "public",
-      "title": "2026 경륜·경정 브랜드 공감도 조사 이벤트",
-      "prize": "경품 미확인(공고 확인)",
-      "prize_count": 200,
-      "start_at": null,
-      "deadline_at": "2026-12-24T23:59:00+09:00",
-      "announce_at": null,
-      "announce_method": "기관 공지(공고 확인)",
-      "conditions": "브랜드 공감도 설문 20문항 응답",
-      "no_login": true,
-      "source_name": "응모 폼(네이버폼)",
-      "source_url": "https://form.naver.com/response/JrXZLp8092S",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
-      "feed_status": "open"
-    },
     {
       "id": "ev-20261212-17",
       "type": "event",
@@ -39,7 +19,7 @@
       "no_login": true,
       "source_name": "응모 폼(구글폼)",
       "source_url": "https://forms.gle/1bMQJ13RPqagvbxS8",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "open"
     },
     {
@@ -59,7 +39,27 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/6HNYBNx9kx1",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261225-01",
+      "type": "event",
+      "kind": "survey",
+      "org": "한국수산자원공단(FIRA)",
+      "org_type": "public",
+      "title": "한국수산자원공단(FIRA) 콘텐츠 만족도 조사",
+      "prize": "커피쿠폰",
+      "prize_count": 30,
+      "start_at": null,
+      "deadline_at": "2026-12-27T23:59:00+09:00",
+      "announce_at": null,
+      "announce_method": "기관 공지(공고 확인)",
+      "conditions": "콘텐츠 만족도 설문 응답(로그인 없음)",
+      "no_login": true,
+      "source_name": "응모 폼(구글폼)",
+      "source_url": "https://docs.google.com/forms/d/e/1FAIpQLScEd2wRZv07p-0UR0O0ubrRNfEkvxvEXkItsqRJkCCKVSPQxQ/viewform",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "open"
     },
     {
@@ -79,7 +79,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/AfJ4VwFUBhq",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "open"
     },
     {
@@ -99,7 +99,47 @@
       "no_login": true,
       "source_name": "법제처 설문 응모 폼(구글폼)",
       "source_url": "https://forms.gle/pa7EFZL894hpsiGj8",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261225-02",
+      "type": "event",
+      "kind": "survey",
+      "org": "국립순천대학교",
+      "org_type": "public",
+      "title": "국립순천대 청년 문화공간 이용 만족도 조사",
+      "prize": "커피쿠폰",
+      "prize_count": 40,
+      "start_at": null,
+      "deadline_at": "2026-12-31T23:30:00+09:00",
+      "announce_at": null,
+      "announce_method": "기관 공지(공고 확인)",
+      "conditions": "이용 만족도 설문 응답(로그인 없음)",
+      "no_login": true,
+      "source_name": "응모 폼(네이버폼)",
+      "source_url": "https://form.naver.com/response/D25PZOD6WD3",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
+      "feed_status": "open"
+    },
+    {
+      "id": "ev-20261225-03",
+      "type": "event",
+      "kind": "survey",
+      "org": "강원특별자치도경찰청",
+      "org_type": "public",
+      "title": "2027년 강원경찰 치안정책 설문조사",
+      "prize": "핸드드립/핸드크림",
+      "prize_count": 150,
+      "start_at": null,
+      "deadline_at": "2026-12-31T23:30:00+09:00",
+      "announce_at": null,
+      "announce_method": "기관 공지(공고 확인)",
+      "conditions": "치안정책 설문 응답(로그인 없음)",
+      "no_login": true,
+      "source_name": "응모 폼(네이버폼)",
+      "source_url": "https://form.naver.com/response/H69l5mOb43U",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "open"
     },
     {
@@ -119,7 +159,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/ELzF1DEjgGU",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "open"
     },
     {
@@ -139,7 +179,7 @@
       "no_login": true,
       "source_name": "응모 폼(네이버폼)",
       "source_url": "https://form.naver.com/response/1I1QjQVzdER",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "open"
     },
     {
@@ -158,7 +198,7 @@
       "listing_date": "2026-12-18",
       "source_name": "DART 공시·38커뮤니케이션 기반 공모주 일정(2026-12-20 보정)",
       "source_url": "https://ipoprediction.com/companies/%EB%8B%A4%EB%B9%84%EC%98%A4",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "closed"
     },
     {
@@ -178,7 +218,7 @@
       "listing_date": "2026-12-21",
       "source_name": "DART 공시·38커뮤니케이션 기반 공모주 일정(2026-12-20 보정)",
       "source_url": "https://ipoprediction.com/companies/%EC%9D%B8%ED%84%B0%EC%97%91%EC%8A%A4",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "closed"
     },
     {
@@ -197,7 +237,7 @@
       "listing_date": "2026-12-22",
       "source_name": "DART 공시 기반 공모주 일정",
       "source_url": "https://ipo.mybestinvesting.co.kr/2026-12/",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "closed"
     },
     {
@@ -216,7 +256,7 @@
       "listing_date": "2026-12-23",
       "source_name": "DART 공시 기반 공모주 일정",
       "source_url": "https://ipo.mybestinvesting.co.kr/2026-12/",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "closed"
     },
     {
@@ -235,7 +275,7 @@
       "listing_date": "2026-12-24",
       "source_name": "DART 공시 기반 공모주 일정",
       "source_url": "https://ipo.mybestinvesting.co.kr/2026-12/",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "closed"
     },
     {
@@ -254,7 +294,7 @@
       "listing_date": null,
       "source_name": "DART 증권신고서(2026-12-02)·KIND 공모기업현황(2026-12-19 확인)",
       "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000422",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "open"
     },
     {
@@ -274,7 +314,7 @@
       "listing_date": null,
       "source_name": "DART 증권신고서·공모주 일정 집계(2026-12-18 확인)",
       "source_url": "https://ipo.mybestinvesting.co.kr/2027-01/",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "open"
     },
     {
@@ -294,7 +334,7 @@
       "listing_date": null,
       "source_name": "DART 증권신고서·공모주 일정 집계(2026-12-18 확인)",
       "source_url": "https://ipo.mybestinvesting.co.kr/2027-01/",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "open"
     },
     {
@@ -313,7 +353,7 @@
       "listing_date": null,
       "source_name": "DART 증권신고서·공모주 일정 집계(2026-12-18 확인)",
       "source_url": "https://ipo.moahub.co.kr/ipo/01044092",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "open"
     },
     {
@@ -332,7 +372,7 @@
       "listing_date": "2027-02-03",
       "source_name": "DART 증권신고서·KIND 공모기업현황(2026-12-19 확인)",
       "source_url": "https://ipo.mybestinvesting.co.kr/2027-01/",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "open"
     },
     {
@@ -353,7 +393,7 @@
       "listing_date": null,
       "source_name": "DART 기재정정 증권신고서(2026-12-07) 기반 공모주 일정",
       "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207000209",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "open"
     },
     {
@@ -373,7 +413,7 @@
       "listing_date": null,
       "source_name": "DART 기재정정 증권신고서(2026-12-16) 기반 공모주 일정",
       "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000283",
-      "updated_at": "2026-12-24T21:20:04.304341+09:00",
+      "updated_at": "2026-12-25T21:13:39.837463+09:00",
       "feed_status": "open"
     }
   ]
