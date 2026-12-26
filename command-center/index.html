@@ -1547,6 +1547,8 @@ function fmtDate(iso) { if (!iso) return "—"; return String(iso).slice(0, 10).
 function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
 function roundHalfUp(x) { return Math.sign(x) * Math.floor(Math.abs(x) + 0.5); }
 function safeURL(url) { return /^https?:\/\//i.test(String(url || "")) ? url : null; }
+/* ── routine_id 연결(2026-12-27): routine_logs.routine_id(고정 슬러그·봇 자체 ID) · routines.id(슬러그) 공용 접근자 ── */
+function routineIdOf(row) { return String((row && (row.routine_id || row.id)) || "").trim(); }
 
 /* ── 미진행 루틴 백업 상태 (data/routine-backup-map.json · urgent_alerts [백업 착수/완료]) ── */
 const BK_BADGE = { running: "🔄 백업 진행중", done: "✅ 백업 완료", waiting: "⏳ 백업 대기", manual: "👤 본인 전용(수동)" };
@@ -2244,7 +2246,7 @@ function summarizeRoutines(rows) {
     if (st === "성공") x.success++; else if (["미실행", "실패", "미확인"].includes(st)) x.warn++; else if (st === "대기") x.waiting++; else x.none++;
   });
   const warnings = active.filter((r) => !["성공", "대기", "건너뜀"].includes(r.last_status))
-    .map((r) => ({ name: r.name, owner: r.owner, cadence: r.cadence, last_status: r.last_status || "기록없음", updated_at: r.updated_at }));
+    .map((r) => ({ routine_id: routineIdOf(r), name: r.name, owner: r.owner, cadence: r.cadence, last_status: r.last_status || "기록없음", updated_at: r.updated_at }));
   Object.values(owners).forEach((x) => {
     x.judged = x.success + x.warn;
     x.rate_pct = x.judged ? roundHalfUp(x.success / x.judged * 1000) / 10 : null;
@@ -3423,10 +3425,11 @@ function renderRoutines(m) {
       const cls = st === "실패" ? "blk" : "warn";
       const bk = x.backup_state || (x.backup_mode === "manual" ? "manual" : "waiting");
       const bkBadge = x.backup_badge || BK_BADGE[bk] || BK_BADGE.waiting;
-      return '<div class="warn-row"><div class="w-main"><div class="w-name">' + esc(x.name) + '</div><div class="w-meta">' + esc(x.owner || "—") + ' · ' + esc(x.cadence || "—") + (x.updated_at ? ' · ' + fmtDT(x.updated_at) : '') + '</div></div>' +
+      const rid = routineIdOf(x);
+      return '<div class="warn-row" data-routine-id="' + esc(rid) + '"><div class="w-main"><div class="w-name" title="' + esc(rid ? 'routine_id: ' + rid : x.name) + '">' + esc(x.name) + '</div><div class="w-meta">' + esc(x.owner || "—") + ' · ' + esc(x.cadence || "—") + (x.updated_at ? ' · ' + fmtDT(x.updated_at) : '') + (rid ? ' · <span class="tiny muted">' + esc(rid) + '</span>' : '') + '</div></div>' +
         '<div class="w-actions"><span class="chip ' + cls + '">' + esc(st) + '</span>' +
         '<span class="bk-badge bk-' + esc(bk) + '" title="' + esc(x.backup_reason || (bk === "manual" ? "본인 전용(수동) — 대신할 수 없음" : "백업 상태")) + '">' + esc(bkBadge) + '</span>' +
-        '<button type="button" class="mini-btn nudge" data-nudge="1" data-bot="' + esc(x.owner || "") + '" data-routine="' + esc(x.name || "") + '" data-status="' + esc(st) + '">⚡ 바로 재촉</button></div></div>';
+        '<button type="button" class="mini-btn nudge" data-nudge="1" data-bot="' + esc(x.owner || "") + '" data-routine="' + esc(x.name || "") + '" data-routine-id="' + esc(rid) + '" data-status="' + esc(st) + '">⚡ 바로 재촉</button></div></div>';
     }).join("") + '</div>' : '<div class="empty small">문제 있는(미실행·실패) 활성 루틴이 없습니다.</div>') +
     (problems.length ? '<p class="tiny muted" style="margin:8px 0 0">⚡ 바로 재촉 = PIN 1회 입력(이 탭 유지) 후 디스코드 #🚨-긴급알림으로 <b>@봇 [루틴] 상태 확인 및 재실행 요청</b> 즉시 전송</p>' : '') +
     (problems.length ? '<p class="tiny muted" style="margin:6px 0 0">🔄 <b>백업 진행중</b> / ✅ <b>백업 완료</b> = 30분 이상 방치된 루틴을 배정된 백업 봇(피클·DB muse·뮤즈)이 대신 처리(urgent_alerts <b>[백업 착수]·[백업 완료]</b> 기록) · ⏳ <b>백업 대기</b> = 아직 착수 전 · 👤 <b>본인 전용(수동)</b> = 로컬 파일·대행 불가 루틴</p>' : '') +
@@ -4324,8 +4327,9 @@ function renderWings(m) {
       const isHold = !ok && /status\s*=\s*hold/i.test(String(r.metric || ''));
       const markCls = ok ? 'wf-ok' : (isHold ? 'tiny muted' : 'wf-fail');
       const markTxt = ok ? '✓' : (isHold ? '⏸' : '✕');
-      return '<li><div class="wf-top"><span class="wf-bot">' + esc(r.bot_name || '—') + '</span><span class="' + markCls + '">' + markTxt + '</span><span class="wf-time">' + esc(fmtDT(r.ran_at)) + '</span></div>' +
-        '<div class="wf-name" title="' + esc([r.routine_name, r.metric].filter(Boolean).join(' · ')) + '">' + esc(r.routine_name || '—') + '</div></li>';
+      const rid = routineIdOf(r);
+      return '<li data-routine-id="' + esc(rid) + '"><div class="wf-top"><span class="wf-bot">' + esc(r.bot_name || '—') + '</span><span class="' + markCls + '">' + markTxt + '</span><span class="wf-time">' + esc(fmtDT(r.ran_at)) + '</span></div>' +
+        '<div class="wf-name" title="' + esc([r.routine_name, rid ? 'routine_id: ' + rid : '', r.metric].filter(Boolean).join(' · ')) + '">' + esc(r.routine_name || rid || '—') + '</div></li>';
     }).join('') + '</ul>' : '<div class="wing-empty">최근 봇 실행 로그가 없습니다</div>');
   const lt = m.liveTrends || null;
   const live = !!m.liveTrendsIsLive;
