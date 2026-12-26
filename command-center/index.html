@@ -2114,8 +2114,8 @@ async function loadAll() {
     const [data, business, routineLogs, alerts, costs, sol, sui] = await Promise.all([
       fetchDataJson(),
       supa("business_master", "select=*&order=business_id.asc"),
-      supa("routine_logs", "select=*&order=ran_at.desc,id.desc&limit=100"),
-      supa("urgent_alerts", "select=*&order=created_at.desc,id.desc&limit=100"),
+      supa("routine_logs", "select=*&order=ran_at.desc,id.desc&limit=300"),
+      supa("urgent_alerts", "select=*&order=created_at.desc,id.desc&limit=500"),
       supa("costs", "select=*&order=spent_on.desc,id.desc"),
       fetchSolBalance(GMGN_WALLET_ADDR),
       fetchSuiStatus(SUI_WALLET_ADDR),
@@ -3738,13 +3738,13 @@ function renderMoneyChart(m) {
         '</div>' + gwChipsHtml + '</div>'
     : "";
   // v21: 거래소 트레이딩 수익률 (빗썸 · 업비트 · OKX 선물 — Supabase routine_logs 실시간 파싱)
-  const trLogs = (m.routineLogs || []).filter((r) => String(r.bot_name || "").trim() === "트레이딩" && /빗썸|업비트|OKX|MMT/i.test(String(r.metric || "")));
+  const trLogs = (m.routineLogs || []).filter((r) => String(r.bot_name || "").trim() === "트레이딩" && /빗썸|업비트|bithumb|upbit|OKX|MMT/i.test(String(r.metric || "")));
   const latestTr = trLogs.length ? trLogs[0] : null;
   const exDefs = [
-    { key: "bithumb", label: "빗썸", icon: "🟠", re: /빗썸\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
-    { key: "upbit", label: "업비트", icon: "🔵", re: /업비트\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
-    { key: "okx", label: "OKX 선물", icon: "⚫", re: /OKX(?:\s*선물)?\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
-    { key: "mmt", label: "MMT 유동성 풀", icon: "💧", re: /MMT(?:\s*유동성\s*풀|\s*풀)?\s*[:：]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
+    { key: "bithumb", label: "빗썸", icon: "🟠", re: /(?:빗썸|bithumb)\s*[:：=]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
+    { key: "upbit", label: "업비트", icon: "🔵", re: /(?:업비트|upbit)\s*[:：=]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
+    { key: "okx", label: "OKX 선물", icon: "⚫", re: /OKX(?:\s*선물|_futures)?\s*[:：=]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
+    { key: "mmt", label: "MMT 유동성 풀", icon: "💧", re: /MMT(?:\s*유동성\s*풀|\s*풀|_lp)?\s*[:：=]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
   ];
   const exCells = exDefs.map((ex) => {
     let pct = null, sub = "그록 보고 대기";
@@ -4321,7 +4321,10 @@ function renderWings(m) {
   logsBox.innerHTML = '<div class="wing-title" style="font-size:11.5px">🤖 최근 봇 실행 <span class="tiny muted" style="font-weight:700">' + fmtInt(logs.length) + '건</span></div>' +
     (logs.length ? '<ul class="wing-feed">' + logs.map((r) => {
       const ok = r.success !== false && r.success !== 0 && r.success !== "false";
-      return '<li><div class="wf-top"><span class="wf-bot">' + esc(r.bot_name || '—') + '</span><span class="' + (ok ? 'wf-ok' : 'wf-fail') + '">' + (ok ? '✓' : '✕') + '</span><span class="wf-time">' + esc(fmtDT(r.ran_at)) + '</span></div>' +
+      const isHold = !ok && /status\s*=\s*hold/i.test(String(r.metric || ''));
+      const markCls = ok ? 'wf-ok' : (isHold ? 'tiny muted' : 'wf-fail');
+      const markTxt = ok ? '✓' : (isHold ? '⏸' : '✕');
+      return '<li><div class="wf-top"><span class="wf-bot">' + esc(r.bot_name || '—') + '</span><span class="' + markCls + '">' + markTxt + '</span><span class="wf-time">' + esc(fmtDT(r.ran_at)) + '</span></div>' +
         '<div class="wf-name" title="' + esc([r.routine_name, r.metric].filter(Boolean).join(' · ')) + '">' + esc(r.routine_name || '—') + '</div></li>';
     }).join('') + '</ul>' : '<div class="wing-empty">최근 봇 실행 로그가 없습니다</div>');
   const lt = m.liveTrends || null;
