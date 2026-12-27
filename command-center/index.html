@@ -723,26 +723,56 @@ table.mx thead th button.mx-sort.on .mx-ar{opacity:1}
 .biz-summary .bs-total{font-size:calc(11.5px*var(--fs-scale,1));color:var(--muted);font-weight:700}
 .biz-body{margin-top:10px}
 
-/* ── v6: 돈 흐름 세로 막대(0원 제외) ── */
+/* ── v33: 돈 흐름 — 상단 수익/비용 비율 게이지 + 2단 가로 막대(0원 제외 · 겹침 방지 Grid) ── */
 .vm-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:calc(10.5px*var(--fs-scale,1));font-weight:700;color:var(--muted)}
 .vm-legend span{display:inline-flex;align-items:center;gap:4px}
 .vm-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;flex:none}
-.vm-legend .rev{background:linear-gradient(180deg,var(--green),var(--pri))}
-.vm-legend .cost{background:linear-gradient(180deg,#d96356,var(--red))}
-.vm-chart{display:flex;align-items:stretch;gap:0;min-width:0}
-.vm-group{display:flex;align-items:flex-end;justify-content:space-around;gap:8px;flex:1 1 0;min-width:0;padding:0 4px}
-.vm-sep{width:1px;background:var(--line2);margin:0 2px;flex:none}
-.vm-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;flex:1 1 0;min-width:0}
-.vm-val{font-size:calc(10.5px*var(--fs-scale,1));font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
-.vm-col.rev .vm-val{color:var(--green)}
-.vm-col.cost .vm-val{color:var(--red)}
-.vm-track{width:100%;max-width:38px;height:104px;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid var(--line2)}
-.vm-fill{display:block;width:100%;border-radius:6px 6px 2px 2px;min-height:5px;transition:height .5s ease}
-.vm-fill.rev{background:linear-gradient(180deg,var(--green),var(--pri))}
-.vm-fill.cost{background:linear-gradient(180deg,#d96356,var(--red))}
-.vm-name{font-size:calc(10.5px*var(--fs-scale,1));font-weight:750;color:var(--muted);text-align:center;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;width:100%}
+.vm-legend .rev{background:linear-gradient(90deg,var(--pri),var(--green))}
+.vm-legend .cost{background:linear-gradient(90deg,#c8473b,var(--red))}
+.vm-summary{display:flex;flex-direction:column;gap:5px;min-width:0}
+.vm-sum-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px;min-width:0}
+.vm-sum-item{display:flex;flex-direction:column;gap:1px;min-width:0}
+.vm-sum-item.right{align-items:flex-end;text-align:right}
+.vm-sum-lab{font-size:calc(10.5px*var(--fs-scale,1));font-weight:800;color:var(--muted);white-space:nowrap}
+.vm-sum-val{font-size:calc(12.5px*var(--fs-scale,1));font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.25;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.vm-sum-item.rev .vm-sum-val{color:var(--green)}
+.vm-sum-item.cost .vm-sum-val{color:var(--red)}
+.vm-sum-vs{font-size:calc(10px*var(--fs-scale,1));font-weight:800;color:var(--muted);padding-bottom:2px;white-space:nowrap}
+.vm-ratio{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--gray-soft);border:1px solid var(--line);min-width:0}
+.vm-ratio i{display:block;height:100%;min-width:0;transition:width .5s ease}
+.vm-ratio i.rev{background:linear-gradient(90deg,var(--pri),var(--green))}
+.vm-ratio i.cost{background:linear-gradient(90deg,#c8473b,var(--red))}
+.vm-ratio-pct{display:flex;justify-content:space-between;gap:8px;font-size:calc(10px*var(--fs-scale,1));font-weight:800;font-variant-numeric:tabular-nums;color:var(--muted);min-width:0}
+.vm-ratio-pct span{white-space:nowrap}
+.vm-ratio-pct .rev{color:var(--green)}
+.vm-ratio-pct .cost{color:var(--red)}
+.vm-net{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;padding:5px 8px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card2);font-size:calc(11.5px*var(--fs-scale,1));font-weight:800;min-width:0}
+.vm-net-lab{color:var(--muted);white-space:nowrap}
+.vm-net-val{font-size:calc(13px*var(--fs-scale,1));font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
+.vm-net-val.pos{color:var(--green)}
+.vm-net-val.neg{color:var(--red)}
+.vm-net-sub{flex:1 1 100%;font-size:calc(10px*var(--fs-scale,1));font-weight:650;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.vm-section{display:flex;flex-direction:column;gap:4px;min-width:0}
+.vm-sec-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:calc(11px*var(--fs-scale,1));font-weight:850;min-width:0}
+.vm-sec-name{display:inline-flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
+.vm-sec-name i{display:inline-block;width:8px;height:8px;border-radius:2px;flex:none}
+.vm-sec-head.rev .vm-sec-name{color:var(--green)}
+.vm-sec-head.rev .vm-sec-name i{background:var(--green)}
+.vm-sec-head.cost .vm-sec-name{color:var(--red)}
+.vm-sec-head.cost .vm-sec-name i{background:var(--red)}
+.vm-sec-total{font-size:calc(10.5px*var(--fs-scale,1));font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.vm-list{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vm-row{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr) auto;align-items:center;gap:6px;min-width:0;font-size:calc(11px*var(--fs-scale,1));line-height:1.35}
+.vm-row .vm-lab{font-weight:750;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.vm-row .vm-track{height:10px;border-radius:999px;background:var(--gray-soft);overflow:hidden;min-width:0}
+.vm-row .vm-fill{display:block;height:100%;border-radius:999px;transition:width .5s ease;min-width:3px}
+.vm-row.rev .vm-fill{background:linear-gradient(90deg,var(--pri),var(--green))}
+.vm-row.cost .vm-fill{background:linear-gradient(90deg,#c8473b,var(--red))}
+.vm-row .vm-amt{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0}
+.vm-row.rev .vm-amt{color:var(--green)}
+.vm-row.cost .vm-amt{color:var(--red)}
 .vm-empty{padding:14px 0;text-align:center;color:var(--muted);font-size:calc(12px*var(--fs-scale,1))}
-@media (max-width:420px){.vm-track{height:84px}.vm-group{gap:5px}}
+@media (max-width:420px){.vm-row{grid-template-columns:minmax(0,84px) minmax(0,1fr) auto;gap:5px}}
 
 /* ── v6: 채널 인사이트 증감(▲/▼) ── */
 .ci-meta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:1px 6px;min-width:0}
@@ -3584,7 +3614,7 @@ function renderCharts(m) {
   renderChannelChart(m);
 }
 
-/* ── 차트 A: 돈 흐름 — 금액이 발생한 항목(>0원)만 세로(수직) 막대 그래프 ── */
+/* ── 차트 A: 돈 흐름 — 상단 비율 게이지 + 금액이 발생한 항목(>0원)만 2단 가로 막대 리스트 ── */
 function renderMoneyChart(m) {
   const cum = m.cumulative || {};
   const gw = (m.d && m.d.gmgn_wallet) || null;
@@ -3600,18 +3630,50 @@ function renderMoneyChart(m) {
   const costItems = costAll.filter((x) => x.value > 0).sort((a, b) => b.value - a.value);
   const zeroN = (chAll.length - chItems.length) + (costAll.length - costItems.length);
   const vmax = Math.max(1, ...chItems.map((x) => x.value), ...costItems.map((x) => x.value));
-  const colHtml = (x, kind) => {
-    const h = clamp(x.value / vmax * 100, 0, 100);
-    return '<div class="vm-col ' + kind + '" title="' + esc(x.label) + ' · ' + fmtKRW(x.value) + '">' +
-      '<span class="vm-val">' + fmtKRW(x.value) + '</span>' +
-      '<span class="vm-track"><i class="vm-fill ' + kind + '" style="height:' + h.toFixed(1) + '%"></i></span>' +
-      '<span class="vm-name">' + esc(x.label) + '</span></div>';
+  const revTotal = chItems.reduce((s, x) => s + x.value, 0);
+  const costTotal = costItems.reduce((s, x) => s + x.value, 0);
+  const grandTotal = revTotal + costTotal;
+  const revPct = grandTotal > 0 ? revTotal / grandTotal * 100 : 0;
+  const costPct = grandTotal > 0 ? 100 - revPct : 0;
+  const netKrw = revTotal - costTotal;
+  // 상단 요약: 총 수익 vs 총 비용 비율 게이지 바
+  const summaryHtml = grandTotal > 0
+    ? '<div class="vm-summary">' +
+        '<div class="vm-sum-top">' +
+          '<div class="vm-sum-item rev"><span class="vm-sum-lab">총 수익</span><span class="vm-sum-val">' + fmtKRW(revTotal) + '</span></div>' +
+          '<span class="vm-sum-vs">vs</span>' +
+          '<div class="vm-sum-item cost right"><span class="vm-sum-lab">총 비용</span><span class="vm-sum-val">' + fmtKRW(costTotal) + '</span></div>' +
+        '</div>' +
+        '<div class="vm-ratio" role="img" aria-label="총 수익 ' + revPct.toFixed(1) + '% vs 총 비용 ' + costPct.toFixed(1) + '%">' +
+          (revPct > 0 ? '<i class="rev" style="width:' + revPct.toFixed(1) + '%"></i>' : '') +
+          (costPct > 0 ? '<i class="cost" style="width:' + costPct.toFixed(1) + '%"></i>' : '') +
+        '</div>' +
+        '<div class="vm-ratio-pct"><span class="rev">수익 ' + revPct.toFixed(1) + '%</span><span class="cost">비용 ' + costPct.toFixed(1) + '%</span></div>' +
+      '</div>'
+    : '';
+  // 순수익 한 줄 요약
+  const netHtml = grandTotal > 0
+    ? '<div class="vm-net"><span class="vm-net-lab">순수익</span>' +
+        '<span class="vm-net-val ' + (netKrw < 0 ? "neg" : "pos") + '">' + (netKrw > 0 ? "+" : "") + fmtKRW(netKrw) + '</span>' +
+        '<span class="vm-net-sub">발생 항목 합계 기준 · 총 수익 ' + fmtKRW(revTotal) + ' − 총 비용 ' + fmtKRW(costTotal) +
+          ' · 수익 ' + fmtInt(chItems.length) + '개 · 비용 ' + fmtInt(costItems.length) + '개' + (zeroN ? ' · 0원 ' + fmtInt(zeroN) + '개 제외' : '') + '</span></div>'
+    : '';
+  // 2단 가로 막대 리스트 — 한 줄에 항목명 | 가로 막대 | 금액 (금액 큰 순)
+  const rowHtml = (x, kind) => {
+    const w = clamp(x.value / vmax * 100, 0, 100);
+    const pct = grandTotal > 0 ? (x.value / grandTotal * 100) : 0;
+    return '<div class="vm-row ' + kind + '" title="' + esc(x.label + " · " + fmtKRW(x.value) + " · 전체 " + pct.toFixed(1) + "%") + '">' +
+      '<span class="vm-lab">' + esc(x.label) + '</span>' +
+      '<span class="vm-track"><i class="vm-fill ' + kind + '" style="width:' + w.toFixed(1) + '%"></i></span>' +
+      '<span class="vm-amt">' + fmtKRW(x.value) + '</span></div>';
   };
-  const groups = [];
-  if (chItems.length) groups.push('<div class="vm-group">' + chItems.map((x) => colHtml(x, "rev")).join("") + '</div>');
-  if (costItems.length) groups.push('<div class="vm-group">' + costItems.map((x) => colHtml(x, "cost")).join("") + '</div>');
-  const chart = groups.length
-    ? '<div class="vm-chart">' + groups.join('<div class="vm-sep"></div>') + '</div>'
+  const secHtml = (name, kind, items, total) => items.length
+    ? '<div class="vm-section"><div class="vm-sec-head ' + kind + '"><span class="vm-sec-name"><i></i>' + name + ' ' + fmtInt(items.length) + '개</span>' +
+        '<span class="vm-sec-total">합 ' + fmtKRW(total) + '</span></div>' +
+        '<div class="vm-list">' + items.map((x) => rowHtml(x, kind)).join("") + '</div></div>'
+    : '';
+  const chart = grandTotal > 0
+    ? summaryHtml + netHtml + secHtml("수익", "rev", chItems, revTotal) + secHtml("비용", "cost", costItems, costTotal)
     : '<div class="vm-empty">0원이 아닌 금액 항목이 없습니다.</div>';
   // v7: 차트 아래 남은 공간 — 🎯 다음 수익 마일스톤 (data.json.milestones 실측값)
   const ml = (m.d && m.d.milestones) || null;
@@ -3787,10 +3849,10 @@ function renderMoneyChart(m) {
     '<div class="gw-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + exCells.join("") + '</div></div>';
   const moneyTip = (msItems.length || paItems.length || gwCells.length) ? '<div class="chart-foot" style="border-top:0;padding-top:0">사업 마스터·누적 손익·revenue/costs·GMGN·거래소(트레이딩 봇) 실시간 계산</div>' : "";
   $("chartMoney").innerHTML =
-    '<div class="chart-head"><h3>💰 돈 흐름 <span class="ch-sub">발생 항목만 · 세로 막대</span></h3></div>' +
-    '<div class="vm-legend"><span><i class="rev"></i>채널별 수익 ' + fmtInt(chItems.length) + '개</span>' +
+    '<div class="chart-head"><h3>💰 돈 흐름 <span class="ch-sub">발생 항목만 · 가로 막대</span></h3></div>' +
+    '<div class="vm-legend"><span><i class="rev"></i>수익 항목 ' + fmtInt(chItems.length) + '개</span>' +
       '<span><i class="cost"></i>비용 항목 ' + fmtInt(costItems.length) + '개</span>' +
-      '<span>막대 높이 = 금액 비례' + (zeroN ? ' · 0원 ' + fmtInt(zeroN) + '개 제외' : '') + '</span></div>' +
+      '<span>막대 길이 = 금액 비례' + (zeroN ? ' · 0원 ' + fmtInt(zeroN) + '개 제외' : '') + '</span></div>' +
     chart + gwHtml + exHtml + msHtml + paHtml + moneyTip;
 }
 
