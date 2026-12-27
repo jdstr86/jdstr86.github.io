@@ -5,6 +5,15 @@
 
 **[▶ 라이브 데모 열어보기](https://jdstr86.github.io/ops-kit/)** · **[⚙️ 5분 설치 마법사](https://jdstr86.github.io/ops-kit/setup.html)** · **[🧩 AI 확장 프롬프트 3종](ai-prompts.md)** · **[GitHub 폴더](https://github.com/jdstr86/jdstr86.github.io/tree/main/ops-kit)**
 
+> ⚠️ **먼저 읽어 주세요 — PIN 잠금은 ‘편의 잠금’입니다**
+>
+> 이 대시보드는 **공개 URL + 편의 잠금(PIN)** 구조입니다. Netlify 등에 올린 주소는 누구나 열 수 있고, 화면 잠금(PIN)은 `config.json`의 `pinHash`(SHA-256 해시)를 브라우저에서 대조하는 방식이라 **`config.json`을 볼 수 있는 사람은 잠금을 우회**할 수 있습니다.
+>
+> - **고객 개인정보·민감 수치(전화번호·주소·계좌번호·주민번호·비밀번호·원가 등)는 넣지 마세요.**
+> - 대시보드에 보여 줄 값(매출·비용 합계, 할 일, 일정, 바로가기)만 넣으세요.
+> - 비밀 키(`sb_secret_…`·`service_role`)는 `config.json`은 물론 어떤 파일에도 넣지 마세요. Supabase는 읽기 전용 `anon(publishable)` 키만 씁니다.
+> - ‘웹에 게시’한 구글 시트도 링크를 아는 사람이 봅니다. 민감정보 금지.
+
 > 🛒 **유료 키트(선택)** — 무료판으로 충분하면 그대로 쓰세요. 업종별 설정·설치 가이드 PDF·AI 자동화 확장이 필요할 때만: [래피드 스탠다드 A 39,000원](https://www.latpeed.com/products/7M0Ld) · [래피드 AI 자동화 프로 B 79,000원](https://www.latpeed.com/products/fE_pD) · [검로드 영문판 $29/$59](https://cozylittleworldskr.gumroad.com/l/ops-kit)
 
 서버도, 회원가입도, 설치도 필요 없습니다. `index.html`과 `config.json` 두 파일이면 충분하고, 무료 호스팅(Netlify Drop)에 폴더를 끌어다 놓으면 5분 안에 내 주소로 열립니다.
@@ -19,7 +28,7 @@
 | 구분 | 가격 | 들어 있는 것 | 구매 링크 |
 | --- | --- | --- | --- |
 | 무료판 | 0원 | 데모·설치 마법사·구글 시트 CSV·프리셋 3종·기본 카드 4장 | <https://jdstr86.github.io/ops-kit/> |
-| 스탠다드 A (노코드) | 39,000원 | HTML/CSS 대시보드, 업종별 설정 3종(온라인 셀러·동네 카페·1인 프리랜서), 구글 시트 CSV 템플릿, 10분 설치 가이드 PDF, Zero-AS FAQ, ZIP 즉시 발송 | <https://www.latpeed.com/products/7M0Ld> |
+| 스탠다드 A (노코드) | 39,000원 | HTML/CSS 대시보드, 업종별 설정 3종(온라인 셀러·동네 카페·1인 프리랜서), 구글 시트 CSV 템플릿, 10분 설치 가이드 PDF, PIN 보안 체크리스트, Zero-AS FAQ, ZIP 즉시 발송 | <https://www.latpeed.com/products/7M0Ld> |
 | AI 자동화 프로 B | 79,000원 | A 전체 + Supabase 스키마 SQL, AI 팀 프롬프트 5종, GitHub Actions 자동 알림 크론 템플릿, PIN 보안 체크리스트, A→B 업그레이드 가이드 | <https://www.latpeed.com/products/fE_pD> |
 | Ops Kit (English) | $29 / $59 | Starter $29 · AI Pro $59 영문판 | <https://cozylittleworldskr.gumroad.com/l/ops-kit> |
 
@@ -148,6 +157,7 @@ for select using (true);
 | `setup.html` | 비개발자용 5단계 설치 마법사. 완성된 `config.json`을 만들어 다운로드 |
 | `custom-widgets.js` | AI 확장 위젯 슬롯. 기본 "이번 주 재고·발주 체크" 카드 1개 포함 |
 | `ai-prompts.md` | ChatGPT·클로드에 붙여넣는 카드 제작 프롬프트 3종 |
+| `PIN_SECURITY_CHECKLIST.md` | PIN 편의 잠금·공개 파일·구글 시트 '웹에 게시'·Supabase 키·2026H2 AI 도구 체크리스트 |
 | `README.md` | 이 문서 |
 
 ## 왜 만들었나 — 혼자 일하는 사업가의 4막 이야기
@@ -169,11 +179,40 @@ for select using (true);
 
 이 무료 키트는 그중 **누구나 바로 쓸 수 있는 앞단** — 한 화면에 돈 흐름·오늘 할 일·중요 일정·바로가기를 모으고, 내 카드와 AI를 레고처럼 끼우는 구조 — 를 떼어내 정리한 것입니다. 여러 AI 봇을 연결하는 전체 운영 세트는 이 데모 범위 밖입니다.
 
+## 2026H2 — AI를 안전하게 붙이는 3가지 (최소 권한 · 샌드박스 · MCP)
+
+2026년 하반기 기준으로 새로 붙이는 AI 자동화에는 아래 3가지를 기본값으로 둡니다.
+
+1. **최소 권한(Least Privilege)** — AI·봇·자동화에는 그 일에 필요한 데이터와 권한만 줍니다.
+   - 대시보드에는 읽기 전용 `anon(publishable)` 키만, `service_role`·`sb_secret_…` 키는 GitHub Actions Secrets에만 넣습니다.
+   - 자동 알림은 **디스코드 웹훅**을 GitHub Secrets(`DISCORD_WEBHOOK_URL`)에 두고 크론에서만 읽습니다. 웹훅 주소는 `config.json`·화면·프롬프트·채팅에 붙이지 않습니다.
+   - Supabase는 RLS를 켜고 `SELECT` 정책만 둡니다(쓰기 정책 없음).
+2. **샌드박스(Sandbox)** — AI가 만든 코드·SQL·설정은 본체에 넣기 전에 격리된 곳에서 먼저 시험합니다.
+   - 새 카드는 `custom-widgets.js` 슬롯에만 붙입니다(본체 `index.html` 4장은 건드리지 않음).
+   - 받은 SQL은 실행 전에 읽고 `delete`·`drop`·`truncate`가 없는지 확인합니다. 게시·결제·삭제·권한 변경은 사람의 승인을 거칩니다.
+3. **MCP(Model Context Protocol) 도구 연결도 최소 권한으로** — 2026년 들어 ChatGPT·클로드 같은 AI가 MCP로 파일·DB·캘린더·브라우저 같은 외부 도구에 직접 붙습니다.
+   - 읽기 전용으로 시작하고, 쓰기 권한이 꼭 필요한 도구만 따로 허용합니다.
+   - 프로젝트·용도별로 키를 따로 발급하고, OAuth 승인 화면의 요청 범위(scope)를 읽고 필요한 것만 허용합니다.
+   - 연결한 MCP 서버·도구 목록과 권한은 주 1회 확인합니다.
+
+**필수 1줄 보안 경고** — AI가 만든 코드·문서·프롬프트를 붙여넣거나 공유하기 전에 이 한 줄을 맨 위에 적고 확인하세요.
+
+> ⚠️ 공유 전 확인: 이 내용에 비밀 키·토큰·고객 개인정보가 없는지, 이 AI·도구에 그 일에 필요한 최소 권한만 줬는지 확인했습니다.
+
+**필수 1줄 보안 경고 체크리스트**
+
+- [ ] 이 파일·프롬프트에 키·토큰·비밀번호·고객 개인정보가 없는가? (키는 `.env`·GitHub Secrets·브라우저 입력칸에만)
+- [ ] 공개 URL·공개 리포·`config.json`에 올라가는 값이어도 괜찮은가?
+- [ ] 이 AI·도구에 그 일에 필요한 최소 권한만 줬는가? (읽기 전용부터)
+- [ ] 실행·게시·결제·삭제가 들어가면 사람의 승인을 거치는가?
+- [ ] 결과를 본체에 넣기 전에 별도 폴더·슬롯·미리보기에서 먼저 시험했는가?
+
 ## 개인정보와 보안
 
 - **서버 없음 · 가입 없음** — 체크 상태, 테마, 글씨 크기, 프리셋은 이 브라우저의 `localStorage`에만 저장됩니다.
 - **읽기만 한다** — 연결한 구글 시트 CSV와 Supabase 테이블은 읽기만 합니다.
 - **`config.json`은 공개 파일** — 내 사이트에 올라가는 설정 파일입니다. 비밀번호·비밀 키는 넣지 마세요. Supabase는 `anon`(publishable) 키만.
+- **PIN은 ‘공개 URL + 편의 잠금’** — Netlify 주소는 누구나 열 수 있고, PIN은 `config.json`의 `pinHash`를 브라우저에서 대조하는 편의 잠금이라 `config.json`을 보는 사람은 우회할 수 있습니다. **고객 개인정보·민감 수치(전화번호·주소·계좌번호·주민번호·비밀번호·원가 등)는 넣지 마세요.**
 - **🩺 오류 진단 복사** — 오류 진단 내용을 복사할 때 JWT, Supabase 키(`sb_secret_`·`sb_publishable_`), 각종 API 키(`sk_`·`gh_`·`xox`·`AIza`), `Authorization` 헤더, URL 속 토큰·PIN, Supabase 프로젝트 주소, 긴 임의 문자열, 주민등록번호·휴대폰 형태를 자동으로 가립니다.
 
 ## 링크
@@ -191,4 +230,5 @@ for select using (true);
 Ops Kit v1.0.0 · 소상공인·1인 사업자용 무료 운영 대시보드 템플릿. 샘플 데이터의 "스튜디오 블룸"은 화면을 보여 주기 위한 가상의 가게입니다.
 
 **변경 이력**
+- 2026-12-27 v1.0.1 — PIN ‘공개 URL + 편의 잠금’ 경고 강화(SETUP_GUIDE·README·setup.html), `PIN_SECURITY_CHECKLIST.md` 추가, 2026H2(MCP·샌드박스·최소 권한 + 필수 1줄 보안 경고 체크리스트) 안내 통일
 - 2026-12-21 v1.0.0 — 무료판 공개(디자인 프리셋 3종·설치 마법사 5단계·AI 확장 슬롯), 래피드 A/B·검로드 영문판 판매 링크 연결, 검색엔진 메타(캐노니컬·구조화 데이터) 추가

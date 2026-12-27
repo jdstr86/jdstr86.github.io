@@ -251,6 +251,10 @@ details.preview pre{margin:10px 0 0;padding:12px 14px;border-radius:12px;backgro
   .brand-tag{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+.sec-banner{margin:14px 0 4px;padding:14px 16px;border:1px solid color-mix(in srgb, var(--danger) 35%, var(--line));border-radius:16px;background:var(--danger-soft);font-size:.86rem;line-height:1.65;color:var(--ink)}
+.sec-banner strong{display:block;margin-bottom:2px;font-size:.95rem}
+.sec-banner p{margin:5px 0 0}
+.sec-banner code{font-size:.82em}
 </style>
 </head>
 <body>
@@ -276,6 +280,11 @@ details.preview pre{margin:10px 0 0;padding:12px 14px;border-radius:12px;backgro
 </header>
 
 <main class="wrap">
+  <div class="sec-banner" role="note" aria-label="보안 안내">
+    <strong>⚠️ 먼저 읽어 주세요 — 이 대시보드는 ‘공개 URL + 편의 잠금’ 구조예요.</strong>
+    <p>Netlify 같은 곳에 올린 주소는 누구나 열 수 있고, 화면 잠금(PIN)은 <code>config.json</code>의 <code>pinHash</code>를 브라우저에서 대조하는 <strong>편의 잠금</strong>이라 <code>config.json</code>을 볼 수 있는 사람은 잠금을 우회할 수 있어요.</p>
+    <p><strong>공개 URL + 편의 잠금 구조이므로 고객 개인정보·민감 수치(전화번호·주소·계좌번호·주민번호·비밀번호·원가 등)는 넣지 마세요.</strong> 비밀 키(<code>sb_secret_…</code>·<code>service_role</code>)는 어떤 파일에도 넣지 말고 Supabase는 읽기 전용 <code>anon(publishable)</code> 키만 쓰세요. ‘웹에 게시’한 구글 시트도 링크를 아는 사람이 봅니다.</p>
+  </div>
   <section class="hero">
     <p class="eyebrow">⚙️ 설치 마법사 · 비개발자용</p>
     <h1>내 가게 데이터로 바꾸는<br>5단계 설정</h1>
@@ -470,7 +479,7 @@ create policy "ops_kit_read" on ops_kit
         <div class="field">
           <label for="pin">PIN (숫자 4~8자리, 비워 두면 잠금 없음)</label>
           <input class="input num" id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password" placeholder="예: 1234">
-          <span class="hint">PIN은 SHA-256으로 변환해 저장하며, 데모 모드에서는 잠금 없이 바로 열려요. config.json을 아는 사람은 열 수 있으니 진짜 비밀번호는 넣지 마세요.</span>
+          <span class="hint">PIN은 config.json의 pinHash(SHA-256 해시)를 브라우저에서 대조하는 편의 잠금이에요. 공개 URL은 누구나 열 수 있고 config.json을 보는 사람은 잠금을 우회할 수 있으니, 고객 개인정보·민감 수치는 넣지 말고 진짜 비밀번호도 쓰지 마세요. 데모 모드에서는 잠금 없이 바로 열려요.</span>
         </div>
       </div>
     </div>
@@ -545,7 +554,7 @@ create policy "ops_kit_read" on ops_kit
   </section>
 
   <footer class="page-foot">
-    Ops Kit v1.0 · 입력한 값은 이 브라우저 안에서만 처리되며 어디에도 전송되지 않아요. 다운로드한 config.json은 내 사이트(Netlify·GitHub Pages 등)에 올려 쓰는 공개 설정 파일입니다. <br>도움이 필요하면 <a href="ai-prompts.md" target="_blank" rel="noopener">AI 확장 프롬프트 3종</a>을 확인하세요.
+    Ops Kit v1.0 (2026-12-27 보강) · 입력한 값은 이 브라우저 안에서만 처리되며 어디에도 전송되지 않아요. 다운로드한 config.json은 내 사이트(Netlify·GitHub Pages 등)에 올려 쓰는 공개 설정 파일입니다. PIN은 공개 URL 위의 편의 잠금입니다. <br>도움이 필요하면 <a href="ai-prompts.md" target="_blank" rel="noopener">AI 확장 프롬프트 3종</a>을 확인하세요.
     <p class="foot-kit">무료 데모·설치 마법사로 충분하면 그대로 쓰세요. 업종별 설정 3종·구글 시트 템플릿·설치 가이드 PDF·AI 자동화 확장이 필요할 때만 → <a href="https://www.latpeed.com/products/7M0Ld" target="_blank" rel="noopener">래피드 스탠다드 A (39,000원)</a> · <a href="https://www.latpeed.com/products/fE_pD" target="_blank" rel="noopener">AI 자동화 프로 B (79,000원)</a> · <a href="https://cozylittleworldskr.gumroad.com/l/ops-kit" target="_blank" rel="noopener">검로드 영문판 ($29/$59)</a></p>
     <p class="foot-aff">매일 반복되는 확인·수집 업무를 자동으로 돌리고 싶다면 → <a href="https://www.make.com/en/register?pc=jjustdoit" target="_blank" rel="noopener sponsored">Make 노코드 워크플로 무료로 시작</a> <small>※ 제휴 링크로 가입·결제 시 일정 수수료를 받을 수 있어요.</small></p>
     <p class="foot-x">다른 무료 도구는 → <a href="/">짤랑이 머니 홈</a> · 이 키트를 만든 방식 그대로, AI로 일 줄이는 법은 → <a href="https://cafe.daangn.com/ai-jadonghwa-ke" target="_blank" rel="noopener">AI 자동화 당근 카페</a> · 매일 한 편은 → <a href="https://geunyang-ai.beehiiv.com/subscribe?utm_source=ops-kit-setup&amp;utm_medium=web&amp;utm_campaign=crosslink" target="_blank" rel="noopener">AI 실전노트</a></p>

@@ -1,0 +1,13 @@
+# 비밀값·로컬 전용 파일 (절대 올리지 않기)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials*.json
+
+# OS · 편집기 찌꺼기
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
