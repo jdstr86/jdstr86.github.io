@@ -99,6 +99,18 @@ button{cursor:pointer}
 main.wrap{padding-bottom:36px}
 .error-box{margin:16px 0 0;padding:12px 14px;border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--red) 40%,var(--line));
   background:var(--red-soft);color:var(--red);font-size:calc(13.5px*var(--fs-scale,1));font-weight:600}
+/* CC_FIX_1228 1번: 자료 스냅샷 나이 표시 — 오래되면 눈에 띄게 */
+.brand .sub.clock-warn{color:var(--amber);font-weight:750}
+.brand .sub.clock-err{color:var(--red);font-weight:800}
+.stale-banner{margin:14px 0 0;padding:10px 13px;border-radius:var(--r-md);font-size:calc(12.5px*var(--fs-scale,1));font-weight:650;line-height:1.5;
+  border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:var(--amber-soft);color:var(--amber)}
+.stale-banner.err{border-color:color-mix(in srgb,var(--red) 45%,var(--line));background:var(--red-soft);color:var(--red)}
+.stale-banner b{font-weight:850}
+/* GMGN 카드 각주 · 거래소 카드 각주 */
+.gw-note{margin-top:6px;padding-top:5px;border-top:1px dashed var(--line);font-size:calc(10.5px*var(--fs-scale,1));font-weight:650;color:var(--muted);line-height:1.45}
+.vm-note{margin-top:5px;font-size:calc(10.5px*var(--fs-scale,1));font-weight:650;color:var(--muted);line-height:1.45}
+.vm-row.rev .vm-amt.neg{color:var(--red)}
+.wc-note{margin:0 0 8px;font-size:calc(11px*var(--fs-scale,1));font-weight:650;color:var(--muted);line-height:1.5}
 
 /* ── KPI ── */
 .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
@@ -1393,6 +1405,8 @@ try{var _fs=localStorage.getItem("cc-font-scale-v1");if(_fs==="sm"||_fs==="md"||
 
 <main class="wrap">
   <div class="error-box" id="errorBox" hidden></div>
+  <!-- ── CC_FIX_1228 1번: 자료 스냅샷이 오래됐을 때 경고 (09:50·23:00 자동 갱신 기준) ── -->
+  <div class="stale-banner" id="staleBanner" role="status" hidden></div>
 
   <!-- ── v6: 맨 위 🙋 대표님 결정 필요 박스 (노션 지시·협업 큐 미완료 + 사업 마스터 🔴/⚪) ── -->
   <section class="card owner-decisions hidden" id="ownerDecisions" aria-label="대표님 결정 필요"></section>
@@ -1415,7 +1429,7 @@ try{var _fs=localStorage.getItem("cc-font-scale-v1");if(_fs==="sm"||_fs==="md"||
   <!-- ── 🧭 주간 지표 비교 (이번 주 vs 저번 주) ── -->
   <section class="section" id="sec-weekly-compare" aria-label="주간 지표 비교">
     <div class="sec-head">
-      <h2>🧭 주간 지표 비교 <span class="h2-sub">(이번 주 vs 저번 주 · 증감 Δ & 곡선 판정)</span></h2>
+      <h2>🧭 주간 지표 비교 <span class="h2-sub">(이번 주 같은 요일까지 vs 지난주 같은 기간 · 증감 Δ & 곡선 판정)</span></h2>
       <div class="sec-meta" id="wcMeta"></div>
     </div>
     <div class="card" id="wcBody"><div class="skeleton" style="height:120px"></div></div>
@@ -2523,7 +2537,10 @@ function renderKpi(m) {
   const tr = m.todayRevenue || {};
   const cum = m.cumulative || {};
   const todayAmt = num(tr.amount_krw) || 0;
-  const todayCost = num(tr.cost_krw) || 0;
+  const todayCost = num(tr.cost_krw) || 0;                     // 하루 단위 비용만(CC_FIX_1228 2번)
+  const todayCostPeriod = num(tr.cost_period_krw) || 0;       // 월 구독·누적 수수료 = 하루 비용으로 안 나눔
+  const periodCostItems = Array.isArray(tr.cost_period_items) ? tr.cost_period_items : [];
+  const todayNetAll = num(tr.net_krw_all_cost);
   const todayNet = (tr.net_krw !== undefined && tr.net_krw !== null) ? num(tr.net_krw) : (todayAmt - todayCost);
   const todayNetCls = todayNet > 0 ? "ok" : todayNet < 0 ? "neg" : "";
   const todayDate = tr.date ? String(tr.date) : null;
@@ -2535,16 +2552,32 @@ function renderKpi(m) {
   const netCls = cumNet === null ? "" : cumNet < 0 ? "neg" : cumNet > 0 ? "ok" : "";
   const wk = m.week || {};
   const cumChannels = Array.isArray(cum.by_channel) ? cum.by_channel : [];
+  const gwForChip = (m.d && m.d.gmgn_wallet) || null;
   const cumChips = cumChannels.map((c) => {
     const amt = num(c.amount_krw) || 0;
-    const tip = String(c.channel || "") + " 누적 " + fmtKRW(amt) + (c.as_of ? " · " + String(c.as_of) + " 기준" : "");
+    let tip = String(c.channel || "") + " 누적 " + fmtKRW(amt) + (c.as_of ? " · " + String(c.as_of) + " 기준" : "");
+    // CC_FIX_1228 5번: GMGN 누적에는 7D 실현만 들어간다(미실현은 뺀다)는 사실을 위 카드에도 명시
+    if (/GMGN/i.test(String(c.channel || ""))) {
+      const unreal = gwForChip ? num(gwForChip.unrealized_copy_usd) : null;
+      const netKrw = gwForChip ? num(gwForChip.copy_net_krw) : null;
+      tip += " · 7D 실현만 반영" + (unreal !== null ? " (미실현 " + (unreal > 0 ? "+$" : "-$") + Math.abs(unreal).toFixed(2) + " 제외" : "") +
+        (netKrw !== null ? " · 실현+미실현 = 약 " + fmtKRW(netKrw) : "");
+    }
     return '<span class="kchip' + (amt > 0 ? " ok" : "") + '" title="' + esc(tip) + '">' + esc(shortChannel(c.channel)) + ' ' + fmtInt(amt) + '</span>';
   }).join("");
+  // CC_FIX_1228 2번: 월 구독·누적 수수료는 오늘 하루 비용이 아니라 따로 표시(배분 기준은 대표님 결정 필요)
+  const periodChip = todayCostPeriod > 0
+    ? '<span class="kchip warn wide" title="' + esc("오늘 날짜로 기록된 기간 비용: " +
+        (periodCostItems.length ? periodCostItems.map((x) => x.item + " " + fmtKRW(x.amount_krw) + (x.period ? " (" + x.period + ")" : "")).join(" · ")
+                               : fmtKRW(todayCostPeriod)) +
+        " — 월 구독·누적 수수료는 하루치로 나누지 않고 따로 표시합니다. 일할 배분 기준은 대표님 결정이 필요합니다.") +
+      '"><span class="kt">기간비용 ' + fmtInt(todayCostPeriod) + '원 별도 (월 구독·누적 수수료)</span></span>'
+    : '';
   const unconf = (Array.isArray(tr.unconfirmed) && tr.unconfirmed.length) ? tr.unconfirmed : (Array.isArray(wk.unconfirmed_channels) ? wk.unconfirmed_channels : []);
   const unconfChip = unconf.length
     ? '<span class="kchip warn wide" title="미확인 채널: ' + esc(unconf.join(", ")) + '"><span class="kt">미확인 ' + unconf.length + '채널(' + esc(unconf.map(shortChannel).join(" · ")) + ')</span></span>'
     : '<span class="kchip ok wide"><span class="kt">미확인 채널 없음</span></span>';
-  const k1Mid = '<div class="kpi-mid" aria-label="채널별 누적 수익·미확인 채널">' + (cumChips || '<span class="kchip">채널별 누적 없음</span>') + unconfChip + '</div>';
+  const k1Mid = '<div class="kpi-mid" aria-label="채널별 누적 수익·기간 비용·미확인 채널">' + (cumChips || '<span class="kchip">채널별 누적 없음</span>') + periodChip + unconfChip + '</div>';
   const todayKstStr = (state && state.data && state.data.generated_at) ? String(state.data.generated_at).slice(0, 10) : ((m.channel_insights && m.channel_insights.today_date) || "");
   function freshnessBadge(dateStr) {
     if (!dateStr || !todayKstStr) return "";
@@ -2559,7 +2592,9 @@ function renderKpi(m) {
     '<div class="kpi-value ' + todayNetCls + '">' + fmtKRW(todayNet) + '</div>' +
     '<div class="kpi-sub">누적 순수익 <b class="' + netCls + '">' + (cumNet === null ? "—" : fmtKRW(cumNet)) + '</b></div>' +
     k1Mid +
-    '<div class="kpi-foot"><span>' + esc(dateLabel) + ' 수익 ' + fmtKRW(todayAmt) + ' − 비용 ' + fmtKRW(todayCost) + '</span><span>총수익 ' + fmtKRW(cumRev) + ' − 비용 ' + fmtKRW(cumCost) + '</span></div>';
+    '<div class="kpi-foot"><span title="' + esc(tr.cost_note || '오늘 순수익 = 오늘 수익 − 하루 단위 비용') + '">' + esc(dateLabel) + ' 수익 ' + fmtKRW(todayAmt) + ' − 하루 비용 ' + fmtKRW(todayCost) +
+      (todayCostPeriod > 0 ? ' <b class="warn-text">· 기간비용 ' + fmtKRW(todayCostPeriod) + ' 별도</b>' + (todayNetAll !== null ? ' (모두 빼면 ' + fmtKRW(todayNetAll) + ')' : '') : '') + '</span>' +
+      '<span>총수익 ' + fmtKRW(cumRev) + ' − 비용 ' + fmtKRW(cumCost) + '</span></div>';
 
   // KPI 2 — 루틴 (성공 ÷ 판정 대상(성공+경고) = 정상 진행률)
   const rt = m.routines || {};
@@ -2574,6 +2609,12 @@ function renderKpi(m) {
   if (rt.warn_missed) warnBits.push("미실행 " + rt.warn_missed);
   if (rt.warn_failed) warnBits.push("실패 " + rt.warn_failed);
   if (rt.warn_none) warnBits.push("기록없음 " + rt.warn_none);
+  // CC_FIX_1228 6번: 미실행·실패가 문제가 아닌 경우(백업 완료·일정 전)를 같은 문장에 설명
+  const mbk = rt.missed_breakdown || {};
+  const missExpl = [];
+  if (num(mbk.backup_done)) missExpl.push("백업 완료 " + fmtInt(mbk.backup_done));
+  if (num(mbk.not_due)) missExpl.push("일정 전 " + fmtInt(mbk.not_due));
+  if (num(mbk.other)) missExpl.push("보류·건너뜀 " + fmtInt(mbk.other));
   const k2 = $("kpiRoutine");
   const bk = rt.backup || {};
   const bkChips = [];
@@ -2581,15 +2622,22 @@ function renderKpi(m) {
   if ((num(bk.waiting) || 0) > 0) bkChips.push('<span class="kchip warn" title="30분 이상 방치되면 배정된 백업 봇(피클·DB muse·뮤즈)이 대행">⏳ 대기 ' + fmtInt(bk.waiting) + '</span>');
   if ((num(bk.running) || 0) > 0) bkChips.push('<span class="kchip info" title="배정된 백업 봇이 백업 진행 중">🔄 진행 ' + fmtInt(bk.running) + '</span>');
   if ((num(bk.manual) || 0) > 0) bkChips.push('<span class="kchip" title="본인 전용 — 대행 불가">👤 수동 ' + fmtInt(bk.manual) + '</span>');
-  const k2Mid = '<div class="kpi-mid" aria-label="문제 루틴 백업 처리 상태">' + (bkChips.length ? bkChips.join("") : '<span class="kchip ok">문제 루틴 없음</span>') + '</div>';
+  const missChip = (!probN && (num(rt.warn_missed) || num(rt.warn_failed)))
+    ? '<span class="kchip wide" title="문제 목록에 잠히는 미실행·실패는 있지만 실제 조치가 필요한 건은 없습니다(백업으로 처리됐거나 아직 일정이 오지 않은 루틴)."><span class="kt">미실행 ' + fmtInt((num(rt.warn_missed) || 0) + (num(rt.warn_failed) || 0)) + '건 = 조치 불필요' + (missExpl.length ? ' (' + missExpl.join(' · ') + ')' : '') + '</span></span>'
+    : '';
+  const k2Mid = '<div class="kpi-mid" aria-label="문제 루틴 백업 처리 상태">' + (bkChips.length ? bkChips.join("") : '<span class="kchip ok">✅ 문제 루틴 없음</span>') + missChip + '</div>';
+  const rtStatus = rt.by_status || {};
+  const unjudgedN = (num(rtStatus["대기"]) || 0) + (num(rt.warn_none) || 0) + (num(rt.warn_hold) || 0) + (num(rt.skipped) || 0);
   k2.className = "kpi" + (probN ? " k-warn k-pulse-amber" : "");
   k2.innerHTML =
     '<div class="kpi-head"><span class="kpi-label">⏱ 루틴 정상 진행률' + (probN ? '<span class="pulse-dot amber" title="문제 루틴 ' + probN + '건" aria-hidden="true"></span>' : '') + '</span>' + srcBadge(!!state.sources.routines && !rt._carried_over) + '</div>' +
-    '<div class="kpi-value ' + (rRate === null ? "" : rRate >= 90 ? "ok" : rRate >= 60 ? "warn" : "neg") + '">' + (rRate === null ? "—" : fmtPct(rRate)) + '</div>' +
-    '<div class="kpi-sub">활성 ' + active + '개 · 판정 ' + judgedN + '개 중 성공 ' + okN + '개</div>' +
+    '<div class="kpi-value ' + (rRate === null ? "" : rRate >= 90 ? "ok" : rRate >= 60 ? "warn" : "neg") + '" title="정상 진행률 = 성공 ÷ 판정 대상(성공+경고) · 기록 없는 루틴·보류·대기·건너뜀은 판정에서 뺍니다">' + (rRate === null ? "—" : fmtPct(rRate)) + '</div>' +
+    '<div class="kpi-sub">활성 ' + active + '개 · 판정 ' + judgedN + '/' + active + '개 중 성공 ' + okN + '개</div>' +
     k2Mid +
-    '<div class="kpi-foot"><span class="' + (probN ? 'warn-text' : '') + '">' + (probN ? '⚠ 문제 루틴 ' + probN + '건' + (warnBits.length ? ' (' + warnBits.join(' · ') + ')' : '') : '문제 루틴 없음') + '</span>' +
-    '<span>대기 ' + fmtInt((rt.by_status || {})["대기"] || 0) + '</span></div>';
+    '<div class="kpi-foot"><span class="' + (probN ? 'warn-text' : '') + '" title="' + esc((num(rt.warn_none) ? '기록없음 ' + rt.warn_none + '건은 성공률 계산에서 빠집니다(안 돈 건지 기록만 빠진 건지는 확인 필요) · ' : '') + '판정 제외 ' + unjudgedN + '건(대기·기록없음·보류·건너뜀)') + '">' +
+      (probN ? '⚠ 문제 루틴 ' + probN + '건' + (warnBits.length ? ' (' + warnBits.join(' · ') + ')' : '')
+             : '문제 루틴 없음' + ((num(rt.warn_missed) || num(rt.warn_failed)) ? ' · 미실행은 백업·일정 전' : '')) + '</span>' +
+    '<span>판정 제외 ' + fmtInt(unjudgedN) + ' (기록없음 ' + fmtInt(num(rt.warn_none) || 0) + ')</span></div>';
 
   // KPI 3 — ⚡ 봇별 오늘 사용량(부하) (v14: 계정 그룹 도넛 8개 4열×2줄 고정 순서 — 피클·그냥 | 뮤즈·DB뮤즈 / 클(맥)·클(PC) | 버드·그록, 그록만 X manager+트레이딩 합산)
   const bu = m.botUsage || {};
@@ -2659,8 +2707,14 @@ function renderKpi(m) {
   const wt = al.watcher || null;
   const wOn = !!(wt && wt.on);
   const wInt = wt && wt.interval_min ? wt.interval_min : 15;
-  const wTip = "15분 무토큰 감시 " + ((wt && wt.status_text) || "OFF") + (wt && wt.next_run_kst ? " · 다음 점검 " + wt.next_run_kst + " KST" : "") + (wt && wt.last_run_kst ? " · 최근 점검 " + wt.last_run_kst + " KST" : "");
-  const wChip = '<span class="kchip ' + (wOn ? "ok" : "warn") + '" title="' + esc(wTip) + '">⏱ ' + wInt + '분 무토큰 감시 ' + esc((wt && wt.status_text) || "OFF") + '</span>';
+  // CC_FIX_1228 1번: 감시기의 다음/최근 점검 시각은 자료 스냅샷에 실린 값이라 실시간이 아니다 — 그 사실을 붙인다.
+  const snapMin = snapshotAgeMin(state.data && state.data.generated_at);
+  const snapBasis = (wt && (wt.next_run_kst || wt.last_run_kst))
+    ? (((snapMin !== null && snapMin > 90) ? " · 스냅샷 " + ageText(snapMin) + " 값(실시간 아님)" : " · 자료 스냅샷 기준"))
+    : "";
+  const wTip = "15분 무토큰 감시 " + ((wt && wt.status_text) || "OFF") + (wt && wt.next_run_kst ? " · 다음 점검 " + wt.next_run_kst + " KST" : "") + (wt && wt.last_run_kst ? " · 최근 점검 " + wt.last_run_kst + " KST" : "") + snapBasis;
+  const wChip = '<span class="kchip ' + (wOn ? "ok" : "warn") + '" title="' + esc(wTip) + '">⏱ ' + wInt + '분 무토큰 감시 ' + esc((wt && wt.status_text) || "OFF") +
+    ((snapMin !== null && snapMin > 90 && wt && (wt.next_run_kst || wt.last_run_kst)) ? ' <span class="kt muted" style="font-weight:600">· 스냅샷 기준</span>' : '') + '</span>';
   let alLatest = al.latest || null;
   if (!alLatest) {
     let bestTs = null;
@@ -2818,9 +2872,10 @@ function renderMoney(m) {
   const wNetCls = wNet === null ? "" : wNet < 0 ? "neg" : wNet > 0 ? "pos" : "";
   const wRange = week.week_start ? String(week.week_start).slice(5).replace("-", "/") + " ~ " + String(week.week_end).slice(5).replace("-", "/") : "이번 주";
   const weekLine =
-    '<div class="wk-subline"><span class="wk-tag">📅 이번 주 손익 (월~일 · ' + esc(wRange) + ')</span>' +
+    '<div class="wk-subline"><span class="wk-tag">📅 이번 주 손익 (월~일 · ' + esc(wRange) + ((m.weeklyComparison && m.weeklyComparison.partial) ? ' · 진행 중' : '') + ')</span>' +
       '<span>수익 <b class="pos">' + fmtKRW(wRev) + '</b> − 비용 <b class="' + (wCost > 0 ? 'neg' : '') + '">' + fmtKRW(wCost) + '</b> = 순수익 <b class="' + wNetCls + '">' + (wNet === null ? "—" : fmtKRW(wNet)) + '</b></span>' +
       (week.cost_ratio_pct === null || week.cost_ratio_pct === undefined ? '' : '<span class="muted tiny">· 비용률 ' + fmtPct(week.cost_ratio_pct) + '</span>') +
+      (num(week.period_cost_krw) ? '<span class="muted tiny">· 월 구독·누적 수수료 ' + fmtKRW(week.period_cost_krw) + ' 포함</span>' : '') +
       ((week.unconfirmed_channels || []).length ? '<span class="muted tiny">· 미확인(금액 null, 합계 제외): ' + esc((week.unconfirmed_channels || []).join(", ")) + '</span>' : '') +
     '</div>';
 
@@ -3428,7 +3483,7 @@ function renderRoutines(m) {
   $("routineMeta").innerHTML = '<span>활성 ' + fmtInt(rt.active) + ' / 전체 ' + fmtInt(rt.total) + ' · 판정 ' + fmtInt(judgedN) + '개 중 성공 ' + fmtInt(okN) + '개</span>' + srcBadge(!!state.sources.routines && !rt._carried_over);
 
   $("ownerCard").innerHTML =
-    '<h3 class="card-title">🤖 봇별 정상 진행률 <span class="tiny muted">정상 진행률 = 성공 ÷ 판정 대상(성공+경고) · 대기·기록없음은 판정 제외</span></h3>' +
+    '<h3 class="card-title">🤖 봇별 정상 진행률 <span class="tiny muted">정상 진행률 = 성공 ÷ 판정 대상(성공+경고) · 기록없음·보류·대기·건너뜀은 분모에서 뺌 — 기록 있는 루틴만 센 값입니다(버드처럼 판정 2/9면 100%로 보입니다)</span></h3>' +
     '<div class="week-strip" style="grid-template-columns:repeat(4,minmax(0,1fr))">' +
       '<div class="week-cell"><div class="w-label">전체 정상 진행률</div><div class="w-val ' + (rate !== null && rate >= 90 ? "pos" : rate !== null && rate < 60 ? "neg" : "") + '">' + (rate === null ? "—" : fmtPct(rate)) + '</div></div>' +
       '<div class="week-cell"><div class="w-label">활성 루틴</div><div class="w-val">' + fmtInt(rt.active) + '</div></div>' +
@@ -3441,33 +3496,39 @@ function renderRoutines(m) {
       const hasWarn = (o.warn || 0) > 0;
       return '<div class="owner-card' + (hasWarn ? ' has-warn' : '') + '"><div class="o-top"><div class="o-name">' + esc(o.owner) + '</div><div class="o-active">활성 ' + fmtInt(o.active) + '</div></div>' +
         (o.backup_state ? '<div class="o-badges"><span class="bk-badge bk-' + esc(o.backup_state) + '" title="' + esc(o.backup_state === 'manual' ? '본인 전용(수동) — 대신 실행할 수 없음' : '30분 이상 방치된 루틴을 배정된 백업 봇(피클·DB muse·뮤즈)이 백업 처리') + '">' + esc(o.backup_badge || BK_BADGE[o.backup_state] || '') + '</span></div>' : '') +
-        '<div class="o-rate ' + cls + '">' + (or === null ? '판정 대기' : fmtPct(or)) + '</div>' +
+        '<div class="o-rate ' + cls + '" title="' + esc('정상 진행률 = 성공 ' + fmtInt(o.success) + ' ÷ 판정 ' + fmtInt((num(o.success) || 0) + (num(o.warn) || 0)) + ' · 기록없음 ' + fmtInt(o.none) + '건은 판정 제외' + ((num(o.hold) || 0) ? ' · 보류 ' + fmtInt(o.hold) : '')) + '">' + (or === null ? '판정 대기' : fmtPct(or)) + '</div>' +
         '<div class="o-bar ' + cls + '"><i style="width:' + (or === null ? 0 : clamp(or, 0, 100)).toFixed(1) + '%"></i></div>' +
-        '<div class="o-nums">성공 <b>' + fmtInt(o.success) + '</b> · 경고 <span class="' + (hasWarn ? 'w' : '') + '">' + fmtInt(o.warn) + '</span> · 대기 ' + fmtInt(o.waiting) + ' · 기록없음 ' + fmtInt(o.none) + '</div></div>';
+        '<div class="o-nums">성공 <b>' + fmtInt(o.success) + '</b> · 경고 <span class="' + (hasWarn ? 'w' : '') + '">' + fmtInt(o.warn) + '</span> · 대기 ' + fmtInt(o.waiting) + ' · 기록없음 ' + fmtInt(o.none) + (num(o.hold) ? ' · 보류 ' + fmtInt(o.hold) : '') +
+          ' · <span class="' + (((num(o.success) || 0) + (num(o.warn) || 0)) < (num(o.active) || 0) ? 'tiny muted' : '') + '" title="성공률에 실제로 들어간 루틴 수 / 활성 루틴 수">판정 ' + fmtInt((num(o.success) || 0) + (num(o.warn) || 0)) + '/' + fmtInt(o.active) + '</span></div></div>';
     }).join("") + '</div>' : '<div class="empty small">routines 스냅샷이 없습니다.</div>');
 
   const openP = !!state.open.problems;
   const preview = problems.slice(0, 3).map((x) => (x.owner || "—") + " · " + x.name + " (" + (x.last_status || "미실행") + ")").join(" / ") + (problems.length > 3 ? " 외 " + (problems.length - 3) + "건" : "");
   $("warnCard").innerHTML =
     '<h3 class="card-title" style="margin-bottom:' + (problems.length ? (openP ? '10px' : '4px') : '10px') + '">' +
-      '<span>⚠ 문제 있는 루틴 — 미실행·실패 <span class="tiny muted">' + fmtInt(problems.length) + '건 (미실행 ' + fmtInt(rt.warn_missed) + ' · 실패 ' + fmtInt(rt.warn_failed) + ')</span></span>' +
+      '<span>⚠ 문제 있는 루틴 — 미실행·실패 <span class="tiny muted">' + fmtInt(problems.length) + '건 (미실행 ' + fmtInt(rt.warn_missed) + ' · 실패 ' + fmtInt(rt.warn_failed) + ')' +
+        (((num(rt.warn_missed) || 0) + (num(rt.warn_failed) || 0)) > problems.length ? ' — 백업 완료·일정 전 ' + fmtInt(((num(rt.warn_missed) || 0) + (num(rt.warn_failed) || 0)) - problems.length) + '건은 조치 불필요' : '') +
+        '</span></span>' +
       (problems.length ? '<button type="button" class="toggle-btn" data-toggle="problems" aria-expanded="' + openP + '">' + (openP ? '접기 ▴' : '자세히 보기 ▾') + '</button>' : '') +
     '</h3>' +
     (problems.length && !openP ? '<p class="tiny muted" style="margin:0 0 6px">' + esc(preview) + ' — ⚡ 바로 재촉 버튼은 자세히 보기에서</p>' : '') +
     (problems.length ? '<div class="warn-list' + (openP ? '' : ' hidden') + '">' + problems.map((x) => {
       const st = x.last_status || "미실행";
       const cls = st === "실패" ? "blk" : "warn";
-      const bk = x.backup_state || (x.backup_mode === "manual" ? "manual" : "waiting");
-      const bkBadge = x.backup_badge || BK_BADGE[bk] || BK_BADGE.waiting;
+      const isNotDue = x.skip_reason === "not_due";
+      const bk = isNotDue ? "manual" : (x.backup_state || (x.backup_mode === "manual" ? "manual" : "waiting"));
+      const bkBadge = isNotDue ? "🕒 일정 전" : (x.backup_badge || BK_BADGE[bk] || BK_BADGE.waiting);
+      const bkTitle = isNotDue ? "1회성·정기 일정이 아직 오지 않았습니다 — 조치 불필요" : (x.backup_reason || (bk === "manual" ? "본인 전용(수동) — 대신할 수 없음" : "백업 상태"));
       const rid = routineIdOf(x);
       return '<div class="warn-row" data-routine-id="' + esc(rid) + '"><div class="w-main"><div class="w-name" title="' + esc(rid ? 'routine_id: ' + rid : x.name) + '">' + esc(x.name) + '</div><div class="w-meta">' + esc(x.owner || "—") + ' · ' + esc(x.cadence || "—") + (x.updated_at ? ' · ' + fmtDT(x.updated_at) : '') + (rid ? ' · <span class="tiny muted">' + esc(rid) + '</span>' : '') + '</div></div>' +
         '<div class="w-actions"><span class="chip ' + cls + '">' + esc(st) + '</span>' +
-        '<span class="bk-badge bk-' + esc(bk) + '" title="' + esc(x.backup_reason || (bk === "manual" ? "본인 전용(수동) — 대신할 수 없음" : "백업 상태")) + '">' + esc(bkBadge) + '</span>' +
+        '<span class="bk-badge bk-' + esc(bk) + '" title="' + esc(bkTitle) + '">' + esc(bkBadge) + '</span>' +
         '<button type="button" class="mini-btn nudge" data-nudge="1" data-bot="' + esc(x.owner || "") + '" data-routine="' + esc(x.name || "") + '" data-routine-id="' + esc(rid) + '" data-status="' + esc(st) + '">⚡ 바로 재촉</button></div></div>';
     }).join("") + '</div>' : '<div class="empty small">문제 있는(미실행·실패) 활성 루틴이 없습니다.</div>') +
     (problems.length ? '<p class="tiny muted" style="margin:8px 0 0">⚡ 바로 재촉 = PIN 1회 입력(이 탭 유지) 후 디스코드 #🚨-긴급알림으로 <b>@봇 [루틴] 상태 확인 및 재실행 요청</b> 즉시 전송</p>' : '') +
     (problems.length ? '<p class="tiny muted" style="margin:6px 0 0">🔄 <b>백업 진행중</b> / ✅ <b>백업 완료</b> = 30분 이상 방치된 루틴을 배정된 백업 봇(피클·DB muse·뮤즈)이 대신 처리(urgent_alerts <b>[백업 착수]·[백업 완료]</b> 기록) · ⏳ <b>백업 대기</b> = 아직 착수 전 · 👤 <b>본인 전용(수동)</b> = 로컬 파일·대행 불가 루틴</p>' : '') +
-    (noneN ? '<p class="tiny muted" style="margin:8px 0 0">기록없음 ' + fmtInt(noneN) + '건은 집계 지연일 수 있어 문제 목록에서 제외했습니다.</p>' : '');
+    (noneN ? '<p class="tiny muted" style="margin:8px 0 0">기록없음 ' + fmtInt(noneN) + '건은 성공률·문제 목록에서 빼고 따로 보여 줍니다' +
+      ((rt.none_list || []).length ? ': ' + esc((rt.none_list || []).slice(0, 6).map((x) => x.name + '(' + (x.owner || '—') + ')').join(' · ')) + ((rt.none_count || 0) > 6 ? ' 외 ' + fmtInt((rt.none_count || 0) - 6) + '건' : '') + ' — 안 돈 건지 기록만 빠진 건지는 확인 필요' : ' (집계 지연일 수 있음)') + '</p>' : '');
 }
 
 
@@ -3504,8 +3565,13 @@ function renderWeeklyCompare(m) {
     return;
   }
   const cp = wc.cur_period || {}, pp = wc.prev_period || {};
-  const snapDate = wc.prev_snapshot_date ? ` · 기준 스냅샷 ${wc.prev_snapshot_date.slice(5)}` : "";
-  if (meta) meta.textContent = `이번 주(${(cp.start || "").slice(5)}~${(cp.end || "").slice(5)}) vs 저번 주(${(pp.start || "").slice(5)}~${(pp.end || "").slice(5)})${snapDate}`;
+  // CC_FIX_1228 10번: 날짜 표기 통일 — 빌더가 준 라벨(12/21(일))을 쓰고, 없을 때만 MM/DD 로 바꿔 쓴다.
+  const mmdd = (iso) => (iso ? String(iso).slice(5).replace("-", "/") : "");
+  const curLabel = wc.cur_label || (mmdd(cp.start) + (cp.start && cp.end && cp.start !== cp.end ? "~" + mmdd(cp.end) : ""));
+  const prevLabel = wc.prev_label || (mmdd(pp.start) + (pp.start && pp.end && pp.start !== pp.end ? "~" + mmdd(pp.end) : ""));
+  const snapDate = wc.prev_snapshot_date ? ` · 기준 스냅샷 ${mmdd(wc.prev_snapshot_date)}` : "";
+  if (meta) meta.textContent = `이번 주 ${curLabel} vs 지난주 같은 기간 ${prevLabel}${snapDate}`;
+  const samePeriodNote = '<p class="wc-note">' + esc((wc.partial ? "⏳ 이번 주는 아직 진행 중이라 " + (wc.elapsed_days || 1) + "일치만 지난주 같은 요일까지와 비교합니다. " : "✅ 이번 주 7일이 끝나 지난주 7일 전체와 비교합니다. ") + (wc.note || "")) + '</p>';
 
   const s = wc.summary;
   const fmtDelta = (obj, unit = "", isPct = false) => {
@@ -3522,32 +3588,36 @@ function renderWeeklyCompare(m) {
 
   const kpis = [
     {
-      lbl: "💰 주간 순수익 (수익-비용)",
+      lbl: "💰 기간 순수익 (수익-하루 비용)",
       cur: fmtKRW(s.net_profit_krw.cur),
-      prev: `저번 주 ${fmtKRW(s.net_profit_krw.prev)}`,
+      prev: `지난주 같은 기간 ${fmtKRW(s.net_profit_krw.prev)}` +
+        ((s.cost_period_krw && num(s.cost_period_krw.cur)) ? ` · 기간비용 ${fmtKRW(s.cost_period_krw.cur)} 별도` : ""),
       delta: fmtMoneyDelta(s.net_profit_krw),
     },
     {
       lbl: "👥 전 채널 팔로워·구독·멤버",
       cur: s.audience_total ? `${fmtInt(s.audience_total.cur)}명` : "-",
-      prev: s.audience_total ? `저번 주(${(wc.prev_snapshot_date || "12-20").slice(5)}) ${fmtInt(s.audience_total.prev)}명` : "-",
+      prev: s.audience_total ? `지난주(${wc.prev_snapshot_date ? mmdd(wc.prev_snapshot_date) : prevLabel}) ${fmtInt(s.audience_total.prev)}명` : "-",
       delta: s.audience_total ? fmtDelta(s.audience_total, "명", false) : "",
     },
     {
-      lbl: "👀 주간 신규 게시 조회 · 반응",
+      lbl: "👀 신규 게시 조회 · 반응",
       cur: `${fmtInt(s.views.cur)}회 (${fmtInt(s.posts.cur)}건)`,
-      prev: `저번 주 ${fmtInt(s.views.prev)}회 (${fmtInt(s.posts.prev)}건) · 반응 ${fmtInt(s.reactions.prev)}→${fmtInt(s.reactions.cur)}`,
-      delta: fmtDelta(s.views, "", false),
+      prev: `지난주 같은 기간 ${fmtInt(s.views.prev)}회 (${fmtInt(s.posts.prev)}건) · 반응 ${fmtInt(s.reactions.prev)}→${fmtInt(s.reactions.cur)}`,
+      // 오늘 올린 글은 조회·반응이 아직 집계 전(0)인 경우가 많다 — −100%로 보이지 않게 따로 표시
+      delta: ((num(s.views.cur) === 0) && ((num(s.posts.cur) || 0) > 0))
+        ? '<span class="wc-delta flat" title="오늘 올린 글의 조회·반응은 아직 집계 전입니다(집계 시점 지난 뒤 갱신)">⏳ 집계 전</span>'
+        : fmtDelta(s.views, "", false),
     },
     {
-      lbl: "⏱ 루틴 정상 진행률",
+      lbl: "⏱ 루틴 실행 로그 성공률",
       cur: s.routine_rate_pct.cur !== null ? `${s.routine_rate_pct.cur}%` : "-",
-      prev: `저번 주 ${s.routine_rate_pct.prev !== null ? s.routine_rate_pct.prev + "%" : "-"} (${rp.ok || 0}/${rp.total || 0} → ${rc.ok || 0}/${rc.total || 0})`,
+      prev: `지난주 ${s.routine_rate_pct.prev !== null ? s.routine_rate_pct.prev + "%" : "-"} (${rp.ok || 0}/${rp.total || 0} → ${rc.ok || 0}/${rc.total || 0} 로그)`,
       delta: fmtDelta(s.routine_rate_pct, "%p", true),
     },
   ];
 
-  const kpiHtml = '<div class="wc-grid">' + kpis.map((k) =>
+  const kpiHtml = samePeriodNote + '<div class="wc-grid">' + kpis.map((k) =>
     `<div class="wc-kpi"><div class="wc-kpi-lbl">${esc(k.lbl)}</div><div class="wc-kpi-main"><span class="wc-kpi-cur">${k.cur}</span>${k.delta}</div><div class="wc-kpi-prev">${esc(k.prev)}</div></div>`
   ).join("") + '</div>';
 
@@ -3574,9 +3644,11 @@ function renderWeeklyCompare(m) {
       diffTxt = `신규 ${c.delta_views > 0 ? "+" : ""}${fmtInt(c.delta_views)}회`;
     }
     const newReactTxt = `${fmtInt(pv.views)}→${fmtInt(cv.views)} <span class="muted">(${fmtInt(pv.posts)}→${fmtInt(cv.posts)}건)</span>`;
-    const pEr = (ps.engagement_rate_pct !== null && ps.engagement_rate_pct !== undefined) ? `${Number(ps.engagement_rate_pct).toFixed(2)}%` : "—";
-    const cEr = (cs.engagement_rate_pct !== null && cs.engagement_rate_pct !== undefined) ? `${Number(cs.engagement_rate_pct).toFixed(2)}%` : "—";
-    const erDeltaTxt = (c.delta_er_pct !== null && c.delta_er_pct !== undefined)
+    // 참여율 표본 가드 — 조회가 너무 적으면 반응÷조회가 100%를 넘어 의미가 없다(12/21 네이버 575% 같은 값)
+    const erSampleOk = (v) => (num(v) || 0) >= 30;
+    const pEr = (ps.engagement_rate_pct !== null && ps.engagement_rate_pct !== undefined && erSampleOk(ps.views)) ? `${Number(ps.engagement_rate_pct).toFixed(2)}%` : "—";
+    const cEr = (cs.engagement_rate_pct !== null && cs.engagement_rate_pct !== undefined && erSampleOk(cs.views)) ? `${Number(cs.engagement_rate_pct).toFixed(2)}%` : "—";
+    const erDeltaTxt = (c.delta_er_pct !== null && c.delta_er_pct !== undefined && erSampleOk(ps.views) && erSampleOk(cs.views))
       ? `<span class="wc-delta ${c.delta_er_pct > 0 ? "up" : (c.delta_er_pct < 0 ? "down" : "flat")}">${c.delta_er_pct > 0 ? "+" : ""}${Number(c.delta_er_pct).toFixed(2)}%p</span>`
       : "";
     // 조회수(채널 인사이트 스냅샷 views) + 전주 스냅샷 대비 증감(delta_snap_views)
@@ -3605,9 +3677,11 @@ function renderWeeklyCompare(m) {
     `</tr>`;
   }).join("");
 
+  const prevSnapLabel = wc.prev_snapshot_date ? mmdd(wc.prev_snapshot_date) : prevLabel;
   const tableHtml = '<div class="wc-table-wrap"><table class="wc-table"><thead><tr>' +
-    '<th>채널</th><th>저번 주(12/20)</th><th>이번 주(현재)</th><th title="채널 인사이트 조회수 · 전주 스냅샷 대비 증감">조회수</th><th>참여율 (전주→금주)</th><th>주간 게시 조회(건)</th><th>증감</th><th>곡선 판정</th>' +
-    '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+    '<th>채널</th><th title="지난주 같은 기간의 마지막 채널 인사이트 스냅샷">지난주(' + esc(prevSnapLabel) + ')</th><th>이번 주(현재)</th><th title="채널 인사이트 조회수 · 전주 스냅샷 대비 증감">조회수</th><th>참여율 (전주→금주)</th><th>기간 게시 조회(건)</th><th>증감</th><th>곡선 판정</th>' +
+    '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+    '<p class="wc-note">' + esc(wc.routine_basis || "루틴 카드의 성공률은 실행 로그 기준입니다.") + '</p>';
 
   box.innerHTML = kpiHtml + tableHtml;
 }
@@ -3618,11 +3692,14 @@ function renderCharts(m) {
   renderChannelChart(m);
 }
 
-/* ── 차트 A: 돈 흐름 — 상단 비율 게이지 + 금액이 발생한 항목(>0원)만 2단 가로 막대 리스트 ── */
+/* ── 차트 A: 돈 흐름 — 상단 비율 게이지 + 금액이 발생한 항목(0원 제외, 마이너스 포함)만 2단 가로 막대 리스트 ── */
 function renderMoneyChart(m) {
   const cum = m.cumulative || {};
   const gw = (m.d && m.d.gmgn_wallet) || null;
-  const chAll = (cum.by_channel || []).map((c) => ({ label: c.channel || "(채널)", value: num(c.amount_krw) || 0 }));
+  const chAll = (cum.by_channel || []).map((c) => ({
+    label: /GMGN/i.test(String(c.channel || "")) ? "GMGN(7D 실현만)" : (c.channel || "(채널)"),
+    value: num(c.amount_krw) || 0,
+  }));
   // v30+: GMGN 실현 수익(원화 환산 참고치)을 돈 흐름 막대에 함께 표시해 수수료만 보이는 착시 해소
   const gmgnRealizedUsd = gw ? num(gw.realized_usd != null ? gw.realized_usd : gw.realized_7d_usd) : null;
   const gmgnFx = (gw && num(gw.fx_krw_usd)) ? num(gw.fx_krw_usd) : 1337;
@@ -3630,10 +3707,12 @@ function renderMoneyChart(m) {
     chAll.push({ label: "GMGN 실현(참고)", value: Math.round(gmgnRealizedUsd * gmgnFx) });
   }
   const costAll = ((m.costsDoc || {}).entries || []).map((c) => ({ label: shortLabel(c.item || c.id || "(비용)"), value: num(c.amount_krw) || 0 }));
-  const chItems = chAll.filter((x) => x.value > 0).sort((a, b) => b.value - a.value);
-  const costItems = costAll.filter((x) => x.value > 0).sort((a, b) => b.value - a.value);
+  // CC_FIX_1228 3번: 빗썸 −924원 같은 마이너스 채널을 빼면 수익 합계가 924원 커져 누적 순수익과 엇갈렸다 — 0원만 빼고 함께 센다.
+  const chItems = chAll.filter((x) => x.value !== 0).sort((a, b) => b.value - a.value);
+  const costItems = costAll.filter((x) => x.value !== 0).sort((a, b) => b.value - a.value);
+  const chNegN = chItems.filter((x) => x.value < 0).length;
   const zeroN = (chAll.length - chItems.length) + (costAll.length - costItems.length);
-  const vmax = Math.max(1, ...chItems.map((x) => x.value), ...costItems.map((x) => x.value));
+  const vmax = Math.max(1, ...chItems.map((x) => Math.abs(x.value)), ...costItems.map((x) => Math.abs(x.value)));
   const revTotal = chItems.reduce((s, x) => s + x.value, 0);
   const costTotal = costItems.reduce((s, x) => s + x.value, 0);
   const grandTotal = revTotal + costTotal;
@@ -3658,18 +3737,18 @@ function renderMoneyChart(m) {
   // 순수익 한 줄 요약
   const netHtml = grandTotal > 0
     ? '<div class="vm-net"><span class="vm-net-lab">순수익</span>' +
-        '<span class="vm-net-val ' + (netKrw < 0 ? "neg" : "pos") + '">' + (netKrw > 0 ? "+" : "") + fmtKRW(netKrw) + '</span>' +
-        '<span class="vm-net-sub">발생 항목 합계 기준 · 총 수익 ' + fmtKRW(revTotal) + ' − 총 비용 ' + fmtKRW(costTotal) +
+        '<span class="vm-net-val ' + (netKrw < 0 ? "neg" : "pos") + '" title="위 카드 「누적 순수익」과 같은 계산입니다">' + (netKrw > 0 ? "+" : "") + fmtKRW(netKrw) + '</span>' +
+        '<span class="vm-net-sub">발생 항목 합계 기준(마이너스 채널 ' + fmtInt(chNegN) + '개 포함) · 총 수익 ' + fmtKRW(revTotal) + ' − 총 비용 ' + fmtKRW(costTotal) +
           ' · 수익 ' + fmtInt(chItems.length) + '개 · 비용 ' + fmtInt(costItems.length) + '개' + (zeroN ? ' · 0원 ' + fmtInt(zeroN) + '개 제외' : '') + '</span></div>'
     : '';
   // 2단 가로 막대 리스트 — 한 줄에 항목명 | 가로 막대 | 금액 (금액 큰 순)
   const rowHtml = (x, kind) => {
-    const w = clamp(x.value / vmax * 100, 0, 100);
+    const w = clamp(Math.abs(x.value) / vmax * 100, 0, 100);
     const pct = grandTotal > 0 ? (x.value / grandTotal * 100) : 0;
     return '<div class="vm-row ' + kind + '" title="' + esc(x.label + " · " + fmtKRW(x.value) + " · 전체 " + pct.toFixed(1) + "%") + '">' +
       '<span class="vm-lab">' + esc(x.label) + '</span>' +
-      '<span class="vm-track"><i class="vm-fill ' + kind + '" style="width:' + w.toFixed(1) + '%"></i></span>' +
-      '<span class="vm-amt">' + fmtKRW(x.value) + '</span></div>';
+      '<span class="vm-track"><i class="vm-fill ' + kind + '" style="width:' + w.toFixed(2) + '%"></i></span>' +
+      '<span class="vm-amt' + (x.value < 0 ? " neg" : "") + '">' + fmtKRW(x.value) + '</span></div>';
   };
   const secHtml = (name, kind, items, total) => items.length
     ? '<div class="vm-section"><div class="vm-sec-head ' + kind + '"><span class="vm-sec-name"><i></i>' + name + ' ' + fmtInt(items.length) + '개</span>' +
@@ -3796,61 +3875,121 @@ function renderMoneyChart(m) {
     ? (hasLiveHoldings ? '<span class="gw-live" title="현금 SOL과 보유 코인 평가액은 Solana RPC + DexScreener 실시간 조회 · 7D 손익·승률은 스냅샷 기준"><i class="breath-dot"></i>SOL·코인 실시간</span>'
       : '<span class="gw-live" title="SOL 잔액만 Solana 공개 RPC 실시간 조회 · 보유 코인과 손익은 스냅샷 기준"><i class="breath-dot"></i>SOL 실시간 · 코인 스냅샷</span>')
     : '<span class="src-badge snap">스냅샷</span>';
+  // CC_FIX_1228 5번: 기준일 표시가 "12/26 12/26 09:35"처럼 겹치던 것 — checked_date + checked_time 으로 조립
+  const gwAsOfText = (gw && gw.checked_date)
+    ? String(gw.checked_date).slice(5).replace("-", "/") + (gw.checked_time ? " " + String(gw.checked_time).slice(0, 5) : "")
+    : (gw && gw.checked_at ? String(gw.checked_at).replace(/^\d{4}-/, "").slice(0, 11) : "");
+  const gwNetKrwVal = gw ? num(gw.copy_net_krw) : null;
+  const gwCumRow = ((m.cumulative && m.cumulative.by_channel) || []).find((x) => /GMGN/i.test(String(x.channel || "")));
+  const gwRealizedKrw = gwCumRow ? num(gwCumRow.amount_krw) : (gw ? num(gw.realized_usd) * (num(gw.fx_krw_usd) || 0) : null);
+  const gwNote = '<div class="gw-note">※ 위 「누적 순수익」의 GMGN ' + esc(fmtKRW(gwRealizedKrw || 0)) + '은 <b>7D 실현만</b> 센 값입니다. ' +
+    '카피 미실현(' + esc(gw && gw.unrealized_text ? gw.unrealized_text : "—") + ')은 넣지 않았고, 실현+미실현은 ' +
+    esc(gwNetKrwVal !== null ? fmtKRW(gwNetKrwVal) : "—") + '입니다(아래 카피 합산 참고). ' +
+    '7D 수수료 ' + esc(gw && gw.fee_7d_krw_text ? gw.fee_7d_krw_text : "—") + '은 비용에 넣었습니다.</div>';
   const gwHtml = gwCells.length
     ? '<div class="gw-box v25" id="gmgnBox"><div class="gw-head"><span>🪙 GMGN 지갑 현황 ' + gwLiveBadge + '</span><span class="gw-asof">' +
         [((gw.total_usd != null || gw.total_value_usd != null) ? "총 $" + Number(gw.total_usd != null ? gw.total_usd : gw.total_value_usd).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ""),
-         (gw.checked_at ? String(gw.checked_at).slice(5).replace("-", "/") + " 기준" : "")].filter(Boolean).join(" · ") +
+         (gwAsOfText ? gwAsOfText + " 기준" : "")].filter(Boolean).join(" · ") +
         '</span></div><div class="gw-grid gw-grid-4">' +
         gwCells.map((c) => '<div class="gw-cell" title="' + esc(c.title) + '"><span class="gw-label">' + esc(c.icon + " " + c.label) + '</span>' +
           '<span class="gw-val ' + c.cls + '"' + (c.lv ? ' data-lv="' + c.lv + '"' : '') + '>' + esc(String(c.val)) + (c.small ? '<small>' + esc(String(c.small)) + '</small>' : '') + '</span>' +
           '<span class="gw-sub">' + esc(c.sub || "—") + '</span>' + (c.sub2 ? '<span class="gw-sub gw-sub2">' + esc(c.sub2) + '</span>' : '') + '</div>').join("") +
-        '</div>' + gwChipsHtml + '</div>'
+        '</div>' + gwChipsHtml + gwNote + '</div>'
     : "";
   // v21: 거래소 트레이딩 수익률 (빗썸 · 업비트 · OKX 선물 — Supabase routine_logs 실시간 파싱)
+  // CC_FIX_1228 4번: 화면이 코드 형식 로그(`bithumb_pct=-0.6 | bithumb_krw=-179`)를 못 읽어 옛 한글 값을 쓰던 문제.
+  //   → 빌드가 스냅샷에 실어 준 `trading_exchanges`(한글·코드 둘 다 파싱)를 우선 쓰고, 없을 때만 화면에서 같은 규칙으로 파싱한다.
+  const txDoc = (m.d && m.d.trading_exchanges) || null;
+  const txMap = (txDoc && txDoc.exchanges) || {};
   const trLogs = (m.routineLogs || []).filter((r) => String(r.bot_name || "").trim() === "트레이딩" && /빗썸|업비트|bithumb|upbit|OKX|MMT/i.test(String(r.metric || "")));
   const latestTr = trLogs.length ? trLogs[0] : null;
+  function parseTrade(metric) {
+    const s2 = String(metric || "");
+    const out = {};
+    const ko = ["빗썸", "업비트", "OKX 선물"];
+    const keys = ["bithumb", "upbit", "okx"];
+    ko.forEach((name, i) => {
+      const mm = s2.match(new RegExp(name.replace(/\s+/g, "\\s*") + "\\s*[:：=]?\\s*([+-]?\\d+(?:\\.\\d+)?)\\s*%\\s*\\(([^)]*)\\)"));
+      if (mm) {
+        const body = mm[2];
+        const nm = body.match(/([+-]?)\s*(?:\$)?\s*([\d,]+(?:\.\d+)?)/);
+        const val = nm ? Number(nm[2].replace(/,/g, "")) * (nm[1] === "-" ? -1 : 1) : null;
+        out[keys[i]] = { pct: Number(mm[1]), krw: (val !== null && body.indexOf("원") >= 0) ? Math.round(val) : null, usd: (val !== null && body.indexOf("원") < 0) ? val : null };
+      }
+    });
+    keys.forEach((k) => {
+      const p = s2.match(new RegExp("(?<![A-Za-z0-9_])" + k + "_pct\\s*=\\s*([+-]?\\d+(?:\\.\\d+)?)", "i"));
+      const w = s2.match(new RegExp("(?<![A-Za-z0-9_])" + k + "_krw\\s*=\\s*([+-]?\\d+(?:\\.\\d+)?)", "i"));
+      const u = s2.match(new RegExp("(?<![A-Za-z0-9_])" + k + "_usd\\s*=\\s*([+-]?\\d+(?:\\.\d+)?)", "i"));
+      if (p || w || u) {
+        out[k] = out[k] || { pct: null, krw: null, usd: null };
+        if (p) out[k].pct = Number(p[1]);
+        if (w) out[k].krw = Math.round(Number(w[1]));
+        if (u) out[k].usd = Number(u[1]);
+      }
+    });
+    return out;
+  }
+  const trLatestByEx = {};
+  for (const lg of trLogs) {                       // trLogs 는 최신순
+    const parsed = parseTrade(lg.metric);
+    Object.keys(parsed).forEach((k) => { if (!trLatestByEx[k]) trLatestByEx[k] = Object.assign({}, parsed[k], { ran_at: lg.ran_at }); });
+  }
   const exDefs = [
-    { key: "bithumb", label: "빗썸", icon: "🟠", re: /(?:빗썸|bithumb)\s*[:：=]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
-    { key: "upbit", label: "업비트", icon: "🔵", re: /(?:업비트|upbit)\s*[:：=]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
-    { key: "okx", label: "OKX 선물", icon: "⚫", re: /OKX(?:\s*선물|_futures)?\s*[:：=]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
-    { key: "mmt", label: "MMT 유동성 풀", icon: "💧", re: /MMT(?:\s*유동성\s*풀|\s*풀|_lp)?\s*[:：=]?\s*([+-]?\d+(?:\.\d+)?%)(?:\s*\(([^)]+)\))?/i },
+    { key: "bithumb", label: "빗썸", icon: "🟠" },
+    { key: "upbit", label: "업비트", icon: "🔵" },
+    { key: "okx", label: "OKX 선물", icon: "⚫" },
+    { key: "mmt", label: "MMT 유동성 풀", icon: "💧" },
   ];
   const exCells = exDefs.map((ex) => {
-    let pct = null, sub = "그록 보고 대기";
-    for (const lg of trLogs) {
-      const mm = String(lg.metric || "").match(ex.re);
-      if (mm) {
-        pct = mm[1];
-        sub = mm[2] ? mm[2].trim() : "수익률 보고됨";
-        break;
+    let pct = null, sub = "그록 보고 대기", krw = null, usd = null, ranAt = null, inNet = null;
+    if (ex.key !== "mmt") {
+      const src = txMap[ex.key] || trLatestByEx[ex.key] || null;
+      if (src) {
+        pct = (src.pct === null || src.pct === undefined) ? null : Number(src.pct);
+        krw = num(src.krw);
+        usd = num(src.usd);
+        ranAt = src.ran_at || (txDoc && txDoc.generated_at) || null;
+        inNet = (src.in_net_profit !== undefined) ? !!src.in_net_profit : (txDoc ? false : null);
+        const basis = ranAt ? fmtDT(ranAt) + " 보고" : "보고";
+        sub = basis + (inNet === true ? " · 순수익 반영" : (inNet === false ? " · 표시만(순수익 미반영)" : ""));
       }
     }
-    let valText = pct || "대기";
+    let valText = pct === null ? null : (pct > 0 ? "+" : "") + pct.toFixed(1) + "%";
+    if (valText && krw !== null) valText += " · " + fmtKRW(krw);
+    else if (valText && usd !== null) valText += " · $" + Number(usd).toFixed(2);
+    if (ex.key !== "mmt" && !valText) { valText = "대기"; }
     if (ex.key === "mmt" && m.liveSui && m.liveSui.ok) {
       const ls = m.liveSui;
       const qtyStr = ls.mmtPositions > 0
         ? (Math.round(ls.suiAmt).toLocaleString("ko-KR") + " SUI · " + Math.round(ls.mmtAmt).toLocaleString("ko-KR") + " MMT" + (ls.inRange ? " · In-Range" : " · 범위이탈"))
         : (ls.sui.toFixed(3) + " SUI · 코인 " + ls.coinCount + "종");
       const usdStr = ls.totalUsd > 0 ? ("$" + ls.totalUsd.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })) : ("예치 " + ls.mmtPositions + "건");
-      if (!pct) {
+      if (pct === null) {
         valText = usdStr;
         sub = qtyStr;
       } else {
-        valText = pct + " · " + usdStr;
+        valText = (pct > 0 ? "+" : "") + pct.toFixed(1) + "% · " + usdStr;
         sub = qtyStr;
       }
+      ranAt = ranAt || (m.liveSui && m.liveSui.at ? m.liveSui.at.toISOString() : null);
     }
-    const valNum = pct ? parseFloat(pct) : null;
+    const valNum = pct === null ? null : Number(pct);
     const cls = valNum === null || isNaN(valNum) ? (ex.key === "mmt" && m.liveSui && m.liveSui.ok && m.liveSui.mmtPositions > 0 ? "pos" : "") : (valNum < 0 ? "neg" : "pos");
-    return '<div class="gw-cell"><span class="gw-label">' + ex.icon + ' ' + ex.label + '</span>' +
+    return '<div class="gw-cell" title="' + esc(ex.label + (ranAt ? " · " + fmtDT(ranAt) + " 보고" : "") + (inNet === true ? " · 순수익 반영" : (inNet === false ? " · 순수익에는 넣지 않음" : ""))) + '"><span class="gw-label">' + ex.icon + ' ' + ex.label + '</span>' +
       '<span class="gw-val ' + cls + '" data-lv="ex-' + ex.key + '">' + esc(valText) + '</span>' +
       '<span class="gw-sub">' + esc(sub) + '</span></div>';
   });
   const exLiveOk = !!(latestTr || (m.liveSui && m.liveSui.ok));
-  const exBadge = exLiveOk ? '<span class="gw-live" title="Supabase routine_logs + Sui 온체인 실시간 조회"><i class="breath-dot"></i>실시간</span>' : '<span class="src-badge snap">보고 대기</span>';
-  const exAsOf = latestTr && latestTr.ran_at ? fmtDT(latestTr.ran_at) + " 기준" : "트레이딩 봇 연동";
+  const exBadge = exLiveOk ? '<span class="gw-live" title="Supabase routine_logs + Sui 온체인 실시간 조회 (한글·코드 두 형식 모두 파싱)"><i class="breath-dot"></i>실시간</span>' : '<span class="src-badge snap">보고 대기</span>';
+  const exLatest = Object.keys(txMap).length
+    ? Object.keys(txMap).map((k) => txMap[k]).filter((x) => x && x.ran_at).sort((a, b) => String(b.ran_at).localeCompare(String(a.ran_at)))[0]
+    : null;
+  const exAsOf = (exLatest && exLatest.ran_at) ? fmtDT(exLatest.ran_at) + " 기준" : (latestTr && latestTr.ran_at ? fmtDT(latestTr.ran_at) + " 기준" : "트레이딩 봇 연동");
+  const exNote = '<div class="gw-note">' + esc((txDoc && txDoc.note) || "빗썸만 순수익(revenue)에 반영 — 업비트·OKX 는 카드 표시만.") +
+    (exLatest && exLatest.key === "bithumb" && exLatest.krw !== null && exLatest.krw !== undefined ? " · 오늘 빗썸 " + esc(fmtKRW(exLatest.krw)) + "(누적 손익 스냅샷)" : "") + '</div>';
   const exHtml = '<div class="gw-box" id="exchangeBox"><div class="gw-head"><span>📈 거래소 트레이딩 수익률 ' + exBadge + '</span><span class="gw-asof">' + esc(exAsOf) + '</span></div>' +
-    '<div class="gw-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + exCells.join("") + '</div></div>';
+    '<div class="gw-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + exCells.join("") + '</div>' + exNote + '</div>';
   const moneyTip = (msItems.length || paItems.length || gwCells.length) ? '<div class="chart-foot" style="border-top:0;padding-top:0">사업 마스터·누적 손익·revenue/costs·GMGN·거래소(트레이딩 봇) 실시간 계산</div>' : "";
   $("chartMoney").innerHTML =
     '<div class="chart-head"><h3>💰 돈 흐름 <span class="ch-sub">발생 항목만 · 가로 막대</span></h3></div>' +
@@ -3878,7 +4017,10 @@ function renderHealthChart(m) {
     const r = o.rate_pct !== undefined ? num(o.rate_pct) : ((num(o.success) || 0) + (num(o.warn) || 0) ? roundHalfUp((num(o.success) || 0) / ((num(o.success) || 0) + (num(o.warn) || 0)) * 1000) / 10 : null);
     const cls = rateClass(r);
     const ico = o.backup_state === "running" ? " 🔄" : o.backup_state === "waiting" ? " ⏳" : o.backup_state === "done" ? " ✅" : o.backup_state === "manual" ? " 👤" : "";
-    return '<div class="hbar"><span class="hb-name" title="' + esc(o.owner) + (o.backup_badge ? ' · ' + esc(o.backup_badge) : '') + '">' + esc(o.owner) + ico + '</span>' +
+    const judgedOf = (num(o.success) || 0) + (num(o.warn) || 0);
+    const covTip = o.owner + ' · 판정 ' + fmtInt(judgedOf) + '/' + fmtInt(o.active) + ' (기록없음 ' + fmtInt(o.none) + (num(o.hold) ? ' · 보류 ' + fmtInt(o.hold) : '') + ')' +
+      (judgedOf < (num(o.active) || 0) ? ' — 기록 없는 루틴은 진행률에서 빠집니다' : '') + (o.backup_badge ? ' · ' + o.backup_badge : '');
+    return '<div class="hbar"><span class="hb-name" title="' + esc(covTip) + '">' + esc(o.owner) + ico + '</span>' +
       '<span class="hb-track"><i class="hb-fill ' + cls + '" style="width:' + (r === null ? 0 : clamp(r, 0, 100)).toFixed(1) + '%"></i></span>' +
       '<span class="hb-rate ' + cls + '">' + (r === null ? "대기" : fmtPct(r, 0)) + '</span></div>';
   }).join("") + '</div>' : '<div class="muted tiny">봇별 진행률 데이터 없음</div>';
@@ -4492,6 +4634,27 @@ function initWingNav() {
 }
 
 /* ── 헤더·푸터 ── */
+/* CC_FIX_1228 1번: 스냅샷 나이(분) — 자동 갱신은 09:50 · 23:00 두 번이라 그 사이가 정상이다. */
+const SNAPSHOT_WARN_MIN = 14 * 60;    // 14시간 넘게 안 바뀌면 경고(예정 갱신 09:50·23:00 기준)
+const SNAPSHOT_ERR_MIN = 26 * 60;     // 26시간 넘으면 하루치 갱신 누락
+function snapshotAgeMin(iso) {
+  if (!iso) return null;
+  const t = Date.parse(iso);
+  if (isNaN(t)) return null;
+  return Math.max(0, Math.round((Date.now() - t) / 60000));
+}
+function ageText(min) {
+  if (min === null || min === undefined) return "";
+  if (min < 60) return min + "분 전";
+  if (min < 1440) return Math.floor(min / 60) + "시간 " + (min % 60) + "분 전";
+  return Math.floor(min / 1440) + "일 " + Math.floor((min % 1440) / 60) + "시간 전";
+}
+function snapshotStaleLevel(min) {
+  if (min === null || min === undefined) return null;
+  if (min >= SNAPSHOT_ERR_MIN) return "err";
+  if (min >= SNAPSHOT_WARN_MIN) return "warn";
+  return null;
+}
 function renderChrome(m) {
   const badge = $("connBadge"), text = $("connText");
   if (state.error && !state.data) { badge.className = "conn err"; text.textContent = "연결 오류"; }
@@ -4501,8 +4664,26 @@ function renderChrome(m) {
   const now = state.fetchedAt || new Date();
   const g = m.d ? m.d.generated_at : null;
   const p = kstParts(now);
-  $("clock").textContent = "마지막 갱신 " + p.month + "-" + p.day + " " + p.hour + ":" + p.minute + ":" + p.second + " KST" +
-    (g ? " · 데이터 스냅샷 " + fmtDT(g) : "");
+  const ageMin = snapshotAgeMin(g);
+  const stale = snapshotStaleLevel(ageMin);
+  const clockEl = $("clock");
+  clockEl.textContent = "마지막 조회 " + p.month + "-" + p.day + " " + p.hour + ":" + p.minute + ":" + p.second + " KST" +
+    (g ? " · 자료 스냅샷 " + fmtDT(g) + (ageMin !== null ? " (" + ageText(ageMin) + ")" : "") : "");
+  clockEl.className = "sub" + (stale === "err" ? " clock-err" : stale === "warn" ? " clock-warn" : "");
+  const sb = $("staleBanner");
+  if (sb) {
+    if (stale) {
+      sb.hidden = false;
+      sb.className = "stale-banner" + (stale === "err" ? " err" : "");
+      sb.innerHTML = (stale === "err" ? "⛔ " : "⚠ ") + "<b>자료 스냅샷이 " + ageText(ageMin) + "에 멈춰 있습니다</b> (" + esc(fmtDT(g)) + " 기준). " +
+        "일반 표·차트는 이 스냅샷 기준이고, 루틴 실행·긴급 알림·비용 같은 <b>실시간 표는 지금 값</b>입니다. " +
+        (stale === "err" ? "09:50·23:00 자동 갱신이 돌지 않았을 수 있으니 새로고침(🔄) 뒤에도 그대로면 확인이 필요합니다."
+                          : "다음 자동 갱신(09:50·23:00) 뒤 새 값으로 바뀝니다. 지금 값을 강제로 받으려면 🔄 새로고침.");
+    } else {
+      sb.hidden = true;
+      sb.innerHTML = "";
+    }
+  }
 
   const err = $("errorBox");
   if (state.error) { err.hidden = false; err.textContent = "⚠ " + state.error; } else err.hidden = true;
