@@ -3942,7 +3942,7 @@ function renderMoneyChart(m) {
     { key: "mmt", label: "MMT 유동성 풀", icon: "💧" },
   ];
   const exCells = exDefs.map((ex) => {
-    let pct = null, sub = "그록 보고 대기", krw = null, usd = null, ranAt = null, inNet = null;
+    let pct = null, sub = "그록 보고 대기", krw = null, usd = null, ranAt = null, inNet = null, noteTxt = "";
     if (ex.key !== "mmt") {
       const src = txMap[ex.key] || trLatestByEx[ex.key] || null;
       if (src) {
@@ -3951,8 +3951,10 @@ function renderMoneyChart(m) {
         usd = num(src.usd);
         ranAt = src.ran_at || (txDoc && txDoc.generated_at) || null;
         inNet = (src.in_net_profit !== undefined) ? !!src.in_net_profit : (txDoc ? false : null);
+        // 대표 확정 12-28: 업비트는 모의매매 단계 — '모의매매 · 실매매 시 순수익 합산' 표기(빌드가 준 거래소별 note 우선)
+        noteTxt = src.note ? String(src.note) : (inNet === true ? "순수익 반영" : (inNet === false ? "표시만(순수익 미반영)" : ""));
         const basis = ranAt ? fmtDT(ranAt) + " 보고" : "보고";
-        sub = basis + (inNet === true ? " · 순수익 반영" : (inNet === false ? " · 표시만(순수익 미반영)" : ""));
+        sub = basis + (noteTxt ? " · " + noteTxt : "");
       }
     }
     let valText = pct === null ? null : (pct > 0 ? "+" : "") + pct.toFixed(1) + "%";
@@ -3976,7 +3978,8 @@ function renderMoneyChart(m) {
     }
     const valNum = pct === null ? null : Number(pct);
     const cls = valNum === null || isNaN(valNum) ? (ex.key === "mmt" && m.liveSui && m.liveSui.ok && m.liveSui.mmtPositions > 0 ? "pos" : "") : (valNum < 0 ? "neg" : "pos");
-    return '<div class="gw-cell" title="' + esc(ex.label + (ranAt ? " · " + fmtDT(ranAt) + " 보고" : "") + (inNet === true ? " · 순수익 반영" : (inNet === false ? " · 순수익에는 넣지 않음" : ""))) + '"><span class="gw-label">' + ex.icon + ' ' + ex.label + '</span>' +
+    const tipNote = noteTxt || (inNet === true ? "순수익 반영" : (inNet === false ? "표시만(순수익 미반영)" : ""));
+    return '<div class="gw-cell" title="' + esc(ex.label + (ranAt ? " · " + fmtDT(ranAt) + " 보고" : "") + (tipNote ? " · " + tipNote : "")) + '"><span class="gw-label">' + ex.icon + ' ' + ex.label + '</span>' +
       '<span class="gw-val ' + cls + '" data-lv="ex-' + ex.key + '">' + esc(valText) + '</span>' +
       '<span class="gw-sub">' + esc(sub) + '</span></div>';
   });
@@ -3986,7 +3989,7 @@ function renderMoneyChart(m) {
     ? Object.keys(txMap).map((k) => txMap[k]).filter((x) => x && x.ran_at).sort((a, b) => String(b.ran_at).localeCompare(String(a.ran_at)))[0]
     : null;
   const exAsOf = (exLatest && exLatest.ran_at) ? fmtDT(exLatest.ran_at) + " 기준" : (latestTr && latestTr.ran_at ? fmtDT(latestTr.ran_at) + " 기준" : "트레이딩 봇 연동");
-  const exNote = '<div class="gw-note">' + esc((txDoc && txDoc.note) || "빗썸만 순수익(revenue)에 반영 — 업비트·OKX 는 카드 표시만.") +
+  const exNote = '<div class="gw-note">' + esc((txDoc && txDoc.note) || "빗썸만 순수익(revenue)에 반영 — 업비트는 모의매매(실매매 시 순수익 합산) · OKX 는 카드 표시만.") +
     (exLatest && exLatest.key === "bithumb" && exLatest.krw !== null && exLatest.krw !== undefined ? " · 오늘 빗썸 " + esc(fmtKRW(exLatest.krw)) + "(누적 손익 스냅샷)" : "") + '</div>';
   const exHtml = '<div class="gw-box" id="exchangeBox"><div class="gw-head"><span>📈 거래소 트레이딩 수익률 ' + exBadge + '</span><span class="gw-asof">' + esc(exAsOf) + '</span></div>' +
     '<div class="gw-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">' + exCells.join("") + '</div>' + exNote + '</div>';
