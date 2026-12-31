@@ -3757,7 +3757,7 @@ function renderMonthlyCompare(m) {
   const fvu = (v, u) => (v === null || v === undefined) ? "—" : (fmtInt(v) + u);
   const chSummary = '<p class="wc-note"><b>📣 채널 요약</b> — 이번 달 게시 조회 ' + fvu(chn.current_views, "회") + '(' + fvu(chn.current_posts, "건") + ') vs 지난 달 ' + fvu(chn.previous_views, "회") + '(' + fvu(chn.previous_posts, "건") + ')' +
     ' · 팔로워·구독·멤버 ' + fvu(chn.current_followers, "명") + ' (지난 달 말 ' + fvu(chn.previous_followers, "명") +
-    ((chn.delta_followers === null || chn.delta_followers === undefined) ? '' : ', ' + (chn.delta_followers > 0 ? '+' : '') + fmtInt(chn.delta_followers) + '명') + ')' +
+    ((chn.delta_followers === null || chn.delta_followers === undefined || chn.delta_followers === 0) ? '' : ', ' + (chn.delta_followers > 0 ? '+' : '') + fmtInt(chn.delta_followers) + '명') + ')' +
     (chn.current_snapshot_date ? ' · 스냅샷 ' + esc(chn.current_snapshot_date) : '') + '</p>';
 
   const byCh = chn.by_channel || {};
@@ -3768,7 +3768,7 @@ function renderMonthlyCompare(m) {
       : `<span class="wc-delta ${dv > 0 ? "up" : (dv < 0 ? "down" : "flat")}">${dv === 0 ? "• 변동없음" : (dv > 0 ? "▲" : "▼") + " " + fmtInt(Math.abs(dv)) + "회"}</span>`;
     const df = c.delta_followers;
     const fHtml = (c.current_followers === null || c.current_followers === undefined) ? "—"
-      : (fmtInt(c.current_followers) + ((df === null || df === undefined) ? '' : ` <span class="wc-delta ${df > 0 ? "up" : (df < 0 ? "down" : "flat")}">${df > 0 ? "+" : ""}${fmtInt(df)}</span>`));
+      : (fmtInt(c.current_followers) + ((df === null || df === undefined || df === 0) ? '' : ` <span class="wc-delta ${df > 0 ? "up" : "down"}">${df > 0 ? "+" : ""}${fmtInt(df)}</span>`));
     return '<tr>' +
       `<td>${esc(c.icon || "📣")} ${esc(c.channel || k)}</td>` +
       `<td>${fvu(c.previous_views, "회")} <span class="muted">(${fvu(c.previous_posts, "건")})</span></td>` +
