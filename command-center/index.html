@@ -1435,6 +1435,15 @@ try{var _fs=localStorage.getItem("cc-font-scale-v1");if(_fs==="sm"||_fs==="md"||
     <div class="card" id="wcBody"><div class="skeleton" style="height:120px"></div></div>
   </section>
 
+  <!-- ── 🗓️ 월간 지표 비교 (이번 달 1일~오늘 누적 vs 지난 달 1일~말일 마감) ── -->
+  <section class="section" id="sec-monthly-compare" aria-label="월간 지표 비교">
+    <div class="sec-head">
+      <h2>🗓️ 월간 지표 비교 <span class="h2-sub">(이번 달 누적 vs 지난 달 마감 · 총 수익 · 총 비용 · 순수익 · 루틴 이행률 · 채널 요약)</span></h2>
+      <div class="sec-meta" id="mcMeta"></div>
+    </div>
+    <div class="card" id="mcBody"><div class="skeleton" style="height:120px"></div></div>
+  </section>
+
   <!-- ── v15: 📅 중요 업무 캘린더 (구글 캘린더 비공개 ICS → data/important-calendar.json · 월간 미니 달력 + D-Day 목록) ── -->
   <section class="section" id="sec-calendar" aria-label="중요 업무 캘린더">
     <div class="sec-head">
@@ -2267,7 +2276,7 @@ function buildModel() {
   // 실시간 응답이 와도 비어 있는 배열은 스냅샷으로 유지 (뉴스 키워드가 떴다가 사라지는 깜빡임 방지)
   const liveTrendsRaw = (state.liveTrends && state.liveTrends.ok) ? state.liveTrends.data : null;
   const liveTrendsMerged = liveTrendsRaw ? mergeLiveTrends(liveTrendsRaw, d.live_trends || null) : (d.live_trends || null);
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, weeklyComparison: d.weekly_comparison || null, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: liveTrendsMerged, liveTrendsIsLive: !!liveTrendsRaw, liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null };
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, weeklyComparison: d.weekly_comparison || null, monthlyComparison: d.monthly_comparison || null, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: liveTrendsMerged, liveTrendsIsLive: !!liveTrendsRaw, liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null };
 }
 
 function normalizeBusinessRow(r) {
@@ -3684,6 +3693,103 @@ function renderWeeklyCompare(m) {
   box.innerHTML = kpiHtml + tableHtml;
 }
 
+/* ── 🗓️ 월간 지표 비교 (이번 달 누적 vs 지난 달 마감) — d.monthly_comparison ── */
+function renderMonthlyCompare(m) {
+  const box = $("mcBody"), meta = $("mcMeta");
+  if (!box) return;
+  const mc = m.monthlyComparison;
+  if (!mc || !mc.revenue || !mc.net_profit) {
+    if (meta) meta.textContent = "월간 집계 대기 중";
+    box.innerHTML = '<div class="muted" style="padding:12px">월간 집계 대기 중 — 이번 달과 지난 달 비교 데이터를 아직 불러오지 못했습니다.</div>';
+    return;
+  }
+  const rev = mc.revenue || {}, cost = mc.costs || {}, net = mc.net_profit || {}, rt = mc.routines || {};
+  const chn = mc.channels || {};
+  const curLabel = mc.cur_label || mc.month_current || "";
+  const prevLabel = mc.prev_label || mc.month_previous || "";
+  if (meta) meta.textContent = `이번 달 ${mc.month_current}(${curLabel}) vs 지난 달 ${mc.month_previous}(${prevLabel})` + (mc.status === "partial" ? " · 일부 데이터 대기" : "");
+
+  const money = (v) => (v === null || v === undefined) ? "—" : fmtKRW(v);
+  const deltaSpan = (obj) => {
+    if (!obj || obj.delta_krw === null || obj.delta_krw === undefined) return "";
+    const d = Number(obj.delta_krw);
+    const cls = d > 0 ? "up" : (d < 0 ? "down" : "flat");
+    const arrow = d > 0 ? "▲" : (d < 0 ? "▼" : "•");
+    const pctStr = (obj.delta_pct !== null && obj.delta_pct !== undefined) ? ` (${d > 0 ? "+" : ""}${obj.delta_pct}%)` : "";
+    return `<span class="wc-delta ${cls}">${d === 0 ? "• 변동없음" : arrow + " " + fmtInt(Math.abs(d)) + "원" + pctStr}</span>`;
+  };
+  const pp = rt.delta_pp;
+  const ppHtml = (pp === null || pp === undefined) ? ""
+    : `<span class="wc-delta ${pp > 0 ? "up" : (pp < 0 ? "down" : "flat")}">${pp === 0 ? "• 변동없음" : (pp > 0 ? "▲" : "▼") + " " + Math.abs(pp).toFixed(1) + "%p"}</span>`;
+
+  const kpis = [
+    {
+      lbl: "💰 총 수익 (이번 달 누적)",
+      cur: money(rev.current_krw),
+      prev: `지난 달 마감 ${money(rev.previous_krw)}`,
+      delta: deltaSpan(rev),
+    },
+    {
+      lbl: "💸 총 비용 (이번 달 누적)",
+      cur: money(cost.current_krw),
+      prev: `지난 달 마감 ${money(cost.previous_krw)}`,
+      delta: deltaSpan(cost),
+    },
+    {
+      lbl: "🧾 순수익 (수익 − 비용)",
+      cur: money(net.current_krw),
+      prev: `지난 달 마감 ${money(net.previous_krw)}`,
+      delta: deltaSpan(net),
+    },
+    {
+      lbl: "⏱ 루틴 이행률 (실행 로그 1행 기준)",
+      cur: (rt.current_rate_pct === null || rt.current_rate_pct === undefined) ? "—" : `${rt.current_rate_pct}%`,
+      prev: (rt.previous_total === null || rt.previous_total === undefined)
+        ? "지난 달 루틴 로그 없음"
+        : `지난 달 ${rt.previous_rate_pct !== null && rt.previous_rate_pct !== undefined ? rt.previous_rate_pct + "%" : "—"} (${fmtInt(rt.previous_ok || 0)}/${fmtInt(rt.previous_total || 0)}건) · 이번 달 ${fmtInt(rt.current_ok || 0)}/${fmtInt(rt.current_total || 0)}건`,
+      delta: ppHtml,
+    },
+  ];
+  const kpiHtml = '<div class="wc-grid">' + kpis.map((k) =>
+    `<div class="wc-kpi"><div class="wc-kpi-lbl">${esc(k.lbl)}</div><div class="wc-kpi-main"><span class="wc-kpi-cur">${k.cur}</span>${k.delta}</div><div class="wc-kpi-prev">${esc(k.prev)}</div></div>`
+  ).join("") + '</div>';
+
+  const fvu = (v, u) => (v === null || v === undefined) ? "—" : (fmtInt(v) + u);
+  const chSummary = '<p class="wc-note"><b>📣 채널 요약</b> — 이번 달 게시 조회 ' + fvu(chn.current_views, "회") + '(' + fvu(chn.current_posts, "건") + ') vs 지난 달 ' + fvu(chn.previous_views, "회") + '(' + fvu(chn.previous_posts, "건") + ')' +
+    ' · 팔로워·구독·멤버 ' + fvu(chn.current_followers, "명") + ' (지난 달 말 ' + fvu(chn.previous_followers, "명") +
+    ((chn.delta_followers === null || chn.delta_followers === undefined) ? '' : ', ' + (chn.delta_followers > 0 ? '+' : '') + fmtInt(chn.delta_followers) + '명') + ')' +
+    (chn.current_snapshot_date ? ' · 스냅샷 ' + esc(chn.current_snapshot_date) : '') + '</p>';
+
+  const byCh = chn.by_channel || {};
+  const chRows = Object.keys(byCh).map((k) => {
+    const c = byCh[k] || {};
+    const dv = c.delta_views;
+    const dHtml = (dv === null || dv === undefined) ? "—"
+      : `<span class="wc-delta ${dv > 0 ? "up" : (dv < 0 ? "down" : "flat")}">${dv === 0 ? "• 변동없음" : (dv > 0 ? "▲" : "▼") + " " + fmtInt(Math.abs(dv)) + "회"}</span>`;
+    const df = c.delta_followers;
+    const fHtml = (c.current_followers === null || c.current_followers === undefined) ? "—"
+      : (fmtInt(c.current_followers) + ((df === null || df === undefined) ? '' : ` <span class="wc-delta ${df > 0 ? "up" : (df < 0 ? "down" : "flat")}">${df > 0 ? "+" : ""}${fmtInt(df)}</span>`));
+    return '<tr>' +
+      `<td>${esc(c.icon || "📣")} ${esc(c.channel || k)}</td>` +
+      `<td>${fvu(c.previous_views, "회")} <span class="muted">(${fvu(c.previous_posts, "건")})</span></td>` +
+      `<td><strong>${fvu(c.current_views, "회")}</strong> <span class="muted">(${fvu(c.current_posts, "건")})</span></td>` +
+      `<td>${dHtml}</td>` +
+      `<td>${fvu(c.previous_followers, "")} → <b>${fHtml}</b></td>` +
+      `<td>${fvu(c.previous_snapshot_views, "")} → <b>${fvu(c.current_snapshot_views, "")}</b></td>` +
+      '</tr>';
+  }).join("");
+  const tableHtml = chRows
+    ? '<div class="wc-table-wrap"><table class="wc-table"><thead><tr>' +
+      '<th>채널</th><th title="지난 달 게시글 콘텐츠 반응 기록의 조회 합">지난 달 게시 조회(건)</th><th>이번 달 게시 조회(건)</th><th>조회 증감</th>' +
+      '<th title="채널 인사이트 스냅샷 — 지난 달 말 → 현재">팔로워·구독·멤버</th><th title="채널 인사이트 누적 조회 스냅샷 — 지난 달 말 → 현재">누적 조회(스냅샷)</th>' +
+      '</tr></thead><tbody>' + chRows + '</tbody></table></div>'
+    : '';
+  const notes = Array.isArray(mc.notes) ? mc.notes : [];
+  const noteHtml = notes.map((n) => '<p class="wc-note">' + esc(n) + '</p>').join("");
+
+  box.innerHTML = kpiHtml + chSummary + tableHtml + noteHtml;
+}
+
 function renderCharts(m) {
   renderMoneyChart(m);
   renderHealthChart(m);
@@ -4702,6 +4808,7 @@ function renderAll() {
   renderOwnerDecisions(m);
   renderCharts(m);
   renderWeeklyCompare(m);
+  renderMonthlyCompare(m);
   renderBusiness(m);
   renderMoney(m);
   renderCalendar(m);
