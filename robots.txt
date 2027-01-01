@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://jdstr86.github.io/sitemap.xml
+Sitemap: https://jdstr86.github.io/gwangju-grant-guide/sitemap.xml
