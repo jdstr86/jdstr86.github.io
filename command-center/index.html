@@ -143,6 +143,14 @@ main.wrap{padding-bottom:36px}
 .kchip.info{background:var(--blue-soft);color:var(--blue)}
 .kchip.wide{flex:1 1 100%;justify-content:flex-start}
 .kchip .kt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 2027-01-02: 0원 대기 채널 접기(details) · 상단 시스템 신선도 1줄 신호 */
+.kchip-zero{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;min-width:0;max-width:100%}
+.kchip-zero>summary{cursor:pointer;list-style:none;font-size:calc(11px*var(--fs-scale,1));font-weight:700;line-height:1.35;padding:2px 7px;border-radius:999px;background:var(--gray-soft);color:var(--muted);white-space:nowrap}
+.kchip-zero>summary::-webkit-details-marker{display:none}
+.kchip-zero>summary::before{content:"▸ ";font-size:9px}
+.kchip-zero[open]>summary::before{content:"▾ "}
+.vm-zero{margin:4px 0 0 2px}
+.sys-signal{margin:6px 2px 0;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:calc(11.5px*var(--fs-scale,1));font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .src-badge{flex:none;font-size:calc(10.5px*var(--fs-scale,1));font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
 .src-badge.live{background:var(--green-soft);color:var(--green)}
 .src-badge.snap{background:var(--amber-soft);color:var(--amber)}
@@ -1407,6 +1415,8 @@ try{var _fs=localStorage.getItem("cc-font-scale-v1");if(_fs==="sm"||_fs==="md"||
   <div class="error-box" id="errorBox" hidden></div>
   <!-- ── CC_FIX_1228 1번: 자료 스냅샷이 오래됐을 때 경고 (09:50·23:00 자동 갱신 기준) ── -->
   <div class="stale-banner" id="staleBanner" role="status" hidden></div>
+  <!-- ── 2027-01-02: 시스템 신선도 1줄 신호 (system_health) ── -->
+  <div class="sys-signal" id="sysHealthLine" role="status" hidden></div>
 
   <!-- ── v6: 맨 위 🙋 대표님 결정 필요 박스 (노션 지시·협업 큐 미완료 + 사업 마스터 🔴/⚪) ── -->
   <section class="card owner-decisions hidden" id="ownerDecisions" aria-label="대표님 결정 필요"></section>
@@ -2276,7 +2286,7 @@ function buildModel() {
   // 실시간 응답이 와도 비어 있는 배열은 스냅샷으로 유지 (뉴스 키워드가 떴다가 사라지는 깜빡임 방지)
   const liveTrendsRaw = (state.liveTrends && state.liveTrends.ok) ? state.liveTrends.data : null;
   const liveTrendsMerged = liveTrendsRaw ? mergeLiveTrends(liveTrendsRaw, d.live_trends || null) : (d.live_trends || null);
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, weeklyComparison: d.weekly_comparison || null, monthlyComparison: d.monthly_comparison || null, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: liveTrendsMerged, liveTrendsIsLive: !!liveTrendsRaw, liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null };
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, weeklyComparison: d.weekly_comparison || null, monthlyComparison: d.monthly_comparison || null, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: liveTrendsMerged, liveTrendsIsLive: !!liveTrendsRaw, liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null, systemHealth: d.system_health || null };
 }
 
 function normalizeBusinessRow(r) {
@@ -2560,18 +2570,32 @@ function renderKpi(m) {
   const wk = m.week || {};
   const cumChannels = Array.isArray(cum.by_channel) ? cum.by_channel : [];
   const gwForChip = (m.d && m.d.gmgn_wallet) || null;
-  const cumChips = cumChannels.map((c) => {
-    const amt = num(c.amount_krw) || 0;
-    let tip = String(c.channel || "") + " 누적 " + fmtKRW(amt) + (c.as_of ? " · " + String(c.as_of) + " 기준" : "");
-    // CC_FIX_1228 5번: GMGN 누적에는 7D 실현만 들어간다(미실현은 뺀다)는 사실을 위 카드에도 명시
-    if (/GMGN/i.test(String(c.channel || ""))) {
-      const unreal = gwForChip ? num(gwForChip.unrealized_copy_usd) : null;
-      const netKrw = gwForChip ? num(gwForChip.copy_net_krw) : null;
-      tip += " · 7D 실현만 반영" + (unreal !== null ? " (미실현 " + (unreal > 0 ? "+$" : "-$") + Math.abs(unreal).toFixed(2) + " 제외" : "") +
-        (netKrw !== null ? " · 실현+미실현 = 약 " + fmtKRW(netKrw) : "");
-    }
-    return '<span class="kchip' + (amt > 0 ? " ok" : "") + '" title="' + esc(tip) + '">' + esc(shortChannel(c.channel)) + ' ' + fmtInt(amt) + '</span>';
-  }).join("");
+  const cumChips = (function () {
+    const chipHtml = (c) => {
+      const amt = num(c.amount_krw) || 0;
+      let tip = String(c.channel || "") + " 누적 " + fmtKRW(amt) + (c.as_of ? " · " + String(c.as_of) + " 기준" : "");
+      if (/배달/.test(String(c.channel || ""))) tip += " · 원가·유지비 미포함 매출";
+      // CC_FIX_1228 5번: GMGN 누적에는 7D 실현만 들어간다(미실현은 뺀다)는 사실을 위 카드에도 명시
+      if (/GMGN/i.test(String(c.channel || ""))) {
+        const unreal = gwForChip ? num(gwForChip.unrealized_copy_usd) : null;
+        const netKrw = gwForChip ? num(gwForChip.copy_net_krw) : null;
+        tip += " · 7D 실현만 반영" + (unreal !== null ? " (미실현 " + (unreal > 0 ? "+$" : "-$") + Math.abs(unreal).toFixed(2) + " 제외" : "") +
+          (netKrw !== null ? " · 실현+미실현 = 약 " + fmtKRW(netKrw) : "");
+      }
+      return '<span class="kchip' + (amt > 0 ? " ok" : "") + '" title="' + esc(tip) + '">' + esc(shortChannel(c.channel)) + ' ' + fmtInt(amt) + '</span>';
+    };
+    // 2027-01-02: 0원 채널(쿠팡 파트너스·토스 쉐어링크 등)은 기본 노출 목록 아래 <details> 로 접는다.
+    const posList = cumChannels.filter((c) => (num(c.amount_krw) || 0) !== 0);
+    const zeroList = cumChannels.filter((c) => (num(c.amount_krw) || 0) === 0);
+    const posHtml = posList.map(chipHtml).join("");
+    const zeroHtml = zeroList.length
+      ? '<details class="kchip-zero" title="누적 수익 0원 — 대기 중인 채널"><summary>0원 대기 채널 ' + fmtInt(zeroList.length) + '개</summary>' + zeroList.map(chipHtml).join("") + '</details>'
+      : "";
+    return posHtml + zeroHtml;
+  })();
+  const deliveryNoteChip = cumChannels.some((c) => /배달/.test(String(c.channel || "")))
+    ? '<span class="kchip info" title="배달 수익은 원가·유지비를 빼지 않은 매출입니다 · 월 고정비 회수율은 월간 비교 참고">배달 수익 = 원가·유지비 미포함 매출</span>'
+    : "";
   // CC_FIX_1228 2번: 월 구독·누적 수수료는 오늘 하루 비용이 아니라 따로 표시(배분 기준은 대표님 결정 필요)
   const periodChip = todayCostPeriod > 0
     ? '<span class="kchip warn wide" title="' + esc("오늘 날짜로 기록된 기간 비용: " +
@@ -2584,7 +2608,7 @@ function renderKpi(m) {
   const unconfChip = unconf.length
     ? '<span class="kchip warn wide" title="미확인 채널: ' + esc(unconf.join(", ")) + '"><span class="kt">미확인 ' + unconf.length + '채널(' + esc(unconf.map(shortChannel).join(" · ")) + ')</span></span>'
     : '<span class="kchip ok wide"><span class="kt">미확인 채널 없음</span></span>';
-  const k1Mid = '<div class="kpi-mid" aria-label="채널별 누적 수익·기간 비용·미확인 채널">' + (cumChips || '<span class="kchip">채널별 누적 없음</span>') + periodChip + unconfChip + '</div>';
+  const k1Mid = '<div class="kpi-mid" aria-label="채널별 누적 수익·기간 비용·미확인 채널">' + (cumChips || '<span class="kchip">채널별 누적 없음</span>') + deliveryNoteChip + periodChip + unconfChip + '</div>';
   const todayKstStr = (state && state.data && state.data.generated_at) ? String(state.data.generated_at).slice(0, 10) : ((m.channel_insights && m.channel_insights.today_date) || "");
   function freshnessBadge(dateStr) {
     if (!dateStr || !todayKstStr) return "";
@@ -2844,6 +2868,7 @@ function renderMoney(m) {
   const cumNetCls = cumNet === null ? "" : cumNet < 0 ? "neg" : cumNet > 0 ? "pos" : "";
   const cumRatio = cumRev > 0 ? roundHalfUp(cumCost / cumRev * 1000) / 10 : null;
   const cumCh = cum.by_channel || [];
+  const hasDeliveryCh = cumCh.some((c) => /배달/.test(String(c.channel || "")));
   let asOf = null;
   cumCh.forEach((c) => { if (c.as_of && (!asOf || String(c.as_of) > asOf)) asOf = String(c.as_of); });
   if (!asOf && m.todayRevenue && m.todayRevenue.date) asOf = String(m.todayRevenue.date);
@@ -2870,7 +2895,7 @@ function renderMoney(m) {
       '</div>' +
       '<div class="week-bar" title="전체 수익 대비 비용 비중"><div class="rev" style="width:' + revBar.toFixed(1) + '%"></div><div class="cost" style="width:' + costBar.toFixed(1) + '%"></div></div>' +
       '<div class="tiny muted">수익 ' + revBar.toFixed(1) + '% · 비용 ' + costBar.toFixed(1) + '% · 누적 순수익 = 전체 수익(채널별 최신 누적) − 전체 비용(costs 합)' +
-      (asOf ? ' · 수익 기준일 ' + esc(asOf) : '') + '</div></div>';
+      (asOf ? ' · 수익 기준일 ' + esc(asOf) : '') + (hasDeliveryCh ? ' · 배달 수익은 원가·유지비 미포함 매출' : '') + '</div></div>';
 
   // 이번 주(월~일) 손익 — 자세히 보기를 펼쳤을 때 보조 줄
   const wRev = num(week.revenue_krw) || 0;
@@ -3760,6 +3785,16 @@ function renderMonthlyCompare(m) {
     ((chn.delta_followers === null || chn.delta_followers === undefined || chn.delta_followers === 0) ? '' : ', ' + (chn.delta_followers > 0 ? '+' : '') + fmtInt(chn.delta_followers) + '명') + ')' +
     (chn.current_snapshot_date ? ' · 스냅샷 ' + esc(chn.current_snapshot_date) : '') + '</p>';
 
+  // 2027-01-02: 배달 수익 착시 해소(원가·유지비 미포함 매출) + 월 고정비 회수율(동적 계산)
+  const ue = mc.unit_economics || {};
+  const uePct = ue.delivery_fixed_cost_recovery_pct;
+  const ueItems = Array.isArray(ue.monthly_fixed_cost_items) ? ue.monthly_fixed_cost_items : [];
+  const ueHtml = (uePct === null || uePct === undefined)
+    ? '<p class="wc-note"><b>🏠 월 고정비 회수율</b> — <span class="muted">월 고정비·배달 수익 데이터 대기 중</span> · 배달 수익은 원가·유지비 미포함 매출</p>'
+    : '<p class="wc-note"><b>🏠 월 고정비 회수율</b> — <b>' + Number(uePct).toFixed(1) + '%</b> = 이번 달 배달 수익 ' + fmtInt(ue.delivery_revenue_current_krw || 0) + '원 <span class="muted">(원가·유지비 미포함 매출)</span> ÷ 월 고정비 ' + fmtInt(ue.monthly_fixed_cost_krw || 0) + '원' +
+      (ueItems.length ? ' <span class="muted">(' + ueItems.map((x) => esc(x.item) + ' ' + fmtInt(x.amount_krw || 0) + '원').join(' + ') + ')</span>' : '') +
+      ((ue.delivery_fixed_cost_recovery_previous_pct === null || ue.delivery_fixed_cost_recovery_previous_pct === undefined) ? '' : ' · 지난 달 마감 ' + Number(ue.delivery_fixed_cost_recovery_previous_pct).toFixed(1) + '%') + '</p>';
+
   const byCh = chn.by_channel || {};
   const chRows = Object.keys(byCh).map((k) => {
     const c = byCh[k] || {};
@@ -3787,7 +3822,7 @@ function renderMonthlyCompare(m) {
   const notes = Array.isArray(mc.notes) ? mc.notes : [];
   const noteHtml = notes.map((n) => '<p class="wc-note">' + esc(n) + '</p>').join("");
 
-  box.innerHTML = kpiHtml + chSummary + tableHtml + noteHtml;
+  box.innerHTML = kpiHtml + ueHtml + chSummary + tableHtml + noteHtml;
 }
 
 function renderCharts(m) {
@@ -3803,6 +3838,7 @@ function renderMoneyChart(m) {
   const chAll = (cum.by_channel || []).map((c) => ({
     label: /GMGN/i.test(String(c.channel || "")) ? "GMGN(7D 실현만)" : (c.channel || "(채널)"),
     value: num(c.amount_krw) || 0,
+    note: /배달/.test(String(c.channel || "")) ? "원가·유지비 미포함 매출" : "",
   }));
   // v30+: GMGN 실현 수익(원화 환산 참고치)을 돈 흐름 막대에 함께 표시해 수수료만 보이는 착시 해소
   const gmgnRealizedUsd = gw ? num(gw.realized_usd != null ? gw.realized_usd : gw.realized_7d_usd) : null;
@@ -3849,7 +3885,7 @@ function renderMoneyChart(m) {
   const rowHtml = (x, kind) => {
     const w = clamp(Math.abs(x.value) / vmax * 100, 0, 100);
     const pct = grandTotal > 0 ? (x.value / grandTotal * 100) : 0;
-    return '<div class="vm-row ' + kind + '" title="' + esc(x.label + " · " + fmtKRW(x.value) + " · 전체 " + pct.toFixed(1) + "%") + '">' +
+    return '<div class="vm-row ' + kind + '" title="' + esc(x.label + " · " + fmtKRW(x.value) + " · 전체 " + pct.toFixed(1) + "%" + (x.note ? " · " + x.note : "")) + '">' +
       '<span class="vm-lab">' + esc(x.label) + '</span>' +
       '<span class="vm-track"><i class="vm-fill ' + kind + '" style="width:' + w.toFixed(2) + '%"></i></span>' +
       '<span class="vm-amt' + (x.value < 0 ? " neg" : "") + '">' + fmtKRW(x.value) + '</span></div>';
@@ -3859,8 +3895,12 @@ function renderMoneyChart(m) {
         '<span class="vm-sec-total">합 ' + fmtKRW(total) + '</span></div>' +
         '<div class="vm-list">' + items.map((x) => rowHtml(x, kind)).join("") + '</div></div>'
     : '';
+  const zeroWaitCh = chAll.filter((x) => x.value === 0);
+  const zeroWaitHtml = zeroWaitCh.length
+    ? '<details class="kchip-zero vm-zero" title="누적 수익 0원 — 대기 중인 채널"><summary>0원 대기 채널 ' + fmtInt(zeroWaitCh.length) + '개</summary>' + zeroWaitCh.map((x) => '<span class="kchip">' + esc(x.label) + ' 0</span>').join("") + '</details>'
+    : "";
   const chart = grandTotal > 0
-    ? summaryHtml + netHtml + secHtml("수익", "rev", chItems, revTotal) + secHtml("비용", "cost", costItems, costTotal)
+    ? summaryHtml + netHtml + secHtml("수익", "rev", chItems, revTotal) + zeroWaitHtml + secHtml("비용", "cost", costItems, costTotal)
     : '<div class="vm-empty">0원이 아닌 금액 항목이 없습니다.</div>';
   // v7: 차트 아래 남은 공간 — 🎯 다음 수익 마일스톤 (data.json.milestones 실측값)
   const ml = (m.d && m.d.milestones) || null;
@@ -4102,7 +4142,8 @@ function renderMoneyChart(m) {
     '<div class="chart-head"><h3>💰 돈 흐름 <span class="ch-sub">발생 항목만 · 가로 막대</span></h3></div>' +
     '<div class="vm-legend"><span><i class="rev"></i>수익 항목 ' + fmtInt(chItems.length) + '개</span>' +
       '<span><i class="cost"></i>비용 항목 ' + fmtInt(costItems.length) + '개</span>' +
-      '<span>막대 길이 = 금액 비례' + (zeroN ? ' · 0원 ' + fmtInt(zeroN) + '개 제외' : '') + '</span></div>' +
+      '<span>막대 길이 = 금액 비례' + (zeroN ? ' · 0원 ' + fmtInt(zeroN) + '개 제외' : '') + '</span>' +
+      (chAll.some((x) => x.note) ? '<span>※ 배달 수익 = 원가·유지비 미포함 매출</span>' : '') + '</div>' +
     chart + gwHtml + exHtml + msHtml + paHtml + moneyTip;
 }
 
@@ -4794,6 +4835,30 @@ function renderChrome(m) {
 
   const err = $("errorBox");
   if (state.error) { err.hidden = false; err.textContent = "⚠ " + state.error; } else err.hidden = true;
+
+  // 2027-01-02: 시스템 신선도 1줄 신호 — Termux 최신·경과분 · 내부 알림(상위 봇 3곳) · 스냅샷 생성 시각
+  const sh = m.systemHealth || null;
+  const shEl = $("sysHealthLine");
+  if (shEl) {
+    if (sh) {
+      const shParts = [];
+      if (sh.termux_latest_at) {
+        const ageTxt = (sh.termux_age_min !== null && sh.termux_age_min !== undefined) ? " (" + ageText(sh.termux_age_min) + ")" : "";
+        shParts.push("📱 Termux 최신 " + fmtDT(sh.termux_latest_at) + ageTxt);
+      } else {
+        shParts.push("📱 Termux 최신 —");
+      }
+      shParts.push("🔔 내부 알림 " + ((sh.internal_alerts_total === null || sh.internal_alerts_total === undefined) ? "—" : fmtInt(sh.internal_alerts_total) + "건")
+        + (sh.internal_alerts_summary ? " (" + sh.internal_alerts_summary + ")" : ""));
+      shParts.push("🕒 스냅샷 " + fmtDT(sh.snapshot_built_at || (m.d && m.d.generated_at)));
+      shEl.hidden = false;
+      shEl.textContent = shParts.join(" · ");
+      shEl.title = shEl.textContent + (sh.internal_alerts_basis ? " · " + sh.internal_alerts_basis : "");
+    } else {
+      shEl.hidden = true;
+      shEl.textContent = "";
+    }
+  }
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: routine_logs · urgent_alerts</div>' +
