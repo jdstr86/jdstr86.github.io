@@ -1220,15 +1220,18 @@ footer{margin-top:34px;padding:18px 0 34px}
 [data-theme="dark"] .wc-badge.amber{color:#fbbf24}
 .wc-badge.neutral,.wc-badge.muted{background:var(--chip-bg,rgba(148,163,184,.14));color:var(--muted)}
 /* ── 2027-01-02: 🧪 PB 원료 5종 주간 추적 + 🛒 건온연 B2B 재고·추정 판매속도 ── */
-.pbb-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.pbb-table{width:100%;border-collapse:collapse;font-size:calc(12.5px*var(--fs-scale,1))}
-.pbb-table th,.pbb-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap}
-.pbb-table th:first-child,.pbb-table td:first-child{text-align:left}
-.pbb-table th{font-size:calc(11px*var(--fs-scale,1));color:var(--muted);font-weight:700;white-space:normal}
-.pbb-table tr:last-child td{border-bottom:0}
-.pbb-name{font-weight:800}
-.pbb-sub{display:block;font-size:calc(10px*var(--fs-scale,1));font-weight:600;color:var(--muted);line-height:1.4;white-space:normal;max-width:230px}
-@media (max-width:560px){.pbb-table{font-size:calc(11.5px*var(--fs-scale,1))}.pbb-table th,.pbb-table td{padding:7px 7px}}
+.pbb-list{display:flex;flex-direction:column;gap:8px}
+.pbb-item{background:var(--card2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;min-width:0}
+.pbb-item-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:7px}
+.pbb-name{font-size:calc(13px*var(--fs-scale,1));font-weight:850;line-height:1.35}
+.pbb-tags{font-size:calc(10.5px*var(--fs-scale,1));font-weight:650;color:var(--muted);line-height:1.4}
+.pbb-stamp{margin-left:auto;font-size:calc(10.5px*var(--fs-scale,1));font-weight:700;color:var(--muted);white-space:nowrap}
+.pbb-cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px 12px}
+.pbb-cell{min-width:0}
+.pbb-k{display:block;font-size:calc(10px*var(--fs-scale,1));font-weight:800;color:var(--muted);line-height:1.35}
+.pbb-v{display:block;font-size:calc(13px*var(--fs-scale,1));font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.pbb-v small{font-size:calc(10.5px*var(--fs-scale,1));font-weight:700;color:var(--muted);margin-left:1px}
+.pbb-s{display:block;font-size:calc(10px*var(--fs-scale,1));font-weight:650;color:var(--muted);line-height:1.4;overflow-wrap:break-word}
 </style>
 <script>
 /* v20: 저장된 글씨 크기(cc-font-scale-v1)를 첫 페인트 전에 반영 */
@@ -3875,94 +3878,85 @@ function renderPbB2b(m) {
       + " · 쿠팡 시크릿 탭 " + inputCnt + "/" + pItems.length + " 입력" + (waitNames.length ? "(대기 " + waitNames.join("·") + ")" : "")
       + " · 건온연 " + gItems.length + "종(속도 " + gVelCnt + "종)";
   }
+  const cell = (k, vHtml, sHtml) => '<div class="pbb-cell"><span class="pbb-k">' + k + '</span><span class="pbb-v">' + vHtml + '</span>' + (sHtml ? '<span class="pbb-s">' + sHtml + '</span>' : '') + '</div>';
 
   const sumPurch = pItems.reduce((s, it) => s + (Number(it && it.purchases) || 0), 0);
-  const pbRows = pItems.map((it) => {
+  const pbList = pItems.map((it) => {
     it = it || {};
-    const purch = isNil(it.purchases)
-      ? '<span class="chip warn">미입력</span>'
-      : '<b>' + fmtInt(it.purchases) + '</b>';
+    const purchV = isNil(it.purchases) ? '<span class="chip warn">미입력</span>' : fmtInt(it.purchases);
     const dP = it.delta_purchases;
-    let deltaHtml;
+    let deltaS;
     if (isNil(dP)) {
-      deltaHtml = '<span class="muted">' + (it.prev_week ? "—" : "전주 비교 대기(" + esc(it.latest_week || "1주차") + " 기준)") + "</span>";
+      deltaS = '<span class="muted">' + (it.prev_week ? "—" : "전주 비교 대기(" + esc(it.latest_week || "1주차") + " 기준)") + "</span>";
     } else {
       const dd = Number(dP);
-      const cls = dd > 0 ? "up" : (dd < 0 ? "down" : "flat");
-      const arrow = dd > 0 ? "▲ +" : (dd < 0 ? "▼ " : "• ");
       const pct = isNil(it.delta_pct) ? "" : " (" + (it.delta_pct > 0 ? "+" : "") + it.delta_pct + "%)";
-      deltaHtml = '<span class="wc-delta ' + cls + '">' + (dd === 0 ? "변동없음" : arrow + fmtInt(Math.abs(dd)) + pct) + "</span>";
+      deltaS = '<span class="wc-delta ' + (dd > 0 ? "up" : (dd < 0 ? "down" : "flat")) + '">' + (dd === 0 ? "변동없음" : (dd > 0 ? "▲ +" : "▼ ") + fmtInt(Math.abs(dd)) + pct) + "</span>";
     }
-    let supplyHtml;
+    let supplyV, supplyS;
     if (isNil(it.supply_price) && isNil(it.stock)) {
-      supplyHtml = '<span class="muted">건온연 비교 상품 없음</span>';
+      supplyV = '<span class="muted" style="font-weight:650">건온연 비교 상품 없음</span>';
+      supplyS = "";
     } else {
       const pr = it.product || {};
-      supplyHtml = '<b>' + (isNil(it.supply_price) ? "—" : fmtKRW(it.supply_price)) + '</b>' +
-        '<span class="pbb-sub">재고 ' + (isNil(it.stock) ? "—" : fmtInt(it.stock) + "개") +
-        (pr.code ? " · " + esc(pr.code) : "") + (it.indirect_date ? " · " + esc(String(it.indirect_date).slice(5)) + " 기준" : "") + "</span>";
+      supplyV = (isNil(it.supply_price) ? "—" : fmtKRW(it.supply_price));
+      supplyS = "재고 " + (isNil(it.stock) ? "—" : fmtInt(it.stock) + "개") + (pr.code ? " · " + esc(pr.code) : "") + (it.indirect_date ? " · " + esc(String(it.indirect_date).slice(5)) + " 기준" : "");
     }
     const sv = it.search_volume;
-    let searchHtml;
+    let searchV, searchS;
     if (sv && !isNil(sv.monthly_search)) {
-      searchHtml = '<b>' + fmtInt(sv.monthly_search) + '</b><span class="muted">/월</span>' +
-        (sv.related ? ' <span class="trend-badge">관련 ' + esc(sv.matched_kw || "") + "</span>" : "") +
-        '<span class="pbb-sub">' + esc(sv.source || "") + (sv.as_of ? " · " + esc(sv.as_of) : "") + "</span>";
+      searchV = fmtInt(sv.monthly_search) + "<small>/월</small>" + (sv.related ? ' <span class="trend-badge">관련 ' + esc(sv.matched_kw || "") + "</span>" : "");
+      searchS = esc(sv.source || "") + (sv.as_of ? " · " + esc(sv.as_of) : "");
     } else {
-      searchHtml = '<span class="muted">미수집</span>';
+      searchV = '<span class="muted" style="font-weight:650">미수집</span>';
+      searchS = "";
     }
     const nameSub = [it.verdict, it.main_kw].filter(Boolean).join(" · ");
-    return '<tr title="' + esc(it.note || "") + '">' +
-      '<td><b class="pbb-name">' + esc(it.name || "—") + "</b>" + (nameSub ? '<span class="pbb-sub">' + esc(nameSub) + "</span>" : "") + "</td>" +
-      "<td><b>" + esc(it.latest_week || "—") + "</b>" + (it.week_date ? '<span class="pbb-sub">' + esc(it.week_date) + "</span>" : "") + "</td>" +
-      "<td>" + purch + "</td>" +
-      "<td>" + deltaHtml + "</td>" +
-      "<td>" + supplyHtml + "</td>" +
-      "<td>" + searchHtml + "</td>" +
-      "</tr>";
+    return '<div class="pbb-item" title="' + esc(it.note || "") + '">' +
+      '<div class="pbb-item-head"><b class="pbb-name">' + esc(it.name || "—") + "</b>" +
+      (nameSub ? '<span class="pbb-tags">' + esc(nameSub) + "</span>" : "") +
+      '<span class="pbb-stamp">최신 ' + esc(it.latest_week || "—") + (it.week_date ? " · " + esc(it.week_date) : "") + "</span></div>" +
+      '<div class="pbb-cells">' +
+      cell("쿠팡 시크릿 탭 구매수", purchV, deltaS) +
+      cell("건온연 공급가·재고", supplyV, supplyS) +
+      cell("검색량", searchV, searchS) +
+      "</div></div>";
   }).join("");
-  const pbTable = '<div class="pbb-wrap"><table class="pbb-table"><thead><tr>' +
-    "<th>원료</th><th>최신 주차</th><th>쿠팡 시크릿 탭<br>구매수(입력값)</th><th>전주 대비</th><th>건온연 공급가·재고</th><th>검색량</th>" +
-    "</tr></thead><tbody>" + pbRows + "</tbody></table></div>";
   wBox.innerHTML =
     '<div class="card-title"><span>🧪 PB 원료 5종 주간 판매량 추적</span>' +
     '<span class="tiny muted">최신 ' + esc(pw.latest_week || "—") + (pw.latest_week_date ? " (" + esc(pw.latest_week_date) + ")" : "") + " · 추적표 갱신 " + esc(pw.updated || "—") + "</span></div>" +
     '<div class="wc-note">쿠팡 시크릿 탭 TOP10 구매수 합계(입력 ' + inputCnt + "/" + pItems.length + "종) <b>" + fmtInt(sumPurch) + "</b>" +
     (waitNames.length ? " · <b>미입력: " + esc(waitNames.join("·")) + "</b>" : "") + "</div>" +
-    (pItems.length ? pbTable : '<div class="muted" style="padding:10px">PB 원료 추적 데이터 없음</div>') +
+    (pItems.length ? '<div class="pbb-list">' + pbList + "</div>" : '<div class="muted" style="padding:10px">PB 원료 추적 데이터 없음</div>') +
     '<p class="wc-note" style="margin-top:8px">※ ' + esc(pw.note || "") + "</p>";
 
   const flagCls = { ok: "ok", warn: "warn", danger: "blk", wait: "info" };
   const confKo = { low: "신뢰 낮음", medium: "신뢰 중간", high: "신뢰 높음" };
-  const gRows = gItems.map((it) => {
+  const gList = gItems.map((it) => {
     it = it || {};
-    const vel = isNil(it.daily_velocity)
-      ? '<span class="chip info">스냅샷 대기</span>'
-      : '<b>' + Number(it.daily_velocity).toFixed(2) + "개/일</b>" +
-        '<span class="pbb-sub">스냅샷 ' + fmtInt(it.snapshots || 0) + "개 · " + esc(confKo[it.confidence] || "신뢰 —") + "</span>";
-    const left = isNil(it.days_of_stock_left) ? "—"
-      : Number(it.days_of_stock_left).toFixed(1) + "일" + (it.stockout_alert ? ' <span class="chip warn">⚠ 품절 임박</span>' : "");
-    const st = '<span class="chip ' + (flagCls[it.status_flag] || "gray") + '">' + esc(it.status_label || "—") + "</span>";
-    return "<tr>" +
-      '<td><b class="pbb-name">' + esc(it.title || it.code || "—") + '</b><span class="pbb-sub">' + esc(it.code || "") + "</span></td>" +
-      "<td>" + (isNil(it.supply_price) ? "—" : fmtKRW(it.supply_price)) + "</td>" +
-      "<td>" + (isNil(it.stock) ? "—" : "<b>" + fmtInt(it.stock) + "</b>개") + "</td>" +
-      "<td>" + vel + "</td>" +
-      "<td>" + left + "</td>" +
-      "<td>" + st + "</td>" +
-      "</tr>";
+    const velV = isNil(it.daily_velocity) ? '<span class="chip info">스냅샷 대기</span>' : Number(it.daily_velocity).toFixed(2) + "개/일";
+    const velS = isNil(it.daily_velocity) ? "" : "스냅샷 " + fmtInt(it.snapshots || 0) + "개 · " + esc(confKo[it.confidence] || "신뢰 —");
+    const leftV = isNil(it.days_of_stock_left) ? "—" : Number(it.days_of_stock_left).toFixed(1) + "일";
+    const leftS = it.stockout_alert ? '<span class="chip warn">⚠ 품절 임박</span>' : "";
+    const stChip = '<span class="chip ' + (flagCls[it.status_flag] || "gray") + '">' + esc(it.status_label || "—") + "</span>";
+    return '<div class="pbb-item">' +
+      '<div class="pbb-item-head"><b class="pbb-name">' + esc(it.title || it.code || "—") + "</b>" +
+      '<span class="pbb-tags">' + esc(it.code || "") + "</span>" +
+      '<span class="pbb-stamp">' + stChip + "</span></div>" +
+      '<div class="pbb-cells">' +
+      cell("최근 재고", isNil(it.stock) ? "—" : fmtInt(it.stock) + "개", "") +
+      cell("일평균 소진(추정)", velV, velS) +
+      cell("잔여일", leftV, leftS) +
+      cell("공급가", isNil(it.supply_price) ? "—" : fmtKRW(it.supply_price), "") +
+      "</div></div>";
   }).join("");
-  const gTable = '<div class="pbb-wrap"><table class="pbb-table"><thead><tr>' +
-    "<th>건온연 품목</th><th>공급가</th><th>최근 재고</th><th>일평균 소진(추정)</th><th>잔여일</th><th>상태</th>" +
-    "</tr></thead><tbody>" + gRows + "</tbody></table></div>";
   gBox.innerHTML =
     '<div class="card-title"><span>🛒 건온연 B2B ' + gItems.length + '종 재고·추정 판매속도</span>' +
     '<span class="tiny muted">최근 확인 ' + whenShort(gb.latest_checked_at) + "</span></div>" +
     '<div class="wc-note"><b>' + esc(gb.source_label || "출처: —") + '</b>' + (gb.waiting_first_load ? " · ⏳ 첫 자동 적재 전" : "") + "</div>" +
-    (gItems.length ? gTable : '<div class="muted" style="padding:10px">건온연 재고 스냅샷 없음</div>') +
+    (gItems.length ? '<div class="pbb-list">' + gList + "</div>" : '<div class="muted" style="padding:10px">건온연 재고 스냅샷 없음</div>') +
     '<p class="wc-note" style="margin-top:8px">※ ' + esc(gb.note || "") + "</p>";
 }
-
 function renderCharts(m) {
   renderMoneyChart(m);
   renderHealthChart(m);
