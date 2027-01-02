@@ -980,7 +980,7 @@ a.lt-chip:hover{border-color:var(--pri);color:var(--pri)}
 .wing-trend .wt-chip{font-size:calc(10.5px*var(--fs-scale,1));font-weight:750;padding:1px 6px;border-radius:999px;background:var(--card2);border:1px solid var(--line);line-height:1.5;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .wing-empty{font-size:calc(10.5px*var(--fs-scale,1));color:var(--muted)}
 .wing-foot{font-size:calc(10px*var(--fs-scale,1));color:var(--muted);font-weight:600;line-height:1.45}
-#sec-kpi,#sec-calendar,#externalNews,#sec-business,#chartChannel,#funnelCard,#keywordCard,#gmgnBox,#sec-routines,#trendingCard{scroll-margin-top:84px}
+#sec-kpi,#sec-calendar,#externalNews,#sec-business,#chartChannel,#funnelCard,#keywordCard,#gmgnBox,#sec-routines,#trendingCard,#sec-pb-b2b{scroll-margin-top:84px}
 
 /* ── v24: 🔒 열람 PIN 잠금 화면 (서버 PIN 검증 · Edge Function command-center-data) ── */
 .lock-screen{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;
@@ -1219,6 +1219,16 @@ footer{margin-top:34px;padding:18px 0 34px}
 .wc-badge.amber{background:rgba(245,158,11,.16);color:#d97706}
 [data-theme="dark"] .wc-badge.amber{color:#fbbf24}
 .wc-badge.neutral,.wc-badge.muted{background:var(--chip-bg,rgba(148,163,184,.14));color:var(--muted)}
+/* ── 2027-01-02: 🧪 PB 원료 5종 주간 추적 + 🛒 건온연 B2B 재고·추정 판매속도 ── */
+.pbb-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pbb-table{width:100%;border-collapse:collapse;font-size:calc(12.5px*var(--fs-scale,1))}
+.pbb-table th,.pbb-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;white-space:nowrap}
+.pbb-table th:first-child,.pbb-table td:first-child{text-align:left}
+.pbb-table th{font-size:calc(11px*var(--fs-scale,1));color:var(--muted);font-weight:700;white-space:normal}
+.pbb-table tr:last-child td{border-bottom:0}
+.pbb-name{font-weight:800}
+.pbb-sub{display:block;font-size:calc(10px*var(--fs-scale,1));font-weight:600;color:var(--muted);line-height:1.4;white-space:normal;max-width:230px}
+@media (max-width:560px){.pbb-table{font-size:calc(11.5px*var(--fs-scale,1))}.pbb-table th,.pbb-table td{padding:7px 7px}}
 </style>
 <script>
 /* v20: 저장된 글씨 크기(cc-font-scale-v1)를 첫 페인트 전에 반영 */
@@ -1268,6 +1278,7 @@ try{var _fs=localStorage.getItem("cc-font-scale-v1");if(_fs==="sm"||_fs==="md"||
   <div class="wing-sec">
     <div class="wing-title">🧭 빠른 이동</div>
     <nav class="wing-nav" id="wingNav" aria-label="섹션 바로가기">
+      <button type="button" data-wing-target="sec-pb-b2b">🧪 PB·건온연</button>
       <button type="button" data-wing-target="sec-calendar">📅 캘린더</button>
       <button type="button" data-wing-target="externalNews">📢 속보</button>
       <button type="button" data-wing-target="funnelCard">🔻 전환 퍼널</button>
@@ -1452,6 +1463,16 @@ try{var _fs=localStorage.getItem("cc-font-scale-v1");if(_fs==="sm"||_fs==="md"||
       <div class="sec-meta" id="mcMeta"></div>
     </div>
     <div class="card" id="mcBody"><div class="skeleton" style="height:120px"></div></div>
+  </section>
+
+  <!-- ── 2027-01-02: 🧪 PB 원료 5종 주간 추적 + 🛒 건온연 B2B 재고·추정 판매속도 (pb_b2b_panel) ── -->
+  <section class="section" id="sec-pb-b2b" aria-label="PB 원료·건온연 판매량">
+    <div class="sec-head">
+      <h2>🧪 PB 원료 5종 · 건온연 B2B 판매량 <span class="h2-sub">(주간 판매 추적 + 건온연 재고·추정 소진속도)</span></h2>
+      <div class="sec-meta" id="pbMeta"></div>
+    </div>
+    <div class="card card-pad" id="pbWeeklyCard"><div class="skeleton" style="height:120px"></div></div>
+    <div class="card card-pad" id="gonyCard" style="margin-top:12px"><div class="skeleton" style="height:120px"></div></div>
   </section>
 
   <!-- ── v15: 📅 중요 업무 캘린더 (구글 캘린더 비공개 ICS → data/important-calendar.json · 월간 미니 달력 + D-Day 목록) ── -->
@@ -2286,7 +2307,7 @@ function buildModel() {
   // 실시간 응답이 와도 비어 있는 배열은 스냅샷으로 유지 (뉴스 키워드가 떴다가 사라지는 깜빡임 방지)
   const liveTrendsRaw = (state.liveTrends && state.liveTrends.ok) ? state.liveTrends.data : null;
   const liveTrendsMerged = liveTrendsRaw ? mergeLiveTrends(liveTrendsRaw, d.live_trends || null) : (d.live_trends || null);
-  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, weeklyComparison: d.weekly_comparison || null, monthlyComparison: d.monthly_comparison || null, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: liveTrendsMerged, liveTrendsIsLive: !!liveTrendsRaw, liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null, systemHealth: d.system_health || null };
+  return { d, business: business.value, routineLogs: routineLogs.value, alerts: alertsSummary, routines, reactions, revenueEntries, costsDoc, week, weeklyComparison: d.weekly_comparison || null, monthlyComparison: d.monthly_comparison || null, todayRevenue, cumulative, keywordRoi: d.keyword_roi || null, trending: d.trending_keywords || null, channelInsights: d.channel_insights || null, ownerDecisions: d.owner_decisions || null, funnelChannels: d.funnel_channels || null, botUsage: d.bot_usage || null, calendar: d.calendar || null, externalNews: d.external_news || null, liveTrends: liveTrendsMerged, liveTrendsIsLive: !!liveTrendsRaw, liveSol: (state.liveSol && state.liveSol.ok) ? state.liveSol : null, liveSui: (state.liveSui && state.liveSui.ok) ? state.liveSui : null, systemHealth: d.system_health || null, pbB2b: d.pb_b2b_panel || null };
 }
 
 function normalizeBusinessRow(r) {
@@ -3825,6 +3846,123 @@ function renderMonthlyCompare(m) {
   box.innerHTML = kpiHtml + ueHtml + chSummary + tableHtml + noteHtml;
 }
 
+/* ── 2027-01-02: 🧪 PB 원료 5종 주간 추적 + 🛒 건온연 B2B 재고·추정 판매속도 — d.pb_b2b_panel ── */
+function renderPbB2b(m) {
+  const wBox = $("pbWeeklyCard"), gBox = $("gonyCard"), meta = $("pbMeta");
+  if (!wBox || !gBox) return;
+  const panel = m.pbB2b;
+  if (!panel || !panel.pb_weekly || !panel.gonyb2b) {
+    if (meta) meta.textContent = "PB·건온연 집계 대기 중";
+    wBox.innerHTML = '<div class="muted" style="padding:12px">PB 원료·건온연 집계 대기 중 — 스냅샷을 아직 불러오지 못했습니다.</div>';
+    gBox.innerHTML = "";
+    return;
+  }
+  const pw = panel.pb_weekly || {}, gb = panel.gonyb2b || {};
+  const pItems = Array.isArray(pw.items) ? pw.items : [];
+  const gItems = Array.isArray(gb.items) ? gb.items : [];
+  const whenShort = (iso) => {
+    if (!iso) return "—";
+    const s = String(iso);
+    if (s.length < 10) return esc(s);
+    return esc(s.slice(5, 7) + "/" + s.slice(8, 10) + (s.length >= 16 ? " " + s.slice(11, 16) : ""));
+  };
+  const isNil = (v) => (v === null || v === undefined || v === "");
+  const inputCnt = pItems.filter((it) => it && it.secret_tab_input).length;
+  const waitNames = pItems.filter((it) => it && !it.secret_tab_input).map((it) => it.name);
+  const gVelCnt = gItems.filter((it) => it && !isNil(it.daily_velocity)).length;
+  if (meta) {
+    meta.textContent = "PB " + (pw.latest_week || "—") + (pw.latest_week_date ? "(" + pw.latest_week_date + ")" : "")
+      + " · 쿠팡 시크릿 탭 " + inputCnt + "/" + pItems.length + " 입력" + (waitNames.length ? "(대기 " + waitNames.join("·") + ")" : "")
+      + " · 건온연 " + gItems.length + "종(속도 " + gVelCnt + "종)";
+  }
+
+  const sumPurch = pItems.reduce((s, it) => s + (Number(it && it.purchases) || 0), 0);
+  const pbRows = pItems.map((it) => {
+    it = it || {};
+    const purch = isNil(it.purchases)
+      ? '<span class="chip warn">미입력</span>'
+      : '<b>' + fmtInt(it.purchases) + '</b>';
+    const dP = it.delta_purchases;
+    let deltaHtml;
+    if (isNil(dP)) {
+      deltaHtml = '<span class="muted">' + (it.prev_week ? "—" : "전주 비교 대기(" + esc(it.latest_week || "1주차") + " 기준)") + "</span>";
+    } else {
+      const dd = Number(dP);
+      const cls = dd > 0 ? "up" : (dd < 0 ? "down" : "flat");
+      const arrow = dd > 0 ? "▲ +" : (dd < 0 ? "▼ " : "• ");
+      const pct = isNil(it.delta_pct) ? "" : " (" + (it.delta_pct > 0 ? "+" : "") + it.delta_pct + "%)";
+      deltaHtml = '<span class="wc-delta ' + cls + '">' + (dd === 0 ? "변동없음" : arrow + fmtInt(Math.abs(dd)) + pct) + "</span>";
+    }
+    let supplyHtml;
+    if (isNil(it.supply_price) && isNil(it.stock)) {
+      supplyHtml = '<span class="muted">건온연 비교 상품 없음</span>';
+    } else {
+      const pr = it.product || {};
+      supplyHtml = '<b>' + (isNil(it.supply_price) ? "—" : fmtKRW(it.supply_price)) + '</b>' +
+        '<span class="pbb-sub">재고 ' + (isNil(it.stock) ? "—" : fmtInt(it.stock) + "개") +
+        (pr.code ? " · " + esc(pr.code) : "") + (it.indirect_date ? " · " + esc(String(it.indirect_date).slice(5)) + " 기준" : "") + "</span>";
+    }
+    const sv = it.search_volume;
+    let searchHtml;
+    if (sv && !isNil(sv.monthly_search)) {
+      searchHtml = '<b>' + fmtInt(sv.monthly_search) + '</b><span class="muted">/월</span>' +
+        (sv.related ? ' <span class="trend-badge">관련 ' + esc(sv.matched_kw || "") + "</span>" : "") +
+        '<span class="pbb-sub">' + esc(sv.source || "") + (sv.as_of ? " · " + esc(sv.as_of) : "") + "</span>";
+    } else {
+      searchHtml = '<span class="muted">미수집</span>';
+    }
+    const nameSub = [it.verdict, it.main_kw].filter(Boolean).join(" · ");
+    return '<tr title="' + esc(it.note || "") + '">' +
+      '<td><b class="pbb-name">' + esc(it.name || "—") + "</b>" + (nameSub ? '<span class="pbb-sub">' + esc(nameSub) + "</span>" : "") + "</td>" +
+      "<td><b>" + esc(it.latest_week || "—") + "</b>" + (it.week_date ? '<span class="pbb-sub">' + esc(it.week_date) + "</span>" : "") + "</td>" +
+      "<td>" + purch + "</td>" +
+      "<td>" + deltaHtml + "</td>" +
+      "<td>" + supplyHtml + "</td>" +
+      "<td>" + searchHtml + "</td>" +
+      "</tr>";
+  }).join("");
+  const pbTable = '<div class="pbb-wrap"><table class="pbb-table"><thead><tr>' +
+    "<th>원료</th><th>최신 주차</th><th>쿠팡 시크릿 탭<br>구매수(입력값)</th><th>전주 대비</th><th>건온연 공급가·재고</th><th>검색량</th>" +
+    "</tr></thead><tbody>" + pbRows + "</tbody></table></div>";
+  wBox.innerHTML =
+    '<div class="card-title"><span>🧪 PB 원료 5종 주간 판매량 추적</span>' +
+    '<span class="tiny muted">최신 ' + esc(pw.latest_week || "—") + (pw.latest_week_date ? " (" + esc(pw.latest_week_date) + ")" : "") + " · 추적표 갱신 " + esc(pw.updated || "—") + "</span></div>" +
+    '<div class="wc-note">쿠팡 시크릿 탭 TOP10 구매수 합계(입력 ' + inputCnt + "/" + pItems.length + "종) <b>" + fmtInt(sumPurch) + "</b>" +
+    (waitNames.length ? " · <b>미입력: " + esc(waitNames.join("·")) + "</b>" : "") + "</div>" +
+    (pItems.length ? pbTable : '<div class="muted" style="padding:10px">PB 원료 추적 데이터 없음</div>') +
+    '<p class="wc-note" style="margin-top:8px">※ ' + esc(pw.note || "") + "</p>";
+
+  const flagCls = { ok: "ok", warn: "warn", danger: "blk", wait: "info" };
+  const confKo = { low: "신뢰 낮음", medium: "신뢰 중간", high: "신뢰 높음" };
+  const gRows = gItems.map((it) => {
+    it = it || {};
+    const vel = isNil(it.daily_velocity)
+      ? '<span class="chip info">스냅샷 대기</span>'
+      : '<b>' + Number(it.daily_velocity).toFixed(2) + "개/일</b>" +
+        '<span class="pbb-sub">스냅샷 ' + fmtInt(it.snapshots || 0) + "개 · " + esc(confKo[it.confidence] || "신뢰 —") + "</span>";
+    const left = isNil(it.days_of_stock_left) ? "—"
+      : Number(it.days_of_stock_left).toFixed(1) + "일" + (it.stockout_alert ? ' <span class="chip warn">⚠ 품절 임박</span>' : "");
+    const st = '<span class="chip ' + (flagCls[it.status_flag] || "gray") + '">' + esc(it.status_label || "—") + "</span>";
+    return "<tr>" +
+      '<td><b class="pbb-name">' + esc(it.title || it.code || "—") + '</b><span class="pbb-sub">' + esc(it.code || "") + "</span></td>" +
+      "<td>" + (isNil(it.supply_price) ? "—" : fmtKRW(it.supply_price)) + "</td>" +
+      "<td>" + (isNil(it.stock) ? "—" : "<b>" + fmtInt(it.stock) + "</b>개") + "</td>" +
+      "<td>" + vel + "</td>" +
+      "<td>" + left + "</td>" +
+      "<td>" + st + "</td>" +
+      "</tr>";
+  }).join("");
+  const gTable = '<div class="pbb-wrap"><table class="pbb-table"><thead><tr>' +
+    "<th>건온연 품목</th><th>공급가</th><th>최근 재고</th><th>일평균 소진(추정)</th><th>잔여일</th><th>상태</th>" +
+    "</tr></thead><tbody>" + gRows + "</tbody></table></div>";
+  gBox.innerHTML =
+    '<div class="card-title"><span>🛒 건온연 B2B ' + gItems.length + '종 재고·추정 판매속도</span>' +
+    '<span class="tiny muted">최근 확인 ' + whenShort(gb.latest_checked_at) + "</span></div>" +
+    '<div class="wc-note"><b>' + esc(gb.source_label || "출처: —") + '</b>' + (gb.waiting_first_load ? " · ⏳ 첫 자동 적재 전" : "") + "</div>" +
+    (gItems.length ? gTable : '<div class="muted" style="padding:10px">건온연 재고 스냅샷 없음</div>') +
+    '<p class="wc-note" style="margin-top:8px">※ ' + esc(gb.note || "") + "</p>";
+}
+
 function renderCharts(m) {
   renderMoneyChart(m);
   renderHealthChart(m);
@@ -4735,7 +4873,7 @@ function markLiveFlash() {
 function initWingNav() {
   const nav = $("wingNav"); if (!nav) return;
   // 화면 순서대로 — 캘린더 안의 속보(externalNews)는 캘린더보다 좁은 영역이라 겹치면 속보를 우선한다.
-  const pairs = [["sec-calendar", "sec-calendar"], ["externalNews", "externalNews"],
+  const pairs = [["sec-pb-b2b", "sec-pb-b2b"], ["sec-calendar", "sec-calendar"], ["externalNews", "externalNews"],
     ["sec-business", "sec-business"], ["funnelCard", "funnelCard"],
     ["keywordCard", "keywordCard"], ["sec-routines", "sec-routines"]];
   const setActive = (navId) => nav.querySelectorAll("button[data-wing-target]").forEach((b) => b.classList.toggle("active", b.dataset.wingTarget === navId));
@@ -4862,7 +5000,7 @@ function renderChrome(m) {
 
   $("footer").innerHTML =
     '<div><b>실시간 조회(공개 anon 키 · SELECT 전용)</b> — Supabase flatnpure-ops: routine_logs · urgent_alerts</div>' +
-    '<div><b>비공개 스냅샷(서버 PIN 검증 · Supabase Edge Function command-center-data · command_center_snapshots.latest)</b> — 공개 repo 에는 스냅샷 파일을 두지 않으며(전부 삭제), PIN을 서버에서 확인한 뒤에만 내려받습니다: business_master(🚀 사업 마스터 — 사업별 상태·BEP·누적 순익) · costs(🧾 비용 내역·합계 — 누적 손익 계산) · routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4대 플랫폼별 by_platform 카드 + 4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(9채널 고정 실측 퍼널 — 앱인토스 3종·쿠팡 파트너스·토스 쉐어링크·텐핑·웹 GA4·크몽·검은망고) · calendar(📅 중요 업무 캘린더 — 구글 캘린더 ICS 주요 일정) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율·참여율 증감(%p) — 8개 플랫폼 고정 순서: 당근·인스타·유튜브·X·스레드·포스타입·뉴스레터·네이버 블로그) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 9칸 — 봇 키 인증·오늘 자동 로그·동기화 + Termux 수집 아카이브·경품·PB·제휴 DB·봇 협업·실행 누적 로그 포함 · v29 직전 기록 대비 증감(▲/▼)·오늘 신규 적재 today_added) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 계정 그룹 도넛 8개 4열×2줄 고정 순서(피클·그냥·뮤즈·DB뮤즈·클(맥)·클(PC)·버드·그록=X manager+트레이딩 합산): 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 주간 초기화(클로드 목 03:00·그록 수 08:49) + 실측 Anchor 기준점) · routine-backup-map.json 백업 상태 · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
+    '<div><b>비공개 스냅샷(서버 PIN 검증 · Supabase Edge Function command-center-data · command_center_snapshots.latest)</b> — 공개 repo 에는 스냅샷 파일을 두지 않으며(전부 삭제), PIN을 서버에서 확인한 뒤에만 내려받습니다: business_master(🚀 사업 마스터 — 사업별 상태·BEP·누적 순익) · costs(🧾 비용 내역·합계 — 누적 손익 계산) · routines · reactions · revenue · weekly_net_profit · keyword-roi.json 요약 · trending_keywords(4대 플랫폼별 by_platform 카드 + 4분류 카드·피클+타 봇 DB 출처 병합·사용 여부) · funnel_channels(9채널 고정 실측 퍼널 — 앱인토스 3종·쿠팡 파트너스·토스 쉐어링크·텐핑·웹 GA4·크몽·검은망고) · calendar(📅 중요 업무 캘린더 — 구글 캘린더 ICS 주요 일정) · channel_insights(노션 계정별 인사이트·반응 기록 종합·일별 증감·구독자/팔로워/멤버 구분·게시당 평균 조회·참여율·참여율 증감(%p) — 8개 플랫폼 고정 순서: 당근·인스타·유튜브·X·스레드·포스타입·뉴스레터·네이버 블로그) · owner_decisions(진짜 대표님 결정 필요 — 승인/보류 버튼) · milestones(다음 수익 마일스톤) · pending_approvals(⏳ 승인·심사 대기 칩) · gmgn_wallet(🪙 GMGN 실시간 지갑 현황 — SOL 잔액·7D 승률·보유·카피 전용 손익) · data_assets(🗄️ AI 팀 데이터 자산 적재량 9칸 — 봇 키 인증·오늘 자동 로그·동기화 + Termux 수집 아카이브·경품·PB·제휴 DB·봇 협업·실행 누적 로그 포함 · v29 직전 기록 대비 증감(▲/▼)·오늘 신규 적재 today_added) · bot_usage(⚡ 봇별 오늘 사용량·부하 — routine_logs+routine-runs 실행무게·usage_pct 우선 → 계정 그룹 도넛 8개 4열×2줄 고정 순서(피클·그냥·뮤즈·DB뮤즈·클(맥)·클(PC)·버드·그록=X manager+트레이딩 합산): 초록 0~59% · 노랑 60~84% · 빨강 85~100% · 주간 초기화(클로드 목 03:00·그록 수 08:49) + 실측 Anchor 기준점) · routine-backup-map.json 백업 상태 · pb_b2b_panel(PB 원료 5종 주간 추적 + 건온연 B2B 7종 재고·추정 판매속도) · 생성 ' + (g ? esc(String(g).replace("T", " ").slice(0, 19)) : "—") + ' KST</div>' +
     '<div>이 페이지에는 서비스 키·시크릿과 PIN이 없으며, 표시 문자열은 민감정보 마스킹을 거쳤습니다. 새로고침은 상단 🔄 버튼 · 잠금은 🔒 버튼.</div>';
 }
 
@@ -4874,6 +5012,7 @@ function renderAll() {
   renderCharts(m);
   renderWeeklyCompare(m);
   renderMonthlyCompare(m);
+  renderPbB2b(m);
   renderBusiness(m);
   renderMoney(m);
   renderCalendar(m);
